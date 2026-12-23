@@ -774,6 +774,9 @@
     },
     "playback-speed": {
       "description": "Listen fast, listen slow! Adds a slider that controls song speed",
+      "menu": {
+        "pitch-follows-speed": "Pitch follows speed (like a record player)"
+      },
       "name": "Playback Speed",
       "templates": {
         "button": "Speed"

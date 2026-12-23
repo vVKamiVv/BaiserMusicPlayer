@@ -40,18 +40,10 @@ export const isAlbumOrPlaylist = () => {
   return false;
 };
 
-export const isPlayerMenu = (menu?: HTMLElement | null) => {
-  return (
-    menu?.parentElement as
-      | (HTMLElement & {
-          ytEventForwardingBehavior: {
-            forwarder_: {
-              eventSink: HTMLElement;
-            };
-          };
-        })
-      | null
-  )?.ytEventForwardingBehavior?.forwarder_?.eventSink?.matches(
-    'ytmusic-menu-renderer.ytmusic-player-bar',
-  );
-};
+// The dropdown is positioned at the button that opened it
+export const isPlayerMenu = (menu?: HTMLElement | null) =>
+  !!menu
+    ?.closest<HTMLElement & { positionTarget?: HTMLElement }>(
+      'tp-yt-iron-dropdown',
+    )
+    ?.positionTarget?.closest('ytmusic-player-bar, ytmusic-miniplayer');

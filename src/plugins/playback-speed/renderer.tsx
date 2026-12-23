@@ -10,6 +10,10 @@ import { getSongMenu } from '@/providers/dom-elements';
 
 import { PlaybackSpeedSlider } from './components/slider';
 
+import type { PlaybackSpeedConfig } from './index';
+import type { RendererContext } from '@/types/contexts';
+import type { MusicPlayer } from '@/types/music-player';
+
 const MIN_PLAYBACK_SPEED = 0.07;
 const MAX_PLAYBACK_SPEED = 16;
 
@@ -26,8 +30,18 @@ const roundToTwo = (n: number) => Math.round(n * 1e2) / 1e2;
 
 const [speed, setSpeed] = createSignal(1);
 const sliderContainer = document.createElement('div');
+let disposeSlider: (() => void) | undefined;
+let popupObserver: MutationObserver | undefined;
 
-export const onPlayerApiReady = () => {
+export const onConfigChange = (config: PlaybackSpeedConfig) => {
+  const video = document.querySelector<HTMLVideoElement>('video');
+  if (video) video.preservesPitch = !config.pitchFollowsSpeed;
+};
+
+export const onPlayerApiReady = async (
+  _: MusicPlayer,
+  { getConfig }: RendererContext<PlaybackSpeedConfig>,
+) => {
   const observePopupContainer = () => {
     const updatePlayBackSpeed = () => {
       const videoElement = document.querySelector<HTMLVideoElement>('video');
@@ -38,7 +52,7 @@ export const onPlayerApiReady = () => {
       setSpeed(speed());
     };
 
-    render(
+    disposeSlider = render(
       () => (
         <PlaybackSpeedSlider
           onImmediateValueChanged={(e) => {
@@ -81,7 +95,7 @@ export const onPlayerApiReady = () => {
       sliderContainer,
     );
 
-    const observer = new MutationObserver(() => {
+    popupObserver = new MutationObserver(() => {
       const menu = getSongMenu();
 
       if (
@@ -96,7 +110,7 @@ export const onPlayerApiReady = () => {
 
     const popupContainer = document.querySelector('ytmusic-popup-container');
     if (popupContainer) {
-      observer.observe(popupContainer, {
+      popupObserver.observe(popupContainer, {
         childList: true,
         subtree: true,
       });
@@ -113,6 +127,7 @@ export const onPlayerApiReady = () => {
 
   observePopupContainer();
   observeVideo();
+  onConfigChange(await getConfig());
 };
 
 export const onUnload = () => {
@@ -120,6 +135,11 @@ export const onUnload = () => {
   if (video) {
     video.removeEventListener('ratechange', forcePlaybackRate);
     video.removeEventListener('peard:src-changed', forcePlaybackRate);
+    video.playbackRate = 1;
+    video.preservesPitch = true;
   }
-  getSongMenu()?.removeChild(sliderContainer);
+  setSpeed(1);
+  popupObserver?.disconnect();
+  disposeSlider?.();
+  sliderContainer.remove();
 };
