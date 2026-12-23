@@ -20,11 +20,6 @@ ytmusic-app-layout.pip ytmusic-player-expanding-menu {
   top: 22px !important;
 }
 
-/* make player-bar not draggable */
-ytmusic-app-layout.pip ytmusic-player-bar {
-  -webkit-app-region: no-drag !important;
-}
-
 /* make player draggable */
 ytmusic-app-layout.pip #player {
   -webkit-app-region: drag !important;
@@ -40,4 +35,60 @@ ytmusic-app-layout.pip ytmusic-player-bar ytmusic-menu-renderer {
 /* disable the video-toggle button when in PiP mode */
 ytmusic-app-layout.pip .video-switch-button {
   display: none !important;
+}
+
+/* The picture fills the window. Without this it is placed relative to panels
+   that YouTube Music moves, and videos as on a tall phone screen */
+ytmusic-app-layout.pip :is(#player-page, #main-panel) {
+  transform: none !important;
+  will-change: auto !important;
+}
+
+ytmusic-app-layout.pip #player {
+  top: 0 !important;
+  height: 100vh !important;
+  margin-top: 0 !important;
+  transform: none !important;
+}
+
+/* YouTube Music hides the player bar under the picture. Show it with the mouse
+   at the bottom: the picture is for dragging, so it gets no mouse events */
+ytmusic-app-layout.pip > [slot='player-bar'] {
+  -webkit-app-region: no-drag !important;
+  visibility: visible !important;
+  z-index: 10 !important;
+  opacity: 0 !important;
+  transition: opacity 0.2s;
+}
+
+ytmusic-app-layout.pip > [slot='player-bar']:is(:hover, :focus-within) {
+  opacity: 1 !important;
+}
+
+ytmusic-app-layout.pip > ytmusic-player-bar {
+  width: 100% !important;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8)) !important;
+}
+
+/* On the left: Windows draws its window buttons at the right */
+#pip-exit-button {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0.6;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+#pip-exit-button:is(:hover, :focus-visible) {
+  opacity: 1;
 }

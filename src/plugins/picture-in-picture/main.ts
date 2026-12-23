@@ -1,4 +1,6 @@
-import { app } from 'electron';
+import { app, screen } from 'electron';
+
+import { getPiPBounds, MIN_WIDTH } from './bounds';
 
 import type { PictureInPicturePluginConfig } from './index';
 import type { BackendContext } from '@/types/contexts';
@@ -14,16 +16,34 @@ export const onMainLoad = async ({
   let isInPiP = false;
   let originalPosition: number[];
   let originalSize: number[];
+  let originalMinimumSize: number[];
   let originalFullScreen: boolean;
   let originalMaximized: boolean;
   // true while this plugin moves/resizes the window itself
   let isSettingBounds = false;
+  // Width / height of the cover or video that is playing
+  let ratio = 1;
 
   const pipPosition = () =>
     (config.savePosition && config['pip-position']) || [10, 10];
   const pipSize = () => (config.saveSize && config['pip-size']) || [450, 275];
 
+  // Gives the mini player the shape of its picture and keeps it on the screen
+  const setPiPBounds = (x: number, y: number, width: number) => {
+    const { workArea } = screen.getDisplayMatching({
+      x,
+      y,
+      width,
+      height: Math.round(width / ratio),
+    });
+
+    window.setMinimumSize(MIN_WIDTH, Math.round(MIN_WIDTH / ratio));
+    window.setAspectRatio(ratio);
+    window.setBounds(getPiPBounds(x, y, width, ratio, workArea));
+  };
+
   const togglePiP = () => {
+    isSettingBounds = true;
     isInPiP = !isInPiP;
     setConfig({ isInPiP });
 
@@ -40,6 +60,7 @@ export const onMainLoad = async ({
 
       originalPosition = window.getPosition();
       originalSize = window.getSize();
+      originalMinimumSize = window.getMinimumSize();
 
       window.webContents.addListener('before-input-event', blockShortcutsInPiP);
 
@@ -56,6 +77,9 @@ export const onMainLoad = async ({
       if (config.alwaysOnTop) {
         window.setAlwaysOnTop(true, 'screen-saver', 1);
       }
+
+      const [x, y] = pipPosition();
+      setPiPBounds(x, y, pipSize()[0]);
     } else {
       window.webContents.removeListener(
         'before-input-event',
@@ -69,8 +93,16 @@ export const onMainLoad = async ({
       window.setVisibleOnAllWorkspaces(false);
       window.setAlwaysOnTop(false);
 
+      window.setAspectRatio(0);
+      window.setMinimumSize(originalMinimumSize[0], originalMinimumSize[1]);
+      window.setPosition(originalPosition[0], originalPosition[1]);
+      window.setSize(originalSize[0], originalSize[1]);
+
       if (originalFullScreen) {
-        window.setFullScreen(true);
+        // Not at once: the page leaving its own fullscreen would undo it
+        window.once('leave-html-full-screen', () =>
+          setImmediate(() => window.setFullScreen(true)),
+        );
       }
 
       if (originalMaximized) {
@@ -78,14 +110,8 @@ export const onMainLoad = async ({
       }
     }
 
-    const [x, y] = isInPiP ? pipPosition() : originalPosition;
-    const [w, h] = isInPiP ? pipSize() : originalSize;
-    isSettingBounds = true;
-    window.setPosition(x, y);
-    window.setSize(w, h);
-    isSettingBounds = false;
-
     window.setWindowButtonVisibility?.(!isInPiP);
+    isSettingBounds = false;
   };
 
   const blockShortcutsInPiP = (
@@ -106,6 +132,16 @@ export const onMainLoad = async ({
   setConfig({ isInPiP });
   on('plugin:toggle-picture-in-picture', () => {
     togglePiP();
+  });
+  on('plugin:picture-in-picture-ratio', (newRatio: number) => {
+    if (Math.abs(newRatio - ratio) < 0.01) return;
+    ratio = newRatio;
+    if (isInPiP) {
+      const { x, y, width } = window.getBounds();
+      isSettingBounds = true;
+      setPiPBounds(x, y, width);
+      isSettingBounds = false;
+    }
   });
 
   // Save only what the user does while the app window itself is the mini

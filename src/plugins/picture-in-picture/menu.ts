@@ -21,7 +21,6 @@ export const onMenu = async ({
       checked: config.alwaysOnTop,
       click(item) {
         setConfig({ alwaysOnTop: item.checked });
-        window.setAlwaysOnTop(item.checked);
       },
     },
     {
@@ -47,14 +46,14 @@ export const onMenu = async ({
       async click(item) {
         const output = await prompt(
           {
-            title: t('plugins.picture-in-picture.menu.prompt.title'),
-            label: t('plugins.picture-in-picture.menu.prompt.label'),
+            title: t('plugins.picture-in-picture.menu.hotkey.prompt.title'),
+            label: t('plugins.picture-in-picture.menu.hotkey.prompt.label'),
             type: 'keybind',
             keybindOptions: [
               {
                 value: 'hotkey',
                 label: t(
-                  'plugins.picture-in-picture.menu.prompt.keybind-options.hotkey',
+                  'plugins.picture-in-picture.menu.hotkey.prompt.keybind-options.hotkey',
                 ),
                 default: config.hotkey,
               },

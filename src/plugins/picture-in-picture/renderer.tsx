@@ -21,9 +21,12 @@ export const onPlayerApiReady = async (
   { ipc, getConfig }: RendererContext<PictureInPicturePluginConfig>,
 ) => {
   const config = await getConfig();
+  const appLayout = document.querySelector<HTMLElement>('ytmusic-app-layout');
 
   const togglePictureInPicture = async () => {
-    if ((await getConfig()).useNativePiP) {
+    // In the mini player this always means "back", also when a video started
+    const isMiniPlayer = appLayout?.classList.contains('pip');
+    if (!isMiniPlayer && (await getConfig()).useNativePiP) {
       const isInPiP = document.pictureInPictureElement !== null;
       const video = document.querySelector<HTMLVideoElement>('video');
       const togglePiP = () =>
@@ -47,9 +50,9 @@ export const onPlayerApiReady = async (
     window.addEventListener('keydown', (event) => {
       if (
         keyEventAreEqual(event, hotkeyEvent) &&
-        !document.querySelector<HTMLElement & { opened: boolean }>(
-          'ytmusic-search-box',
-        )?.opened
+        !(event.composedPath()[0] as Element).matches(
+          'input, textarea, [contenteditable]',
+        )
       ) {
         togglePictureInPicture();
       }
@@ -59,7 +62,6 @@ export const onPlayerApiReady = async (
   const exitFullScreenButton = document.querySelector<HTMLButtonElement>(
     '.exit-fullscreen-button',
   );
-  const appLayout = document.querySelector<HTMLElement>('ytmusic-app-layout');
   const expandMenu = document.querySelector<HTMLElement>('#expanding-menu');
   const middleControls =
     document.querySelector<HTMLButtonElement>('.middle-controls');
@@ -81,6 +83,23 @@ export const onPlayerApiReady = async (
     'nav[data-ytmd-main-panel]',
   );
 
+  // Tells the backend the shape of the picture: a square cover or the video
+  const video = document.querySelector('video');
+  const sendRatio = () =>
+    ipc.send(
+      'plugin:picture-in-picture-ratio',
+      video?.videoWidth ? video.videoWidth / video.videoHeight : 1,
+    );
+  sendRatio();
+  video?.addEventListener('loadedmetadata', sendRatio);
+  video?.addEventListener('resize', sendRatio);
+
+  const exitButton = document.createElement('button');
+  exitButton.id = 'pip-exit-button';
+  exitButton.title = t('plugins.picture-in-picture.templates.button');
+  exitButton.textContent = '⤢';
+  exitButton.addEventListener('click', () => togglePictureInPicture());
+
   const pipClickEventListener = async (e: Event) => {
     e.stopPropagation();
     e.preventDefault();
@@ -88,7 +107,7 @@ export const onPlayerApiReady = async (
   };
 
   ipc.on('peard:pip-toggle', (isPip: boolean) => {
-    if (exitFullScreenButton && player) {
+    if (player) {
       if (isPip) {
         exitFullScreenButton?.addEventListener('click', pipClickEventListener);
         player.onDoubleClick = () => {};
@@ -102,17 +121,21 @@ export const onPlayerApiReady = async (
           .querySelector<HTMLButtonElement>('.fullscreen-button')
           ?.click();
         appLayout?.classList.add('pip');
+        document.body.append(exitButton);
         if (titleBar) {
           titleBar.style.display = 'none';
         }
       } else {
-        exitFullScreenButton.removeEventListener(
+        exitFullScreenButton?.removeEventListener(
           'click',
           pipClickEventListener,
         );
         player.onDoubleClick = onPlayerDblClick;
         expandMenu?.removeEventListener('mouseleave', mouseLeaveEventListener);
-        exitFullScreenButton.click();
+        // The new player has no exit button
+        if (exitFullScreenButton) exitFullScreenButton.click();
+        else document.exitFullscreen();
+        exitButton.remove();
         for (const bar of document.querySelectorAll<HTMLElement>(
           'ytmusic-nav-bar, ytmusic-player-bar',
         )) {
