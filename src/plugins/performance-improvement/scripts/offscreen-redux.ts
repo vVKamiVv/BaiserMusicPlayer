@@ -2,11 +2,12 @@ const LIST_ITEM_TAG = 'ytmusic-responsive-list-item-renderer';
 
 // Per-item components that subscribe to the store. Each class has its own
 // copy of updateReduxProperties, so each one is patched separately.
+// Not ytmusic-player-queue: in a hidden window nothing ever counts as near, so
+// the queue would stay empty until the window is shown.
 const ITEM_TAGS = [
   LIST_ITEM_TAG,
   'ytmusic-like-button-renderer',
   'ytmusic-play-button-renderer',
-  'ytmusic-player-queue',
   'ytmusic-player-queue-item',
   'ytmusic-playlist-panel-video-wrapper-renderer',
 ];
