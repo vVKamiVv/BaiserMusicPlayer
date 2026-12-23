@@ -132,6 +132,8 @@ test('tries again after errors, then goes on playing', async () => {
     { playerState: 0 },
   );
   it.change({ selectedItemIndex: 7 });
+  // Timers are too coarse on Windows for a fixed time
+  await expect.poll(() => it.asked.length).toBe(3);
   await settle();
   expect(it.asked).toEqual(['part-2', 'part-2', 'part-2']);
   expect(it.state.items).toHaveLength(14);
