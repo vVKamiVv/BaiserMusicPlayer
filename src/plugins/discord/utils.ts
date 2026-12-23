@@ -1,5 +1,3 @@
-import { APPLICATION_NAME } from '@/i18n';
-
 import { HANGUL_FILLER } from './constants';
 
 import type { DiscordPluginConfig } from './index';
@@ -61,14 +59,14 @@ export const buildDiscordButtons = (
     songInfo.url
   ) {
     buttons.push({
-      label: `Play on ${APPLICATION_NAME}`,
+      label: 'Play on YouTube Music',
       url: songInfo.url,
     });
   }
   if (!config.hideGitHubButton) {
     buttons.push({
       label: 'View App On GitHub',
-      url: 'https://github.com/pear-devs/pear-desktop',
+      url: 'https://github.com/vVKamiVv/BaiserMusicPlayer',
     });
   }
   return buttons.length ? buttons : undefined;

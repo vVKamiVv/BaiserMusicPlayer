@@ -1,27 +1,26 @@
 <div align="center">
 
-# :pear: Pear Desktop
+<img src="assets/generated/icons/png/256x256.png" width="128" alt="" />
 
-[![GitHub release](https://img.shields.io/github/release/pear-devs/pear-desktop.svg?style=for-the-badge)](https://github.com/pear-devs/pear-desktop/releases/)
-[![GitHub license](https://img.shields.io/github/license/pear-devs/pear-desktop.svg?style=for-the-badge)](https://github.com/pear-devs/pear-desktop/blob/master/license)
-[![eslint code style](https://img.shields.io/badge/code_style-eslint-5ed9c7.svg?style=for-the-badge)](https://github.com/pear-devs/pear-desktop/blob/master/eslint.config.mjs)
-[![Build status](https://img.shields.io/github/actions/workflow/status/pear-devs/pear-desktop/build.yml?branch=master&style=for-the-badge)](https://GitHub.com/pear-devs/pear-desktop/releases/)
-[![GitHub All Releases](https://img.shields.io/github/downloads/pear-devs/pear-desktop/total?style=for-the-badge)](https://GitHub.com/pear-devs/pear-desktop/releases/)
-<!--[![AUR](https://img.shields.io/aur/version/pear-desktop-bin?color=blueviolet&style=for-the-badge)](https://aur.archlinux.org/packages/pear-desktop-bin)-->
-[![Known Vulnerabilities](https://snyk.io/test/github/pear-devs/pear-desktop/badge.svg)](https://snyk.io/test/github/pear-devs/pear-desktop)
+# BaiserMusicPlayer
 
 </div>
 
-<!--![Screenshot](web/screenshot.png "Screenshot")-->
+BaiserMusicPlayer (BMP) is a desktop player for YouTube Music with built-in plugins, such as lyrics, an equalizer,
+downloads and ad blocking. It is based on [Pear Desktop](https://github.com/pear-devs/pear-desktop) and keeps its own
+settings, so both can be installed at the same time.
 
-- Native look & feel extension
+> [!NOTE]
+> **Early stage.** So far BMP is Pear Desktop 3.12.1 with its own name, icon and settings. YouTube is moving people to a
+> new player, and there next, previous, volume, shuffle and repeat don't work from BMP's shortcuts, tray and menus yet.
+> [PLAN.md](PLAN.md) lists what comes next.
 
 > [!IMPORTANT]
 > ⚠️ Disclaimer
 >
 > **No Affiliation**
 >
-> This project, and its contributors, are not affiliated with, authorized by, endorsed by, or in any way officially connected with Google LLC, YouTube, or any of their subsidiaries or affiliates. **This is an independent, non-profit, and unofficial extension developed by a team of volunteers with the goal of providing a desktop experience.**
+> This project, and its contributors, are not affiliated with, authorized by, endorsed by, or in any way officially connected with Google LLC, YouTube, or any of their subsidiaries or affiliates. **This is an independent, non-profit and unofficial project.**
 >
 > **Trademarks**
 >
@@ -33,14 +32,8 @@
 
 ## Content
 
-- [Features](#features)
-- [Translation](#translation)
 - [Download](#download)
-  - [Arch Linux](#arch-linux)
-  - [Solus](#solus)
-  - [MacOS](#macos)
-  - [Windows](#windows)
-    - [How to install without a network connection? (in Windows)](#how-to-install-without-a-network-connection-in-windows)
+- [Ad blocking](#ad-blocking)
 - [Themes](#themes)
 - [Dev](#dev)
 - [Build your own plugins](#build-your-own-plugins)
@@ -52,74 +45,13 @@
 - [License](#license)
 - [FAQ](#faq)
 
-## Translation
-
-You can help with translation on [Hosted Weblate](https://bit.ly/48n5YF7).
-
-<a href="https://bit.ly/48n5YF7">
-  <img src="https://bit.ly/4q83L6S" alt="translation status" />
-  <img src="https://bit.ly/4h3zBxo" alt="translation status 2" />
-</a>
-
 ## Download
 
-You can check out the [latest release](https://github.com/pear-devs/pear-desktop/releases/latest) to quickly find the
-latest version.
+There is no release yet. To try BMP, [build it](#build).
 
-### Arch Linux
+## Ad blocking
 
-Install the [`pear-desktop`](https://aur.archlinux.org/packages/pear-desktop) package from the AUR. For AUR installation instructions, take a look at
-this [wiki page](https://wiki.archlinux.org/index.php/Arch_User_Repository#Installing_packages).
-
-### [Solus](https://getsol.us/)
-
-```bash
-sudo eopkg install pear-desktop
-```
-
-### macOS
-
-You can install the app using Homebrew (see the [cask definition](https://github.com/pear-devs/homebrew-pear)):
-
-```bash
-brew install pear-devs/pear/pear-desktop
-```
-
-If you install the app manually and get an error "is damaged and can’t be opened." when launching the app, run the following in the Terminal:
-
-```bash
-/usr/bin/xattr -cr /Applications/Pear\ Desktop.app
-```
-
-### Windows
-
-You can use the [Scoop package manager](https://scoop.sh) to install the `pear-desktop` package from
-the [`extras` bucket](https://github.com/ScoopInstaller/Extras).
-
-```bash
-scoop bucket add extras
-scoop install extras/pear-desktop
-```
-
-Alternately you can use [Winget](https://learn.microsoft.com/en-us/windows/package-manager/winget/), Windows 11s
-official CLI package manager to install the `pear-devs.pear-desktop` package.
-
-*Note: Microsoft Defender SmartScreen might block the installation since it is from an "unknown publisher". This is also
-true for the manual installation when trying to run the executable(.exe) after a manual download here on github (same
-file).*
-
-```bash
-winget install pear-devs.pear-desktop
-```
-
-#### How to install without a network connection? (in Windows)
-
-- Download the `*.nsis.7z` file for _your device architecture_ in [release page](https://github.com/pear-devs/pear-desktop/releases/latest).
-  - `x64` for 64-bit Windows
-  - `arm64` for ARM64 Windows
-- Download installer in release page. (`*-Setup.exe`)
-- Place them in the **same directory**.
-- Run the installer.
+Ad blocking is the plugin called **Do Not Track**, and it is off at first. Turn it on under Plugins > Do Not Track.
 
 ## Themes
 
@@ -130,8 +62,8 @@ Some predefined themes are available in https://github.com/kerichdev/themes-for-
 ## Dev
 
 ```bash
-git clone https://github.com/pear-devs/pear-desktop
-cd pear-desktop
+git clone https://github.com/vVKamiVv/BaiserMusicPlayer
+cd BaiserMusicPlayer
 pnpm install --frozen-lockfile
 pnpm dev
 ```
@@ -229,7 +161,7 @@ import { createPlugin } from '@/utils';
 
 export default createPlugin({
   name: 'Plugin Label',
-  restartNeeded: true, // if value is true, pear-desktop will show a restart dialog
+  restartNeeded: true, // if value is true, BMP will show a restart dialog
   config: {
     enabled: false,
   }, // your custom config
@@ -263,7 +195,7 @@ export default createPlugin({
 1. Clone the repo
 2. Follow [this guide](https://pnpm.io/installation) to install `pnpm`
 3. Run `pnpm install --frozen-lockfile` to install dependencies
-4. Run `pnpm build:OS`
+4. Run the command for your system. The result is in the `pack` folder.
 
 - `pnpm dist:win` - Windows
 - `pnpm dist:linux` - Linux (amd64)
@@ -297,11 +229,13 @@ pnpm start
 pnpm test
 ```
 
-Uses [Playwright](https://playwright.dev/) to test the app.
+Uses [Playwright](https://playwright.dev/) to test the app. One test plays a song on the live site, muted, and checks that
+each player control works. Build the app first (`pnpm build`), and close BMP before running the tests.
 
 ## License
 
-MIT © [pear-devs](https://github.com/pear-devs/pear-desktop)
+MIT, see [license](license). BMP is built on the work of th-ch and the
+[Pear Desktop](https://github.com/pear-devs/pear-desktop) contributors, including all translations.
 
 ## FAQ
 

@@ -295,4 +295,6 @@ export const store = new Store({
   },
   clearInvalidConfig: false,
   migrations,
+  // Migrations are keyed to Pear's version, not ours: raise this with each upstream merge.
+  projectVersion: '3.12.1',
 });

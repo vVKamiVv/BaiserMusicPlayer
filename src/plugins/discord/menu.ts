@@ -67,7 +67,9 @@ export const onMenu = async ({
       },
     },
     {
-      label: t('plugins.discord.menu.play-on-application'),
+      label: t('plugins.discord.menu.play-on-application', {
+        applicationName: 'YouTube Music',
+      }),
       type: 'checkbox',
       checked:
         config[
