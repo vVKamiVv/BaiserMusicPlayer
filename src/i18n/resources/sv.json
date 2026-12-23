@@ -338,7 +338,7 @@
       "name": "API-server [Beta]",
       "prompt": {
         "hostname": {
-          "label": "Ange värdnamnet (t.ex. 0.0.0.0) för API-servern:",
+          "label": "Ange värdnamnet (t.ex. 127.0.0.1) för API-servern:",
           "title": "Värdnamn"
         },
         "port": {

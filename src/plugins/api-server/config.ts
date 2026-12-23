@@ -18,10 +18,11 @@ export interface APIServerConfig {
 
 export const defaultAPIServerConfig: APIServerConfig = {
   enabled: false,
-  hostname: '0.0.0.0',
+  // Only this PC. '0.0.0.0' opens it to the whole network.
+  hostname: '127.0.0.1',
   port: 26538,
   authStrategy: AuthStrategy.AUTH_AT_FIRST,
-  secret: Date.now().toString(36),
+  secret: crypto.randomUUID(),
 
   authorizedClients: [],
   useHttps: false,

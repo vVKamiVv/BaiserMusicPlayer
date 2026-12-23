@@ -338,7 +338,7 @@
       "name": "API Serverio {Beta}",
       "prompt": {
         "hostname": {
-          "label": "Įveskite serverio pavadinimą (pavyzdžiui kaip 0.0.0.0) skirtą API serveriui:",
+          "label": "Įveskite serverio pavadinimą (pavyzdžiui kaip 127.0.0.1) skirtą API serveriui:",
           "title": "Serverio Pavadinimas"
         },
         "port": {

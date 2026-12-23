@@ -338,7 +338,7 @@
       "name": "Server API [Beta]",
       "prompt": {
         "hostname": {
-          "label": "Masukkan nama perumah (seperti 0.0.0.0) untuk server API:",
+          "label": "Masukkan nama perumah (seperti 127.0.0.1) untuk server API:",
           "title": "Nama perumah"
         },
         "port": {

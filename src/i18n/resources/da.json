@@ -287,7 +287,7 @@
       "name": "API Server [Beta]",
       "prompt": {
         "hostname": {
-          "label": "Skriv API serverens hostname (f. eks. 0.0.0.0):",
+          "label": "Skriv API serverens hostname (f. eks. 127.0.0.1):",
           "title": "Hostname"
         },
         "port": {

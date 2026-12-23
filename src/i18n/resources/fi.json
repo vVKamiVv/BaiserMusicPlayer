@@ -320,7 +320,7 @@
       "name": "API Serveri [Beta]",
       "prompt": {
         "hostname": {
-          "label": "Syötä isäntänimi (esimerkiksi 0.0.0.0) API-palvelimelle:",
+          "label": "Syötä isäntänimi (esimerkiksi 127.0.0.1) API-palvelimelle:",
           "title": "Isäntänimi"
         },
         "port": {

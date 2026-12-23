@@ -338,7 +338,7 @@
       "name": "Máy chủ API [Thử nghiệm]",
       "prompt": {
         "hostname": {
-          "label": "Điền tên máy chủ (như 0.0.0.0) cho máy chủ API:",
+          "label": "Điền tên máy chủ (như 127.0.0.1) cho máy chủ API:",
           "title": "Tên máy chủ"
         },
         "port": {

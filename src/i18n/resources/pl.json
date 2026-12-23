@@ -338,7 +338,7 @@
       "name": "{{applicationName}} API",
       "prompt": {
         "hostname": {
-          "label": "Wpisz nazwę hosta (IP, np. 0.0.0.0), który będzie użyty do serwera API:",
+          "label": "Wpisz nazwę hosta (IP, np. 127.0.0.1), który będzie użyty do serwera API:",
           "title": "Nazwa hosta"
         },
         "port": {

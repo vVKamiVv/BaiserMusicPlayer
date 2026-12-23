@@ -338,7 +338,7 @@
       "name": "API-Server [Beta]",
       "prompt": {
         "hostname": {
-          "label": "Hostname des API-Servers vergeben (z. B. 0.0.0.0):",
+          "label": "Hostname des API-Servers vergeben (z. B. 127.0.0.1):",
           "title": "Hostname"
         },
         "port": {

@@ -338,7 +338,7 @@
       "name": "API Server [Beta]",
       "prompt": {
         "hostname": {
-          "label": "Voeg de hostnaam (bv. 0.0.0.0) voor de API server in:",
+          "label": "Voeg de hostnaam (bv. 127.0.0.1) voor de API server in:",
           "title": "Hostnaam"
         },
         "port": {

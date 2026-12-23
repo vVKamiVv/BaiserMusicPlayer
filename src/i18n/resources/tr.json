@@ -338,7 +338,7 @@
       "name": "API Sunucusu [Beta]",
       "prompt": {
         "hostname": {
-          "label": "API sunucusu için sunucu ismini (örneğin 0.0.0.0) girin:",
+          "label": "API sunucusu için sunucu ismini (örneğin 127.0.0.1) girin:",
           "title": "Sunucu ismi"
         },
         "port": {

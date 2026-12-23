@@ -338,7 +338,7 @@
       "name": "APIサーバー(Beta)",
       "prompt": {
         "hostname": {
-          "label": "APIサーバーのポート名(0.0.0.0など)を入力:",
+          "label": "APIサーバーのポート名(127.0.0.1など)を入力:",
           "title": "ホスト名"
         },
         "port": {

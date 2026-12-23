@@ -338,7 +338,7 @@
       "name": "API Server [Beta]",
       "prompt": {
         "hostname": {
-          "label": "Enter the hostname (like 0.0.0.0) for the API server:",
+          "label": "Address for the API server (127.0.0.1: only this PC, 0.0.0.0: whole network):",
           "title": "Hostname"
         },
         "port": {

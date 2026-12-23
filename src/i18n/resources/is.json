@@ -306,7 +306,7 @@
       "name": "API-Netþjónn [Beta]",
       "prompt": {
         "hostname": {
-          "label": "Sláðu inn hýsitölvunafnið (eins og 0.0.0.0) fyrir API-netþjónninn:",
+          "label": "Sláðu inn hýsitölvunafnið (eins og 127.0.0.1) fyrir API-netþjónninn:",
           "title": "Hýsitölvunafn"
         },
         "port": {

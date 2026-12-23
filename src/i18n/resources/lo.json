@@ -338,7 +338,7 @@
       "name": "ເຊີເວີ API [Beta]",
       "prompt": {
         "hostname": {
-          "label": "ປ້ອນ hostname (ເຊັ່ນ 0.0.0.0) ສຳລັບເຊີເວີ API:",
+          "label": "ປ້ອນ hostname (ເຊັ່ນ 127.0.0.1) ສຳລັບເຊີເວີ API:",
           "title": "Hostname"
         },
         "port": {

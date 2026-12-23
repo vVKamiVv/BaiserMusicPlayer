@@ -338,7 +338,7 @@
       "name": "Servidor API [Beta]",
       "prompt": {
         "hostname": {
-          "label": "Introdueix el nom del host (per exemple 0.0.0.0) pel servidor API:",
+          "label": "Introdueix el nom del host (per exemple 127.0.0.1) pel servidor API:",
           "title": "Nom del host"
         },
         "port": {

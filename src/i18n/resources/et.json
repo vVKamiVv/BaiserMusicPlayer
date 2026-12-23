@@ -333,7 +333,7 @@
       "name": "API server [beeta]",
       "prompt": {
         "hostname": {
-          "label": "Sisesta SPI serveri hostinimi (nt. 0.0.0.0):",
+          "label": "Sisesta SPI serveri hostinimi (nt. 127.0.0.1):",
           "title": "Hostinimi"
         },
         "port": {

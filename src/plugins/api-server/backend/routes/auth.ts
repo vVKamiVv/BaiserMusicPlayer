@@ -6,6 +6,7 @@ import { sign } from 'hono/jwt';
 import { t } from '@/i18n';
 
 import { type APIServerConfig, AuthStrategy } from '../../config';
+import { needsApproval } from '../needs-approval';
 
 import type { JWTPayload } from '../scheme';
 import type { HonoApp } from '../types';
@@ -49,13 +50,14 @@ export const register = (
     const config = await getConfig();
     const { id } = ctx.req.param();
 
-    if (config.authorizedClients.includes(id)) {
-      // SKIP CHECK
-    } else if (config.authStrategy === AuthStrategy.AUTH_AT_FIRST) {
+    const address = getConnInfo(ctx).remote.address;
+    const website = ctx.req.header('origin');
+
+    if (needsApproval(config, id, address, website)) {
       const result = await dialog.showMessageBox({
         title: t('plugins.api-server.dialog.request.title'),
         message: t('plugins.api-server.dialog.request.message', {
-          origin: getConnInfo(ctx).remote.address,
+          origin: website ? `${address}, ${website}` : address,
           ID: id,
         }),
         buttons: [
@@ -70,11 +72,14 @@ export const register = (
         ctx.status(403);
         return ctx.body(null);
       }
-    } else if (config.authStrategy === AuthStrategy.NONE) {
-      // SKIP CHECK
     }
 
-    if (!config.authorizedClients.includes(id)) {
+    // Clients nobody was asked about shouldn't stay allowed once
+    // authorization is switched on
+    if (
+      config.authStrategy !== AuthStrategy.NONE &&
+      !config.authorizedClients.includes(id)
+    ) {
       setConfig({
         authorizedClients: [...config.authorizedClients, id],
       });

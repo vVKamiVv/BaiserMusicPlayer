@@ -338,7 +338,7 @@
       "name": "API szerver [Béta]",
       "prompt": {
         "hostname": {
-          "label": "Adja meg az API szerver kiszolgáló nevét (például 0.0.0.0):",
+          "label": "Adja meg az API szerver kiszolgáló nevét (például 127.0.0.1):",
           "title": "Kiszolgáló neve"
         },
         "port": {

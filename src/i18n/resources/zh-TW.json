@@ -338,7 +338,7 @@
       "name": "API 伺服器 [Beta]",
       "prompt": {
         "hostname": {
-          "label": "輸入 API 伺服器的主機名稱 例 (0.0.0.0)：",
+          "label": "輸入 API 伺服器的主機名稱 例 (127.0.0.1)：",
           "title": "主機名稱"
         },
         "port": {

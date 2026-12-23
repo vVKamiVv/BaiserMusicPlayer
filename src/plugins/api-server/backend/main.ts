@@ -5,12 +5,12 @@ import { createServer as createHttpsServer } from 'node:https';
 import { serve, upgradeWebSocket } from '@hono/node-server';
 import { swaggerUI } from '@hono/swagger-ui';
 import { OpenAPIHono as Hono } from '@hono/zod-openapi';
-import { ipcMain } from 'electron';
+import { dialog, ipcMain } from 'electron';
 import { cors } from 'hono/cors';
 import { jwt } from 'hono/jwt';
 import { WebSocketServer } from 'ws';
 
-import { APPLICATION_NAME } from '@/i18n';
+import { APPLICATION_NAME, t } from '@/i18n';
 import { requestFromRenderer } from '@/providers/renderer-request';
 import { registerCallback } from '@/providers/song-info';
 import { createBackend } from '@/utils';
@@ -202,6 +202,10 @@ export const backend = createBackend<BackendType, APIServerConfig>({
             };
 
       this.server = serve(serveOptions);
+      // For example a port in use or a mistyped hostname
+      this.server.on('error', (err: Error) =>
+        dialog.showErrorBox(t('plugins.api-server.name'), String(err)),
+      );
     } catch (err) {
       console.error(err);
     }

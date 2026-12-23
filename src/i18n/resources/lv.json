@@ -320,7 +320,7 @@
       "name": "API Serveris [BETA]",
       "prompt": {
         "hostname": {
-          "label": "Ievadiet hosta vārdu (piemēram 0.0.0.0) priekš API severa:",
+          "label": "Ievadiet hosta vārdu (piemēram 127.0.0.1) priekš API severa:",
           "title": "Hosta vārds"
         },
         "port": {

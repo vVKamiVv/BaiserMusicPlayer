@@ -337,7 +337,7 @@
       "name": "API Server [Beta]",
       "prompt": {
         "hostname": {
-          "label": "Itala ang hostname (tulad ng 0.0.0.0) para sa API server:",
+          "label": "Itala ang hostname (tulad ng 127.0.0.1) para sa API server:",
           "title": "Hostname"
         },
         "port": {

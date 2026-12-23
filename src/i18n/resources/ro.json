@@ -333,7 +333,7 @@
       "name": "Server API [Beta]",
       "prompt": {
         "hostname": {
-          "label": "Introduceți nume host (0.0.0.0 de ex.) pentru server-ul API:",
+          "label": "Introduceți nume host (127.0.0.1 de ex.) pentru server-ul API:",
           "title": "Nume host"
         },
         "port": {
