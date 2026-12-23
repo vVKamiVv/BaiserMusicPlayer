@@ -213,6 +213,8 @@ export default createPlugin<
       let transitionAudio: HTMLAudioElement | undefined;
       let transitionVideoID: string | undefined;
       let currentVideoID: string | undefined;
+      // A skip resets the video to 1x before the song change is noticed
+      let songSpeed = video.playbackRate;
       // The end trigger moved the old song to the transition audio and
       // skipped to the next song; the song change it causes finishes the handover
       let handedOver = false;
@@ -315,6 +317,7 @@ export default createPlugin<
           audio.play().catch(() => {});
           return;
         }
+        songSpeed = video.playbackRate;
         const offset = audio.currentTime - songTime();
         if (Math.abs(offset) > 0.5) {
           audio.currentTime = songTime();
@@ -400,7 +403,7 @@ export default createPlugin<
           fadeOut(previous!);
         } else if (previous && isReadyToCrossfade()) {
           // Manual skip: the video has already switched, so hand over at once
-          previous.playbackRate = video.playbackRate;
+          previous.playbackRate = songSpeed;
           previous.volume = targetVolume * gain;
           videoFader?.stop();
           videoFader = undefined;
