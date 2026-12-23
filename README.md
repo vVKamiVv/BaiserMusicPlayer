@@ -189,7 +189,8 @@ export default createPlugin({
 ```
 
 - communicating between the front and back: can be done using the ipcMain module from electron. See `index.ts` file and
-  example in `sponsorblock` plugin.
+  example in `sponsorblock` plugin. The YouTube page can only send the commands listed in `src/page-access.ts`, so add the
+  name of yours there. A plugin that calls `setConfig` in its `renderer` part goes on the list in the same file.
 
 ## Build
 

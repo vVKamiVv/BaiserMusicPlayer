@@ -6,14 +6,17 @@ import {
 } from 'electron';
 import is from 'electron-is';
 
-import { loadI18n, setLanguage } from '@/i18n';
+import { loadI18n } from '@/i18n';
 
-import * as config from './config';
 import {
   forceLoadPreloadPlugin,
   forceUnloadPreloadPlugin,
   loadAllPreloadPlugins,
+  pageConfig,
 } from './loader/preload';
+import { isPageCommand } from './page-access';
+
+import type { PluginConfig } from '@/types/plugins';
 
 // @ts-expect-error dummy
 globalThis.customElements = { define() {} };
@@ -39,7 +42,6 @@ new MutationObserver((mutations, observer) => {
 }).observe(document, { subtree: true, childList: true });
 
 loadI18n().then(async () => {
-  await setLanguage(config.get('options.language') ?? 'en');
   await loadAllPreloadPlugins();
 });
 
@@ -50,7 +52,30 @@ ipcRenderer.on('plugin:enable', async (_, id: string) => {
   await forceLoadPreloadPlugin(id);
 });
 
-contextBridge.exposeInMainWorld('mainConfig', config);
+const checked = (channel: string) => {
+  if (!isPageCommand(channel, navigator.userActivation.isActive)) {
+    throw new Error(`The page may not use this command: ${channel}`);
+  }
+  return channel;
+};
+
+contextBridge.exposeInMainWorld('mainConfig', {
+  get: (key: string) =>
+    key
+      .split('.')
+      .reduce<unknown>(
+        (value, part) => (value as Record<string, unknown> | undefined)?.[part],
+        pageConfig(),
+      ),
+  plugins: {
+    getPlugins: () => pageConfig().plugins,
+    isEnabled: async (id: string) =>
+      ((await ipcRenderer.invoke('peard:get-config', id)) as PluginConfig)
+        .enabled,
+    setOptions: (id: string, options: object) =>
+      ipcRenderer.invoke('peard:set-config', id, options),
+  },
+});
 contextBridge.exposeInMainWorld('electronIs', is);
 contextBridge.exposeInMainWorld('ipcRenderer', {
   on: (
@@ -64,17 +89,13 @@ contextBridge.exposeInMainWorld('ipcRenderer', {
     listener: (event: IpcRendererEvent, ...args: unknown[]) => void,
   ) => ipcRenderer.once(channel, listener),
   send: (channel: string, ...args: unknown[]) =>
-    ipcRenderer.send(channel, ...args),
+    ipcRenderer.send(checked(channel), ...args),
   removeListener: (channel: string, listener: (...args: unknown[]) => void) =>
     ipcRenderer.removeListener(channel, listener),
   removeAllListeners: (channel: string) =>
     ipcRenderer.removeAllListeners(channel),
   invoke: async (channel: string, ...args: unknown[]): Promise<unknown> =>
-    ipcRenderer.invoke(channel, ...args),
-  sendSync: (channel: string, ...args: unknown[]): unknown =>
-    ipcRenderer.sendSync(channel, ...args),
-  sendToHost: (channel: string, ...args: unknown[]) =>
-    ipcRenderer.sendToHost(channel, ...args),
+    ipcRenderer.invoke(checked(channel), ...args),
 });
 contextBridge.exposeInMainWorld('reload', () =>
   ipcRenderer.send('peard:reload'),

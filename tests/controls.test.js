@@ -3,7 +3,6 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import process from 'node:process';
 
 import { test, expect, _electron as electron } from '@playwright/test';
 
@@ -22,12 +21,9 @@ test('Player controls have an effect', async () => {
     path.join(profile, 'config.json'),
     JSON.stringify({ plugins: { 'do-not-track': { enabled: true } } }),
   );
-  // NODE_ENV=test turns on a sandbox that the preload script can't load in, which leaves no controls to test.
-  const { NODE_ENV: _, ...env } = process.env;
   const app = await electron.launch({
     cwd: appPath,
     args: [appPath, `--user-data-dir=${profile}`, '--mute-audio'],
-    env,
   });
 
   try {

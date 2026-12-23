@@ -8,7 +8,10 @@ declare module 'virtual:plugins' {
   export const rendererPlugins: () => Promise<Record<string, Plugin>>;
 
   export const allPlugins: () => Promise<
-    Record<string, Omit<Plugin, 'backend' | 'preload' | 'renderer'>>
+    Record<
+      string,
+      Omit<Plugin, 'backend' | 'preload' | 'renderer'> & { inWindow?: true }
+    >
   >;
 }
 

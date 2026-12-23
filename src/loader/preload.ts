@@ -1,6 +1,6 @@
+import { ipcRenderer } from 'electron';
 import { allPlugins, preloadPlugins } from 'virtual:plugins';
 
-import * as config from '@/config';
 import { deepmerge } from '@/config/merge';
 import { t } from '@/i18n';
 import { LoggerPrefix, startPlugin, stopPlugin } from '@/utils';
@@ -12,18 +12,26 @@ const loadedPluginMap: Record<
   string,
   PluginDef<unknown, unknown, unknown>
 > = {};
+
+/**
+ * The settings that the window may know. A sandboxed window can't open the
+ * settings file, and waiting for an answer would let the page's scripts go
+ * before the plugins.
+ */
+export const pageConfig = () =>
+  ipcRenderer.sendSync('peard:get-page-config') as {
+    options: Record<string, unknown>;
+    plugins: Record<string, PluginConfig>;
+  };
+
 const createContext = (id: string): PreloadContext<PluginConfig> => ({
   getConfig: async () =>
     deepmerge(
       (await allPlugins())[id].config ?? { enabled: false },
-      config.get(`plugins.${id}`) ?? {},
-    ) as PluginConfig,
+      pageConfig().plugins[id] ?? {},
+    ),
   setConfig: async (newConfig) => {
-    config.setPartial(
-      `plugins.${id}`,
-      newConfig,
-      (await allPlugins())[id].config,
-    );
+    await ipcRenderer.invoke('peard:set-config', id, newConfig);
   },
 });
 
@@ -81,7 +89,7 @@ export const forceLoadPreloadPlugin = async (id: string) => {
 };
 
 export const loadAllPreloadPlugins = async () => {
-  const pluginConfigs = config.plugins.getPlugins();
+  const pluginConfigs = pageConfig().plugins;
 
   for (const [pluginId, pluginDef] of Object.entries(await preloadPlugins())) {
     const config = deepmerge(

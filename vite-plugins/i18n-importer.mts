@@ -13,9 +13,10 @@ const globalProject = new Project({
   skipFileDependencyResolution: true,
 });
 
-export const i18nImporter = () => {
+export const i18nImporter = (languages = '*') => {
   const srcPath = resolve(__dirname, '..', 'src');
-  const plugins = globSync(['src/i18n/resources/*.json']).map((path) => {
+  const paths = globSync([`src/i18n/resources/${languages}.json`]);
+  const plugins = paths.map((path) => {
     const nameWithExt = basename(path);
     const name = nameWithExt.replace(extname(nameWithExt), '');
 

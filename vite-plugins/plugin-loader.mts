@@ -163,6 +163,14 @@ export default function (
           }
         }
 
+        // Has a part in the window, so the page gets to know its settings
+        if (propMap.has('renderer') || propMap.has('preload')) {
+          stubObjExpr.addPropertyAssignment({
+            name: 'inWindow',
+            initializer: 'true',
+          });
+        }
+
         return {
           code: src.getText(),
         };

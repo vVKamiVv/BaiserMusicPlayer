@@ -75,7 +75,8 @@ export default defineConfig(({ mode }) => {
     plugins: [
       pluginLoader('preload'),
       viteResolve({
-        'virtual:i18n': i18nImporter(),
+        // Only for messages in the console
+        'virtual:i18n': i18nImporter('en'),
         'virtual:plugins': pluginVirtualModuleGenerator('preload'),
       }),
     ],
@@ -91,6 +92,8 @@ export default defineConfig(({ mode }) => {
       rolldownOptions: {
         external: mainAndPreloadExcludes,
         input: './src/preload.ts',
+        // A sandboxed preload script can't load other files
+        output: { codeSplitting: false },
       },
       minify: !isDev,
       cssMinify: !isDev,
@@ -98,7 +101,10 @@ export default defineConfig(({ mode }) => {
       externalizeDeps: false,
     },
     resolve: {
-      alias: resolveAlias,
+      alias: {
+        ...resolveAlias,
+        'electron-is': resolve(__dirname, './src/utils/is-in-window.ts'),
+      },
     },
   };
 

@@ -1,11 +1,8 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import process from 'node:process';
 
 import { test, expect, _electron as electron } from '@playwright/test';
-
-process.env.NODE_ENV = 'test';
 
 const appPath = path.resolve(import.meta.dirname, '..');
 
@@ -39,6 +36,19 @@ test('BaiserMusicPlayer - With default settings, app is launched and visible', a
       'https://music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com',
     ),
   ).toBe(true);
+
+  // The bridge script loaded in the sandbox, and it refuses what the page has no business with
+  const send = (channel) =>
+    window.evaluate((name) => {
+      try {
+        globalThis.ipcRenderer.send(name);
+        return 'sent';
+      } catch (error) {
+        return error.message;
+      }
+    }, channel);
+  await expect.poll(() => send('window-is-maximized')).toBe('sent');
+  expect(await send('peard:restart')).toContain('may not use this command');
 
   await app.close();
   fs.rmSync(profile, { recursive: true, force: true });

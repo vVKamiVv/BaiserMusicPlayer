@@ -1,0 +1,48 @@
+import { readFileSync } from 'node:fs';
+
+import { expect, test } from '@playwright/test';
+import { globSync } from 'glob';
+
+import { isPageCommand } from '../src/page-access';
+import { DownloaderIPC } from '../src/plugins/downloader/types';
+
+test('refuses commands that are not on the list', () => {
+  for (const channel of [
+    'peard:restart',
+    'peard:get-page-config',
+    'get-renderer-script',
+    'peard:get-path',
+    'xpeard:volume-changed',
+    'peard:volume-changed\npeard:restart',
+    // Would pass as text the first time and turn into something else later
+    { toString: () => 'peard:volume-changed' },
+  ]) {
+    expect(isPageCommand(channel, true), String(channel)).toBe(false);
+  }
+});
+
+test('needs a click or key press for the menu and downloads', () => {
+  expect(isPageCommand('peard:menu-event', false)).toBe(false);
+  expect(isPageCommand('peard:menu-event', true)).toBe(true);
+});
+
+// A new plugin, or one that came with an update of Pear, may bring a new command
+test('allows every command that our own page code uses', () => {
+  const used = new Set<string>(
+    Object.values(DownloaderIPC).filter((name) => name !== DownloaderIPC.state),
+  );
+  for (const file of globSync('src/**/*.{ts,tsx}', { posix: true })) {
+    if (file.endsWith('/preload.ts')) continue;
+    // `ipc.send` in other files goes from the app to the page
+    const sender = file.includes('renderer')
+      ? /(?:ipc|ipcRenderer)\??\.(?:send|invoke)\(\s*'([^']+)'/g
+      : /(?:ipcRenderer\.(?:send|invoke)|ipc\??\.invoke)\(\s*'([^']+)'/g;
+    for (const [, name] of readFileSync(file, 'utf8').matchAll(sender)) {
+      used.add(name);
+    }
+  }
+
+  expect(used.size).toBeGreaterThan(40);
+  expect([...used].filter((name) => !isPageCommand(name, true))).toEqual([]);
+  expect(isPageCommand('peard:search-results:12', false)).toBe(true);
+});

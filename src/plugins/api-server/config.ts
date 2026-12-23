@@ -22,7 +22,8 @@ export const defaultAPIServerConfig: APIServerConfig = {
   hostname: '127.0.0.1',
   port: 26538,
   authStrategy: AuthStrategy.AUTH_AT_FIRST,
-  secret: crypto.randomUUID(),
+  // The window runs this line too, and pages without HTTPS lack the function
+  secret: crypto.randomUUID?.() ?? '',
 
   authorizedClients: [],
   useHttps: false,

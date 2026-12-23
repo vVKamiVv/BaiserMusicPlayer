@@ -1,0 +1,66 @@
+// What the page may ask of the app. Our own script runs in the same world as
+// YouTube's code, so whatever it can do, any script on the page can do too.
+
+const commands = new Set([
+  'peard:get-config',
+  'peard:set-config',
+  'peard:player-api-loaded',
+  'peard:play-or-paused',
+  'peard:seeked',
+  'peard:set-fullscreen',
+  // Plugins
+  'audio-url',
+  'downloader:cancel',
+  'downloader:clear-finished',
+  'downloader:dismiss',
+  'downloader:playback-progress',
+  'downloader:renderer-ready',
+  'downloader:retry',
+  'get-menu',
+  'get-menu-by-id',
+  'music-together:prompt',
+  'peard:captions-selector',
+  'peard:quality-changer',
+  'plugin:picture-in-picture-ratio',
+  'plugin:toggle-picture-in-picture',
+  'window-close',
+  'window-is-maximized',
+  'window-maximize',
+  'window-minimize',
+  'window-unmaximize',
+]);
+
+/** These only follow a click or key press, so a script can't use them by itself */
+const commandsAfterClick = new Set([
+  'download-playlist-request',
+  'download-song',
+  'peard:menu-event',
+]);
+
+/** State of the player, and answers to questions of the app */
+const reports =
+  /^peard:(?:[a-z-]+-changed(?:-supported)?|get-[a-z-]+-response|search-results:\d+)$/;
+
+export const isPageCommand = (channel: unknown, userIsActive: boolean) =>
+  typeof channel === 'string' &&
+  (commands.has(channel) ||
+    reports.test(channel) ||
+    (userIsActive && commandsAfterClick.has(channel)));
+
+/** The app's own options that the page can read. It can't change any. */
+export const pageOptions = [
+  'hideMenu',
+  'language',
+  'likeButtons',
+  'removeUpgradeButton',
+  'startingPage',
+  'swapLikeButtonsOrder',
+] as const;
+
+/** Plugins that save settings from the page. The others only do so from the menu. */
+export const pluginsSavingFromPage = new Set([
+  'captions-selector',
+  'custom-output-device',
+  'precise-volume',
+  'video-toggle',
+]);

@@ -40,6 +40,7 @@ import {
 } from '@/loader/main';
 import { refreshMenu, setApplicationMenu } from '@/menu';
 import musicPlayerCss from '@/music-player.css?inline';
+import { pageOptions, pluginsSavingFromPage } from '@/page-access';
 import { defaultAuthProxyConfig } from '@/plugins/auth-proxy-adapter/config';
 import { fileExists, injectCSS, injectCSSAsFile } from '@/plugins/utils/main';
 import { restart, setupAppControls } from '@/providers/app-controls';
@@ -51,7 +52,6 @@ import {
 import { setupSongInfo } from '@/providers/song-info';
 import { setUpTray } from '@/tray';
 import { LoggerPrefix } from '@/utils';
-import { isTesting } from '@/utils/testing';
 
 import packageJson from '../package.json';
 
@@ -225,17 +225,37 @@ ipcMain.handle('peard:get-main-plugin-names', async () =>
 const initHook = async (win: BrowserWindow) => {
   const allPluginStubs = await allPlugins();
 
+  ipcMain.handle('peard:get-config', (_, id: string) => {
+    if (!allPluginStubs[id]?.inWindow) {
+      throw new Error(`The page may not read the settings of ${id}`);
+    }
+    return deepmerge(
+      allPluginStubs[id].config ?? { enabled: false },
+      config.get(`plugins.${id}`) ?? {},
+    ) as PluginConfig;
+  });
   ipcMain.handle(
-    'peard:get-config',
-    (_, id: string) =>
-      deepmerge(
-        allPluginStubs[id].config ?? { enabled: false },
-        config.get(`plugins.${id}`) ?? {},
-      ) as PluginConfig,
+    'peard:set-config',
+    (_, name: string, { enabled: _enabled, ...obj }: Partial<PluginConfig>) => {
+      if (!pluginsSavingFromPage.has(name)) {
+        throw new Error(`The page may not change the settings of ${name}`);
+      }
+      config.setPartial(`plugins.${name}`, obj, allPluginStubs[name].config);
+    },
   );
-  ipcMain.handle('peard:set-config', (_, name: string, obj: object) =>
-    config.setPartial(`plugins.${name}`, obj, allPluginStubs[name].config),
-  );
+  ipcMain.on('peard:get-page-config', (event) => {
+    const options = config.get('options');
+    event.returnValue = {
+      options: Object.fromEntries(
+        pageOptions.map((key) => [key, options[key]]),
+      ),
+      plugins: Object.fromEntries(
+        Object.entries(config.plugins.getPlugins()).filter(
+          ([id]) => allPluginStubs[id]?.inWindow,
+        ),
+      ),
+    };
+  });
 
   config.watch((newValue, oldValue) => {
     const newPluginConfigList = (newValue?.plugins ?? {}) as Record<
@@ -400,13 +420,7 @@ async function createMainWindow() {
     webPreferences: {
       contextIsolation: true,
       preload: path.join(__dirname, '..', 'preload', 'preload.cjs'),
-      ...(isTesting()
-        ? undefined
-        : {
-            // Sandbox is only enabled in tests for now
-            // See https://www.electronjs.org/docs/latest/tutorial/sandbox#preload-scripts
-            sandbox: false,
-          }),
+      sandbox: true,
     },
     ...decorations,
   };
