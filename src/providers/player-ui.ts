@@ -80,12 +80,13 @@ export const getLikeStatus = (root: ParentNode = document): LikeType => {
   return LikeType.Indifferent;
 };
 
-// On the new UI this clicks the button, so liking an already liked song
-// clears the like.
 export const updateLike = (
   root: ParentNode,
   status: LikeType | `${LikeType}`,
 ) => {
+  // On the new UI, clicking the button of an already liked song clears the like
+  if (getLikeStatus(root) === status) return;
+
   const likeButtonRenderer = getLikeButtonRenderer(root);
   if (likeButtonRenderer) {
     likeButtonRenderer.updateLikeStatus?.(status as LikeType);

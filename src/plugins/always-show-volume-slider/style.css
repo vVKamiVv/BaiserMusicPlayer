@@ -2,3 +2,22 @@
   opacity: 1 !important;
   pointer-events: auto !important;
 }
+
+/* New player: YouTube's slider is a vertical popup that only opens on hover.
+   Lay it down next to the mute button, as long as there is room for it. */
+@media (min-width: 1000px) {
+  .ytMusicMiniPlayerVolumeWrapper {
+    margin-left: 104px;
+  }
+  .ytMusicMiniPlayerVolumePopup {
+    display: flex !important;
+    top: 50%;
+    bottom: auto;
+    left: -56px;
+    height: 96px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}

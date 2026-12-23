@@ -29,7 +29,7 @@ function isContinuePlaybackPrompt(el: Element): boolean {
 export default createPlugin<unknown, unknown, { observer?: MutationObserver }>({
   name: () => t('plugins.dismiss-multidevice-popup.name'),
   description: () => t('plugins.dismiss-multidevice-popup.description'),
-  addedVersion: '3.12.X',
+  addedVersion: '0.1.X',
   restartNeeded: false,
   renderer: {
     start() {

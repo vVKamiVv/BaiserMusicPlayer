@@ -178,6 +178,14 @@ test.describe('player-ui: new YTM player UI', () => {
     expect(calls).toEqual(['click.like', 'click.dislike']);
   });
 
+  test('updateLike leaves a song alone that is already liked', () => {
+    const { document, calls } = createNewUi({ pressed: 'like' });
+    updateLike(document, 'LIKE');
+    expect(calls).toEqual([]);
+    updateLike(document, 'DISLIKE');
+    expect(calls).toEqual(['click.dislike']);
+  });
+
   test('next / previous use the player api', () => {
     const { document, calls } = createNewUi();
     nextTrack(document);
