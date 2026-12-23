@@ -13,6 +13,8 @@ type PlayerBarElement = HTMLElement & {
   queue?: { shuffle: () => void };
   getState?: () => GetState;
   onRepeatButtonClick?: () => void;
+  updateVolume?: (volume: number) => void;
+  onVolumeClick?: () => void;
 };
 
 type LikeButtonRendererElement = HTMLElement & {
@@ -112,6 +114,47 @@ export const previousTrack = (root: ParentNode = document) => {
   );
   if (button) button.click();
   else getPlayerApi(root)?.previousVideo?.();
+};
+
+// Volume as the slider shows it. The legacy bar maps the slider to the player
+// volume through a curve (slider 40 = player 13), so the player's own number
+// doesn't match what was set there. The new slider is the player volume.
+export const getVolume = (root: ParentNode = document): number =>
+  (getPlayerBar(root) && getStoreState(root)?.player?.volume) ??
+  getPlayerApi(root)?.getVolume?.() ??
+  0;
+
+export const setVolume = (root: ParentNode, volume: number) => {
+  const playerBar = getPlayerBar(root);
+  if (playerBar) {
+    playerBar.updateVolume?.(volume);
+    return;
+  }
+
+  const slider = root.querySelector<HTMLInputElement>(
+    'ytmusic-miniplayer .ytMusicMiniPlayerVolumePopup input[type="range"]',
+  );
+  if (!slider) {
+    getPlayerApi(root)?.setVolume?.(volume);
+    return;
+  }
+
+  slider.value = String(volume);
+  // `input` makes YTM apply it, `change` makes precise-volume save it.
+  slider.dispatchEvent(new Event('input', { bubbles: true }));
+  slider.dispatchEvent(new Event('change', { bubbles: true }));
+};
+
+export const toggleMute = (root: ParentNode = document) => {
+  const playerBar = getPlayerBar(root);
+  if (playerBar) {
+    playerBar.onVolumeClick?.();
+    return;
+  }
+
+  const api = getPlayerApi(root);
+  if (api?.isMuted?.()) api.unMute?.();
+  else api?.mute?.();
 };
 
 export const getRepeatMode = (root: ParentNode = document) =>

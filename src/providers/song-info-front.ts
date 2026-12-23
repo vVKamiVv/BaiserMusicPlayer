@@ -1,7 +1,12 @@
 import { LikeType, type GetState } from '@/types/datahost-get-state';
 
 import { singleton } from './decorators';
-import { getLikeStatus, getRepeatMode, watchPlayerState } from './player-ui';
+import {
+  getLikeStatus,
+  getRepeatMode,
+  getVolume,
+  watchPlayerState,
+} from './player-ui';
 
 import type { SongInfo } from './song-info';
 import type { MusicPlayer } from '@/types/music-player';
@@ -148,18 +153,18 @@ export const setupLikeChangedListener = singleton(() => {
 });
 
 export const setupVolumeChangedListener = singleton((api: MusicPlayer) => {
-  document.querySelector('video')?.addEventListener('volumechange', () => {
+  const sendVolume = () =>
     window.ipcRenderer.send('peard:volume-changed', {
-      state: api.getVolume(),
+      state: getVolume(),
       isMuted: api.isMuted(),
     });
-  });
+
+  document.querySelector('video')?.addEventListener('volumechange', sendVolume);
+  // The legacy slider has steps too small to change the video's volume.
+  watchPlayerState(document, () => getVolume(), sendVolume);
 
   // Emit the initial value as well; as it's persistent between launches.
-  window.ipcRenderer.send('peard:volume-changed', {
-    state: api.getVolume(),
-    isMuted: api.isMuted(),
-  });
+  sendVolume();
 });
 
 export const setupShuffleChangedListener = singleton(() => {

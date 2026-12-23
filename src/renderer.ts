@@ -24,7 +24,9 @@ import {
   isShuffled,
   nextTrack,
   previousTrack,
+  setVolume,
   switchRepeat,
+  toggleMute,
   toggleShuffle,
   updateLike,
 } from './providers/player-ui';
@@ -145,17 +147,13 @@ async function onApiLoaded() {
     switchRepeat(document, repeat);
   });
   window.ipcRenderer.on('peard:update-volume', (_, volume: number) => {
-    document
-      .querySelector<HTMLElement & { updateVolume: (volume: number) => void }>(
-        'ytmusic-player-bar',
-      )
-      ?.updateVolume(volume);
+    setVolume(document, volume);
   });
 
   const isFullscreen = () => {
     const isFullscreen =
       document
-        .querySelector<HTMLElement>('ytmusic-player-bar')
+        .querySelector<HTMLElement>('ytmusic-app-layout')
         ?.attributes.getNamedItem('player-fullscreened') ?? null;
 
     return isFullscreen !== null;
@@ -168,7 +166,12 @@ async function onApiLoaded() {
     }
 
     if (fullscreen) {
-      document.querySelector<HTMLElement>('.exit-fullscreen-button')?.click();
+      const exitButton = document.querySelector<HTMLElement>(
+        '.exit-fullscreen-button',
+      );
+      // The new player has no exit button.
+      if (exitButton) exitButton.click();
+      else document.exitFullscreen();
     } else {
       document.querySelector<HTMLElement>('.fullscreen-button')?.click();
     }
@@ -186,11 +189,7 @@ async function onApiLoaded() {
   );
 
   window.ipcRenderer.on('peard:toggle-mute', (_) => {
-    document
-      .querySelector<HTMLElement & { onVolumeClick: () => void }>(
-        'ytmusic-player-bar',
-      )
-      ?.onVolumeClick();
+    toggleMute();
   });
 
   window.ipcRenderer.on('peard:get-queue', () => {

@@ -1,13 +1,16 @@
 import { test, expect } from '@playwright/test';
-import { Window } from 'happy-dom';
+import { createWindow } from 'chamdom';
 
 import {
   getLikeStatus,
   getRepeatMode,
+  getVolume,
   isShuffled,
   nextTrack,
   previousTrack,
+  setVolume,
   switchRepeat,
+  toggleMute,
   toggleShuffle,
   updateLike,
   watchPlayerState,
@@ -28,7 +31,7 @@ const createNewUi = (
   const calls: Calls = [];
   const listeners: (() => void)[] = [];
   let repeatMode = state.repeatMode ?? 'NONE';
-  const { document } = new Window();
+  const { document } = createWindow();
   document.body.innerHTML = `
     <div id="movie_player"></div>
     <ytmusic-player-queue id="queue"></ytmusic-player-queue>
@@ -98,7 +101,7 @@ const createOldUi = (
   opts: { shuffleOn?: boolean; likeStatus?: string } = {},
 ) => {
   const calls: Calls = [];
-  const { document } = new Window();
+  const { document } = createWindow();
   document.body.innerHTML = `
     <div id="movie_player"></div>
     <ytmusic-player-bar ${opts.shuffleOn ? 'shuffle-on' : ''}>
@@ -233,9 +236,73 @@ test.describe('player-ui: legacy player bar UI', () => {
   });
 });
 
+test.describe('player-ui: volume and mute', () => {
+  // chamdom only accepts events made by its own window, not Node's.
+  const NodeEvent = globalThis.Event;
+  test.afterEach(() => {
+    globalThis.Event = NodeEvent;
+  });
+
+  const createPlayer = (html: string) => {
+    const { document, Event } = createWindow();
+    globalThis.Event = Event as unknown as typeof NodeEvent;
+    document.body.innerHTML = `<div id="movie_player"></div><div id="queue"></div>${html}`;
+    const calls: Calls = [];
+    let muted = false;
+    Object.assign(document.querySelector('#movie_player')!, {
+      getVolume: () => 13,
+      setVolume: (v: number) => calls.push(`api.setVolume:${v}`),
+      isMuted: () => muted,
+      mute: () => (muted = true) && calls.push('api.mute'),
+      unMute: () => (muted = false) || calls.push('api.unMute'),
+    });
+    Object.assign(document.querySelector('#queue')!, {
+      queue: {
+        store: { store: { getState: () => ({ player: { volume: 40 } }) } },
+      },
+    });
+    return { document: document as unknown as Document, calls };
+  };
+
+  test('legacy UI: works in slider numbers through the player bar', () => {
+    const { document, calls } = createPlayer(
+      '<ytmusic-player-bar></ytmusic-player-bar>',
+    );
+    Object.assign(document.querySelector('ytmusic-player-bar')!, {
+      updateVolume: (v: number) => calls.push(`bar.updateVolume:${v}`),
+      onVolumeClick: () => calls.push('bar.onVolumeClick'),
+    });
+    expect(getVolume(document)).toBe(40);
+    setVolume(document, 25);
+    toggleMute(document);
+    expect(calls).toEqual(['bar.updateVolume:25', 'bar.onVolumeClick']);
+  });
+
+  test('new UI: moves the slider and mutes through the player api', () => {
+    const { document, calls } = createPlayer(
+      '<ytmusic-miniplayer><div class="ytMusicMiniPlayerVolumePopup"><input type="range" min="0" max="100"></div></ytmusic-miniplayer>',
+    );
+    const slider = document.querySelector('input')!;
+    for (const type of ['input', 'change']) {
+      slider.addEventListener(type, () => calls.push(type + slider.value));
+    }
+    expect(getVolume(document)).toBe(13);
+    setVolume(document, 25);
+    toggleMute(document);
+    toggleMute(document);
+    expect(calls).toEqual(['input25', 'change25', 'api.mute', 'api.unMute']);
+  });
+
+  test('new UI without its slider: sets the player volume', () => {
+    const { document, calls } = createPlayer('');
+    setVolume(document, 25);
+    expect(calls).toEqual(['api.setVolume:25']);
+  });
+});
+
 test.describe('player-ui: watchPlayerState', () => {
   test('notifies only when the selected value changes', () => {
-    const { document } = new Window();
+    const { document } = createWindow();
     const listeners: (() => void)[] = [];
     let state = { queue: { shuffleEnabled: false, repeatMode: 'NONE' } };
     document.body.innerHTML =
@@ -272,7 +339,7 @@ test.describe('player-ui: watchPlayerState', () => {
   });
 
   test('returns false when there is no store', () => {
-    const { document } = new Window();
+    const { document } = createWindow();
     expect(
       watchPlayerState(
         document as unknown as Document,

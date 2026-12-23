@@ -78,26 +78,32 @@ test('Player controls have an effect', async () => {
       'queue fills',
     ).toBeGreaterThan(5);
 
-    // YouTube gives some sessions its new player, picked at random. Remove this once the controls support it.
-    test.fail(
-      await page.evaluate(() => !!document.querySelector('ytmusic-miniplayer')),
-      "Known bug: most controls do nothing in YouTube's new player (upstream PR 4750)",
-    );
+    // YouTube picks the old or the new player at random for each new profile. Shown when a check fails.
+    test.info().annotations.push({
+      type: 'player',
+      description: await page.evaluate(() =>
+        document.querySelector('ytmusic-miniplayer') ? 'new' : 'old',
+      ),
+    });
 
     await press('pause');
     await becomes(() => player('getPlayerState'), 'pause').toBe(PAUSED);
     await press('play');
     await becomes(() => player('getPlayerState'), 'play').toBe(PLAYING);
 
+    // What other apps are told. It isn't always getVolume(): on the old player a loudness curve makes 40 play at 13.
+    await app.evaluate(({ ipcMain }) => {
+      ipcMain.on('peard:volume-changed', (_, volume) => {
+        globalThis.reportedVolume = volume.state;
+      });
+    });
+    await press('setup-volume-changed-listener');
     await press('update-volume', 40);
-    // Not getVolume(): YouTube puts its own loudness curve between the volume you set and the player (40 plays at 13).
     await becomes(
-      () =>
-        page.evaluate(
-          () => document.querySelector('ytmusic-player-bar')?.volume,
-        ),
-      'volume',
+      () => app.evaluate(() => globalThis.reportedVolume),
+      'volume is reported',
     ).toBe(40);
+    await becomes(() => player('getVolume'), 'volume').toBeLessThanOrEqual(40);
     await press('toggle-mute');
     await becomes(() => player('isMuted'), 'mute').toBe(true);
     await press('toggle-mute');
