@@ -354,7 +354,8 @@ export const mainMenuTemplate = async (
                       filters: [{ name: 'CSS Files', extensions: ['css'] }],
                       properties: ['openFile', 'multiSelections'],
                     });
-                    if (filePaths) {
+                    // Empty when the dialog was cancelled
+                    if (filePaths.length) {
                       config.set('options.themes', filePaths);
                       innerRefreshMenu();
                     }

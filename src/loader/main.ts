@@ -14,6 +14,15 @@ const loadedPluginMap: Record<
   PluginDef<unknown, unknown, unknown>
 > = {};
 
+// What a plugin registered on ipcMain. Left in place, it would run twice after
+// switching the plugin off and on, and a second `handle` throws.
+const ipcCleanups: Record<string, (() => void)[]> = {};
+
+const removeIpcListeners = (id: string) => {
+  ipcCleanups[id]?.forEach((cleanup) => cleanup());
+  delete ipcCleanups[id];
+};
+
 const createContext = (
   id: string,
   win: BrowserWindow,
@@ -38,12 +47,17 @@ const createContext = (
     handle: (event: string, listener: CallableFunction) => {
       // oxlint-disable-next-line typescript/no-unsafe-return,typescript/no-unsafe-call
       ipcMain.handle(event, (_, ...args: unknown[]) => listener(...args));
+      (ipcCleanups[id] ??= []).push(() => ipcMain.removeHandler(event));
     },
     on: (event: string, listener: CallableFunction) => {
-      ipcMain.on(event, (_, ...args: unknown[]) => {
+      const onEvent = (_: unknown, ...args: unknown[]) => {
         // oxlint-disable-next-line typescript/no-unsafe-call
         listener(...args);
-      });
+      };
+      ipcMain.on(event, onEvent);
+      (ipcCleanups[id] ??= []).push(() =>
+        ipcMain.removeListener(event, onEvent),
+      );
     },
     removeHandler: (event: string) => {
       ipcMain.removeHandler(event);
@@ -59,6 +73,8 @@ export const forceUnloadMainPlugin = async (
 ): Promise<void> => {
   const plugin = loadedPluginMap[id];
   if (!plugin) return;
+
+  removeIpcListeners(id);
 
   try {
     const hasStopped = await stopPlugin(id, plugin, {
@@ -100,6 +116,8 @@ export const forceLoadMainPlugin = async (
 ): Promise<void> => {
   const plugin = (await mainPlugins())[id];
   if (!plugin) return;
+
+  removeIpcListeners(id); // of an earlier start that failed halfway
 
   try {
     const hasStarted = await startPlugin(id, plugin, {

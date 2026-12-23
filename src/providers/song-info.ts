@@ -99,12 +99,13 @@ const handleData = async (
     }
     // Used for options.resumeOnStart
     config.set('url', microformat.urlCanonical);
-    songInfo.alternativeTitle = microformat.linkAlternates.find(
+    songInfo.alternativeTitle = microformat.linkAlternates?.find(
       (link) => link.title,
     )?.title;
     songInfo.tags = Array.isArray(microformat.tags) ? microformat.tags : [];
   }
 
+  const ownerName = microformat?.pageOwnerDetails?.name;
   const { videoDetails } = data;
   if (videoDetails) {
     songInfo.title = cleanupName(videoDetails.title);
@@ -129,24 +130,21 @@ const handleData = async (
       case 'MUSIC_VIDEO_TYPE_PODCAST_EPISODE':
         songInfo.mediaType = MediaType.PodcastEpisode;
         // HACK: Podcast's participant is not the artist
-        if (!config.get('options.usePodcastParticipantAsArtist')) {
-          songInfo.artist = cleanupName(
-            data.microformat.microformatDataRenderer.pageOwnerDetails.name,
-          );
+        if (ownerName && !config.get('options.usePodcastParticipantAsArtist')) {
+          songInfo.artist = cleanupName(ownerName);
         }
         break;
       default:
         songInfo.mediaType = MediaType.OtherVideo;
         // HACK: This is a workaround for "podcast" types where "musicVideoType" doesn't exist. Google :facepalm:
         if (
+          ownerName &&
           !config.get('options.usePodcastParticipantAsArtist') &&
           (data.responseContext.serviceTrackingParams
             ?.at(0)
             ?.params?.find((it) => it.key === 'ipcc')?.value ?? '1') != '0'
         ) {
-          songInfo.artist = cleanupName(
-            data.microformat.microformatDataRenderer.pageOwnerDetails.name,
-          );
+          songInfo.artist = cleanupName(ownerName);
         }
         break;
     }
@@ -154,14 +152,19 @@ const handleData = async (
     const thumbnails = videoDetails.thumbnail?.thumbnails;
     songInfo.imageSrc = thumbnails?.at(-1)?.url?.split('?')?.at(0);
 
-    if (
-      songInfo.imageSrc &&
-      !(await net.fetch(songInfo.imageSrc, { method: 'HEAD' })).ok
-    ) {
-      songInfo.imageSrc = thumbnails.at(-1)?.url;
-    }
+    // Without its cover, the song must still reach the title, tray and plugins
+    try {
+      if (
+        songInfo.imageSrc &&
+        !(await net.fetch(songInfo.imageSrc, { method: 'HEAD' })).ok
+      ) {
+        songInfo.imageSrc = thumbnails.at(-1)?.url;
+      }
 
-    if (songInfo.imageSrc) songInfo.image = await getImage(songInfo.imageSrc);
+      if (songInfo.imageSrc) songInfo.image = await getImage(songInfo.imageSrc);
+    } catch (error) {
+      console.warn('Could not load the cover', error);
+    }
 
     win.webContents.send('peard:update-song-info', songInfo);
   }

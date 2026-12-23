@@ -13,6 +13,12 @@ const loadedPluginMap: Record<
   PluginDef<unknown, unknown, unknown>
 > = {};
 
+// Listeners of a plugin that was switched off must stay silent, or everything
+// happens twice once it is on again.
+// shortcut: they stay registered, as functions passed through the context
+// bridge can't be removed again; unsubscribe in the preload if that adds up.
+const ipcListeners: Record<string, { active: boolean }> = {};
+
 export const createContext = <Config extends PluginConfig>(
   id: string,
 ): RendererContext<Config> => ({
@@ -28,9 +34,10 @@ export const createContext = <Config extends PluginConfig>(
     invoke: (event: string, ...args: unknown[]) =>
       window.ipcRenderer.invoke(event, ...args),
     on: (event: string, listener: CallableFunction) => {
+      const listeners = (ipcListeners[id] ??= { active: true });
       window.ipcRenderer.on(event, (_, ...args: unknown[]) => {
         // oxlint-disable-next-line typescript/no-unsafe-call
-        listener(...args);
+        if (listeners.active) listener(...args);
       });
     },
     removeAllListeners: (event: string) => {
@@ -45,6 +52,9 @@ export const forceUnloadRendererPlugin = async (id: string) => {
   delete unregisterStyleMap[id];
   delete loadedPluginMap[id];
 
+  if (ipcListeners[id]) ipcListeners[id].active = false;
+  delete ipcListeners[id];
+
   const plugin = (await rendererPlugins())[id];
   if (!plugin) return;
 
@@ -52,9 +62,6 @@ export const forceUnloadRendererPlugin = async (id: string) => {
     ctx: 'renderer',
     context: createContext(id),
   });
-  if (plugin?.stylesheets) {
-    document.querySelector(`style#plugin-${id}`)?.remove();
-  }
   if (hasStopped || (hasStopped === null && plugin?.renderer)) {
     console.log(
       LoggerPrefix,
@@ -97,6 +104,13 @@ export const forceLoadRendererPlugin = async (id: string) => {
       document.adoptedStyleSheets = [
         ...document.adoptedStyleSheets,
         ...styleSheetList,
+      ];
+      unregisterStyleMap[id] = [
+        () => {
+          document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
+            (styleSheet) => !styleSheetList.includes(styleSheet),
+          );
+        },
       ];
     }
 
