@@ -15,7 +15,7 @@ export default createPlugin({
   config: {
     enabled: false,
     pitchFollowsSpeed: false,
-  } as PlaybackSpeedConfig,
+  },
   menu: async ({ getConfig, setConfig }) => [
     {
       label: t('plugins.playback-speed.menu.pitch-follows-speed'),
