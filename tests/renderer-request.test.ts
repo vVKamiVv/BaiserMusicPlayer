@@ -2,7 +2,7 @@ import { EventEmitter } from 'node:events';
 
 import { test, expect } from '@playwright/test';
 
-import { requestFromRenderer } from '../src/plugins/api-server/backend/renderer-request';
+import { requestFromRenderer } from '../src/providers/renderer-request';
 
 import type { IpcMain } from 'electron';
 

@@ -1,5 +1,6 @@
 import { createRoute, z } from '@hono/zod-openapi';
 import { ipcMain } from 'electron';
+import { HTTPException } from 'hono/http-exception';
 
 import { getSongControls } from '@/providers/song-controls';
 import {
@@ -863,6 +864,9 @@ export const register = (
   app.openapi(routes.search, async (ctx) => {
     const { query, params, continuation } = ctx.req.valid('json');
     const response = await controller.search(query, params, continuation);
+    if (!response) {
+      throw new HTTPException(504, { message: 'No answer from the player' });
+    }
 
     ctx.status(200);
     return ctx.json(response as object);

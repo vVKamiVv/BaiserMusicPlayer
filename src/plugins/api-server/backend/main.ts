@@ -11,11 +11,11 @@ import { jwt } from 'hono/jwt';
 import { WebSocketServer } from 'ws';
 
 import { APPLICATION_NAME } from '@/i18n';
+import { requestFromRenderer } from '@/providers/renderer-request';
 import { registerCallback } from '@/providers/song-info';
 import { createBackend } from '@/utils';
 
 import { API_VERSION } from './api-version';
-import { requestFromRenderer } from './renderer-request';
 import { registerAuth, registerControl, registerWebsocket } from './routes';
 import { JWTPayloadSchema } from './scheme';
 

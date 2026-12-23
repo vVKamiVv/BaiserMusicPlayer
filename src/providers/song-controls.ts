@@ -3,38 +3,16 @@ import { type BrowserWindow, ipcMain } from 'electron';
 
 import { LikeType } from '@/types/datahost-get-state';
 
-// see protocol-handler.ts
-type ArgsType<T> = T | string[] | undefined;
+import { requestFromRenderer } from './renderer-request';
+import {
+  type ArgsType,
+  parseBooleanFromArgsType,
+  parseNumberFromArgsType,
+  parseStringFromArgsType,
+} from './song-control-args';
 
-const parseNumberFromArgsType = (args: ArgsType<number>) => {
-  if (typeof args === 'number') {
-    return args;
-  } else if (Array.isArray(args)) {
-    return Number(args[0]);
-  } else {
-    return null;
-  }
-};
-
-const parseBooleanFromArgsType = (args: ArgsType<boolean>) => {
-  if (typeof args === 'boolean') {
-    return args;
-  } else if (Array.isArray(args)) {
-    return args[0] === 'true';
-  } else {
-    return null;
-  }
-};
-
-const parseStringFromArgsType = (args: ArgsType<string>) => {
-  if (typeof args === 'string') {
-    return args;
-  } else if (Array.isArray(args)) {
-    return args[0];
-  } else {
-    return null;
-  }
-};
+const SEARCH_TIMEOUT_MS = 30_000;
+let searchCount = 0;
 
 export const getSongControls = (win: BrowserWindow) => {
   return {
@@ -49,7 +27,7 @@ export const getSongControls = (win: BrowserWindow) => {
     seekTo: (seconds: ArgsType<number>) => {
       const secondsNumber = parseNumberFromArgsType(seconds);
       if (secondsNumber !== null) {
-        win.webContents.send('peard:seek-to', seconds);
+        win.webContents.send('peard:seek-to', secondsNumber);
       }
     },
     goBack: (seconds: ArgsType<number>) => {
@@ -61,7 +39,7 @@ export const getSongControls = (win: BrowserWindow) => {
     goForward: (seconds: ArgsType<number>) => {
       const secondsNumber = parseNumberFromArgsType(seconds);
       if (secondsNumber !== null) {
-        win.webContents.send('peard:seek-by', seconds);
+        win.webContents.send('peard:seek-by', secondsNumber);
       }
     },
     requestShuffleInformation: () => {
@@ -71,14 +49,14 @@ export const getSongControls = (win: BrowserWindow) => {
     switchRepeat: (n: ArgsType<number> = 1) => {
       const repeat = parseNumberFromArgsType(n);
       if (repeat !== null) {
-        win.webContents.send('peard:switch-repeat', n);
+        win.webContents.send('peard:switch-repeat', repeat);
       }
     },
     // General
     setVolume: (volume: ArgsType<number>) => {
       const volumeNumber = parseNumberFromArgsType(volume);
       if (volumeNumber !== null) {
-        win.webContents.send('peard:update-volume', volume);
+        win.webContents.send('peard:update-volume', volumeNumber);
       }
     },
     setFullscreen: (isFullscreen: ArgsType<boolean>) => {
@@ -139,12 +117,23 @@ export const getSongControls = (win: BrowserWindow) => {
     },
     clearQueue: () => win.webContents.send('peard:clear-queue'),
 
-    search: (query: string, params?: string, continuation?: string) =>
-      new Promise((resolve) => {
-        ipcMain.once('peard:search-results', (_, result) => {
-          resolve(result as string);
-        });
-        win.webContents.send('peard:search', query, params, continuation);
-      }),
+    // Resolves undefined when the page gives no answer
+    search: (query: string, params?: string, continuation?: string) => {
+      // A channel of its own, so two searches at once don't swap results
+      const responseChannel = `peard:search-results:${++searchCount}`;
+      return requestFromRenderer<unknown>(
+        ipcMain,
+        () =>
+          win.webContents.send(
+            'peard:search',
+            responseChannel,
+            query,
+            params,
+            continuation,
+          ),
+        responseChannel,
+        SEARCH_TIMEOUT_MS,
+      );
+    },
   };
 };
