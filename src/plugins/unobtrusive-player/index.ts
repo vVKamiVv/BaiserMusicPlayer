@@ -11,7 +11,7 @@ const handlePlay = (e: MouseEvent) => {
 
   // Player bar handler
   if (
-    e.target.closest('ytmusic-player-bar') &&
+    e.target.closest('ytmusic-player-bar, ytmusic-miniplayer') &&
     !document.body.classList.contains('unobtrusive-player--auto-closing')
   ) {
     document.body.classList.remove('unobtrusive-player--did-play');
@@ -51,8 +51,11 @@ const handleVideoDataChange = () => {
   ) {
     document.body.classList.add('unobtrusive-player--auto-closing');
 
+    // The new player has no button for it, a click on the bar closes the page
     document
-      .querySelector<HTMLButtonElement>('.toggle-player-page-button')
+      .querySelector<HTMLElement>(
+        '.toggle-player-page-button, ytmusic-miniplayer',
+      )
       ?.click();
 
     // prevent animation flickering

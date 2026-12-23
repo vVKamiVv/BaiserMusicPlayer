@@ -112,3 +112,19 @@ ytmusic-search-box[is-bauhaus-sidenav-enabled] {
     --paper-progress-active-color-2
   ) !important;
 }
+
+/* new player: YTM sets the bar's gradient inline, from these two colors */
+.seekbar-theme .ytMusicMiniPlayerProgressBar {
+  --yt-sys-color-baseline--static-brand-red: var(
+    --paper-progress-active-color-1,
+    #f03
+  );
+  --yt-sys-color-baseline--static-magenta: var(
+    --paper-progress-active-color-2,
+    #ff2791
+  );
+
+  &::-webkit-slider-thumb {
+    background-color: var(--paper-progress-active-color-1, #f03) !important;
+  }
+}

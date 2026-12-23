@@ -5,7 +5,11 @@ import { t } from '@/i18n';
 import { createAddToToastAction } from '@/plugins/utils/renderer';
 import { createRenderer } from '@/utils';
 
-import { CaptionsSettingButton } from './templates/captions-settings-template';
+import {
+  CaptionsSettingButton,
+  MiniplayerCaptionsButton,
+} from './templates/captions-settings-template';
+import { autoloadCaptions, getCaptionTracks, hasCaptions } from './tracks';
 
 import type { MusicPlayer } from '@/types/music-player';
 import type { AppElement } from '@/types/queue';
@@ -32,46 +36,54 @@ export interface CaptionsSelectorConfig {
 
 const [hidden, setHidden] = createSignal(false);
 let disposeButton: (() => void) | undefined;
+let stopAutoload: (() => void) | undefined;
+
+const attachButton = (button: HTMLElement) => {
+  if (button.isConnected) return;
+
+  const oldPlayerButtons = document.querySelector('.right-controls-buttons');
+  if (oldPlayerButtons) oldPlayerButtons.append(button);
+  else {
+    document
+      .querySelector('ytmusic-miniplayer .ytMusicMiniPlayerVolumeWrapper')
+      ?.before(button);
+  }
+};
 
 export default createRenderer<
   {
     captionsSettingsButton?: HTMLElement;
-    captionTrackList: LanguageOptions[] | null;
     api: MusicPlayer | null;
     config: CaptionsSelectorConfig | null;
     videoChangeListener: () => void;
   },
   CaptionsSelectorConfig
 >({
-  captionTrackList: null,
   api: null,
   config: null,
   videoChangeListener() {
+    stopAutoload?.();
+
     if (this.config?.disableCaptions) {
       setTimeout(() => this.api!.unloadModule('captions'), 100);
       setHidden(true);
       return;
     }
 
-    this.api!.loadModule('captions');
+    attachButton(this.captionsSettingsButton!);
 
-    setTimeout(() => {
-      this.captionTrackList =
-        this.api!.getOption('captions', 'tracklist') ?? [];
+    const captioned = hasCaptions(this.api!);
+    setHidden(!captioned);
 
-      if (this.config!.autoload && this.config!.lastCaptionsCode) {
-        this.api?.setOption('captions', 'track', {
-          languageCode: this.config!.lastCaptionsCode,
-        });
-      }
-
-      setHidden(!this.captionTrackList?.length);
-    }, 250);
+    if (captioned && this.config?.autoload && this.config.lastCaptionsCode) {
+      stopAutoload = autoloadCaptions(this.api!, this.config.lastCaptionsCode);
+    }
   },
   async start({ getConfig }) {
     this.config = await getConfig();
   },
   stop() {
+    stopAutoload?.();
     this.api?.unloadModule('captions');
     document
       .querySelector('video')
@@ -85,25 +97,27 @@ export default createRenderer<
     // Its own element: disposing empties the element that was rendered into
     this.captionsSettingsButton = document.createElement('div');
     this.captionsSettingsButton.style.display = 'contents';
-    document
-      .querySelector('.right-controls-buttons')
-      ?.append(this.captionsSettingsButton);
+
+    const Button = document.querySelector('ytmusic-miniplayer')
+      ? MiniplayerCaptionsButton
+      : CaptionsSettingButton;
 
     disposeButton = render(
       () => (
         <Show when={!hidden()}>
-          <CaptionsSettingButton
+          <Button
             label={t('plugins.captions-selector.templates.title')}
             onClick={async () => {
               const appApi = document.querySelector<AppElement>('ytmusic-app');
+              const captionTracks = getCaptionTracks(playerApi);
 
-              if (this.captionTrackList?.length) {
+              if (captionTracks.length) {
                 const currentCaptionTrack =
                   playerApi.getOption<LanguageOptions>('captions', 'track');
 
                 let currentIndex = currentCaptionTrack
-                  ? this.captionTrackList.indexOf(
-                      this.captionTrackList.find(
+                  ? captionTracks.indexOf(
+                      captionTracks.find(
                         (track) =>
                           track.languageCode ===
                           currentCaptionTrack.languageCode,
@@ -112,7 +126,7 @@ export default createRenderer<
                   : null;
 
                 const captionLabels = [
-                  ...this.captionTrackList.map((track) => track.displayName),
+                  ...captionTracks.map((track) => track.displayName),
                   'None',
                 ];
 
@@ -125,8 +139,11 @@ export default createRenderer<
                   return;
                 }
 
-                const newCaptions = this.captionTrackList[currentIndex];
-                setConfig({ lastCaptionsCode: newCaptions?.languageCode });
+                const newCaptions = captionTracks[currentIndex];
+                // Saving skips undefined values, which would keep the last language
+                setConfig({
+                  lastCaptionsCode: newCaptions?.languageCode ?? '',
+                });
                 if (newCaptions) {
                   playerApi.setOption('captions', 'track', {
                     languageCode: newCaptions.languageCode,
@@ -162,12 +179,11 @@ export default createRenderer<
       this.captionsSettingsButton,
     );
 
-    this.captionTrackList =
-      this.api.getOption<LanguageOptions[]>('captions', 'tracklist') ?? [];
-
     document
       .querySelector('video')
       ?.addEventListener('peard:src-changed', this.videoChangeListener);
+    // A song may be playing already when the plugin is switched on
+    this.videoChangeListener();
   },
   onConfigChange(newConfig) {
     this.config = newConfig;

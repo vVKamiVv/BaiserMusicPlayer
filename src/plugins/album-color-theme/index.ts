@@ -79,6 +79,7 @@ export default createPlugin({
     ytmusicAppLayout: null as HTMLElement | null,
     color: null as ColorInstance | null,
     darkColor: null as ColorInstance | null,
+    listening: null as AbortController | null,
 
     start() {
       this.playerPage = document.querySelector<HTMLElement>('#player-page');
@@ -101,10 +102,10 @@ export default createPlugin({
       (this as Renderer).onConfigChange(config);
 
       const fastAverageColor = new FastAverageColor();
+      this.listening = new AbortController();
+      const { signal } = this.listening;
 
-      document.addEventListener('videodatachange', async (event) => {
-        if (event.detail.name !== 'dataloaded') return;
-
+      const updateFromSong = async () => {
         const playerResponse = playerApi.getPlayerResponse();
         const thumbnail =
           playerResponse?.videoDetails?.thumbnail?.thumbnails?.at(0);
@@ -150,8 +151,32 @@ export default createPlugin({
             alpha = value;
           }
         }
+        if (signal.aborted) return;
         (this as Renderer).updateColor(alpha ?? 1);
-      });
+      };
+
+      document.addEventListener(
+        'videodatachange',
+        (event) => {
+          if (event.detail.name === 'dataloaded') updateFromSong();
+        },
+        { signal },
+      );
+      // A song may be playing already when the plugin is switched on
+      updateFromSong();
+    },
+    stop() {
+      this.listening?.abort();
+      document.body.classList.remove('seekbar-theme');
+
+      const { style } = document.documentElement;
+      style.removeProperty('background');
+      // Every other color this plugin sets is mixed with the album color
+      for (const name of [...style]) {
+        if (`${name} ${style.getPropertyValue(name)}`.includes(COLOR_KEY)) {
+          style.removeProperty(name);
+        }
+      }
     },
     onConfigChange(config) {
       document.documentElement.style.setProperty(
