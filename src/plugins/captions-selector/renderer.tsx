@@ -31,6 +31,7 @@ export interface CaptionsSelectorConfig {
 }
 
 const [hidden, setHidden] = createSignal(false);
+let disposeButton: (() => void) | undefined;
 
 export default createRenderer<
   {
@@ -75,16 +76,20 @@ export default createRenderer<
     document
       .querySelector('video')
       ?.removeEventListener('peard:src-changed', this.videoChangeListener);
-    if (this.captionsSettingsButton) {
-      document
-        .querySelector('.right-controls-buttons')
-        ?.removeChild(this.captionsSettingsButton);
-    }
+    disposeButton?.();
+    this.captionsSettingsButton?.remove();
   },
   onPlayerApiReady(playerApi, { ipc, setConfig }) {
     this.api = playerApi;
 
-    render(
+    // Its own element: disposing empties the element that was rendered into
+    this.captionsSettingsButton = document.createElement('div');
+    this.captionsSettingsButton.style.display = 'contents';
+    document
+      .querySelector('.right-controls-buttons')
+      ?.append(this.captionsSettingsButton);
+
+    disposeButton = render(
       () => (
         <Show when={!hidden()}>
           <CaptionsSettingButton
@@ -151,11 +156,10 @@ export default createRenderer<
                 );
               }
             }}
-            ref={this.captionsSettingsButton}
           />
         </Show>
       ),
-      document.querySelector('.right-controls-buttons')!,
+      this.captionsSettingsButton,
     );
 
     this.captionTrackList =

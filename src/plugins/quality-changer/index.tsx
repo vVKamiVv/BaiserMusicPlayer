@@ -89,9 +89,9 @@ export default createPlugin({
       setup();
     },
     stop() {
-      document
-        .querySelector('.top-row-buttons.ytmusic-player')
-        ?.removeChild(this.qualitySettingsButtonContainer);
+      this.qualitySettingsButtonContainer.remove();
+      // Or it holds one more button each time the plugin is switched on
+      this.qualitySettingsButtonContainer.replaceChildren();
     },
   },
 });
