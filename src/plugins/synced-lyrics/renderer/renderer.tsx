@@ -1,6 +1,7 @@
 import {
   createEffect,
   createSignal,
+  on,
   onCleanup,
   onMount,
   runWithOwner,
@@ -18,7 +19,7 @@ import {
 } from './components';
 import { LyricsPicker } from './components/LyricsPicker';
 import { reactiveOwner } from './reactive-root';
-import { currentLyrics } from './store';
+import { currentLyrics, pickerMenuOpen } from './store';
 import { selectors } from './utils';
 
 import type { LineLyrics, SyncedLyricsPluginConfig } from '../types';
@@ -173,7 +174,7 @@ export const LyricsRenderer = () => {
       mouseCoord >= top &&
       mouseCoord - top - 5 <= height;
 
-    const showPicker = isInView || isMouseOver;
+    const showPicker = isInView || isMouseOver || pickerMenuOpen();
 
     if (showPicker) {
       // picker visible
@@ -183,6 +184,17 @@ export const LyricsRenderer = () => {
       sticky.style.setProperty('--lyrics-picker-top', `-${height}px`);
     }
   };
+
+  // Show/hide right away when a picker menu opens or closes
+  createEffect(
+    on(
+      pickerMenuOpen,
+      () => {
+        if (stickyRef()) mousemoveListener(new Event('picker-menu'));
+      },
+      { defer: true },
+    ),
+  );
 
   onMount(() => {
     const vList = document.querySelector<HTMLElement>('.synced-lyrics-vlist');
