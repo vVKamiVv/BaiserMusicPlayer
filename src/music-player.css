@@ -99,12 +99,12 @@ yt-interaction > .fill {
 /* Fullscreen: let the player bar auto-hide again.
    The finished `player-bar-slide-up` animation (fill-mode both, opacity 1)
    overrides YouTube Music's own `opacity: 0` while the controls are hidden. */
-ytmusic-app-layout[player-fullscreened] > ytmusic-player-bar {
+ytmusic-app-layout[player-fullscreened] > [slot='player-bar'] {
   animation: none !important;
 }
 
 /* keep it visible while the mouse is on it */
-ytmusic-app-layout[player-fullscreened] > ytmusic-player-bar:hover {
+ytmusic-app-layout[player-fullscreened] > [slot='player-bar']:hover {
   opacity: 1 !important;
 }
 

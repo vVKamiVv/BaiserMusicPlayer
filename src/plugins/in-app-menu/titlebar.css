@@ -52,13 +52,8 @@ ytmusic-app-layout::-webkit-scrollbar-button {
   height: 0;
 }
 
-/* The sidebar drawer and the collapsed sidebar (mini guide) are fixed at
-   the top like the nav bar; the is-bauhaus-sidenav-enabled rules below no
-   longer match current YTM */
+/* Not the sidebar: the spacers below already make room for the title bar */
 ytmusic-app-layout > [slot='nav-bar'],
-ytmusic-app-layout > [slot='guide'],
-ytmusic-app-layout > [slot='mini-guide'],
-#mini-guide-background.ytmusic-app-layout,
 #nav-bar-background.ytmusic-app-layout {
   top: var(--menu-bar-height, 36px) !important;
 }
