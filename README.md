@@ -11,9 +11,9 @@ downloads and ad blocking. It is based on [Pear Desktop](https://github.com/pear
 settings, so both can be installed at the same time.
 
 > [!NOTE]
-> **Early stage.** So far BMP is Pear Desktop 3.12.1 with its own name, icon and settings. YouTube is moving people to a
-> new player, and there next, previous, volume, shuffle and repeat don't work from BMP's shortcuts, tray and menus yet.
-> [PLAN.md](PLAN.md) lists what comes next.
+> **Early stage.** So far BMP is Pear Desktop 3.12.1 with its own name, icon and settings, plus fixes for the player
+> controls. YouTube gives some people a new player, and BMP's shortcuts, tray and menus work with both. Some plugins
+> don't support the new player yet. [PLAN.md](PLAN.md) lists what comes next.
 
 > [!IMPORTANT]
 > ⚠️ Disclaimer
