@@ -1,3 +1,4 @@
+import { copyFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -30,6 +31,16 @@ export default defineConfig(({ mode }) => {
   const mainAndPreloadExcludes = ['electron', 'original-fs', 'custom-electron-prompt', ...builtinModules];
   const mainConfig: MainViteConfig = {
     plugins: [
+      {
+        name: 'copy-cast-proto',
+        closeBundle() {
+          const castPackageEntry = fileURLToPath(import.meta.resolve('castv2'));
+          copyFileSync(
+            join(dirname(castPackageEntry), 'lib', 'cast_channel.proto'),
+            join(__dirname, 'dist', 'main', 'cast_channel.proto'),
+          );
+        },
+      },
       pluginLoader('backend'),
       viteResolve({
         'virtual:i18n': i18nImporter(),

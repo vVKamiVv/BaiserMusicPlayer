@@ -44,6 +44,10 @@ import { refreshMenu, setApplicationMenu } from '@/menu';
 import musicPlayerCss from '@/music-player.css?inline';
 import { pageOptions, pluginsSavingFromPage } from '@/page-access';
 import { defaultAuthProxyConfig } from '@/plugins/auth-proxy-adapter/config';
+import {
+  shouldAutoCast,
+  type AutoCastSettings,
+} from '@/plugins/chromecast/auto-cast';
 import { fileExists, injectCSS, injectCSSAsFile } from '@/plugins/utils/main';
 import { restart, setupAppControls } from '@/providers/app-controls';
 import {
@@ -480,9 +484,16 @@ async function createMainWindow() {
     win.setAlwaysOnTop(true);
   }
 
-  const urlToLoad = config.get('options.resumeOnStart')
-    ? config.get('url')
-    : config.defaultConfig.url;
+  const castStartupConfig =
+    config.plugins.getOptions<AutoCastSettings>('chromecast');
+  const autoCastOnStartup = shouldAutoCast(castStartupConfig);
+  // Start at the idle home page while the Cast backend tries the last receiver.
+  // If it cannot connect, the Cast bridge restores the saved local URL.
+  const urlToLoad = autoCastOnStartup
+    ? config.defaultConfig.url
+    : config.get('options.resumeOnStart')
+      ? config.get('url')
+      : config.defaultConfig.url;
   win.on('closed', onClosed);
 
   win.on('move', () => {

@@ -15,6 +15,7 @@ import {
   pageConfig,
 } from './loader/preload';
 import { isPageCommand } from './page-access';
+import { setupCastBridge } from './plugins/chromecast/preload-bridge';
 
 import type { PluginConfig } from '@/types/plugins';
 
@@ -104,6 +105,13 @@ contextBridge.exposeInMainWorld(
   'ELECTRON_RENDERER_URL',
   process.env.ELECTRON_RENDERER_URL,
 );
+
+if (
+  location.hostname === 'music.youtube.com' &&
+  pageConfig().plugins.chromecast?.enabled
+) {
+  setupCastBridge();
+}
 
 const [path, script] = ipcRenderer.sendSync('get-renderer-script') as [
   string | null,
