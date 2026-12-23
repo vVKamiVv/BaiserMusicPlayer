@@ -3,13 +3,10 @@ import { render } from 'solid-js/web';
 
 import { defaultConfig as appDefaultConfig } from '@/config/defaults';
 import { t } from '@/i18n';
-import {
-  isAlbumOrPlaylist,
-  isMusicOrVideoTrack,
-} from '@/plugins/utils/renderer/check';
 import { getSongMenu } from '@/providers/dom-elements';
 import { getSongInfo } from '@/providers/song-info-front';
 
+import { findMenuTarget } from './menu-target';
 import { DownloadButton } from './templates/download';
 import { DownloadProgressPanel } from './templates/progress-panel';
 import {
@@ -37,19 +34,23 @@ const [showProgress, setShowProgress] = createSignal(true);
 let buttonContainer: HTMLDivElement | null = null;
 let panelContainer: HTMLDivElement | null = null;
 
+const getMenuTarget = () =>
+  findMenuTarget(
+    getSongMenu()?.closest<
+      HTMLElement & { data?: { items?: Parameters<typeof findMenuTarget>[0] } }
+    >('ytmusic-menu-popup-renderer')?.data?.items,
+  );
+
 const menuObserver = new MutationObserver(() => {
   const menu = getSongMenu();
+  if (!menu || !buttonContainer) return;
 
-  if (
-    !menu ||
-    menu.contains(buttonContainer) ||
-    !(isMusicOrVideoTrack() || isAlbumOrPlaylist()) ||
-    !buttonContainer
-  ) {
-    return;
+  // The same menu element is reused, so the button can be left from another item
+  if (!getMenuTarget()) {
+    buttonContainer.remove();
+  } else if (!menu.contains(buttonContainer)) {
+    menu.prepend(buttonContainer);
   }
-
-  menu.prepend(buttonContainer);
 });
 
 /** Prepares the download action and subscribes to the state of the backend */
@@ -60,44 +61,19 @@ export const onRendererLoad = async ({
   rendererIpc = ipc;
 
   download = () => {
-    const songMenu = getSongMenu();
+    const target = getMenuTarget();
 
-    let videoUrl = songMenu
-      ?.querySelector(
-        'ytmusic-menu-navigation-item-renderer[tabindex="0"] #navigation-endpoint',
-      )
-      ?.getAttribute('href');
-
-    if (!videoUrl && songMenu) {
-      for (const it of songMenu.querySelectorAll(
-        'ytmusic-menu-navigation-item-renderer[tabindex="-1"] #navigation-endpoint',
-      )) {
-        if (it.getAttribute('href')?.includes('podcast/')) {
-          videoUrl = it.getAttribute('href');
-          break;
-        }
-      }
+    if (target?.videoId) {
+      ipc.invoke(
+        'download-song',
+        `${appDefaultConfig.url}/watch?v=${target.videoId}`,
+      );
+    } else if (target?.playlistId) {
+      ipc.invoke(
+        'download-playlist-request',
+        `${appDefaultConfig.url}/playlist?list=${target.playlistId}`,
+      );
     }
-
-    if (videoUrl) {
-      if (videoUrl.startsWith('watch?')) {
-        videoUrl = appDefaultConfig.url + '/' + videoUrl;
-      }
-
-      if (videoUrl.startsWith('podcast/')) {
-        videoUrl =
-          appDefaultConfig.url + '/watch?' + videoUrl.replace('podcast/', 'v=');
-      }
-
-      if (videoUrl.includes('?playlist=')) {
-        ipc.invoke('download-playlist-request', videoUrl);
-        return;
-      }
-    } else {
-      videoUrl = getSongInfo().url || window.location.href;
-    }
-
-    ipc.invoke('download-song', videoUrl);
   };
 
   ipc.on('downloader-feedback', (feedback: string) => {

@@ -326,7 +326,12 @@ export const onMainLoad = async ({
   );
 
   // Progress panel interactions
-  ipc.on(DownloaderIPC.cancel, (id: string) => requestCancel(id));
+  ipc.on(DownloaderIPC.cancel, async (id: string) => {
+    const converting = getTask(id)?.status === 'converting';
+    requestCancel(id);
+    // A conversion can hang (Opus does) and would block all later downloads
+    if (converting) (await ffmpeg.get()).exit();
+  });
   ipc.on(DownloaderIPC.dismiss, (id: string) => {
     retryRequests.delete(id);
     dismissTask(id);
@@ -342,8 +347,7 @@ export const onMainLoad = async ({
 
   setupAutomaticDownloads({ ipc });
 
-  sessionReady = setupSession();
-  await sessionReady;
+  await waitForSession();
 };
 
 /** Resolves once the Innertube session is usable */
@@ -403,9 +407,11 @@ const setupSession = async () => {
 
 /** Waits for the session, so downloads can be queued while it is still loading */
 const waitForSession = async () => {
-  if (!sessionReady) {
-    sessionReady = setupSession();
-  }
+  // Forgotten when it fails, so a start without internet is not final
+  sessionReady ??= setupSession().catch((error) => {
+    sessionReady = undefined;
+    throw error;
+  });
 
   await sessionReady;
 };
@@ -499,7 +505,10 @@ const runSongDownload = async (
         retryRequests.delete(taskId);
         return 'done';
       } catch (error: unknown) {
-        if (error instanceof DownloadCancelledError) {
+        if (
+          error instanceof DownloadCancelledError ||
+          isCancelRequested(taskId)
+        ) {
           finishTask(taskId, 'cancelled');
           retryRequests.delete(taskId);
           if (!request.playlistTitle) sendFeedback_(win);
@@ -530,10 +539,9 @@ const runSongDownload = async (
         console.error(describeError(error, source));
 
         // Playlist items stay silent, a modal per failed song would be
-        // unusable. Automatic downloads only speak up when the progress panel
-        // is switched off, so a failure is never completely silent
-        const reportedByPanel =
-          !!request.playlistTitle || (request.automatic && config.showProgress);
+        // unusable. The others only speak up when the progress panel is
+        // switched off, as the dialog brings a hidden window to the front
+        const reportedByPanel = !!request.playlistTitle || config.showProgress;
         if (!reportedByPanel) {
           sendFeedback_(win);
           showErrorDialog(describeError(error, source));
@@ -1030,8 +1038,6 @@ interface PlaylistItem {
 
 /** Queues every song of a playlist, the queue then works through them one by one */
 export async function downloadPlaylist(givenUrl?: string | URL) {
-  await waitForSession();
-
   try {
     givenUrl = new URL(givenUrl ?? '');
   } catch {
@@ -1065,6 +1071,7 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
   let playlist: YTMusic.Playlist;
   const items: YTNodes.MusicResponsiveListItem[] = [];
   try {
+    await waitForSession();
     playlist = await yt.music.getPlaylist(playlistId);
     if (playlist?.items) {
       const filteredItems = playlist.items.filter(
@@ -1236,6 +1243,9 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
         };
 
         const { outcome, taskId } = await downloadItem(item);
+        // The panel only shows the current song, so its cancel button has to
+        // stop the playlist, or the next song would just take its place
+        if (outcome === 'cancelled') return;
         if (outcome === 'error') {
           failed.push({ ...item, failedTaskId: taskId });
         }
@@ -1263,6 +1273,7 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
 
         for (const item of failed) {
           const { outcome } = await downloadItem(item);
+          if (outcome === 'cancelled') return;
           // The entry of the failed attempt is stale once it worked
           if (outcome === 'done' && item.failedTaskId) {
             dismissTask(item.failedTaskId);

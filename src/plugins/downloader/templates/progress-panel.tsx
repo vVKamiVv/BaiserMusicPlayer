@@ -12,7 +12,7 @@ const Icon = (props: { path: string; class?: string }) => (
 );
 
 const ICONS = {
-  download: 'M5 20h14v-2H5v2zm7-18L5.33 12H10v4h4v-4h4.67L12 2z',
+  download: 'M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z',
   close:
     'M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
   retry:
