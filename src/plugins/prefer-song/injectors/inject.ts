@@ -17,7 +17,7 @@ interface QueueItem {
 }
 
 interface ReleaseRow {
-  playlistItemData?: { playlistSetVideoId?: string };
+  playlistItemData?: { videoId?: string; playlistSetVideoId?: string };
 }
 
 /**
@@ -34,6 +34,7 @@ interface ReleaseRow {
 export function installPreferSong() {
   const originalFetch = window.fetch.bind(window);
   const studioIdBySetId = new Map<string, string>();
+  const setIdsByVideoId = new Map<string, Set<string>>();
   const releaseRequests = new Map<string, Promise<void>>();
   const playlistRequests = new Map<string, Promise<void>>();
   const studioItemRequests = new Map<string, Promise<QueueItem | undefined>>();
@@ -62,8 +63,12 @@ export function installPreferSong() {
           context: config.get('INNERTUBE_CONTEXT'),
           ...body,
         }),
+        // The music waits for this, so rather play the video than nothing
+        signal: AbortSignal.timeout(5000),
       },
     );
+    // Failed lookups are tried again, an answer is kept
+    if (!response.ok) throw new Error(`${path}: ${response.status}`);
     return await response.json();
   };
 
@@ -120,8 +125,15 @@ export function installPreferSong() {
       );
       for (const row of rows) {
         const studioId = creditsVideoId(row);
-        const setId = row.playlistItemData?.playlistSetVideoId;
+        const { videoId, playlistSetVideoId: setId } =
+          row.playlistItemData ?? {};
         if (studioId && setId) studioIdBySetId.set(setId, studioId);
+        if (videoId && setId) {
+          setIdsByVideoId.set(
+            videoId,
+            (setIdsByVideoId.get(videoId) ?? new Set()).add(setId),
+          );
+        }
       }
     })();
     releaseRequests.set(browseId, request);
@@ -138,7 +150,8 @@ export function installPreferSong() {
         await innertube('browse', { browseId: 'VL' + playlistId }),
       );
       const browseId = /MPREb_[A-Za-z0-9_-]+/.exec(playlist)?.[0];
-      if (browseId) await loadRelease(browseId);
+      if (!browseId) throw new Error(`No release found for ${playlistId}`);
+      await loadRelease(browseId);
     })();
     playlistRequests.set(playlistId, request);
     request.catch(() => playlistRequests.delete(playlistId));
@@ -166,10 +179,19 @@ export function installPreferSong() {
     return studioId && studioId !== videoId ? studioId : null;
   };
 
-  const swapQueueItem = async (item: QueueItem) => {
+  // Songs added to the queue come without their set ID. Without it, a video
+  // that contains several songs of the release can't be told apart.
+  const onlySetIdOf = (videoId: string) => {
+    const setIds = [...(setIdsByVideoId.get(videoId) ?? [])];
+    return setIds.length === 1 ? setIds[0] : undefined;
+  };
+
+  const swapQueueItem = async (item: QueueItem, added: boolean) => {
     const rowId = item.videoId;
-    const setId = item.playlistSetVideoId;
-    if (!rowId || !setId) return;
+    if (!rowId) return;
+    const setId =
+      item.playlistSetVideoId ?? (added ? onlySetIdOf(rowId) : undefined);
+    if (!setId) return;
     const studioId = studioIdFor(setId, rowId);
     if (!studioId) return;
     const studio = await studioQueueItem(studioId);
@@ -231,9 +253,10 @@ export function installPreferSong() {
     await loadReleaseOfPlaylist(playlistId);
 
     const queue: unknown = JSON.parse(await response.text());
+    const added = sent.url.includes('/get_queue');
     await Promise.all(
-      collect<QueueItem>(queue, 'playlistPanelVideoRenderer').map(
-        swapQueueItem,
+      collect<QueueItem>(queue, 'playlistPanelVideoRenderer').map((item) =>
+        swapQueueItem(item, added),
       ),
     );
     return new Response(JSON.stringify(queue), {
@@ -248,7 +271,7 @@ export function installPreferSong() {
     if (input.url.includes('/youtubei/v1/player')) {
       return originalFetch(await patchedOr(songPlayerRequest(input), input));
     }
-    if (input.url.includes('/youtubei/v1/next')) {
+    if (/\/youtubei\/v1\/(next|music\/get_queue)/.test(input.url)) {
       const sent = input.clone();
       const response = await originalFetch(input);
       return patchedOr(songQueueResponse(response.clone(), sent), response);

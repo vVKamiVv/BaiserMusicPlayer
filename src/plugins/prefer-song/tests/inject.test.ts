@@ -99,7 +99,7 @@ const post = async (path: string, body: Record<string, unknown>) =>
 const setupYouTubeMusic = (
   releaseRows: unknown[],
   queue: unknown[],
-  { failBrowse = false } = {},
+  { failBrowse = false, errorsFirst = 0 } = {},
 ) => {
   const playerRequests: Record<string, unknown>[] = [];
 
@@ -110,6 +110,8 @@ const setupYouTubeMusic = (
 
     if (url.includes('/browse')) {
       if (failBrowse) throw new Error('offline');
+      if (errorsFirst-- > 0)
+        return Response.json({ error: {} }, { status: 503 });
       return json(
         typeof body.browseId === 'string' && body.browseId.startsWith('VL')
           ? { contents: [{ browseEndpoint: { browseId: RELEASE_BROWSE } }] }
@@ -137,7 +139,7 @@ const setupYouTubeMusic = (
   scope.window = globalThis;
   scope.location = { search: '' };
   scope.ytcfg = { get: () => 'stub' };
-  scope.fetch = upstream as typeof fetch;
+  scope.fetch = upstream;
   installPreferSong();
   return { playerRequests };
 };
@@ -211,6 +213,26 @@ test('keeps the queue playable when the release lookup fails', async () => {
   expect(track).toEqual(queue[0].playlistPanelVideoRenderer);
 });
 
+test('looks the release up again after YouTube answered with an error', async () => {
+  setupYouTubeMusic(
+    [releaseRow('video-1', 'song-1')],
+    [queueItem('video-1', { musicVideo: true })],
+    { errorsFirst: 1 },
+  );
+  const playedId = async () => {
+    const response = await post('/youtubei/v1/next', {
+      playlistId: RELEASE_PLAYLIST,
+    });
+    const { contents } = (await response.json()) as {
+      contents: { playlistPanelVideoRenderer: Renderer }[];
+    };
+    return contents[0].playlistPanelVideoRenderer.videoId;
+  };
+
+  expect(await playedId()).toBe('video-1');
+  expect(await playedId()).toBe('song-1');
+});
+
 test('ignores autoplay tracks', async () => {
   const queue = [queueItem('video-1', { autoplay: true, musicVideo: true })];
 
@@ -281,6 +303,32 @@ test('plays the song that was picked when one video contains more than one song'
   await playFromRelease('video-1', FIRST_SET);
 
   expect(playerRequests.map((request) => request.videoId)).toEqual(['song-1']);
+});
+
+test('adds the songs of a release to the queue', async () => {
+  setupYouTubeMusic(
+    [
+      releaseRow('video-1', 'song-1', FIRST_SET),
+      releaseRow('video-2', 'song-2', SECOND_SET),
+      releaseRow('video-2', 'song-3', '000000000000000C'),
+    ],
+    [
+      queueItem('video-1', { autoplay: true, musicVideo: true }),
+      queueItem('video-2', { autoplay: true, musicVideo: true }),
+    ],
+  );
+
+  const response = await post('/youtubei/v1/music/get_queue', {
+    playlistId: RELEASE_PLAYLIST,
+  });
+  const { contents } = (await response.json()) as {
+    contents: { playlistPanelVideoRenderer: Renderer }[];
+  };
+
+  // Video 2 contains two songs, so which one is meant isn't known
+  expect(
+    contents.map((entry) => entry.playlistPanelVideoRenderer.videoId),
+  ).toEqual(['song-1', 'video-2']);
 });
 
 test('ignores a music video played from a mix', async () => {
