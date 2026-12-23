@@ -14,7 +14,11 @@ import {
   shouldAutoCast,
   type AutoCastSettings,
 } from './auto-cast';
-import { startCastDiscovery, type DiscoveredReceiver } from './discovery';
+import {
+  startCastDiscovery,
+  type CastDiscovery,
+  type DiscoveredReceiver,
+} from './discovery';
 import {
   isSafeCastAppId,
   isSafeCastHandle,
@@ -49,7 +53,7 @@ type ResumeResult = {
 
 export class CastBackend {
   private receivers: DiscoveredReceiver[] = [];
-  private stopDiscovery: (() => void) | null = null;
+  private discovery: CastDiscovery | null = null;
   private sessions = new Map<string, CastDeviceSession>();
   private receiverByHandle = new Map<string, string>();
   private autoConnectPromise: Promise<CastSessionSnapshot | null> | null = null;
@@ -60,11 +64,13 @@ export class CastBackend {
 
   start(): void {
     this.closed = false;
-    this.stopDiscovery = startCastDiscovery((list) => {
+    this.discovery = startCastDiscovery((list) => {
       this.receivers = list;
       this.maybeAutoConnect();
     });
-    ipcMain.handle(CAST_SELECT, (event) => this.select(event));
+    ipcMain.handle(CAST_SELECT, (event, onlyMirrorsTab: unknown) =>
+      this.select(event, onlyMirrorsTab),
+    );
     ipcMain.handle(CAST_RESUME, (event) => this.resume(event));
     ipcMain.handle(CAST_CONFIRM_STOP, (event, handle: string) =>
       this.confirmStop(event, handle),
@@ -82,8 +88,8 @@ export class CastBackend {
     ipcMain.removeHandler(CAST_RESUME);
     ipcMain.removeHandler(CAST_CONFIRM_STOP);
     ipcMain.removeHandler(CAST_SESSION);
-    this.stopDiscovery?.();
-    this.stopDiscovery = null;
+    this.discovery?.stop();
+    this.discovery = null;
     for (const session of this.sessions.values()) session.leave();
     this.sessions.clear();
     this.receiverByHandle.clear();
@@ -101,9 +107,7 @@ export class CastBackend {
 
   private shouldAutoConnect(): boolean {
     return (
-      !this.closed &&
-      this.stopDiscovery !== null &&
-      shouldAutoCast(this.settings())
+      !this.closed && this.discovery !== null && shouldAutoCast(this.settings())
     );
   }
 
@@ -219,8 +223,25 @@ export class CastBackend {
 
   private async select(
     event: IpcMainInvokeEvent,
+    onlyMirrorsTab: unknown,
   ): Promise<{ id: string | null }> {
     this.checkSender(event);
+    if (onlyMirrorsTab) {
+      await dialog.showMessageBox(this.window, {
+        type: 'info',
+        title: t('plugins.chromecast.name'),
+        message: t('plugins.chromecast.dialog.needs-premium.message'),
+        detail: t('plugins.chromecast.dialog.needs-premium.detail'),
+        buttons: [t('plugins.chromecast.dialog.ok')],
+      });
+      return { id: null };
+    }
+
+    // The network may have been down or different when the app started
+    this.discovery?.search();
+    for (let tries = 0; tries < 10 && !this.receivers.length; tries++) {
+      await new Promise((resolve) => setTimeout(resolve, 200));
+    }
     const receivers = this.receivers.slice(0, 24);
     if (receivers.length === 0) {
       await dialog.showMessageBox(this.window, {
@@ -339,7 +360,19 @@ export class CastBackend {
     );
     if (!receiver) throw new Error('Cast receiver unavailable');
     const appId = isSafeCastAppId(request.appId) ? request.appId : 'CC1AD845';
-    const snapshot = await this.connectToReceiver(receiver, appId, true);
+    const snapshot = await this.connectToReceiver(receiver, appId, true).catch(
+      async (error: unknown) => {
+        await dialog.showMessageBox(this.window, {
+          type: 'error',
+          title: t('plugins.chromecast.name'),
+          message: t('plugins.chromecast.dialog.connection-failed', {
+            receiverName: sanitizeReceiverName(receiver.name),
+          }),
+          buttons: [t('plugins.chromecast.dialog.ok')],
+        });
+        throw error;
+      },
+    );
     store.set('plugins.chromecast.lastReceiverId', receiver.id);
     store.set('plugins.chromecast.lastAppId', appId);
     store.set('plugins.chromecast.autoReconnectSuppressed', false);

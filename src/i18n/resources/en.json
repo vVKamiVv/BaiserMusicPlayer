@@ -430,6 +430,11 @@
       "dialog": {
         "cancel": "Cancel",
         "choose-device": "Choose a Cast device",
+        "connection-failed": "Could not connect to {{receiverName}}",
+        "needs-premium": {
+          "detail": "YouTube Music's web player only casts songs for Premium members. If you have Premium, sign in with that account first.",
+          "message": "YouTube Music doesn't offer casting for this account"
+        },
         "no-devices": {
           "detail": "Check that this computer and your Cast receiver are on the same network, and that casting is enabled on the receiver.",
           "mac-detail": "On macOS, allow Local Network access for this app in System Settings.",

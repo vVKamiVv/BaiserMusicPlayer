@@ -24,9 +24,9 @@ export function shouldAutoCast(
   settings: AutoCastSettings | null | undefined,
 ): boolean {
   return (
-    settings?.enabled !== false &&
-    settings?.autoCastOnStartup === true &&
-    settings?.autoReconnectSuppressed !== true &&
+    settings?.enabled === true &&
+    settings.autoCastOnStartup === true &&
+    settings.autoReconnectSuppressed !== true &&
     savedCastReceiver(settings) !== null
   );
 }

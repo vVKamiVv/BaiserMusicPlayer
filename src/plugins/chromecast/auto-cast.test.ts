@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { savedCastReceiver, shouldAutoCast } from './auto-cast';
 
 const device = {
+  enabled: true,
   lastReceiverId: 'office-speaker',
   lastAppId: 'CC1AD845',
 };

@@ -181,3 +181,54 @@ test('Cast callbacks wait for the matching receiver reply', async () => {
   expect(secondRejected).toBe(true);
   expect(window.__ytmdCastConnected).toBe(false);
 });
+
+test('says when the account can only mirror the tab', async () => {
+  const asked: boolean[] = [];
+  const cast: Record<string, unknown> = { media: { MediaCommand: {} } };
+  const window = {
+    __ytmdCastBridge: {
+      onEvent: () => {},
+      initialize: () => Promise.resolve(),
+      resumeSession: () =>
+        Promise.resolve({ snapshot: null, fallbackUrl: null }),
+      requestSession: (onlyMirrorsTab: boolean) => {
+        asked.push(onlyMirrorsTab);
+        return Promise.resolve(null);
+      },
+    },
+    chrome: { cast },
+    setInterval: () => 1,
+    clearInterval: () => {},
+    setTimeout,
+    clearTimeout,
+    dispatchEvent: () => {},
+  };
+  runInNewContext(
+    readFileSync(new URL('./page-api.js', import.meta.url), 'utf8'),
+    {
+      window,
+      document: { addEventListener: () => {} },
+      CustomEvent: class {},
+      location: { pathname: '/', search: '' },
+    },
+  );
+  const initialize = cast.initialize as (
+    config: unknown,
+    success: () => void,
+  ) => void;
+  const requestSession = cast.requestSession as (
+    success: () => void,
+    error: (failure: { code: string }) => void,
+  ) => void;
+
+  for (const defaultActionPolicy of ['cast_this_tab', 'create_session']) {
+    await new Promise<void>((resolve) =>
+      initialize({ defaultActionPolicy }, resolve),
+    );
+    const failure = await new Promise<{ code: string }>((resolve) =>
+      requestSession(() => {}, resolve),
+    );
+    expect(failure.code).toBe('cancel');
+  }
+  expect(asked).toEqual([true, false]);
+});

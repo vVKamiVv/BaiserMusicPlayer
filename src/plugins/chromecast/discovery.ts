@@ -71,9 +71,11 @@ function receiverId(service: CastService, host: string): string | null {
   );
 }
 
+export type CastDiscovery = { search: () => void; stop: () => void };
+
 export function startCastDiscovery(
   onChange: (list: DiscoveredReceiver[]) => void,
-): () => void {
+): CastDiscovery {
   const bonjour = new Bonjour();
   const byId = new Map<string, DiscoveredReceiver>();
   const browser = bonjour.find({ type: 'googlecast' }) as CastBrowser;
@@ -108,7 +110,7 @@ export function startCastDiscovery(
     onChange([...byId.values()]);
   };
 
-  const query = () => {
+  const search = () => {
     if (stopped) return;
     try {
       browser.update?.();
@@ -153,8 +155,8 @@ export function startCastDiscovery(
 
   if (!stopped)
     for (const delay of QUERY_BURST_MS) {
-      queryTimers.push(setTimeout(query, delay));
+      queryTimers.push(setTimeout(search, delay));
     }
 
-  return stop;
+  return { search, stop };
 }

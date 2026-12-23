@@ -11,17 +11,21 @@ export type ChromecastPluginConfig = {
   lastAppId: string;
 };
 
+const config: ChromecastPluginConfig = {
+  enabled: false,
+  autoCastOnStartup: false,
+  autoReconnectSuppressed: false,
+  lastReceiverId: '',
+  lastAppId: '',
+};
+
 export default createPlugin({
   name: () => t('plugins.chromecast.name'),
   description: () => t('plugins.chromecast.description'),
+  authors: ['alpar-t', 'Venipa'],
   restartNeeded: true,
-  config: {
-    enabled: true,
-    autoCastOnStartup: false,
-    autoReconnectSuppressed: false,
-    lastReceiverId: '',
-    lastAppId: '',
-  } as ChromecastPluginConfig,
+  addedVersion: '0.1.X',
+  config,
   menu: async ({ getConfig, setConfig }) => {
     const config = await getConfig();
     return [
@@ -32,9 +36,7 @@ export default createPlugin({
         click(item) {
           setConfig({
             autoCastOnStartup: item.checked,
-            autoReconnectSuppressed: item.checked
-              ? false
-              : config.autoReconnectSuppressed,
+            ...(item.checked && { autoReconnectSuppressed: false }),
           });
         },
       },

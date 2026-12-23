@@ -29,10 +29,13 @@ export function setupCastBridge(): void {
       appId = typeof options?.appId === 'string' ? options.appId : appId;
       return Promise.resolve();
     },
-    requestSession: async (): Promise<CastSessionSnapshot | null> => {
-      const selection = (await ipcRenderer.invoke(CAST_SELECT)) as {
-        id: string | null;
-      };
+    requestSession: async (
+      onlyMirrorsTab: boolean,
+    ): Promise<CastSessionSnapshot | null> => {
+      const selection = (await ipcRenderer.invoke(
+        CAST_SELECT,
+        onlyMirrorsTab,
+      )) as { id: string | null };
       if (!selection.id) return null;
       const snapshot = await sessionOp({
         op: 'connect',

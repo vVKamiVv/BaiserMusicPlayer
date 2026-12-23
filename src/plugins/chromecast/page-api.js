@@ -739,8 +739,12 @@
         error(new CastError(ErrorCode.API_NOT_INITIALIZED, 'not initialized'));
       return;
     }
+    // Without Premium, YouTube Music asks Chrome to mirror the tab instead of
+    // using the receiver, which would stay silent
+    var onlyMirrorsTab =
+      !!apiConfig && apiConfig.defaultActionPolicy === 'cast_this_tab';
     bridge
-      .requestSession()
+      .requestSession(onlyMirrorsTab)
       .then(function (snap) {
         if (!snap) {
           if (error) error(new CastError(ErrorCode.CANCEL, 'cancelled'));
