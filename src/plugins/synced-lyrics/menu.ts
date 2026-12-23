@@ -23,9 +23,10 @@ export const menu = async (
             'plugins.synced-lyrics.menu.preferred-provider.none.tooltip',
           ),
           type: 'radio',
-          checked: config.preferredProvider === undefined,
+          checked: !config.preferredProvider,
           click() {
-            ctx.setConfig({ preferredProvider: undefined });
+            // Not undefined: that keeps the saved provider
+            ctx.setConfig({ preferredProvider: null });
           },
         },
         ...providerNames.map(

@@ -51,12 +51,21 @@ const handleVideoDataChange = () => {
   ) {
     document.body.classList.add('unobtrusive-player--auto-closing');
 
-    // The new player has no button for it, a click on the bar closes the page
-    document
-      .querySelector<HTMLElement>(
-        '.toggle-player-page-button, ytmusic-miniplayer',
-      )
-      ?.click();
+    // Closing the page with a click leaves it in the history, so going back
+    // opened the player instead of the page the song was started from
+    const { currentEntry } = navigation;
+    const previous =
+      currentEntry && navigation.entries()[currentEntry.index - 1];
+    if (location.pathname === '/watch' && previous?.sameDocument) {
+      history.back();
+    } else {
+      // The new player has no button for it, a click on the bar closes the page
+      document
+        .querySelector<HTMLElement>(
+          '.toggle-player-page-button, ytmusic-miniplayer',
+        )
+        ?.click();
+    }
 
     // prevent animation flickering
     setTimeout(() => {

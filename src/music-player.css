@@ -108,6 +108,11 @@ ytmusic-app-layout[player-fullscreened] > [slot='player-bar']:hover {
   opacity: 1 !important;
 }
 
+/* show the whole cover, YouTube Music fills the screen with a part of it */
+ytmusic-player[player-ui-state='FULLSCREEN'] #song-image img {
+  object-fit: contain !important;
+}
+
 /* hide the cursor over the player together with the controls */
 ytmusic-app-layout[player-fullscreened]:not([show-fullscreen-controls])
   ytmusic-player-page,

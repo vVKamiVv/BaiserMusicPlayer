@@ -265,6 +265,10 @@ export const TitleBar = (props: TitleBarProps) => {
   const listener = (e: MouseEvent) => {
     setMouseY(e.clientY);
   };
+  const closeMenu = () => setOpenTarget(null);
+  const closeOnEscape = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') closeMenu();
+  };
 
   onMount(() => {
     props.ipc.on('close-all-in-app-menu-panel', async () => {
@@ -290,7 +294,7 @@ export const TitleBar = (props: TitleBarProps) => {
     // close menu when the outside of the panel or sub-panel is clicked
     document.body.addEventListener('click', (e) => {
       if (
-        e.target instanceof HTMLElement &&
+        e.target instanceof Element &&
         !(
           e.target.closest('nav[data-ytmd-main-panel]') ||
           e.target.closest('ul[data-ytmd-sub-panel]')
@@ -299,6 +303,8 @@ export const TitleBar = (props: TitleBarProps) => {
         setOpenTarget(null);
       }
     });
+    window.addEventListener('keydown', closeOnEscape, true);
+    window.addEventListener('blur', closeMenu);
 
     // tracking mouse position
     window.addEventListener('mousemove', listener);
@@ -321,6 +327,8 @@ export const TitleBar = (props: TitleBarProps) => {
 
   onCleanup(() => {
     window.removeEventListener('mousemove', listener);
+    window.removeEventListener('keydown', closeOnEscape, true);
+    window.removeEventListener('blur', closeMenu);
   });
 
   return (

@@ -171,10 +171,9 @@ export default createPlugin({
       {
         label: t('plugins.precise-volume.menu.global-shortcuts'),
         type: 'checkbox',
-        checked: Boolean(
-          config.globalShortcuts?.volumeUp ??
-          config.globalShortcuts?.volumeDown,
-        ),
+        checked:
+          Boolean(config.globalShortcuts?.volumeUp) ||
+          Boolean(config.globalShortcuts?.volumeDown),
         click: (item) => promptGlobalShortcuts(config, item),
       },
       {

@@ -273,6 +273,7 @@ export default (
   registerCallback((songInfo, event) => {
     if (event === SongInfoEvent.TimeChanged) {
       currentSeconds = songInfo.elapsedSeconds ?? 0;
+      return;
     }
     if (!songInfo.artist && !songInfo.title) {
       return;

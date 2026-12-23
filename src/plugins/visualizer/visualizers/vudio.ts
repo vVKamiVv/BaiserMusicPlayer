@@ -36,6 +36,8 @@ class VudioVisualizer extends Visualizer {
 
   destroy() {
     this.visualizer.pause();
+    // It made its own, which would run on for good
+    this.visualizer.analyser.context.close();
     try {
       this.audioSource.disconnect(this.audioNode);
     } catch {}

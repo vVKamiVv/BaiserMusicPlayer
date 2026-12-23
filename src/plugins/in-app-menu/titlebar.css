@@ -14,6 +14,10 @@ ytmusic-app-layout {
   /* fixes laggy list scrolling in large playlists */
   backface-visibility: hidden;
 }
+/* With the new player #content scrolls, not the layout: no empty bar next to it */
+ytmusic-app-layout[is-contained-content-layout-enabled] {
+  overflow-y: auto;
+}
 ytmusic-app-layout#layout {
   --ytmusic-nav-bar-offset: 0px;
 }
@@ -33,6 +37,10 @@ ytmusic-app-layout::-webkit-scrollbar {
 ytmusic-app #content::-webkit-scrollbar-track,
 ytmusic-app-layout::-webkit-scrollbar-track {
   background-color: transparent;
+  /* The title bar and the header lie over the top of the scrollbar */
+  margin-top: calc(
+    var(--ytmusic-nav-bar-height) + var(--menu-bar-height, 36px)
+  );
 }
 ytmusic-app #content::-webkit-scrollbar-thumb,
 ytmusic-app-layout::-webkit-scrollbar-thumb {

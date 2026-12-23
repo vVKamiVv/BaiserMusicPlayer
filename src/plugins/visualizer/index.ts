@@ -186,12 +186,11 @@ export default createPlugin({
         return;
       }
 
-      let canvas = document.querySelector<HTMLCanvasElement>('#visualizer');
-      if (!canvas) {
-        canvas = document.createElement('canvas');
-        canvas.id = 'visualizer';
-        visualizerContainer?.prepend(canvas);
-      }
+      // A canvas can't switch between 2D and 3D, so every type needs a new one
+      document.querySelector('#visualizer')?.remove();
+      const canvas = document.createElement('canvas');
+      canvas.id = 'visualizer';
+      visualizerContainer.prepend(canvas);
 
       const gainNode = this.props.audioContext.createGain();
       gainNode.gain.value = 1.25;
@@ -215,12 +214,16 @@ export default createPlugin({
       );
 
       const resizeVisualizer = () => {
-        if (canvas && visualizerContainer) {
-          const { width, height } =
-            window.getComputedStyle(visualizerContainer);
-          canvas.width = Math.ceil(parseFloat(width));
-          canvas.height = Math.ceil(parseFloat(height));
+        // Hidden or replaced: butterchurn stops for good on a canvas of size 0
+        if (
+          !visualizerContainer.offsetWidth ||
+          !visualizerContainer.offsetHeight
+        ) {
+          return;
         }
+        const { width, height } = window.getComputedStyle(visualizerContainer);
+        canvas.width = Math.ceil(parseFloat(width));
+        canvas.height = Math.ceil(parseFloat(height));
         this.props.visualizerInstance?.resize(canvas.width, canvas.height);
       };
       resizeVisualizer();
@@ -238,7 +241,16 @@ export default createPlugin({
       this.props.audioCanPlayListener = async (e) => {
         this.props.audioContext = e.detail.audioContext;
         this.props.audioSource = e.detail.audioSource;
-        this.createVisualizer(await getConfig());
+        const config = await getConfig();
+        // Comes with every song, but the audio source stays the same. A new one
+        // is only needed for vudio, whose stream ends with the song, and when
+        // YouTube Music replaced the player and the canvas in it (narrow window).
+        // shortcut: wave can't be stopped, each one replaced here draws on
+        // unseen; use another library if that ever matters
+        if (config.type !== 'vudio' && document.querySelector('#visualizer')) {
+          return;
+        }
+        this.createVisualizer(config);
       };
       document.addEventListener(
         'peard:audio-can-play',

@@ -29,6 +29,8 @@ declare module 'vudio/umd/vudio' {
       options: VudioOptions = {},
     );
 
+    readonly analyser: { context: AudioContext };
+
     dance(): void;
     pause(): void;
     setOption(options: VudioOptions): void;
