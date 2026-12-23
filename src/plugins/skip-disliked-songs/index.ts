@@ -1,96 +1,39 @@
 import { t } from '@/i18n';
+import { getLikeStatus, nextTrack } from '@/providers/player-ui';
+import { LikeType } from '@/types/datahost-get-state';
 import { createPlugin } from '@/utils';
-import { waitForElement } from '@/utils/wait-for-element';
+
+import { createSkipper } from './skipper';
 
 import type { MusicPlayer } from '@/types/music-player';
 
-const CONFIRM_DELAY_MS = 1000;
-const REARM_MS = 1500;
-
-let lastSkipVideoId = '';
-let lastSkipTime = 0;
-let observer: MutationObserver | undefined;
-let confirmTimer: ReturnType<typeof setTimeout> | undefined;
-
-const isRecentlySkipped = (videoId: string) =>
-  videoId === lastSkipVideoId && Date.now() - lastSkipTime < REARM_MS;
+const CHECK_MS = 1000;
 
 export default createPlugin<
   unknown,
   unknown,
   {
-    dislikeBtn?: HTMLElement;
-    playerApi?: MusicPlayer;
-    start(): void;
-    stop(): void;
+    timer?: ReturnType<typeof setInterval>;
     onPlayerApiReady(api: MusicPlayer): void;
-    proposeSkip(): void;
+    stop(): void;
   }
 >({
   name: () => t('plugins.skip-disliked-songs.name'),
   description: () => t('plugins.skip-disliked-songs.description'),
   restartNeeded: false,
   renderer: {
-    proposeSkip() {
-      const { playerApi, dislikeBtn } = this;
-      if (!playerApi || !dislikeBtn) return;
-
-      const videoId = playerApi.getVideoData?.()?.video_id;
-      if (!videoId || isRecentlySkipped(videoId)) return;
-      if (dislikeBtn.getAttribute('like-status') !== 'DISLIKE') return;
-
-      clearTimeout(confirmTimer);
-      confirmTimer = setTimeout(() => {
-        const stillDisliked =
-          playerApi.getVideoData?.()?.video_id === videoId &&
-          dislikeBtn.getAttribute('like-status') === 'DISLIKE';
-
-        if (stillDisliked && !isRecentlySkipped(videoId)) {
-          lastSkipVideoId = videoId;
-          lastSkipTime = Date.now();
-          playerApi.nextVideo();
-        }
-      }, CONFIRM_DELAY_MS);
-    },
-
+    // Checking each second works the same on both player designs, which tell
+    // about a dislike in different ways.
     onPlayerApiReady(api: MusicPlayer) {
-      this.playerApi = api;
-      api.addEventListener('videodatachange', () => this.proposeSkip());
-      this.proposeSkip();
+      const check = createSkipper(() => nextTrack());
+      clearInterval(this.timer);
+      this.timer = setInterval(() => {
+        const isDisliked = getLikeStatus() === LikeType.Dislike;
+        check(isDisliked ? api.getVideoData()?.video_id : undefined);
+      }, CHECK_MS);
     },
-
-    start() {
-      observer?.disconnect();
-
-      waitForElement<HTMLElement>('#like-button-renderer').then(
-        (dislikeBtn) => {
-          this.dislikeBtn = dislikeBtn;
-
-          observer = new MutationObserver((mutations) => {
-            if (mutations.some((m) => m.attributeName === 'like-status')) {
-              this.proposeSkip();
-            }
-          });
-
-          observer.observe(dislikeBtn, {
-            attributes: true,
-            childList: false,
-            subtree: false,
-            attributeFilter: ['like-status'],
-          });
-
-          this.proposeSkip();
-        },
-      );
-    },
-
     stop() {
-      observer?.disconnect();
-      observer = undefined;
-      clearTimeout(confirmTimer);
-      this.playerApi = undefined;
-      lastSkipVideoId = '';
-      lastSkipTime = 0;
+      clearInterval(this.timer);
     },
   },
 });
