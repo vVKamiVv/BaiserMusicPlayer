@@ -24,6 +24,7 @@ const commands = new Set([
   'peard:quality-changer',
   'plugin:picture-in-picture-ratio',
   'plugin:toggle-picture-in-picture',
+  'skip-ai-music:find',
   'synced-lyrics:mini-lyrics',
   'window-close',
   'window-is-maximized',
@@ -62,6 +63,7 @@ export const pageOptions = [
 
 /** Plugins that save settings from the page. The others only do so from the menu. */
 export const pluginsSavingFromPage = new Set([
+  'blocklist',
   'captions-selector',
   'custom-output-device',
   'precise-volume',

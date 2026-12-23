@@ -1,25 +1,15 @@
 import { t } from '@/i18n';
 import { createPlugin } from '@/utils';
 
-import { onMenu } from './menu';
-import {
-  onConfigChange,
-  onPlayerApiReady,
-  onRendererLoad,
-  stop,
-} from './renderer';
+import { onMenu, refreshMenu } from './menu';
+import { renderer } from './renderer';
 import style from './style.css?inline';
 
-export type BlockedArtist = {
-  /** Display name of the artist, used for matching (case-insensitive). */
-  name: string;
-  /** YouTube channel id (`UC...`) of the artist, when known. */
-  channelId?: string;
-};
+import type { Artist } from '@/providers/skip-songs';
 
 export type BlocklistPluginConfig = {
   enabled: boolean;
-  blockedArtists: BlockedArtist[];
+  blockedArtists: Artist[];
 };
 
 export const defaultConfig: BlocklistPluginConfig = {
@@ -30,14 +20,15 @@ export const defaultConfig: BlocklistPluginConfig = {
 export default createPlugin({
   name: () => t('plugins.blocklist.name'),
   description: () => t('plugins.blocklist.description'),
-  restartNeeded: true,
+  authors: ['h0tp-ftw'],
+  restartNeeded: false,
+  addedVersion: '0.1.X',
   config: defaultConfig,
   stylesheets: [style],
   menu: onMenu,
-  renderer: {
-    start: onRendererLoad,
-    onConfigChange,
-    onPlayerApiReady,
-    stop,
+  backend: {
+    // Artists are also blocked from the page
+    onConfigChange: () => refreshMenu(),
   },
+  renderer,
 });

@@ -382,20 +382,16 @@
       }
     },
     "blocklist": {
-      "description": "Block artists to automatically skip their songs",
-      "name": "Blocklist",
+      "description": "Skips songs by artists you block, in this menu or in the menu of a song. Songs you start yourself still play",
+      "menu": {
+        "add": "Block an artist",
+        "artist-name": "Artist name",
+        "no-artists": "No artists",
+        "remove": "Remove"
+      },
+      "name": "Artist Blocklist",
       "templates": {
         "button": "Block {{name}}"
-      },
-      "menu": {
-        "add": {
-          "label": "Add blocked artist…",
-          "prompt-title": "Block artist",
-          "prompt-label": "Artist name"
-        },
-        "no-artists": "No blocked artists",
-        "remove": "Remove",
-        "clear": "Clear all"
       }
     },
     "blur-nav-bar": {
@@ -971,6 +967,18 @@
           "title": "Skip Forward"
         }
       }
+    },
+    "skip-ai-music": {
+      "description": "Skips songs by artists that Zoundhub lists as AI-generated. The list can be wrong, and an artist with the same name is skipped too. Songs you start yourself still play",
+      "menu": {
+        "allow": "Always play an artist",
+        "allowed": "Artists that always play",
+        "list-status": "{{count}} artists, list from {{date}}",
+        "min-score": "Skip from an AI score of (lower is less certain)",
+        "no-list": "The list could not be loaded"
+      },
+      "name": "Skip AI Music",
+      "toast": "Skipped {{name}}: listed as AI music"
     },
     "skip-disliked-songs": {
       "description": "Skips disliked songs",

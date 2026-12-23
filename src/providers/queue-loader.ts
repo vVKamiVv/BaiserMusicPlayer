@@ -22,7 +22,7 @@ export type NextQueuePart = {
 const SONGS_BEFORE_END = 5;
 const LONGEST_WAIT_MS = 60_000;
 
-const getVideo = (item: QueueItem) =>
+export const getVideo = (item: QueueItem) =>
   item.playlistPanelVideoRenderer ??
   item.playlistPanelVideoWrapperRenderer?.primaryRenderer
     .playlistPanelVideoRenderer;
