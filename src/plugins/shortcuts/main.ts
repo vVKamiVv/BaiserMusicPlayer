@@ -1,13 +1,17 @@
 import { type BrowserWindow, globalShortcut } from 'electron';
 import is from 'electron-is';
-import { register as registerElectronLocalShortcut } from 'electron-localshortcut';
+import {
+  register as registerElectronLocalShortcut,
+  unregister as unregisterElectronLocalShortcut,
+} from 'electron-localshortcut';
 
 import { getSongControls } from '@/providers/song-controls';
+import { MediaType, registerCallback } from '@/providers/song-info';
+import { createBackend } from '@/utils';
 
 import { registerMPRIS } from './mpris';
 
 import type { ShortcutMappingType, ShortcutsPluginConfig } from './index';
-import type { BackendContext } from '@/types/contexts';
 
 // Older configs can contain the literal string "undefined" for an unset
 // shortcut. Electron throws a TypeError for that (or any invalid accelerator),
@@ -18,102 +22,134 @@ const isValidAccelerator = (accelerator: unknown): accelerator is string =>
   accelerator !== 'undefined' &&
   accelerator !== 'null';
 
-function _registerGlobalShortcut(
-  webContents: Electron.WebContents,
-  shortcut: string,
-  action: (webContents: Electron.WebContents) => void,
-) {
-  if (!isValidAccelerator(shortcut)) return;
-  try {
-    if (
-      !globalShortcut.register(shortcut, () => {
-        action(webContents);
-      })
-    ) {
-      console.warn(
-        `[shortcuts] Could not register global shortcut "${shortcut}" (already in use?)`,
-      );
-    }
-  } catch (error) {
-    console.warn(`[shortcuts] Invalid global shortcut "${shortcut}"`, error);
-  }
-}
-
-function _registerLocalShortcut(
-  win: BrowserWindow,
-  shortcut: string,
-  action: (webContents: Electron.WebContents) => void,
-) {
-  if (!isValidAccelerator(shortcut)) return;
-  try {
-    registerElectronLocalShortcut(win, shortcut, () => {
-      action(win.webContents);
-    });
-  } catch (error) {
-    console.warn(`[shortcuts] Invalid local shortcut "${shortcut}"`, error);
-  }
-}
-
-export const onMainLoad = async ({
-  getConfig,
-  window,
-}: BackendContext<ShortcutsPluginConfig>) => {
-  const config = await getConfig();
-
-  const songControls = getSongControls(window);
-  const { playPause, next, previous } = songControls;
-
-  if (config.overrideMediaKeys) {
-    _registerGlobalShortcut(window.webContents, 'MediaPlayPause', playPause);
-    _registerGlobalShortcut(window.webContents, 'MediaNextTrack', next);
-    _registerGlobalShortcut(window.webContents, 'MediaPreviousTrack', previous);
-  }
-
-  if (is.linux()) {
-    registerMPRIS(window);
-  }
-
-  const { global, local } = config;
-  const shortcutOptions = { global, local };
-
-  for (const optionType in shortcutOptions) {
-    registerAllShortcuts(
-      shortcutOptions[optionType as 'global' | 'local'],
-      optionType,
-    );
-  }
-
-  function registerAllShortcuts(container: ShortcutMappingType, type: string) {
-    for (const _action in container) {
-      // HACK: _action is detected as string, but it's actually a key of ShortcutMappingType
-      const action = _action as keyof ShortcutMappingType;
-
-      if (!isValidAccelerator(container[action])) {
-        continue; // Action accelerator is empty
-      }
-
-      console.debug(
-        `Registering ${type} shortcut`,
-        container[action],
-        ':',
-        action,
-      );
-      const actionCallback: () => void = songControls[action];
-      if (typeof actionCallback !== 'function') {
-        console.warn('Invalid action', action);
-        continue;
-      }
-
-      if (type === 'global') {
-        _registerGlobalShortcut(
-          window.webContents,
-          container[action],
-          actionCallback,
-        );
-      } else {
-        // Type === "local"
-        _registerLocalShortcut(window, local[action], actionCallback);
-      }
-    }
-  }
+type ShortcutsBackend = {
+  window?: BrowserWindow;
+  config?: ShortcutsPluginConfig;
+  isPodcast: boolean;
+  registeredGlobal: string[];
+  registeredLocal: string[];
+  register(config: ShortcutsPluginConfig): void;
+  unregister(): void;
 };
+
+export const backend = createBackend<ShortcutsBackend, ShortcutsPluginConfig>({
+  isPodcast: false,
+  registeredGlobal: [],
+  registeredLocal: [],
+
+  async start({ getConfig, window }) {
+    this.window = window;
+
+    // Podcasts get their own skip seconds
+    registerCallback((songInfo) => {
+      this.isPodcast = songInfo.mediaType === MediaType.PodcastEpisode;
+    });
+
+    if (is.linux()) {
+      registerMPRIS(window);
+    }
+
+    this.register(await getConfig());
+  },
+
+  stop() {
+    this.unregister();
+  },
+
+  // Re-register so changed keybinds apply without restarting the app
+  onConfigChange(newConfig) {
+    this.unregister();
+    this.register(newConfig);
+  },
+
+  register(config) {
+    const window = this.window;
+    if (!window) return;
+
+    this.config = config;
+
+    const { playPause, next, previous, goForward, goBack } =
+      getSongControls(window);
+
+    // Seconds are read at call time so config and media type changes apply immediately
+    const seekSeconds = (direction: 'Forward' | 'Backward') =>
+      Number(
+        this.isPodcast
+          ? this.config?.[`podcastSeek${direction}Seconds`]
+          : this.config?.[`seek${direction}Seconds`],
+      );
+
+    const shortcutActions: Record<keyof ShortcutMappingType, () => void> = {
+      previous,
+      playPause,
+      next,
+      seekForward: () => goForward(seekSeconds('Forward')),
+      seekBackward: () => goBack(seekSeconds('Backward')),
+    };
+
+    const registerGlobal = (accelerator: string, action: () => void) => {
+      try {
+        if (globalShortcut.register(accelerator, action)) {
+          this.registeredGlobal.push(accelerator);
+        } else {
+          console.warn('Failed to register global shortcut', accelerator);
+        }
+      } catch (error) {
+        console.warn('Invalid global shortcut', accelerator, error);
+      }
+    };
+
+    if (config.overrideMediaKeys) {
+      registerGlobal('MediaPlayPause', playPause);
+      registerGlobal('MediaNextTrack', next);
+      registerGlobal('MediaPreviousTrack', previous);
+    }
+
+    for (const type of ['global', 'local'] as const) {
+      const container = config[type];
+
+      for (const _action in container) {
+        // HACK: _action is detected as string, but it's actually a key of ShortcutMappingType
+        const action = _action as keyof ShortcutMappingType;
+        const accelerator = container[action];
+
+        if (!isValidAccelerator(accelerator)) {
+          continue; // Action accelerator is empty
+        }
+
+        const actionCallback = shortcutActions[action];
+        if (typeof actionCallback !== 'function') {
+          console.warn('Invalid action', action);
+          continue;
+        }
+
+        console.debug(`Registering ${type} shortcut`, accelerator, ':', action);
+
+        if (type === 'global') {
+          registerGlobal(accelerator, actionCallback);
+        } else {
+          try {
+            registerElectronLocalShortcut(window, accelerator, actionCallback);
+            this.registeredLocal.push(accelerator);
+          } catch (error) {
+            console.warn('Invalid local shortcut', accelerator, error);
+          }
+        }
+      }
+    }
+  },
+
+  unregister() {
+    for (const accelerator of this.registeredGlobal) {
+      globalShortcut.unregister(accelerator);
+    }
+    this.registeredGlobal = [];
+
+    if (this.window && !this.window.isDestroyed()) {
+      for (const accelerator of this.registeredLocal) {
+        unregisterElectronLocalShortcut(this.window, accelerator);
+      }
+    }
+    this.registeredLocal = [];
+  },
+});
