@@ -84,14 +84,10 @@ contextBridge.exposeInMainWorld(
   process.env.ELECTRON_RENDERER_URL,
 );
 
-const [path, script, css] = ipcRenderer.sendSync('get-renderer-script') as [
+const [path, script] = ipcRenderer.sendSync('get-renderer-script') as [
   string | null,
   string,
-  string | undefined,
 ];
-// Production builds extract the renderer's CSS (e.g. mdui's theme) to a file
-if (css) webFrame.insertCSS(css);
-
 let blocked = true;
 if (path) {
   webFrame.executeJavaScriptInIsolatedWorld(

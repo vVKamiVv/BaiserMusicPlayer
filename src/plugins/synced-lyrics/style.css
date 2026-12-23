@@ -224,6 +224,8 @@
 div:has(> .lyrics-picker) {
   z-index: 100;
   position: sticky !important;
+  /* The list shifts every row while scrolling, which put this one out of view */
+  top: 0 !important;
 
   & > .lyrics-picker {
     position: relative;
