@@ -672,7 +672,7 @@
       }
     },
     "mini-player": {
-      "description": "Compact always-on-top mini player window with playback controls",
+      "description": "Compact always-on-top window with playback controls. Shows the lyrics too if the Synced Lyrics plugin is on",
       "menu": {
         "visible": {
           "label": "Show mini player",

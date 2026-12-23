@@ -62,19 +62,7 @@ export const fetchLyrics = (info: SongInfo) => {
   if (searchCache.has(info.videoId)) {
     const cache = searchCache.get(info.videoId)!;
 
-    if (cache.state === 'loading') {
-      if (getSongInfo().videoId === info.videoId) {
-        setLyricsStore('lyrics', () => {
-          // weird bug with solid-js
-          return JSON.parse(JSON.stringify(cache.data)) as typeof cache.data;
-        });
-      }
-      setTimeout(() => {
-        fetchLyrics(info);
-      });
-      return;
-    }
-
+    // If some searches still run, they add their results themselves
     if (getSongInfo().videoId === info.videoId) {
       setLyricsStore('lyrics', () => {
         // weird bug with solid-js

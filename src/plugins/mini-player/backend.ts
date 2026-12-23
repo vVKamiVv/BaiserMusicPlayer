@@ -1,7 +1,9 @@
-import { BrowserWindow } from 'electron';
+import { BrowserWindow, screen } from 'electron';
 
+import { APPLICATION_NAME } from '@/i18n';
 import { getSongControls } from '@/providers/song-controls';
 import {
+  getSongInfo,
   registerCallback,
   SongInfoEvent,
   type SongInfo,
@@ -12,8 +14,7 @@ import type { MiniPlayerPluginConfig } from './index';
 import type { BackendContext } from '@/types/contexts';
 
 const MINI_WIDTH = 340;
-const MINI_HEIGHT = 150;
-const MINI_HEIGHT_LYRICS = 216;
+const MINI_HEIGHT_LYRICS = 232;
 
 const pageHtml = `<!DOCTYPE html>
 <html>
@@ -49,10 +50,11 @@ const pageHtml = `<!DOCTYPE html>
     font-size: 11px; text-decoration: none; }
   .toolbar a:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
   .row { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
-  img.art { width: 78px; height: 78px; border-radius: 6px; object-fit: cover;
+  img.art { width: 92px; height: 92px; border-radius: 6px; object-fit: cover;
     background: #212121; flex-shrink: 0; }
+  /* The toolbar goes above the title */
   .meta { flex: 1; min-width: 0; display: flex; flex-direction: column;
-    justify-content: center; gap: 2px; }
+    justify-content: center; gap: 2px; padding-top: 16px; }
   .title { font-size: 14px; font-weight: 600; white-space: nowrap;
     text-overflow: ellipsis; overflow: hidden; }
   .artist { font-size: 12px; color: #aaa; white-space: nowrap;
@@ -89,7 +91,7 @@ const pageHtml = `<!DOCTYPE html>
     white-space: normal; word-break: break-word; }
   body.hide-meta .art, body.hide-meta .title, body.hide-meta .artist {
     display: none; }
-  body.hide-meta .lyrics { padding-top: 26px; }
+  body.hide-meta .lyrics { margin-top: 22px; }
   body.hide-lyrics .lyrics { display: none !important; }
   .progress-wrap { -webkit-app-region: no-drag; cursor: pointer;
     padding: 6px 0 2px; margin-top: auto; }
@@ -120,7 +122,7 @@ const pageHtml = `<!DOCTYPE html>
   <div class="row">
     <img class="art" id="art" alt="">
     <div class="meta" id="metaRow">
-      <div class="title" id="title">YouTube Music</div>
+      <div class="title" id="title">${APPLICATION_NAME}</div>
       <div class="artist" id="artist"></div>
       <div class="controls">
         <a href="minip://prev" title="Previous">&#9198;</a>
@@ -143,9 +145,11 @@ const pageHtml = `<!DOCTYPE html>
   const $ = (id) => document.getElementById(id);
   let duration = 0;
   let elapsedSec = 0;
+  let elapsedAt = 0;
+  let playing = false;
   let lines = [];
   let activeIdx = -2;
-  let lastMinHeight = 0;
+  let lastHeights = '';
   const cssVar = (name, fallback) => {
     const v = parseFloat(document.body.style.getPropertyValue(name));
     return Number.isFinite(v) ? v : fallback;
@@ -158,20 +162,20 @@ const pageHtml = `<!DOCTYPE html>
       let h = 20; // body padding
       if (row && row.offsetParent !== null) h += row.offsetHeight;
       if (prog) h += prog.offsetHeight;
-      const lyricsShown =
-        !document.body.classList.contains('hide-lyrics') &&
-        lyricsEl &&
-        lyricsEl.style.display !== 'none';
+      const lyricsShown = getComputedStyle(lyricsEl).display !== 'none';
       if (lyricsShown) {
         const scale = cssVar('--lyr-scale', 1);
         const em = cssVar('--lyr-em', 1.25);
         // active line (orig + romaji) + container padding
         h += 12 * scale * em * 1.45 + 10 * scale * 1.4 * 2 + 14;
+        if (document.body.classList.contains('hide-meta')) h += 14;
       }
       h = Math.max(110, Math.round(h));
-      if (h !== lastMinHeight) {
-        lastMinHeight = h;
-        location.href = 'minip://minheight/' + h;
+      const wanted = lyricsShown ? Math.max(${MINI_HEIGHT_LYRICS}, h) : h;
+      const heights = h + '/' + wanted;
+      if (heights !== lastHeights) {
+        lastHeights = heights;
+        location.href = 'minip://height/' + heights;
       }
     });
   };
@@ -195,27 +199,46 @@ const pageHtml = `<!DOCTYPE html>
       el.appendChild(div);
     }
   };
+  // The app sends the time a few times a second, so count on in between. Not
+  // further, because the song may be loading
+  const now = () => elapsedSec +
+    (playing ? Math.min(1, (performance.now() - elapsedAt) / 1000) : 0);
+  const setElapsed = (seconds) => {
+    elapsedSec = seconds;
+    elapsedAt = performance.now();
+  };
+  const tick = () => {
+    const t = now();
+    $('elapsed').textContent = fmt(t);
+    $('fill').style.width =
+      duration > 0 ? Math.min(100, (t / duration) * 100) + '%' : '0%';
+    render();
+  };
+  setInterval(tick, 100);
   const render = () => {
     if (!lines.length) return;
-    const t = elapsedSec * 1000;
+    const t = now() * 1000;
     let idx = -1;
     for (let i = 0; i < lines.length; i++) {
       if (lines[i].timeInMs <= t) idx = i; else break;
     }
     if (idx === activeIdx) return;
+    const behavior = activeIdx === -2 ? 'instant' : 'smooth';
     activeIdx = idx;
     const children = $('lyrics').children;
     for (let i = 0; i < children.length; i++) {
       children[i].classList.toggle('active', i === idx);
     }
     const cur = children[idx];
-    if (cur) cur.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (cur) cur.scrollIntoView({ block: 'center', behavior });
   };
   window.__update = (info) => {
     if (info.title !== undefined) $('title').textContent = info.title;
     if (info.artist !== undefined) $('artist').textContent = info.artist;
     if (info.imageSrc !== undefined) $('art').src = info.imageSrc || '';
     if (info.isPaused !== undefined) {
+      setElapsed(now());
+      playing = !info.isPaused;
       $('play').innerHTML = info.isPaused ? '&#9654;' : '&#9208;';
     }
     if (info.duration !== undefined) {
@@ -283,11 +306,8 @@ const pageHtml = `<!DOCTYPE html>
       document.body.classList.toggle('transparent', !!info.transparent);
     }
     if (info.elapsed !== undefined) {
-      elapsedSec = info.elapsed;
-      $('elapsed').textContent = fmt(elapsedSec);
-      $('fill').style.width =
-        duration > 0 ? Math.min(100, (elapsedSec / duration) * 100) + '%' : '0%';
-      render();
+      setElapsed(info.elapsed);
+      tick();
     }
   };
   $('progressBar').addEventListener('click', (e) => {
@@ -320,19 +340,15 @@ let lastInfo: SongInfo | null = null;
 let lastElapsed = 0;
 let lastElapsedAt = Date.now();
 let playing = false;
-let showLyricsAreaRef = true;
-let lastMinHeight = 110;
-let progressTimer: ReturnType<typeof setInterval> | null = null;
+// The last height that the window got from its content, not from the user
+let autoHeight = MINI_HEIGHT_LYRICS;
 let mainWindowMinimizedByMini = false;
 const unregisterSongInfo = new Set<() => void>();
-let runToken = 0;
-let backendIpc: BackendContext<MiniPlayerPluginConfig>['ipc'] | null = null;
 let saveBoundsTimer: ReturnType<typeof setTimeout> | null = null;
 
 const onMiniLyrics = (payload: { state: string; lines?: unknown[] }) => {
   miniLyrics = payload;
   push({ lyrics: payload });
-  resizeForLyrics();
 };
 
 const getElapsed = () => {
@@ -363,15 +379,12 @@ const pushAll = () => {
   }
 };
 
-const resizeForLyrics = () => {
-  if (!miniWindow || miniWindow.isDestroyed()) return;
-  const [width, height] = miniWindow.getSize();
-  const target =
-    miniLyrics && showLyricsAreaRef ? MINI_HEIGHT_LYRICS : MINI_HEIGHT;
-  // only snap when sitting at the minimum height; user-resized
-  // windows keep their height
-  if (height <= lastMinHeight + 1 && height !== target) {
-    miniWindow.setSize(width, target);
+const fitHeight = (win: BrowserWindow, minimum: number, wanted: number) => {
+  win.setMinimumSize(280, minimum);
+  const [width, height] = win.getSize();
+  if (height < minimum || Math.abs(height - autoHeight) <= 1) {
+    win.setSize(width, wanted);
+    autoHeight = wanted;
   }
 };
 
@@ -404,13 +417,6 @@ const onMainRestored = () => {
   }
 };
 
-const stopProgressTimer = () => {
-  if (progressTimer) {
-    clearInterval(progressTimer);
-    progressTimer = null;
-  }
-};
-
 const restoreMainWindow = () => {
   if (!mainWindowMinimizedByMini) return;
   mainWindowMinimizedByMini = false;
@@ -419,8 +425,13 @@ const restoreMainWindow = () => {
   }
 };
 
+// The Synced Lyrics plugin only sends them while this window is open
+const askForLyrics = (visible: boolean) => {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  mainWindow.webContents.send('mini-player:visible', visible);
+};
+
 const closeWindow = () => {
-  stopProgressTimer();
   const win = miniWindow;
   miniWindow = null;
   if (win && !win.isDestroyed()) {
@@ -429,16 +440,25 @@ const closeWindow = () => {
   restoreMainWindow();
 };
 
+// The screen it was on may be gone by now
+const keepOnScreen = (bounds: Electron.Rectangle): Electron.Rectangle => {
+  const { workArea } = screen.getDisplayMatching(bounds);
+  const x = Math.min(bounds.x, workArea.x + workArea.width - bounds.width);
+  const y = Math.min(bounds.y, workArea.y + workArea.height - bounds.height);
+  return {
+    ...bounds,
+    x: Math.max(workArea.x, x),
+    y: Math.max(workArea.y, y),
+  };
+};
+
 const createWindow = async (config: MiniPlayerPluginConfig) => {
   if (!songControls) return;
-  showLyricsAreaRef = config.showLyricsArea ?? true;
 
   const win = new BrowserWindow({
-    width: config.bounds?.width ?? MINI_WIDTH,
-    height:
-      config.bounds?.height ?? (miniLyrics ? MINI_HEIGHT_LYRICS : MINI_HEIGHT),
-    x: config.bounds?.x,
-    y: config.bounds?.y,
+    width: MINI_WIDTH,
+    height: autoHeight,
+    ...(config.bounds && keepOnScreen(config.bounds)),
     frame: false,
     resizable: true,
     minWidth: 280,
@@ -457,6 +477,7 @@ const createWindow = async (config: MiniPlayerPluginConfig) => {
     },
   });
   miniWindow = win;
+  askForLyrics(true);
 
   win.removeMenu();
 
@@ -554,21 +575,12 @@ const createWindow = async (config: MiniPlayerPluginConfig) => {
       }
       return;
     }
-    if (url.startsWith('minip://minheight/')) {
-      const height = Number(url.slice('minip://minheight/'.length));
-      if (Number.isFinite(height) && height > 0 && miniWindow) {
-        const current = miniWindow;
-        const [, currentHeight] = current.getSize();
-        const wasAtMinimum = currentHeight <= lastMinHeight + 1;
-        const rounded = Math.round(height);
-        current.setMinimumSize(280, rounded);
-        lastMinHeight = rounded;
-        // only snap height when window was sitting at its minimum;
-        // user-resized windows keep their height
-        if (wasAtMinimum) {
-          resizeForLyrics();
-        }
-      }
+    if (url.startsWith('minip://height/')) {
+      const [minimum, wanted] = url
+        .slice('minip://height/'.length)
+        .split('/')
+        .map(Number);
+      if (minimum > 0 && wanted > 0) fitHeight(win, minimum, wanted);
     }
   };
 
@@ -582,13 +594,16 @@ const createWindow = async (config: MiniPlayerPluginConfig) => {
   });
 
   win.on('closed', () => {
+    askForLyrics(false);
+    // Until the next opening, they may be from another song
+    if (miniLyrics) miniLyrics = { state: 'loading' };
+
     if (miniWindow !== win) return;
     miniWindow = null;
     if (saveBoundsTimer) {
       clearTimeout(saveBoundsTimer);
       saveBoundsTimer = null;
     }
-    stopProgressTimer();
     restoreMainWindow();
     setConfigRef?.({ visible: false });
   });
@@ -613,9 +628,6 @@ const createWindow = async (config: MiniPlayerPluginConfig) => {
     mainWindow.minimize();
     mainWindowMinimizedByMini = true;
   }
-  progressTimer ??= setInterval(() => {
-    if (lastInfo) push({ elapsed: getElapsed() });
-  }, 1000);
   pushAll();
   pushStyle(config);
 };
@@ -627,53 +639,53 @@ export const backend = createBackend({
     setConfig,
     ipc,
   }: BackendContext<MiniPlayerPluginConfig>) {
-    const token = ++runToken;
     songControls = getSongControls(window);
     mainWindow = window;
     getConfigRef = getConfig;
     setConfigRef = setConfig;
-    backendIpc = ipc;
+
+    lastInfo = getSongInfo();
+    lastElapsed = lastInfo?.elapsedSeconds ?? 0;
+    playing = lastInfo?.isPaused === false;
 
     window.on('restore', onMainRestored);
+    // From the tray
+    window.on('show', onMainRestored);
+    // Without this, BMP would keep running with only the mini player left
+    window.on('closed', closeWindow);
 
     ipc.on('synced-lyrics:mini-lyrics', onMiniLyrics);
+    ipc.on('mini-player:open', () => setConfig({ visible: true }));
+
+    ipc.on('mini-player:time', (seconds: number) => {
+      lastElapsed = seconds;
+      lastElapsedAt = Date.now();
+      push({ elapsed: seconds });
+    });
 
     unregisterSongInfo.add(
       registerCallback((songInfo, event) => {
         lastInfo = songInfo;
 
         if (event === SongInfoEvent.PlayOrPaused) {
-          playing = !songInfo.isPaused;
-          lastElapsed = songInfo.elapsedSeconds ?? lastElapsed;
+          lastElapsed = getElapsed();
           lastElapsedAt = Date.now();
+          playing = !songInfo.isPaused;
           push({ isPaused: !playing });
         } else if (event === SongInfoEvent.VideoSrcChanged) {
           playing = !songInfo.isPaused;
           lastElapsed = songInfo.elapsedSeconds ?? 0;
           lastElapsedAt = Date.now();
-          miniLyrics = { state: 'loading' };
           pushAll();
-        } else if (event === SongInfoEvent.TimeChanged) {
-          lastElapsed = songInfo.elapsedSeconds ?? lastElapsed;
-          lastElapsedAt = Date.now();
-          push({ elapsed: lastElapsed });
         }
       }),
     );
 
-    Promise.resolve(getConfig()).then((config) => {
-      // ignore a start that raced a stop/disable in between
-      if (token === runToken && config.visible) {
-        createWindow(config);
-      }
-    });
+    // BMP always starts with its main window
+    setConfig({ visible: false });
   },
 
   onConfigChange(newConfig) {
-    const lyricsAreaToggled =
-      showLyricsAreaRef !== (newConfig.showLyricsArea ?? true);
-    showLyricsAreaRef = newConfig.showLyricsArea ?? true;
-
     if (newConfig.visible && !miniWindow) {
       createWindow(newConfig);
     } else if (!newConfig.visible && miniWindow) {
@@ -684,20 +696,15 @@ export const backend = createBackend({
       miniWindow.setAlwaysOnTop(newConfig.alwaysOnTop ?? true);
     }
 
-    if (lyricsAreaToggled) {
-      resizeForLyrics();
-    }
-
     pushStyle(newConfig);
   },
 
   stop() {
-    runToken++;
     for (const unregister of unregisterSongInfo) unregister();
     unregisterSongInfo.clear();
-    backendIpc?.removeListener('synced-lyrics:mini-lyrics', onMiniLyrics);
-    backendIpc = null;
     mainWindow?.removeListener('restore', onMainRestored);
+    mainWindow?.removeListener('show', onMainRestored);
+    mainWindow?.removeListener('closed', closeWindow);
     closeWindow();
     mainWindow = null;
     songControls = null;
@@ -705,6 +712,5 @@ export const backend = createBackend({
     setConfigRef = null;
     lastInfo = null;
     miniLyrics = null;
-    lastMinHeight = 110;
   },
 });

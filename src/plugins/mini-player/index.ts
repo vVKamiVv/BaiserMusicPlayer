@@ -27,8 +27,8 @@ export default createPlugin<
   name: () => t('plugins.mini-player.name'),
   description: () => t('plugins.mini-player.description'),
   authors: ['pumpkinfadly'],
-  restartNeeded: true,
-  addedVersion: '3.12.X',
+  restartNeeded: false,
+  addedVersion: '0.1.X',
   config: {
     enabled: false,
     visible: false,

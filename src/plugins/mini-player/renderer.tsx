@@ -10,17 +10,15 @@ import type { RendererContext } from '@/types/contexts';
 
 export const renderer = createRenderer({
   buttonContainer: document.createElement('div'),
+  dispose: undefined as (() => void) | undefined,
+  stopTime: undefined as (() => void) | undefined,
 
   start(ctx: RendererContext<MiniPlayerPluginConfig>) {
-    if (!this.buttonContainer) {
-      this.buttonContainer = document.createElement('div');
-    }
-
-    render(
+    this.dispose = render(
       () => (
         <mdui-tooltip content={t('plugins.mini-player.templates.open.title')}>
           <mdui-button-icon
-            onClick={() => ctx.setConfig({ visible: true })}
+            onClick={() => ctx.ipc.send('mini-player:open')}
             style={{ width: '40px', height: '40px' }}
           >
             <LitElementWrapper
@@ -42,7 +40,17 @@ export const renderer = createRenderer({
     document.querySelector('#right-content')?.prepend(this.buttonContainer);
   },
 
+  onPlayerApiReady(_, { ipc }: RendererContext<MiniPlayerPluginConfig>) {
+    // The app's own time updates only have whole seconds, too coarse for lyrics
+    const video = document.querySelector('video');
+    const sendTime = () => ipc.send('mini-player:time', video!.currentTime);
+    video?.addEventListener('timeupdate', sendTime);
+    this.stopTime = () => video?.removeEventListener('timeupdate', sendTime);
+  },
+
   stop() {
+    this.stopTime?.();
+    this.dispose?.();
     this.buttonContainer.remove();
   },
 });

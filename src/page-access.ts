@@ -18,11 +18,13 @@ const commands = new Set([
   'downloader:retry',
   'get-menu',
   'get-menu-by-id',
+  'mini-player:time',
   'music-together:prompt',
   'peard:captions-selector',
   'peard:quality-changer',
   'plugin:picture-in-picture-ratio',
   'plugin:toggle-picture-in-picture',
+  'synced-lyrics:mini-lyrics',
   'window-close',
   'window-is-maximized',
   'window-maximize',
@@ -34,6 +36,7 @@ const commands = new Set([
 const commandsAfterClick = new Set([
   'download-playlist-request',
   'download-song',
+  'mini-player:open',
   'peard:menu-event',
 ]);
 

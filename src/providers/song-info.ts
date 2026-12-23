@@ -193,9 +193,12 @@ export const registerCallback = (callback: SongInfoCallback) => {
   };
 };
 
+let songInfo: SongInfo | null = null;
+// For a plugin that is switched on while a song plays
+export const getSongInfo = () => songInfo;
+
 const registerProvider = (win: BrowserWindow) => {
   const dataMutex = new Mutex();
-  let songInfo: SongInfo | null = null;
 
   // This will be called when the song-info-front finds a new request with song data
   ipcMain.on('peard:video-src-changed', async (_, data: GetPlayerResponse) => {

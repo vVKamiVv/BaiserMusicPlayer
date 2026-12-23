@@ -2,6 +2,7 @@ import { getSongInfo } from '@/providers/song-info-front';
 import { createRenderer } from '@/utils';
 import { waitForElement } from '@/utils/wait-for-element';
 
+import { sendLyricsToMiniPlayer } from './mini-player';
 import { disposeReactiveRoot } from './reactive-root';
 import { setConfig, setCurrentTime } from './renderer';
 import { fetchLyrics } from './store';
@@ -83,9 +84,12 @@ export const renderer = createRenderer<
     // (before the listener above exists), so catch up with it
     const current = getSongInfo();
     if (current.videoId) fetchLyrics(current);
+
+    sendLyricsToMiniPlayer(ctx);
   },
 
-  stop() {
+  stop(ctx: RendererContext<SyncedLyricsPluginConfig>) {
     disposeReactiveRoot();
+    ctx.ipc.send('synced-lyrics:mini-lyrics', { state: 'none' });
   },
 });
