@@ -426,7 +426,7 @@ async function createMainWindow() {
     }
   }
 
-  if (windowMaximized) {
+  if (windowMaximized && config.get('options.appVisible')) {
     win.maximize();
   }
 
