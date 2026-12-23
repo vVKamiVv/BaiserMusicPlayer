@@ -21,6 +21,7 @@ export type QueueAPI = {
     store: Store;
   };
   continuation?: string;
+  pendingFetchItemsRequest?: { cancel?: () => void } | null;
   autoPlaying?: boolean;
 };
 

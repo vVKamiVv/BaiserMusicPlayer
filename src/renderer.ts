@@ -30,6 +30,7 @@ import {
   toggleShuffle,
   updateLike,
 } from './providers/player-ui';
+import { keepQueueLoading, type NextQueuePart } from './providers/queue-loader';
 import { setupSongInfo } from './providers/song-info-front';
 
 import type { MusicPlayer } from '@/types/music-player';
@@ -145,6 +146,15 @@ async function onApiLoaded() {
     ?.addEventListener('click', () =>
       window.dispatchEvent(new Event('resize')),
     );
+
+  keepQueueLoading(document, async (continuation) =>
+    document
+      .querySelector<MusicPlayerAppElement>('ytmusic-app')
+      ?.networkManager.fetch<
+        NextQueuePart | undefined,
+        { continuation: string }
+      >('/next', { continuation }),
+  );
 
   window.ipcRenderer.on('peard:previous-video', () => {
     previousTrack();
