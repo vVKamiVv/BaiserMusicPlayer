@@ -3,7 +3,9 @@ import { jaroWinkler } from '@skyra/jaro-winkler';
 import {
   detectLyricsLanguage,
   getPreferredLanguage,
+  hasNativeTitle,
   type LyricsLanguage,
+  sameLyrics,
 } from '../lyrics-language';
 import { LRC } from '../parsers/lrc';
 import { config } from '../renderer/renderer';
@@ -93,24 +95,6 @@ const versionMarkersOf = (title: string) => {
   return VERSION_MARKERS.filter((marker) => normalized.includes(` ${marker} `));
 };
 
-// Share of `text`'s letters that also appear in `reference`. Low when the two
-// are in different languages/scripts (e.g. Japanese vs Korean lyrics).
-const letterCoverage = (text: string, reference: string) => {
-  const known = new Set(reference.toLowerCase().match(/[\p{L}\p{N}]/gu));
-  const letters = text.toLowerCase().match(/[\p{L}\p{N}]/gu) ?? [];
-  if (!letters.length) return 0;
-  return letters.filter((c) => known.has(c)).length / letters.length;
-};
-
-// Some LRCLIB entries mix versions of a song across their fields (e.g.
-// Japanese plainLyrics with Korean syncedLyrics). Two texts are considered the
-// same lyrics when each one's letters mostly appear in the other.
-const MIN_LETTER_COVERAGE = 0.8;
-
-const sameLyrics = (a: string, b: string) =>
-  letterCoverage(a, b) >= MIN_LETTER_COVERAGE &&
-  letterCoverage(b, a) >= MIN_LETTER_COVERAGE;
-
 /**
  * Timed lines of an entry, and whether its synced and plain lyrics agree.
  */
@@ -146,7 +130,7 @@ export class LRCLib implements LyricProvider {
     );
 
     if (!response.ok) {
-      throw new Error(`bad HTTPStatus(${response.statusText})`);
+      throw new Error(`bad HTTPStatus(${response.status})`);
     }
 
     const data = (await response.json()) as LRCLIBSearchResponse;
@@ -262,12 +246,17 @@ export class LRCLib implements LyricProvider {
 
   /**
    * Best first: the language the user picked for this song, then same
-   * version of the song, then synced lyrics over plain ones,
+   * version of the song, then the original over a translation or romanization
+   * (when the title is in its own script), then synced lyrics over plain ones,
    * then entries whose lyric fields agree (mixed-up entries are often the
    * wrong language), then matching title, then closest duration (with a head
    * start for results from the same album, or agreeing with most others).
    */
-  private rank(candidates: Candidate[], preferred: LyricsLanguage | null) {
+  private rank(
+    candidates: Candidate[],
+    preferred: LyricsLanguage | null,
+    nativeTitle: boolean,
+  ) {
     const consensus = new Map<Candidate, number>();
     for (const c of candidates) {
       const others = candidates.filter((o) => o !== c && o.sample);
@@ -285,6 +274,10 @@ export class LRCLib implements LyricProvider {
       (a, b) =>
         Number(b.language === preferred) - Number(a.language === preferred) ||
         Number(a.versionMismatch) - Number(b.versionMismatch) ||
+        (nativeTitle
+          ? Number(a.language === 'romanized') -
+            Number(b.language === 'romanized')
+          : 0) ||
         Number(!!b.lines) - Number(!!a.lines) ||
         Number(b.consistent) - Number(a.consistent) ||
         Number(b.titleMatches) - Number(a.titleMatches) ||
@@ -295,6 +288,7 @@ export class LRCLib implements LyricProvider {
   async search(songInfo: SearchSongInfo): Promise<LyricResult | null> {
     const { title, alternativeTitle, artist, album, videoId } = songInfo;
     const preferred = getPreferredLanguage(videoId);
+    const nativeTitle = hasNativeTitle(title, alternativeTitle);
 
     // Searches from most to least specific. Each one only runs while no
     // good result (in the preferred language, if any) has been found yet.
@@ -335,7 +329,7 @@ export class LRCLib implements LyricProvider {
       const isGoodLanguage = (c: Candidate) =>
         preferred
           ? c.language === preferred
-          : c.language !== 'romanized' || !params.album_name;
+          : c.language !== 'romanized' || !(params.album_name || nativeTitle);
       if (
         candidates.some(
           (c) =>
@@ -350,7 +344,7 @@ export class LRCLib implements LyricProvider {
       }
     }
 
-    const best = this.rank(candidates, preferred)[0];
+    const best = this.rank(candidates, preferred, nativeTitle)[0];
     if (!best) return null;
 
     return {

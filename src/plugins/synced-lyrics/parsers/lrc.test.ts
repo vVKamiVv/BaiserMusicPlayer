@@ -91,6 +91,21 @@ test('attributes', () => {
   });
 });
 
+test('a positive offset shows every line sooner', () => {
+  const { lines } = LRC.parse(`\
+[offset:+500]
+[00:02.00][00:06.00]<00:02.50>Chorus
+[00:04.00]Verse`);
+
+  expect(lines.map((l) => [l.text, l.timeInMs, l.duration])).toEqual([
+    ['', 0, 1500],
+    ['Chorus', 1500, 2000],
+    ['Verse', 3500, 2000],
+    ['Chorus', 5500, Infinity],
+  ]);
+  expect(lines[1].words).toEqual([{ timeInMs: 2000, word: 'Chorus' }]);
+});
+
 test('karaoke', () => {
   const lrc = LRC.parse(
     '[00:00.00] <00:00.04> When <00:00.16> the <00:00.82> truth <00:01.29> is <00:01.63> found <00:03.09> to <00:03.37> be <00:05.92> lies',

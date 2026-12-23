@@ -100,10 +100,13 @@ export const LRC = {
     lrc.lines.sort(({ timeInMs: timeA }, { timeInMs: timeB }) => timeA - timeB);
 
     for (const line of lrc.lines) {
-      line.timeInMs += offset;
-      for (const word of line.words) {
-        word.timeInMs += offset;
-      }
+      // A positive offset makes the lyrics appear sooner
+      line.timeInMs -= offset;
+      // Copied, because repeated lines share one list of words
+      line.words = line.words.map(({ timeInMs, word }) => ({
+        timeInMs: timeInMs - offset,
+        word,
+      }));
     }
 
     for (let i = 0; i < lrc.lines.length; i++) {

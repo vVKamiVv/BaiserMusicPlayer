@@ -43,6 +43,33 @@ export const detectLyricsLanguage = (
   return 'chinese';
 };
 
+/** A title written in Korean, Japanese or Chinese, so its lyrics should be too */
+export const hasNativeTitle = (...titles: (string | undefined)[]) =>
+  !titles.some((title) => title && /\benglish ver/i.test(title)) &&
+  titles.some((title) => {
+    const language = title && detectLyricsLanguage(title);
+    return !!language && language !== 'romanized';
+  });
+
+// Share of `text`'s letters that also appear in `reference`. Low when the two
+// are in different languages/scripts (e.g. Japanese vs Korean lyrics).
+// Digits don't count: some plain lyrics still have their timestamps.
+const letterCoverage = (text: string, reference: string) => {
+  const known = new Set(reference.toLowerCase().match(/\p{L}/gu));
+  const letters = text.toLowerCase().match(/\p{L}/gu) ?? [];
+  if (!letters.length) return 0;
+  return letters.filter((c) => known.has(c)).length / letters.length;
+};
+
+// Some LRCLIB entries mix versions of a song across their fields (e.g.
+// Japanese plainLyrics with Korean syncedLyrics). Two texts are considered the
+// same lyrics when each one's letters mostly appear in the other.
+const MIN_LETTER_COVERAGE = 0.8;
+
+export const sameLyrics = (a: string, b: string) =>
+  letterCoverage(a, b) >= MIN_LETTER_COVERAGE &&
+  letterCoverage(b, a) >= MIN_LETTER_COVERAGE;
+
 const storageKey = (videoId: string) => `ytmd-sl-language-${videoId}`;
 
 const StoredLanguageSchema = z.object({ language: LyricsLanguageSchema });
