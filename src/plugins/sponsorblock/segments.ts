@@ -32,3 +32,12 @@ export const sortSegments = (segments: Segment[]) => {
 
   return compiledSegments;
 };
+
+// "Previous" goes back to the start of the song first, where the intro would be
+// skipped again. Pressed right after that skip, it means the previous song.
+// shortcut: dragging the slider to 0 in those 5 seconds counts as "Previous" too, tell them apart if that bothers anyone
+export const isPreviousAfterIntro = (
+  intro: Segment,
+  from: number,
+  to: number,
+) => to < 1 && from >= intro[1] && from < intro[1] + 5;

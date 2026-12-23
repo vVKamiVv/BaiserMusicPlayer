@@ -1,6 +1,18 @@
 import { test, expect } from '@playwright/test';
 
-import { sortSegments } from '../segments';
+import { isPreviousAfterIntro, sortSegments } from '../segments';
+
+test('Previous right after a skipped intro', () => {
+  const intro = [0, 20];
+
+  expect(isPreviousAfterIntro(intro, 22, 0.1)).toBe(true);
+  // Later in the song it restarts the song
+  expect(isPreviousAfterIntro(intro, 90, 0.1)).toBe(false);
+  // A song that just started
+  expect(isPreviousAfterIntro(intro, 0, 0.1)).toBe(false);
+  // Going back into the middle of the intro
+  expect(isPreviousAfterIntro(intro, 22, 10)).toBe(false);
+});
 
 test('Segment sorting', () => {
   expect(
