@@ -484,6 +484,13 @@
         }
       }
     },
+    "do-not-track": {
+      "description": "مسدود کردن تمامی تبلیغات و ردیابی‌ها از ابتدا",
+      "menu": {
+        "blocker": "مسدودکننده"
+      },
+      "name": "مسدودکننده تبلیغات"
+    },
     "downloader": {
       "backend": {
         "dialog": {

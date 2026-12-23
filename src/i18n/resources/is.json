@@ -404,6 +404,13 @@
         }
       }
     },
+    "do-not-track": {
+      "description": "Lokaðu fyrir allar auglýsingar og rakningar úr kassanum",
+      "menu": {
+        "blocker": "Blokkari"
+      },
+      "name": "Auglýsingablokkari"
+    },
     "downloader": {
       "backend": {
         "dialog": {

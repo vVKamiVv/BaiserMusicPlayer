@@ -498,11 +498,11 @@
       }
     },
     "do-not-track": {
-      "description": "Sekat semua penjejakan secara lalai",
+      "description": "Sekat semua iklan dan penjejakan di luar kotak",
       "menu": {
         "blocker": "Penyekat"
       },
-      "name": "Jangan Jejak"
+      "name": "Penyekat Iklan"
     },
     "downloader": {
       "backend": {

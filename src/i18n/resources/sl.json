@@ -411,6 +411,13 @@
         }
       }
     },
+    "do-not-track": {
+      "description": "Izklopi vse oglase in sledenje",
+      "menu": {
+        "blocker": "Blokator"
+      },
+      "name": "Blokator reklam"
+    },
     "downloader": {
       "backend": {
         "dialog": {

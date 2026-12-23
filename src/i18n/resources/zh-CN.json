@@ -498,11 +498,11 @@
       }
     },
     "do-not-track": {
-      "description": "默认拦截所有跟踪",
+      "description": "屏蔽所有广告与跟踪器",
       "menu": {
         "blocker": "拦截器"
       },
-      "name": "Do Not Track"
+      "name": "广告屏蔽器"
     },
     "downloader": {
       "backend": {

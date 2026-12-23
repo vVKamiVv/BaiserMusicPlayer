@@ -16,7 +16,7 @@ test('Player controls have an effect', async () => {
   test.setTimeout(180_000);
 
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'bmp-test-'));
-  // "Do Not Track" is the ad blocker. Off by default, and the player ignores most controls during an ad.
+  // "do-not-track" is the ad blocker. Off by default, and the player ignores most controls during an ad.
   fs.writeFileSync(
     path.join(profile, 'config.json'),
     JSON.stringify({ plugins: { 'do-not-track': { enabled: true } } }),

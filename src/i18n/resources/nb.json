@@ -330,6 +330,13 @@
         }
       }
     },
+    "do-not-track": {
+      "description": "Stenger ute reklame og sporing",
+      "menu": {
+        "blocker": "Blokkering"
+      },
+      "name": "Reklameblokkering"
+    },
     "downloader": {
       "backend": {
         "dialog": {

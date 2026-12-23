@@ -4,7 +4,6 @@ import { t } from '@/i18n';
 import { createPlugin } from '@/utils';
 
 import {
-  isBlockerEnabled,
   loadTrackerBlockerEngine,
   unloadTrackerBlockerEngine,
 } from './blocker';
@@ -84,23 +83,20 @@ export default createPlugin({
         );
       }
     },
-    stop({ window }) {
-      if (isBlockerEnabled(window.webContents.session)) {
-        unloadTrackerBlockerEngine(window.webContents.session);
-      }
+    stop() {
+      unloadTrackerBlockerEngine();
     },
     async onConfigChange(newConfig) {
       if (this.mainWindow) {
-        if (
-          newConfig.blocker === blockers.WithBlocklists &&
-          !isBlockerEnabled(this.mainWindow.webContents.session)
-        ) {
+        if (newConfig.blocker === blockers.WithBlocklists) {
           await loadTrackerBlockerEngine(
             this.mainWindow.webContents.session,
             newConfig.cache,
             newConfig.additionalBlockLists,
             newConfig.disableDefaultLists,
           );
+        } else {
+          unloadTrackerBlockerEngine();
         }
       }
     },

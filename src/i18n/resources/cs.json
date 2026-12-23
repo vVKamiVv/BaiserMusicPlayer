@@ -498,11 +498,11 @@
       }
     },
     "do-not-track": {
-      "description": "Ve výchozím nastavení blokovat veškeré sledování",
+      "description": "Blokuje všechny reklamy a sledování ihned od začátku",
       "menu": {
         "blocker": "Blokátor"
       },
-      "name": "Zamezit sledování"
+      "name": "Blokátor reklam"
     },
     "downloader": {
       "backend": {

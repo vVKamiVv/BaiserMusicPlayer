@@ -482,6 +482,13 @@
         }
       }
     },
+    "do-not-track": {
+      "description": "সব বিজ্ঞাপন ও ট্র্যাকিং শুরু থেকেই ব্লক করুন",
+      "menu": {
+        "blocker": "ব্লকার"
+      },
+      "name": "এড ব্লকার"
+    },
     "downloader": {
       "backend": {
         "dialog": {

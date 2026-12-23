@@ -487,11 +487,11 @@
       }
     },
     "do-not-track": {
-      "description": "Harangan ang lahat ng pagsubaybay (tracking) nang tuluyan",
+      "description": "I-block ang lahat ng ad at tracking",
       "menu": {
         "blocker": "Tagaharang"
       },
-      "name": "Huwag Subaybayan"
+      "name": "Pag-block ng Ad"
     },
     "downloader": {
       "backend": {

@@ -485,6 +485,13 @@
         }
       }
     },
+    "do-not-track": {
+      "description": "Podrazumevano blokiranje svih reklama i praćenja",
+      "menu": {
+        "blocker": "Bloker"
+      },
+      "name": "Bloker reklama"
+    },
     "downloader": {
       "backend": {
         "dialog": {

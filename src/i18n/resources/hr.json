@@ -485,6 +485,13 @@
         }
       }
     },
+    "do-not-track": {
+      "description": "Blokiraj sve oglase i praćenje odmah po pokretanju",
+      "menu": {
+        "blocker": "Blokator"
+      },
+      "name": "Blokator Oglasa"
+    },
     "downloader": {
       "backend": {
         "dialog": {

@@ -447,6 +447,13 @@
         }
       }
     },
+    "do-not-track": {
+      "description": "Estä kaikki mainokset ja seuranta",
+      "menu": {
+        "blocker": "Estäjät (blockerit)"
+      },
+      "name": "Mainos estäjä"
+    },
     "downloader": {
       "backend": {
         "dialog": {

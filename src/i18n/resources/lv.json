@@ -467,6 +467,13 @@
         }
       }
     },
+    "do-not-track": {
+      "description": "Bloķēt visas reklāmas un trekerus uzreiz pēc instalēšanas",
+      "menu": {
+        "blocker": "Bloķētājs"
+      },
+      "name": "Reklāmu bloķētājs"
+    },
     "downloader": {
       "backend": {
         "dialog": {

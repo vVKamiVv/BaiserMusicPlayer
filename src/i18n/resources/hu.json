@@ -498,11 +498,11 @@
       }
     },
     "do-not-track": {
-      "description": "Minden nyomkövetés letiltása alapértelmezetten",
+      "description": "Alapértelmezetten minden hirdetés és nyomkövetés blokkolása",
       "menu": {
         "blocker": "Blokkoló"
       },
-      "name": "Nyomkövetés tiltása"
+      "name": "Reklámblokkoló"
     },
     "downloader": {
       "backend": {

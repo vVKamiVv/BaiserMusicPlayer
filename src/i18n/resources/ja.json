@@ -498,11 +498,11 @@
       }
     },
     "do-not-track": {
-      "description": "すべてのトラッキングをデフォルトでブロック",
+      "description": "すべての広告とトラッカーをブロック",
       "menu": {
         "blocker": "ブロッカー"
       },
-      "name": "トラッキング拒否"
+      "name": "広告ブロッカー"
     },
     "downloader": {
       "backend": {

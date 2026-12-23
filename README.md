@@ -52,7 +52,7 @@ There is no release yet. To try BMP, [build it](#build).
 
 ## Ad blocking
 
-Ad blocking is the plugin called **Do Not Track**, and it is off at first. Turn it on under Plugins > Do Not Track.
+The **Ad Blocker** plugin is off at first. Turn it on under Plugins > Ad Blocker.
 
 ## Themes
 

@@ -472,10 +472,11 @@
       }
     },
     "do-not-track": {
+      "description": "Blokeeri kõik reklaamid ja jälitajad",
       "menu": {
         "blocker": "Blokeerija"
       },
-      "name": "Ära jälgi"
+      "name": "Reklaamiblokeerija"
     },
     "downloader": {
       "backend": {

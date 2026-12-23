@@ -447,6 +447,13 @@
         }
       }
     },
+    "do-not-track": {
+      "description": "सबै विज्ञापन र ट्र्याकइंगहरू ब्लक गर्नुहोस्",
+      "menu": {
+        "blocker": "अवरोधक"
+      },
+      "name": "विज्ञापन अवरोधक"
+    },
     "downloader": {
       "backend": {
         "dialog": {

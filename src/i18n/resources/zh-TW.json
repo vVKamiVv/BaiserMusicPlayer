@@ -498,11 +498,11 @@
       }
     },
     "do-not-track": {
-      "description": "啟動時阻擋所有追蹤",
+      "description": "阻擋所有廣告",
       "menu": {
         "blocker": "內容阻擋器"
       },
-      "name": "請勿追蹤"
+      "name": "廣告攔截器"
     },
     "downloader": {
       "backend": {

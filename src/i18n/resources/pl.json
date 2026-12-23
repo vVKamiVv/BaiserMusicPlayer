@@ -498,11 +498,11 @@
       }
     },
     "do-not-track": {
-      "description": "Blokuj wszystkie mechanizmy śledzenia od razu po uruchomieniu",
+      "description": "Blokuj wszystkie reklamy i śledzenie",
       "menu": {
         "blocker": "Bloker"
       },
-      "name": "Nie śledź"
+      "name": "Blokowanie reklam"
     },
     "downloader": {
       "backend": {

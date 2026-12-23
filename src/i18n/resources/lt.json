@@ -498,11 +498,11 @@
       }
     },
     "do-not-track": {
-      "description": "Iš karto blokuoti visą sekimą",
+      "description": "Blokuoti visas reklamas ir seklius",
       "menu": {
         "blocker": "Sekimo blokavimas"
       },
-      "name": "Nesekti"
+      "name": "Reklamų blokuotojas"
     },
     "downloader": {
       "backend": {

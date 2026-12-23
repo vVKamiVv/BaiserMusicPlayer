@@ -498,11 +498,11 @@
       }
     },
     "do-not-track": {
-      "description": "standaard alle tracking blokkeren",
+      "description": "Blokkeer alle advertenties en trackers buiten het kader",
       "menu": {
         "blocker": "Blokker"
       },
-      "name": "Niet tracken"
+      "name": "Advertentieblokkeerder"
     },
     "downloader": {
       "backend": {
