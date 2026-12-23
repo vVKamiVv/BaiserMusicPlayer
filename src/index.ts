@@ -26,11 +26,13 @@ import unhandled from 'electron-unhandled';
 import electronUpdater from 'electron-updater';
 import { deepEqual } from 'fast-equals';
 import { parse } from 'node-html-parser';
+import originalFs from 'original-fs';
 import { availableLanguages } from 'virtual:i18n';
 import { allPlugins, mainPlugins } from 'virtual:plugins';
 
 import * as config from '@/config';
 import { deepmerge } from '@/config/merge';
+import { portableExe, removeLeftovers } from '@/config/portable';
 import { APPLICATION_NAME, loadI18n, setLanguage, t } from '@/i18n';
 import {
   forceLoadMainPlugin,
@@ -738,6 +740,7 @@ app.whenReady().then(async () => {
     // Check shortcut validity if not in dev mode / running portable app
     if (
       !is.dev() &&
+      !portableExe &&
       !appLocation.startsWith(path.join(appData, '..', 'Local', 'Temp'))
     ) {
       const shortcutPath = path.join(
@@ -866,7 +869,12 @@ app.whenReady().then(async () => {
   // Autostart at login
   app.setLoginItemSettings({
     openAtLogin: config.get('options.startAtLogin'),
+    path: portableExe,
   });
+
+  if (portableExe) {
+    removeLeftovers(process.execPath, originalFs.promises);
+  }
 
   if (!is.dev() && config.get('options.autoUpdates')) {
     const updateTimeout = setTimeout(() => {

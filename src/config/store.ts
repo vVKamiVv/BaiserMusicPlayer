@@ -1,7 +1,10 @@
+import { app, dialog } from 'electron';
+
 import { blockers } from '@/plugins/do-not-track/types';
 import { DefaultPresetList, type Preset } from '@/plugins/downloader/types';
 
 import { defaultConfig as defaults } from './defaults';
+import { createPortableFolder, portableExe } from './portable';
 
 import type { TrackerBlockerConfig } from '@/plugins/do-not-track';
 import type { SyncedLyricsPluginConfig } from '@/plugins/synced-lyrics/types';
@@ -287,6 +290,20 @@ const migrations = {
     store.set('plugins', plugins);
   },
 };
+
+// Before the settings are opened: they are the first file in the data folder
+if (portableExe) {
+  try {
+    app.setPath('userData', createPortableFolder(portableExe));
+  } catch (error) {
+    // Not the usual folder instead: that would leave the sign-in on this PC
+    dialog.showErrorBox(
+      'BaiserMusicPlayer',
+      `The portable version keeps its data next to the .exe, but can't write there. Move it to another folder and start it again.\n\n${String(error)}`,
+    );
+    process.exit(1);
+  }
+}
 
 export const store = new Store({
   defaults: {

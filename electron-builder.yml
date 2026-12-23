@@ -37,6 +37,10 @@ win:
   compression: maximum
 nsisWeb:
   runAfterFinish: false
+portable:
+  # Unpack to a new folder at every start. In a fixed one, starting BMP a second time deletes the files of the
+  # running copy. The builder's documentation says "false" does this, but its code wants "true".
+  unpackDirName: true
 linux:
   icon: assets/generated/icons/png
   category: AudioVideo

@@ -2,6 +2,8 @@ import path from 'node:path';
 
 import { app, type BrowserWindow } from 'electron';
 
+import { portableExe } from '@/config/portable';
+
 import { getSongControls } from './song-controls';
 
 export const APP_PROTOCOL = 'baisermusicplayer';
@@ -14,7 +16,7 @@ export function setupProtocolHandler(win: BrowserWindow) {
       path.resolve(process.argv[1]),
     ]);
   } else {
-    app.setAsDefaultProtocolClient(APP_PROTOCOL);
+    app.setAsDefaultProtocolClient(APP_PROTOCOL, portableExe);
   }
 
   const songControls = getSongControls(win);

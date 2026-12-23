@@ -3,6 +3,7 @@ import path from 'node:path';
 import { app, BrowserWindow, ipcMain } from 'electron';
 
 import * as config from '@/config';
+import { portableExe } from '@/config/portable';
 
 export const restart = () => restartInternal();
 
@@ -18,7 +19,7 @@ export const setupAppControls = () => {
 };
 
 function restartInternal() {
-  app.relaunch({ execPath: process.env.PORTABLE_EXECUTABLE_FILE });
+  app.relaunch({ execPath: portableExe });
   // ExecPath will be undefined if not running portable app, resulting in default behavior
   app.quit();
 }
