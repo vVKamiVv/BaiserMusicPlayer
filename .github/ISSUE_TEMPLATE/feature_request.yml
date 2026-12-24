@@ -1,6 +1,6 @@
-name: Feature Request
+name: Idea
 description: Suggest an idea for BaiserMusicPlayer
-title: "[Feature Request]: "
+title: "[Idea]: "
 labels: "enhancement :sparkles:"
 body:
 - type: checkboxes

@@ -1,0 +1,49 @@
+# Changelog
+
+What changed for people who use BaiserMusicPlayer, grouped as in
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version numbers follow
+[Semantic Versioning](https://semver.org/). Older changes are in
+[Pear Desktop's changelog](https://github.com/pear-devs/pear-desktop/blob/master/changelog.md).
+
+## Unreleased
+
+The first version, 0.1.0, based on Pear Desktop 3.12.1. BMP keeps its own settings, so both can be installed at the same
+time. New plugins are switched off at first.
+
+### Added
+
+- **Mini Player:** a small window that stays on top, with controls and lyrics.
+- **Normalize Volume:** plays every song about equally loud.
+- **Sleep Timer:** pauses after some minutes or at the end of the song.
+- **Remember Shuffle and Repeat:** keeps both for every new playlist.
+- **Prefer Song:** plays the song instead of the music video in albums.
+- **Artist Blocklist:** skips artists you block.
+- **Skip AI Music:** skips artists that are known for AI-made music.
+- **Chromecast:** plays on speakers and TVs. Early version, not tried with a real device yet.
+- **Always Show Volume Slider** and **Dismiss Multidevice Popup**.
+- **Tray:** like and dislike.
+- **Shortcuts:** skip forward and back.
+- **Downloader:** a panel with progress, cancel and retry.
+- **Playback Speed:** the pitch can follow the speed.
+- **Windows installer:** contains the whole app and needs no admin rights. The installed version updates itself.
+
+### Changed
+
+- **Ad Blocker:** has its name back and is off at first. Turn it on under Plugins > Ad Blocker.
+- **Portable version:** keeps its data in a folder next to it. That folder holds your sign-in, so don't share it.
+
+### Fixed
+
+- **New player:** the tray, shortcuts and plugins work on YouTube Music's new player too.
+- **Big playlists:** no longer freeze the app or stop after the first batch.
+- **Lyrics:** load again and match more often.
+- **Downloader:** downloads no longer fail at random, and the button is in the right menus.
+- **Ad Blocker:** "With blocklists" blocks ads again.
+- **Crossfade, output device, speed slider and picture-in-picture:** work again.
+- **Plugins:** can be switched off and on again without a restart.
+
+### Security
+
+- YouTube's page can no longer read files on your PC through the app.
+- **API server:** only open to your own PC unless you change that.
+- Electron 45.8.2, and updates for packages with known security holes.

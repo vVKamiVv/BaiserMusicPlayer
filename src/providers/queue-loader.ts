@@ -32,7 +32,6 @@ export const getVideo = (item: QueueItem) =>
 // skipped to that song, and a request that failed counts as running forever.
 // Both leave playback stuck on the last loaded song, so if YTM hasn't loaded
 // the next part after a moment, load it here.
-// https://github.com/pear-devs/pear-desktop/issues/4757
 export const keepQueueLoading = (
   root: ParentNode,
   fetchNext: (continuation: string) => Promise<NextQueuePart | undefined>,

@@ -12,7 +12,7 @@ settings, so both can be installed at the same time.
 
 > [!NOTE]
 > **Early stage.** BMP is Pear Desktop 3.12.1 with many fixes and new plugins, such as a mini player, equal volume for all
-> songs and a sleep timer. The [changelog](changelog.md) lists them, and [PLAN.md](PLAN.md) what comes next.
+> songs and a sleep timer. The [changelog](CHANGELOG.md) lists them.
 
 > [!IMPORTANT]
 > ⚠️ Disclaimer
@@ -41,6 +41,7 @@ settings, so both can be installed at the same time.
 - [Build](#build)
 - [Production Preview](#production-preview)
 - [Tests](#tests)
+- [Credits](#credits)
 - [License](#license)
 - [FAQ](#faq)
 
@@ -235,16 +236,21 @@ pnpm start
 ## Tests
 
 ```bash
-pnpm test
+pnpm test       # everything, needs the internet
+pnpm test:unit  # without starting the app
 ```
 
 Uses [Playwright](https://playwright.dev/) to test the app. One test plays a song on the live site, muted, and checks that
 each player control works. Build the app first (`pnpm build`), and close BMP before running the tests.
 
+## Credits
+
+BMP is built on the work of th-ch and the [Pear Desktop](https://github.com/pear-devs/pear-desktop) contributors, including
+all translations. [CREDITS.md](CREDITS.md) lists whose changes were ported.
+
 ## License
 
-MIT, see [license](license). BMP is built on the work of th-ch and the
-[Pear Desktop](https://github.com/pear-devs/pear-desktop) contributors, including all translations.
+MIT, see [license](license).
 
 ## FAQ
 
