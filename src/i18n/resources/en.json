@@ -941,6 +941,50 @@
         }
       }
     },
+    "playlist-tools": {
+      "description": "Finds duplicates, songs that can't be played any more and videos that also exist as a song in your own playlists",
+      "name": "Playlist Tools",
+      "panel": {
+        "again": "Check again",
+        "all": "All of them",
+        "ask": {
+          "cancel": "Cancel",
+          "note": "This can't be undone.",
+          "remove_one": "Remove {{count}} song from “{{playlist}}”?",
+          "remove_other": "Remove {{count}} songs from “{{playlist}}”?",
+          "replace_one": "Replace {{count}} video in “{{playlist}}” with its song?",
+          "replace_other": "Replace {{count}} videos in “{{playlist}}” with their songs?"
+        },
+        "close": "Close",
+        "duplicates": "Duplicates",
+        "none": "None",
+        "open": "Playlist tools",
+        "read-failed": "The playlist couldn't be read.",
+        "reading": "Reading the playlist… {{count}} so far",
+        "remove": "Remove ({{count}})",
+        "replace": "Replace with songs ({{count}})",
+        "result": {
+          "failed-add": "Stopped at “{{title}}”: the song couldn't be added. This video and the ones after it are unchanged.",
+          "failed-last": "Stopped at “{{title}}”: its song is now in front of it, but the video couldn't be removed. The ones after it are unchanged.",
+          "failed-move": "Stopped at “{{title}}”: its song may now be at the wrong place in the playlist. The video is still there, and the ones after it are unchanged.",
+          "failed-remove": "Stopped at “{{title}}”: it couldn't be removed. The ones after it are unchanged.",
+          "removed": "{{done}} of {{total}} removed from “{{playlist}}”.",
+          "replaced": "{{done}} of {{total}} replaced in “{{playlist}}”."
+        },
+        "running": "{{done}} of {{total}} done…",
+        "same-song": "Another version of number {{position}}",
+        "same-video": "Same as number {{position}}",
+        "searching": "Looking for songs: {{checked}} of {{total}} videos checked",
+        "song": "Song: {{song}}",
+        "stop": "Stop",
+        "summary_one": "{{count}} song checked",
+        "summary_other": "{{count}} songs checked",
+        "unavailable": "Can't be played any more",
+        "unchecked_one": "{{count}} video couldn't be checked for a song. Try again later.",
+        "unchecked_other": "{{count}} videos couldn't be checked for a song. Try again later.",
+        "videos": "Videos that also exist as a song"
+      }
+    },
     "precise-volume": {
       "description": "Control the volume precisely using mousewheel/hotkeys, with a custom HUD and customizable volume steps",
       "menu": {
