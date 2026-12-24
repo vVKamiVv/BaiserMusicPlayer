@@ -2,6 +2,56 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [v0.1.0](https://github.com/vVKamiVv/BaiserMusicPlayer/releases/tag/v0.1.0)
+
+The first release of BaiserMusicPlayer (BMP), a desktop player for YouTube Music. It is based on
+[Pear Desktop](https://github.com/pear-devs/pear-desktop) 3.12.1 and includes many fixes that its contributors had
+proposed. BMP keeps its own settings, so both can be installed at the same time.
+
+**Which file?** For Windows 10 and 11, x64:
+
+- `BaiserMusicPlayer-Setup-0.1.0-x64.exe` is the installer. This version can update itself.
+- `BaiserMusicPlayer-Portable-0.1.0-x64.exe` needs no installation and keeps its data in a folder next to it. That folder
+  holds your sign-in, so don't share it.
+
+The files are not signed, so Windows may show a blue warning. "More info" and then "Run anyway" starts them.
+
+**New** (plugins, switched off at first)
+
+- Mini Player: a small window that stays on top, with controls and lyrics
+- Normalize Volume: plays every song about equally loud
+- Sleep Timer: pauses after some minutes or at the end of the song
+- Remember Shuffle and Repeat: keeps both for every new playlist
+- Prefer Song: plays the song instead of the music video in albums
+- Artist Blocklist and Skip AI Music: skip artists you don't want to hear
+- Chromecast: early version, not tried with a real device yet
+- Always Show Volume Slider and Dismiss Multidevice Popup
+
+Also new: like and dislike in the tray menu, shortcuts to skip forward and back, and a download panel with progress,
+cancel and retry.
+
+**Fixed**
+
+- The tray, shortcuts and plugins work on YouTube Music's new player too
+- Big playlists no longer freeze the app, and long ones no longer stop after the first batch
+- Lyrics load again and match more often
+- Downloads no longer fail at random, and the Download button is in the right menus
+- "With blocklists" blocks ads again
+- Crossfade, the output device, the speed slider and picture-in-picture work again
+- Plugins can be switched off and on again without a restart
+- YouTube's page can no longer read files or change settings through the app, and the API server asks before it lets
+  another program in
+
+**Good to know**
+
+- Tested on Windows, mostly without signing in. Premium features were not tried. There is no macOS or Linux version yet.
+- The Ad Blocker plugin is off at first. Turn it on under Plugins > Ad Blocker.
+- The Discord plugin still uses Pear Desktop's Discord application.
+
+Thanks to th-ch and all Pear Desktop contributors, whose work BMP is built on.
+
+Everything below is Pear Desktop's own changelog.
+
 #### [v3.12.1](https://github.com/pear-devs/pear-desktop/compare/v3.12.0...v3.12.1)
 
 - fix: bump deps [`21a5303`](https://github.com/pear-devs/pear-desktop/commit/21a5303041706d3b9709e31b04c65055f2614258)

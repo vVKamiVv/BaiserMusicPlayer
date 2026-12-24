@@ -11,10 +11,8 @@ downloads and ad blocking. It is based on [Pear Desktop](https://github.com/pear
 settings, so both can be installed at the same time.
 
 > [!NOTE]
-> **Early stage.** So far BMP is Pear Desktop 3.12.1 with its own name, icon and settings, plus fixes for the player
-> controls, for lag in big playlists, for a slow start and for missing or wrong lyrics. YouTube gives some people a new
-> player, and BMP's shortcuts, tray and menus work with both. Some plugins don't support the new player yet.
-> [PLAN.md](PLAN.md) lists what comes next.
+> **Early stage.** BMP is Pear Desktop 3.12.1 with many fixes and new plugins, such as a mini player, equal volume for all
+> songs and a sleep timer. The [changelog](changelog.md) lists them, and [PLAN.md](PLAN.md) what comes next.
 
 > [!IMPORTANT]
 > ⚠️ Disclaimer
@@ -48,7 +46,16 @@ settings, so both can be installed at the same time.
 
 ## Download
 
-There is no release yet. To try BMP, [build it](#build).
+Get the newest version from the [releases page](https://github.com/vVKamiVv/BaiserMusicPlayer/releases/latest), for
+Windows 10 and 11, x64:
+
+- `BaiserMusicPlayer-Setup-…-x64.exe` is the installer. This version can update itself.
+- `BaiserMusicPlayer-Portable-…-x64.exe` needs no installation and keeps its data in a folder next to it. That folder holds
+  your sign-in, so don't share it.
+
+The files are not signed, so Windows may show a blue warning. "More info" and then "Run anyway" starts them.
+
+For macOS and Linux, [build it](#build) yourself. BMP has not been tried there.
 
 ## Ad blocking
 
