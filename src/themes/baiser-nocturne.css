@@ -504,8 +504,8 @@ tp-yt-paper-toast {
 tp-yt-paper-toast {
   color: var(--bn-ink) !important;
 }
-/* The picture of the account is round everywhere else */
-ytmusic-settings-button img {
+/* The picture of the account is round everywhere else. Its button is grey */
+ytmusic-settings-button:has(img) :is(yt-icon-button, img, .stroke, .fill) {
   border-radius: 50% !important;
 }
 #manage-account a {
