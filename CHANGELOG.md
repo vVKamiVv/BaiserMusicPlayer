@@ -31,6 +31,7 @@ time. New plugins are switched off at first.
 
 ### Changed
 
+- **Themes:** switch each one on or off without a restart. An import adds to your themes instead of replacing them.
 - **Ad Blocker:** has its name back and is off at first. Turn it on under Plugins > Ad Blocker.
 - **Portable version:** keeps its data in a folder next to it. That folder holds your sign-in, so don't share it.
 
@@ -43,6 +44,7 @@ time. New plugins are switched off at first.
 - **Ad Blocker:** "With blocklists" blocks ads again.
 - **Crossfade, output device, speed slider and picture-in-picture:** work again.
 - **Equalizer:** a preset can be switched off again.
+- **Themes:** show from the start instead of after the page has loaded, and no longer vanish when you move the file.
 - **Plugins:** can be switched off and on again without a restart.
 
 ### Security

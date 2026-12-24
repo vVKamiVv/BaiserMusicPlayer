@@ -72,9 +72,13 @@ The **Ad Blocker** plugin is off at first. Turn it on in the settings under Play
 
 ## Themes
 
-You can load CSS files to change the look of the application (Options > Visual Tweaks > Themes).
+Themes are CSS files that change the look of the app. Import them under Options > Visual Tweaks > Theme, and switch each
+one on or off there. If two themes change the same thing, the one you switched on last wins.
 
-Some predefined themes are available in https://github.com/kerichdev/themes-for-ytmdesktop-player.
+BMP keeps a copy of every imported theme. "Open the themes folder" shows them, to edit or delete them. An edited theme
+applies when you switch it off and on again.
+
+Some themes to start with: https://github.com/kerichdev/themes-for-ytmdesktop-player.
 
 ## Dev
 

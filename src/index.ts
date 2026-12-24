@@ -45,14 +45,12 @@ import {
   loadAllMainPlugins,
 } from '@/loader/main';
 import { refreshMenu, setApplicationMenu } from '@/menu';
-import musicPlayerCss from '@/music-player.css?inline';
 import { pageOptions, pluginsSavingFromPage } from '@/page-access';
 import { defaultAuthProxyConfig } from '@/plugins/auth-proxy-adapter/config';
 import {
   shouldAutoCast,
   type AutoCastSettings,
 } from '@/plugins/chromecast/auto-cast';
-import { fileExists, injectCSS, injectCSSAsFile } from '@/plugins/utils/main';
 import { restart, setupAppControls } from '@/providers/app-controls';
 import { downloadUpdate } from '@/providers/app-update';
 import {
@@ -62,6 +60,7 @@ import {
 } from '@/providers/protocol-handler';
 import { setupSongInfo } from '@/providers/song-info';
 import { isSettingsFocused, setupSettings } from '@/settings/window';
+import { setupThemes } from '@/themes';
 import { setUpTray } from '@/tray';
 import { LoggerPrefix } from '@/utils';
 
@@ -365,25 +364,7 @@ const showNeedToRestartDialog = async (id: string) => {
 };
 
 function initTheme(win: BrowserWindow) {
-  injectCSS(win.webContents, musicPlayerCss);
-  // Load user CSS
-  const themes: string[] = config.get('options.themes');
-  if (Array.isArray(themes)) {
-    for (const cssFile of themes) {
-      fileExists(
-        cssFile,
-        () => {
-          injectCSSAsFile(win.webContents, cssFile);
-        },
-        () => {
-          console.warn(
-            LoggerPrefix,
-            t('main.console.theme.css-file-not-found', { cssFile }),
-          );
-        },
-      );
-    }
-  }
+  setupThemes(win);
 
   win.webContents.once('did-finish-load', () => {
     if (is.dev()) {

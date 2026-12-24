@@ -182,18 +182,12 @@
               },
               "remove-upgrade-button": "Remove upgrade button",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Cancel",
-                    "remove": "Remove"
-                  },
-                  "remove-theme": "Are you sure you want to remove the custom theme?",
-                  "remove-theme-message": "This will remove the custom theme"
-                },
                 "label": "Theme",
                 "submenu": {
                   "import-css-file": "Import custom CSS file",
-                  "no-theme": "No theme"
+                  "missing": "{{theme}} (file is missing)",
+                  "no-theme": "No theme",
+                  "open-folder": "Open the themes folder"
                 }
               }
             }

@@ -25,6 +25,12 @@ import {
   openSettings,
   updateSettings,
 } from './settings/window';
+import {
+  importThemes,
+  listThemes,
+  openThemesFolder,
+  setTheme,
+} from './themes';
 
 import packageJson from '../package.json';
 
@@ -75,6 +81,7 @@ export const mainMenuTemplate = async (
   await loadAllMenuPlugins(win);
 
   const allPluginsStubs = await allPlugins();
+  const themes = listThemes();
 
   const menuResult = await Promise.all(
     Object.entries(getAllMenuTemplate()).map(async ([id, template]) => {
@@ -320,67 +327,48 @@ export const mainMenuTemplate = async (
                 'main.menu.options.submenu.visual-tweaks.submenu.theme.label',
               ),
               submenu: [
-                ...((config.get('options.themes')?.length ?? 0) === 0
-                  ? [
+                ...(themes.length
+                  ? []
+                  : [
                       {
                         label: t(
                           'main.menu.options.submenu.visual-tweaks.submenu.theme.submenu.no-theme',
                         ),
                         enabled: false,
                       },
-                    ]
-                  : []),
-                ...(config.get('options.themes')?.map((theme: string) => ({
-                  type: 'normal' as const,
-                  label: theme,
-                  async click() {
-                    const { response } = await dialog.showMessageBox(win, {
-                      type: 'question',
-                      defaultId: 1,
-                      title: t(
-                        'main.menu.options.submenu.visual-tweaks.submenu.theme.dialog.remove-theme',
-                      ),
-                      message: t(
-                        'main.menu.options.submenu.visual-tweaks.submenu.theme.dialog.remove-theme-message',
-                        { theme },
-                      ),
-                      buttons: [
-                        t(
-                          'main.menu.options.submenu.visual-tweaks.submenu.theme.dialog.button.cancel',
-                        ),
-                        t(
-                          'main.menu.options.submenu.visual-tweaks.submenu.theme.dialog.button.remove',
-                        ),
-                      ],
-                    });
-
-                    if (response === 1) {
-                      config.set(
-                        'options.themes',
-                        config
-                          .get('options.themes')
-                          ?.filter((t) => t !== theme) ?? [],
-                      );
-                      innerRefreshMenu();
-                    }
+                    ]),
+                ...themes.map(({ file, name, active, missing }) => ({
+                  type: 'checkbox' as const,
+                  label: missing
+                    ? t(
+                        'main.menu.options.submenu.visual-tweaks.submenu.theme.submenu.missing',
+                        { theme: name },
+                      )
+                    : name,
+                  checked: active,
+                  click(item: MenuItem) {
+                    setTheme(file, item.checked);
+                    innerRefreshMenu();
                   },
-                })) ?? []),
+                })),
                 { type: 'separator' },
                 {
                   label: t(
                     'main.menu.options.submenu.visual-tweaks.submenu.theme.submenu.import-css-file',
                   ),
-                  type: 'normal',
                   async click() {
-                    const { filePaths } = await dialog.showOpenDialog({
-                      filters: [{ name: 'CSS Files', extensions: ['css'] }],
-                      properties: ['openFile', 'multiSelections'],
-                    });
-                    // Empty when the dialog was cancelled
-                    if (filePaths.length) {
-                      config.set('options.themes', filePaths);
-                      innerRefreshMenu();
-                    }
+                    await importThemes(win);
+                    innerRefreshMenu();
+                  },
+                },
+                {
+                  label: t(
+                    'main.menu.options.submenu.visual-tweaks.submenu.theme.submenu.open-folder',
+                  ),
+                  async click() {
+                    await openThemesFolder();
+                    // Shows what was added or deleted there
+                    app.once('browser-window-focus', () => innerRefreshMenu());
                   },
                 },
               ],
