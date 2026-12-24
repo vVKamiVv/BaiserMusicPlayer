@@ -15,6 +15,7 @@ What changed for people who use BaiserMusicPlayer, grouped as in
   for that video.
 - **Synced Lyrics:** if the lines come too early or too late, press the stopwatch and click a line when you hear it,
   then another one later in the song. BMP remembers that too.
+- **Skip Silences:** you can choose to skip only the silence at the start of a song.
 
 ### Changed
 
@@ -23,6 +24,10 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 - **Settings:** thinner scrollbars.
 - **Video Toggle:** shows more clearly whether the song or the video is on.
 - **Precise Volume:** the number is easier to read on a bright cover.
+- **Downloader:** file names keep the full title of the song. A song you saved before under a shorter name is downloaded
+  once more.
+- **Amuse:** only this PC can reach it now, and you get a message when its port is already in use.
+- **Updates:** BMP also looks for a new version once a day while it stays open.
 
 ### Fixed
 
@@ -45,6 +50,34 @@ What changed for people who use BaiserMusicPlayer, grouped as in
   the cover too, small text is easier to read, and lists keep their square corners.
 - **Baiser Nocturne:** Speed dial, the tabs and sorting in the library, the account menu, YouTube Music's own switch
   between song and video, and the scrollbars under a row now fit the theme.
+- **Window:** keeps its size and place after full screen, and when you close it right after moving it.
+- **Window:** when the player crashes, BMP offers to start again. A crash in a small window no longer does that.
+- **Links:** a BMP link also works when BMP isn't running yet.
+- **Play/Pause:** plays the last song again when the queue has ended.
+- **Tray:** a click on the icon does what you chose under Notifications, also right after a start.
+- **Plugins:** switching a plugin off and on again no longer starts it twice when it needs a restart.
+- **Equalizer:** several bands together no longer make the sound louder and muddy.
+- **Crossfade:** a length of 0 works.
+- **Ambient Mode, Video Toggle and Precise Volume:** can be switched off and on without a restart and leave nothing
+  behind.
+- **Album Actions:** shows "Like all" when songs aren't liked yet, and "Unlike all" when they are. It was the other way
+  round.
+- **Downloader:** different versions of a song, such as a live one, no longer overwrite or skip each other.
+- **Downloader:** a connection error while a long playlist loads is shown, and a full disk leaves no damaged file.
+- **Notifications:** songs with "&" or "<" in their name show their interactive notification, and skipping quickly
+  doesn't close the next one too early.
+- **Scrobbler:** songs are sent with the time they started. When your Last.fm login has expired, BMP asks you to log in
+  again.
+- **Discord:** switching the plugin on while BMP runs works right away and shows the current song.
+- **Music Together:** guests can no longer change the song or end the session when only the host has control.
+- **Music Together:** hosting or joining no longer hangs while offline, and you can try again after a failed join.
+- **Music Together:** after you leave a session, your own setting for guests is back.
+- **Google Cast:** a device that gets a new network address is found again without a restart.
+- **API Server:** switching it off disconnects all programs, and two programs you allow at the same time both stay.
+- **API Server:** requests no longer wait forever when the player gives no answer, and the highest port is 65535.
+- **Auth Proxy Adapter:** names and passwords with special characters work, and the password isn't written to the log.
+- **LumiaStream:** pausing and resuming a song is reported as such.
+- **Shortcuts:** on Linux, the Next button of the media controls is off at the last song of the queue.
 
 ## v0.1.0 — 2026-12-24
 
