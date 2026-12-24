@@ -14,12 +14,14 @@ files:
   - '!node_modules/**/*.ts'
 asarUnpack:
   - assets
-# The build writes them (electron.vite.config.mts)
+# The build writes the .md files (electron.vite.config.mts)
 extraFiles:
   - from: dist/main/licenses.md
     to: licenses/app.md
   - from: dist/renderer/licenses.md
     to: licenses/page.md
+  - from: node_modules/@ghostery/adblocker-electron-preload/LICENSE
+    to: licenses/adblocker-electron-preload.txt
 mac:
   identity: null
   extendInfo:
