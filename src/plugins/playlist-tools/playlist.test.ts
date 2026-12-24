@@ -145,6 +145,17 @@ test('reads every page, without the songs that YouTube Music suggests', async ()
   await expect(
     readPlaylist(() => Promise.resolve({}), 'PL1', signal, ignore),
   ).rejects.toThrow();
+  // A part of the playlist must not pass for all of it
+  for (const second of [{ responseContext: {} }, pages.second]) {
+    await expect(
+      readPlaylist(
+        (_, { browseId }) => Promise.resolve(browseId ? pages.VLPL1 : second),
+        'PL1',
+        signal,
+        ignore,
+      ),
+    ).rejects.toThrow();
+  }
 });
 
 test('finds the same video and other versions, the first one stays', () => {
@@ -197,6 +208,9 @@ test('searches three at a time and leaves out songs that are there already', asy
     ...[1, 2, 3, 4, 5].map((id) => entry(id, { type: OMV })),
     entry(6),
     entry(7, { type: 'MUSIC_VIDEO_TYPE_PODCAST_EPISODE' }),
+    // The same video again, and one whose song is there from another album
+    entry(8, { type: OMV, videoId: 'v1', title: 'Title 1' }),
+    entry(9, { type: OMV, title: 'Title 6 (Official Video)' }),
   ];
   let open = 0;
   let most = 0;

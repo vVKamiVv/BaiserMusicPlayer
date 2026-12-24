@@ -1036,7 +1036,7 @@
       }
     },
     "playlist-tools": {
-      "description": "Finds duplicates, songs that can't be played any more and videos that also exist as a song in your own playlists",
+      "description": "Finds duplicates, songs that YouTube Music can't play and videos that also exist as a song in your own playlists",
       "name": "Playlist Tools",
       "panel": {
         "again": "Check again",
@@ -1049,6 +1049,7 @@
           "replace_one": "Replace {{count}} video in “{{playlist}}” with its song?",
           "replace_other": "Replace {{count}} videos in “{{playlist}}” with their songs?"
         },
+        "busy": "The last change to a playlist isn't finished yet. Try again in a moment.",
         "close": "Close",
         "duplicates": "Duplicates",
         "none": "None",
@@ -1058,10 +1059,10 @@
         "remove": "Remove ({{count}})",
         "replace": "Replace with songs ({{count}})",
         "result": {
-          "failed-add": "Stopped at “{{title}}”: the song couldn't be added. This video and the ones after it are unchanged.",
-          "failed-last": "Stopped at “{{title}}”: its song is now in front of it, but the video couldn't be removed. The ones after it are unchanged.",
+          "failed-add": "Stopped at “{{title}}”: YouTube Music didn't confirm that the song was added, so it may be at the end of the playlist. This video and the ones after it are unchanged.",
+          "failed-last": "Stopped at “{{title}}”: its song is now in front of it, but YouTube Music didn't confirm that the video was removed. The ones after it are unchanged.",
           "failed-move": "Stopped at “{{title}}”: its song may now be at the wrong place in the playlist. The video is still there, and the ones after it are unchanged.",
-          "failed-remove": "Stopped at “{{title}}”: it couldn't be removed. The ones after it are unchanged.",
+          "failed-remove": "Stopped at “{{title}}”: YouTube Music didn't confirm the change. Check again to see what is in the playlist now.",
           "removed": "{{done}} of {{total}} removed from “{{playlist}}”.",
           "replaced": "{{done}} of {{total}} replaced in “{{playlist}}”."
         },
@@ -1073,7 +1074,8 @@
         "stop": "Stop",
         "summary_one": "{{count}} song checked",
         "summary_other": "{{count}} songs checked",
-        "unavailable": "Can't be played any more",
+        "unavailable": "Can't be played in YouTube Music",
+        "unavailable-note": "Videos that aren't music may still play on YouTube, so look before you remove them.",
         "unchecked_one": "{{count}} video couldn't be checked for a song. Try again later.",
         "unchecked_other": "{{count}} videos couldn't be checked for a song. Try again later.",
         "videos": "Videos that also exist as a song"

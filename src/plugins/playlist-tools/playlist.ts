@@ -174,13 +174,16 @@ export const readPlaylist = async (
       )?.token ??
       find<{ continuation?: string }>(part, 'nextContinuationData')
         ?.continuation;
-    if (!continuation || seen.has(continuation)) return entries;
+    if (!continuation) return entries;
+    if (seen.has(continuation)) throw new Error('The same page again');
     seen.add(continuation);
 
     answer = await request('/browse', { continuation });
     part =
       find<unknown>(answer, 'appendContinuationItemsAction') ??
       find<unknown>(answer, 'musicPlaylistShelfContinuation');
+    // Never go on with a part of the playlist as if it were all of it
+    if (!part) throw new Error('A page of the playlist is missing');
   }
 };
 
@@ -253,14 +256,27 @@ export const findSwaps = async (
   signal: AbortSignal,
   onProgress: (search: Search) => void,
 ) => {
+  // They are in the list of duplicates: other copies of a video, and videos
+  // whose song is there already, maybe from another album
+  const copies = new Set(
+    findDuplicates(entries)
+      .filter(({ sameVideo }) => sameVideo)
+      .map(({ entry }) => entry),
+  );
+  const songs = new Set(
+    entries
+      .filter(({ playable, type }) => playable && type === SONG_TYPE)
+      .map(songKey),
+  );
   const videos = entries.filter(
     (entry) =>
       entry.playable &&
+      !copies.has(entry) &&
+      !songs.has(songKey(entry)) &&
       VIDEO_TYPES.has(entry.type ?? '') &&
       entry.seconds !== undefined &&
       songKey(entry),
   );
-  // Songs that are there already are in the list of duplicates
   const taken = new Set(entries.map((entry) => entry.videoId));
   const swaps: Swap[] = [];
   let next = 0;

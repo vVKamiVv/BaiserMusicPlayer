@@ -46,6 +46,8 @@ interface PanelProps {
   onClose: () => void;
   /** After the last change, with the panel closed */
   onChanged: () => void;
+  /** Until then, the playlist can't be read */
+  onChanging: (changing: boolean) => void;
   /** Something ended after the panel was closed */
   notify: (text: string) => void;
 }
@@ -254,6 +256,7 @@ export const PlaylistToolsPanel = (props: PanelProps) => {
 
     onProgress(0);
     changed = true;
+    props.onChanging(true);
     const outcome =
       kind === 'remove'
         ? await removeEntries(
@@ -271,6 +274,7 @@ export const PlaylistToolsPanel = (props: PanelProps) => {
             onProgress,
           );
     running = undefined;
+    props.onChanging(false);
 
     const text = describeOutcome(kind, total, outcome);
     setPhase({ at: 'done', text });
@@ -339,66 +343,72 @@ export const PlaylistToolsPanel = (props: PanelProps) => {
       </header>
 
       <Show when={at('lists') ?? at('ask') ?? at('running')}>
-        <fieldset disabled={!at('lists')}>
-          <p>
-            {t('plugins.playlist-tools.panel.summary', {
-              count: entries().length,
-            })}
-          </p>
-          <List<Duplicate>
-            items={duplicates()}
-            note={({ first, sameVideo }) =>
-              t(
-                `plugins.playlist-tools.panel.${sameVideo ? 'same-video' : 'same-song'}`,
-                { position: first.position },
-              )
-            }
-            onTick={tick(setToRemove)}
-            ticked={toRemove()}
-            title={t('plugins.playlist-tools.panel.duplicates')}
-          />
-          <List
-            items={unavailable()}
-            onTick={tick(setToRemove)}
-            ticked={toRemove()}
-            title={t('plugins.playlist-tools.panel.unavailable')}
-          />
-          <List<Swap>
-            items={swaps()}
-            note={({ song }) =>
-              t('plugins.playlist-tools.panel.song', {
-                song: `${song.title} · ${describe(song)}`,
-              })
-            }
-            onTick={tick(setToReplace)}
-            ticked={toReplace()}
-            title={t('plugins.playlist-tools.panel.videos')}
-          >
-            <Show when={search()}>
-              {(state) => (
-                <Show
-                  fallback={
-                    <Show when={state().checked < state().total}>
-                      <p>
-                        {t('plugins.playlist-tools.panel.unchecked', {
-                          count: state().total - state().checked,
-                        })}
-                      </p>
-                    </Show>
-                  }
-                  when={!searchEnded()}
-                >
-                  <p>
-                    {t('plugins.playlist-tools.panel.searching', {
-                      checked: state().checked,
-                      total: state().total,
-                    })}
-                  </p>
-                </Show>
-              )}
-            </Show>
-          </List>
-        </fieldset>
+        <div class="ytmd-playlist-tools-lists">
+          <fieldset disabled={!at('lists')}>
+            <p>
+              {t('plugins.playlist-tools.panel.summary', {
+                count: entries().length,
+              })}
+            </p>
+            <List<Duplicate>
+              items={duplicates()}
+              note={({ first, sameVideo }) =>
+                t(
+                  `plugins.playlist-tools.panel.${sameVideo ? 'same-video' : 'same-song'}`,
+                  { position: first.position },
+                )
+              }
+              onTick={tick(setToRemove)}
+              ticked={toRemove()}
+              title={t('plugins.playlist-tools.panel.duplicates')}
+            />
+            <List
+              items={unavailable()}
+              onTick={tick(setToRemove)}
+              ticked={toRemove()}
+              title={t('plugins.playlist-tools.panel.unavailable')}
+            >
+              <Show when={unavailable().length}>
+                <p>{t('plugins.playlist-tools.panel.unavailable-note')}</p>
+              </Show>
+            </List>
+            <List<Swap>
+              items={swaps()}
+              note={({ song }) =>
+                t('plugins.playlist-tools.panel.song', {
+                  song: `${song.title} · ${describe(song)}`,
+                })
+              }
+              onTick={tick(setToReplace)}
+              ticked={toReplace()}
+              title={t('plugins.playlist-tools.panel.videos')}
+            >
+              <Show when={search()}>
+                {(state) => (
+                  <Show
+                    fallback={
+                      <Show when={state().checked < state().total}>
+                        <p>
+                          {t('plugins.playlist-tools.panel.unchecked', {
+                            count: state().total - state().checked,
+                          })}
+                        </p>
+                      </Show>
+                    }
+                    when={!searchEnded()}
+                  >
+                    <p>
+                      {t('plugins.playlist-tools.panel.searching', {
+                        checked: state().checked,
+                        total: state().total,
+                      })}
+                    </p>
+                  </Show>
+                )}
+              </Show>
+            </List>
+          </fieldset>
+        </div>
       </Show>
 
       <footer>

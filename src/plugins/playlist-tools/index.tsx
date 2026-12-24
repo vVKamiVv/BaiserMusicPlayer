@@ -22,6 +22,9 @@ type EditableHeader = HTMLElement & {
   };
 };
 
+/** A change goes on after its panel is closed, and after the plugin is switched off */
+let isChanging = false;
+
 const getApp = () =>
   document.querySelector<AppElement & Partial<MusicPlayerAppElement>>(
     'ytmusic-app',
@@ -109,6 +112,13 @@ export default createPlugin<
       if (!playlist || this.panel) return;
 
       const { id, title } = playlist;
+      const notify = (text: string) =>
+        getApp()?.handleAddToToastAction?.(createAddToToastAction(text));
+      if (isChanging) {
+        notify(t('plugins.playlist-tools.panel.busy'));
+        return;
+      }
+
       const host = document.createElement('div');
       document.body.append(host);
       const close = () => {
@@ -120,13 +130,14 @@ export default createPlugin<
       const dispose = render(
         () => (
           <PlaylistToolsPanel
-            notify={(text) =>
-              getApp()?.handleAddToToastAction?.(createAddToToastAction(text))
-            }
+            notify={notify}
             onChanged={() => {
               getApp()?.networkManager?.clearCache?.();
               // Shows the changes, unless another page is open by now
               if (getOpenPlaylist()?.id === id) getApp()?.navigate?.(`VL${id}`);
+            }}
+            onChanging={(changing) => {
+              isChanging = changing;
             }}
             onClose={close}
             playlist={{ id, title }}
