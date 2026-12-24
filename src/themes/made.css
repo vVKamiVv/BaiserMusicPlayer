@@ -155,6 +155,8 @@ ytmusic-chip-cloud-chip-renderer a:hover {
   background: var(--theme-hover) !important;
 }
 ytmusic-chip-cloud-chip-renderer a[aria-selected='true'],
+/* "Save" above the queue, which has dark text on white by itself */
+ytmusic-queue-header-renderer ytmusic-chip-cloud-chip-renderer a,
 .ytSpecButtonShapeNextFilled:not(.ytSpecButtonShapeNextDisabled),
 .ytmusicPlayerControlsPlayPauseButton button,
 .play-pause-button-wrapper.ytmusic-player-controls,
@@ -162,7 +164,11 @@ ytmusic-chip-cloud-chip-renderer a[aria-selected='true'],
   background: var(--theme-accent) !important;
   color: var(--theme-on-accent) !important;
 }
-ytmusic-chip-cloud-chip-renderer a[aria-selected='true'] .text {
+ytmusic-chip-cloud-chip-renderer a[aria-selected='true'] .text,
+ytmusic-queue-header-renderer
+  ytmusic-chip-cloud-chip-renderer
+  a
+  :is(.text, .icon) {
   color: var(--theme-on-accent) !important;
 }
 .ytSpecButtonShapeNextMono:is(

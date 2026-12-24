@@ -121,7 +121,8 @@
   gap: 8px;
 }
 .ytmd-playlist-tools button:disabled {
-  opacity: 0.5;
+  color: inherit !important;
+  opacity: 0.6;
 }
 .ytmd-playlist-tools-close {
   flex: none;
