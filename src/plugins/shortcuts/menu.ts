@@ -1,11 +1,13 @@
-import prompt, { type KeybindOptions } from 'custom-electron-prompt';
+import is from 'electron-is';
 
 import { t } from '@/i18n';
+import prompt from '@/providers/prompt';
 import promptOptions from '@/providers/prompt-options';
 
 import type { SeekSecondsKey, ShortcutsPluginConfig } from './index';
 import type { MenuTemplate } from '@/menu';
 import type { MenuContext } from '@/types/contexts';
+import type { KeybindOptions } from 'custom-electron-prompt';
 import type { BrowserWindow } from 'electron';
 
 export const onMenu = async ({
@@ -154,7 +156,10 @@ export const onMenu = async ({
       'seek-backward-seconds',
     ),
     {
-      label: t('plugins.shortcuts.menu.override-media-keys'),
+      // Chromium only gives up the media keys at startup, see src/index.ts
+      label: is.linux()
+        ? t('plugins.shortcuts.menu.override-media-keys')
+        : `${t('plugins.shortcuts.menu.override-media-keys')} (${t('main.settings.restart-tag')})`,
       type: 'checkbox',
       checked: config.overrideMediaKeys,
       click: (item) => setConfig({ overrideMediaKeys: item.checked }),

@@ -56,7 +56,8 @@ export default createPlugin({
 
     return [
       {
-        label: t('plugins.do-not-track.menu.blocker'),
+        // The blocklists hide elements only on a page that loads after them
+        label: `${t('plugins.do-not-track.menu.blocker')} (${t('main.settings.restart-tag')})`,
         submenu: Object.values(blockers).map((blocker) => ({
           label: blocker,
           type: 'radio',
@@ -105,20 +106,17 @@ export default createPlugin({
     async start({ getConfig }) {
       const config = await getConfig();
 
-      if (!isInjected()) {
+      if (isInjected()) {
+        await webFrame.executeJavaScript('window.__dntOff = false');
+      } else {
         await inject(webFrame);
       }
       if (config.blocker === blockers.WithBlocklists) {
         await injectCliqzPreload();
       }
     },
-    async onConfigChange(newConfig) {
-      if (!isInjected()) {
-        await inject(webFrame);
-      }
-      if (newConfig.blocker === blockers.WithBlocklists) {
-        await injectCliqzPreload();
-      }
+    async stop() {
+      await webFrame.executeJavaScript('window.__dntOff = true');
     },
   },
 });

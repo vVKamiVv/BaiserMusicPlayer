@@ -19,6 +19,19 @@ export type VideoTogglePluginConfig = {
   align: 'left' | 'middle' | 'right';
 };
 
+const alignments = {
+  left: 'flex-start',
+  middle: 'center',
+  right: 'flex-end',
+};
+
+const alignSwitchButton = (align: VideoTogglePluginConfig['align']) => {
+  const container = document.querySelector<HTMLElement>(
+    '#ytmd-video-toggle-switch-button-container',
+  );
+  if (container) container.style.justifyContent = alignments[align];
+};
+
 export default createPlugin({
   name: () => t('plugins.video-toggle.name'),
   description: () => t('plugins.video-toggle.description'),
@@ -36,7 +49,7 @@ export default createPlugin({
 
     return [
       {
-        label: t('plugins.video-toggle.menu.mode.label'),
+        label: `${t('plugins.video-toggle.menu.mode.label')} (${t('main.settings.restart-tag')})`,
         submenu: [
           {
             label: t('plugins.video-toggle.menu.mode.submenu.custom'),
@@ -107,12 +120,14 @@ export default createPlugin({
   renderer: {
     config: null as VideoTogglePluginConfig | null,
     applyStyleClass: (config: VideoTogglePluginConfig) => {
+      document.body.classList.toggle(
+        'video-toggle-force-hide',
+        config.forceHide,
+      );
       if (config.forceHide) {
-        document.body.classList.add('video-toggle-force-hide');
         document.body.classList.remove('video-toggle-custom-mode');
       } else if (!config.mode || config.mode === 'custom') {
         document.body.classList.add('video-toggle-custom-mode');
-        document.body.classList.remove('video-toggle-force-hide');
       }
     },
     async start({ getConfig }) {
@@ -330,28 +345,16 @@ export default createPlugin({
           video?.addEventListener('peard:src-changed', videoStarted);
           observeThumbnail();
           videoStarted();
-          switch (config.align) {
-            case 'right': {
-              switchButtonContainer.style.justifyContent = 'flex-end';
-              return;
-            }
-
-            case 'middle': {
-              switchButtonContainer.style.justifyContent = 'center';
-              return;
-            }
-
-            default:
-            case 'left': {
-              switchButtonContainer.style.justifyContent = 'flex-start';
-            }
-          }
+          alignSwitchButton(config.align);
         }, 0);
       }
     },
     onConfigChange(newConfig) {
-      this.config = newConfig;
-      this.applyStyleClass(newConfig);
+      // Only a restart adds or removes the custom button of a mode
+      const mode = this.config?.mode ?? newConfig.mode;
+      this.config = { ...newConfig, mode };
+      this.applyStyleClass(this.config);
+      alignSwitchButton(newConfig.align);
     },
   },
 });

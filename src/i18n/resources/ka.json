@@ -746,9 +746,6 @@
             }
           }
         },
-        "precise-timing": {
-          "label": "სიმღერის ტექსტის ზუსტი სინქრონიზაცია"
-        },
         "preferred-provider": {
           "none": {
             "label": "არცერთი"

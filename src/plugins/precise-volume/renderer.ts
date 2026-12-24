@@ -400,11 +400,10 @@ export const onPlayerApiReady = async (
   }
 
   function setupLocalArrowShortcuts() {
-    if (!options.arrowsShortcut) return;
-
     window.addEventListener(
       'keydown',
       (event) => {
+        if (!options.arrowsShortcut) return;
         if (
           $<HTMLElement & { opened: boolean }>('ytmusic-search-box')?.opened
         ) {

@@ -13,36 +13,19 @@ import { type AuthProxyConfig, defaultAuthProxyConfig } from '../config';
 import type { BackendType } from './types';
 import type { BackendContext } from '@/types/contexts';
 
+// No `stop`: Chromium gets this address once at startup and would be cut off
 export const backend = createBackend<BackendType, AuthProxyConfig>({
   async start(ctx: BackendContext<AuthProxyConfig>) {
     const pluginConfig = await ctx.getConfig();
     this.startServer(pluginConfig);
   },
-  stop() {
-    this.stopServer();
-  },
-  onConfigChange(config: AuthProxyConfig) {
-    if (
-      this.oldConfig?.hostname === config.hostname &&
-      this.oldConfig?.port === config.port
-    ) {
-      this.oldConfig = config;
-      return;
-    }
-    this.stopServer();
-    this.startServer(config);
-
-    this.oldConfig = config;
-  },
 
   // Custom
   // Start proxy server - SOCKS5
   startServer(serverConfig: AuthProxyConfig) {
-    if (this.server) {
-      this.stopServer();
-    }
-
-    const { port, hostname } = serverConfig;
+    // An empty hostname would open the proxy to the whole network
+    const hostname = serverConfig.hostname || defaultAuthProxyConfig.hostname;
+    const port = Number(serverConfig.port) || defaultAuthProxyConfig.port;
     // Upstream proxy from system settings
     const upstreamProxyUrl = config.get('options.proxy');
     // Create SOCKS proxy server
@@ -79,8 +62,6 @@ export const backend = createBackend<BackendType, AuthProxyConfig>({
       );
       console.log(LoggerPrefix, '===========================================');
     });
-
-    this.server = socksServer;
   },
 
   // Handle SOCKS5 request
@@ -225,13 +206,5 @@ export const backend = createBackend<BackendType, AuthProxyConfig>({
         );
         clientSocket.end();
       });
-  },
-
-  // Stop proxy server
-  stopServer() {
-    if (this.server) {
-      this.server.close();
-      this.server = undefined;
-    }
   },
 });

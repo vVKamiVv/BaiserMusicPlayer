@@ -848,10 +848,6 @@
           },
           "tooltip": "Choisi l'effet à appliquer sur la ligne actuelle"
         },
-        "precise-timing": {
-          "label": "Rend les paroles parfaitement synchronisées",
-          "tooltip": "Calcul à la milliseconde près l'affichage de la ligne suivante (peut avoir un faible impact sur les performances)"
-        },
         "preferred-provider": {
           "label": "Fournisseur privilégié",
           "none": {

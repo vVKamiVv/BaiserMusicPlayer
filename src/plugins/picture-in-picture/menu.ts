@@ -1,6 +1,5 @@
-import prompt from 'custom-electron-prompt';
-
 import { t } from '@/i18n';
+import prompt from '@/providers/prompt';
 import promptOptions from '@/providers/prompt-options';
 
 import type { PictureInPicturePluginConfig } from './index';
@@ -11,6 +10,7 @@ export const onMenu = async ({
   window,
   getConfig,
   setConfig,
+  refresh,
 }: MenuContext<PictureInPicturePluginConfig>): Promise<MenuTemplate> => {
   const config = await getConfig();
 
@@ -43,7 +43,7 @@ export const onMenu = async ({
       label: t('plugins.picture-in-picture.menu.hotkey.label'),
       type: 'checkbox',
       checked: !!config.hotkey,
-      async click(item) {
+      async click() {
         const output = await prompt(
           {
             title: t('plugins.picture-in-picture.menu.hotkey.prompt.title'),
@@ -55,7 +55,7 @@ export const onMenu = async ({
                 label: t(
                   'plugins.picture-in-picture.menu.hotkey.prompt.keybind-options.hotkey',
                 ),
-                default: config.hotkey,
+                default: (await getConfig()).hotkey,
               },
             ],
             ...promptOptions(),
@@ -65,13 +65,10 @@ export const onMenu = async ({
 
         if (output) {
           const { value, accelerator } = output[0];
-          setConfig({ [value]: accelerator });
-
-          item.checked = !!accelerator;
-        } else {
-          // Reset checkbox if prompt was canceled
-          item.checked = !item.checked;
+          await setConfig({ [value]: accelerator });
         }
+        // The click has flipped the checkbox, also if the prompt was canceled
+        await refresh();
       },
     },
     {

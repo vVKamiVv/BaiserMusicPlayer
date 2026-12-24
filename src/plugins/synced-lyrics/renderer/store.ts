@@ -109,6 +109,8 @@ export const fetchLyrics = (info: SongInfo) => {
   }
 
   const tasks: Promise<void>[] = [];
+  const isOutdated = (retryKey: string) =>
+    searchCache.get(info.videoId) !== cache || latestRetries.has(retryKey);
 
   // prettier-ignore
   for (
@@ -124,7 +126,7 @@ export const fetchLyrics = (info: SongInfo) => {
       provider
         .search(info)
         .then((res) => {
-          if (latestRetries.has(retryKey)) return;
+          if (isOutdated(retryKey)) return;
 
           pCache.state = 'done';
           pCache.data = res;
@@ -143,7 +145,7 @@ export const fetchLyrics = (info: SongInfo) => {
           }
         })
         .catch((error: Error) => {
-          if (latestRetries.has(retryKey)) return;
+          if (isOutdated(retryKey)) return;
 
           pCache.state = 'error';
           pCache.error = error;
@@ -164,8 +166,16 @@ export const fetchLyrics = (info: SongInfo) => {
 
   Promise.allSettled(tasks).then(() => {
     cache.state = 'done';
-    searchCache.set(info.videoId, cache);
   });
+};
+
+/** Forgets all results, for when a setting changes what is found */
+export const searchAgain = () => {
+  searchCache.clear();
+  latestRetries.clear();
+
+  const info = getSongInfo();
+  if (info.videoId) fetchLyrics(info);
 };
 
 export const setLyricsResult = (

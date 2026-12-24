@@ -83,12 +83,8 @@ export const forceUnloadMainPlugin = async (
       ctx: 'backend',
       context: createContext(id, win),
     });
-    if (
-      hasStopped ||
-      (hasStopped === null &&
-        typeof plugin.backend !== 'function' &&
-        plugin.backend)
-    ) {
+    // A function has nothing to stop but its listeners, which are gone now
+    if (hasStopped !== false || typeof plugin.backend === 'function') {
       delete loadedPluginMap[id];
       console.log(
         LoggerPrefix,

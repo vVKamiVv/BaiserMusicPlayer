@@ -79,6 +79,10 @@ export default createPlugin<
     },
     onConfigChange(newConfig) {
       this.config = newConfig;
+      // The listener removes itself after one song with 'applyOnce'
+      if (this.api && !newConfig.applyOnce) {
+        document.addEventListener('videodatachange', this.eventListener);
+      }
     },
   },
 });

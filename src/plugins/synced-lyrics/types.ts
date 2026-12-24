@@ -6,7 +6,6 @@ import type { SongInfo } from '@/providers/song-info';
 export type SyncedLyricsPluginConfig = {
   enabled: boolean;
   preferredProvider?: ProviderName | null;
-  preciseTiming: boolean;
   showTimeCodes: boolean;
   defaultTextString: string | string[];
   showLyricsEvenIfInexact: boolean;

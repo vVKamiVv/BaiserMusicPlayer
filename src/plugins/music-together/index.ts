@@ -1,7 +1,6 @@
-import prompt from 'custom-electron-prompt';
-
 import { t } from '@/i18n';
 import { createAddToToastAction } from '@/plugins/utils/renderer';
+import prompt from '@/providers/prompt';
 import promptOptions from '@/providers/prompt-options';
 import { createPlugin } from '@/utils';
 import { waitForElement } from '@/utils/wait-for-element';
@@ -90,14 +89,9 @@ export default createPlugin<
     enabled: false,
   },
   stylesheets: [style],
-  backend({ ipc }) {
+  backend({ ipc, window }) {
     ipc.handle('music-together:prompt', async (title: string, label: string) =>
-      prompt({
-        title,
-        label,
-        type: 'input',
-        ...promptOptions(),
-      }),
+      prompt({ title, label, type: 'input', ...promptOptions() }, window),
     );
   },
   renderer: {
@@ -972,7 +966,8 @@ export default createPlugin<
       dividers.forEach((divider) => divider.remove());
 
       this.elements.setting?.remove();
-      this.onStop();
+      // Signed out, there was no place for its button and it never started
+      if (this.popups.host) this.onStop();
       if (typeof this.stateInterval === 'number')
         clearInterval(this.stateInterval);
       if (this.playerApi)

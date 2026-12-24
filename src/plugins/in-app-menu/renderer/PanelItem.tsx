@@ -43,6 +43,12 @@ const itemStyle = cacheNoArgs(
       background-color: var(--bmp-hover, rgba(255, 255, 255, 0.2));
     }
 
+    &[aria-disabled='true'] {
+      background-color: transparent;
+      cursor: default;
+      opacity: 0.4;
+    }
+
     & * {
       box-sizing: border-box;
     }
@@ -151,6 +157,9 @@ const getParents = (element: Element | null): (HTMLElement | null)[] => {
 
 type BasePanelItemProps = {
   name: string;
+  disabled?: boolean;
+  /** After the entry was pressed */
+  onClick?: () => void;
   label?: string;
   chip?: string;
   toolTip?: string;
@@ -158,7 +167,6 @@ type BasePanelItemProps = {
 };
 type NormalPanelItemProps = BasePanelItemProps & {
   type: 'normal';
-  onClick?: () => void;
 };
 type SubmenuItemProps = BasePanelItemProps & {
   type: 'submenu';
@@ -168,12 +176,10 @@ type SubmenuItemProps = BasePanelItemProps & {
 type RadioPanelItemProps = BasePanelItemProps & {
   type: 'radio';
   checked: boolean;
-  onChange?: (checked: boolean) => void;
 };
 type CheckboxPanelItemProps = BasePanelItemProps & {
   type: 'checkbox';
   checked: boolean;
-  onChange?: (checked: boolean) => void;
 };
 export type PanelItemProps =
   | NormalPanelItemProps
@@ -208,6 +214,7 @@ export const PanelItem = (props: PanelItemProps) => {
   });
 
   const handleHover = (event: MouseEvent) => {
+    if (props.disabled) return;
     setToolTipOpen(true);
     event.target?.addEventListener(
       'mouseleave',
@@ -281,18 +288,14 @@ export const PanelItem = (props: PanelItemProps) => {
   };
 
   const handleClick = async () => {
+    if (props.disabled) return;
     await window.ipcRenderer.invoke('peard:menu-event', props.commandId);
-    if (props.type === 'radio') {
-      props.onChange?.(!props.checked);
-    } else if (props.type === 'checkbox') {
-      props.onChange?.(!props.checked);
-    } else if (props.type === 'normal') {
-      props.onClick?.();
-    }
+    props.onClick?.();
   };
 
   return (
     <li
+      aria-disabled={props.disabled}
       class={itemStyle()}
       data-selected={open()}
       onClick={handleClick}

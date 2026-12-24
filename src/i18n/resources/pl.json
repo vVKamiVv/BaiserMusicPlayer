@@ -848,10 +848,6 @@
           },
           "tooltip": "Wybierz efekt, by zastosować go do aktualnej linijki"
         },
-        "precise-timing": {
-          "label": "Zsynchronizuj tekst utworu do perfekcji",
-          "tooltip": "Wylicz czas wyświetlania następnej linijki co do milisekundy (może mieć mały wpływ na wydajność systemu)"
-        },
         "preferred-provider": {
           "label": "Preferowane Źródło",
           "none": {

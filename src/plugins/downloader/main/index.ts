@@ -344,7 +344,8 @@ export const onMainLoad = async ({
 
   setupAutomaticDownloads({ ipc });
 
-  await waitForSession();
+  // Not awaited: until this returns, the plugin gets no config changes
+  waitForSession().catch((error) => console.error(LoggerPrefix, error));
 };
 
 /** Resolves once the Innertube session is usable */

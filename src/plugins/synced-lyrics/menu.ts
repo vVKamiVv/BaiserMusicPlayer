@@ -59,17 +59,8 @@ export const menu = async (
         ),
       ],
     },
-    {
-      label: t('plugins.synced-lyrics.menu.precise-timing.label'),
-      toolTip: t('plugins.synced-lyrics.menu.precise-timing.tooltip'),
-      type: 'checkbox',
-      checked: config.preciseTiming,
-      click(item) {
-        ctx.setConfig({
-          preciseTiming: item.checked,
-        });
-      },
-    },
+    // Keeps the place of a removed entry: pins in the quick menu use it too
+    { label: '', visible: false },
     {
       label: t('plugins.synced-lyrics.menu.word-by-word.label'),
       toolTip: t('plugins.synced-lyrics.menu.word-by-word.tooltip'),

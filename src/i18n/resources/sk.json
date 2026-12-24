@@ -848,10 +848,6 @@
           },
           "tooltip": "Vyber efekt pre aktuálny riadok"
         },
-        "precise-timing": {
-          "label": "Dokonale synchronizovať text piesne",
-          "tooltip": "Vypočítaj na presnú milisekundu zobrazenie ďalšieho riadku (môže mať menší vplyv na výkon)"
-        },
         "preferred-provider": {
           "label": "Preferovaný Poskytovateľ",
           "none": {

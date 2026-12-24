@@ -9,20 +9,22 @@
 }
 
 #song-video canvas.html5-blur-canvas:not(.fullscreen),
-#song-image .html5-blur-image {
+#song-image .html5-blur-image:not(.fullscreen) {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
 }
 
-#song-video canvas.html5-blur-canvas.fullscreen {
+#song-video canvas.html5-blur-canvas.fullscreen,
+#song-image .html5-blur-image.fullscreen {
   position: fixed;
   left: 0;
   top: 0;
 
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
 #song-video .html5-video-container {

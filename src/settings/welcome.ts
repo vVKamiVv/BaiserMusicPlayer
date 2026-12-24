@@ -46,6 +46,7 @@ const getChoices = async (win: BrowserWindow): Promise<Choice[]> => {
         if (!on) {
           config.set('options.appVisible', true);
           if (!win.isVisible()) win.show();
+          app.dock?.show();
         }
         setUpTray(app, win);
       },

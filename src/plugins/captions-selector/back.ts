@@ -1,6 +1,5 @@
-import prompt from 'custom-electron-prompt';
-
 import { t } from '@/i18n';
+import prompt from '@/providers/prompt';
 import promptOptions from '@/providers/prompt-options';
 import { createBackend } from '@/utils';
 

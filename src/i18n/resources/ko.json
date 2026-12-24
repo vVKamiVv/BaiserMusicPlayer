@@ -848,10 +848,6 @@
           },
           "tooltip": "현재 줄에 적용할 효과를 선택합니다"
         },
-        "precise-timing": {
-          "label": "가사를 최대한 정교하게 동기화",
-          "tooltip": "다음 줄의 표시를 밀리초 단위로 계산합니다 (성능에 약간의 영향을 미칠 수 있음)"
-        },
         "preferred-provider": {
           "label": "선호하는 가사 제공자",
           "none": {

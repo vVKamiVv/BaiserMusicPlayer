@@ -12,6 +12,7 @@ const mainWorldPrunerScript = `(() => {
   ]);
 
   const prune = (obj, depth = 0, seen = new WeakSet()) => {
+    if (window.__dntOff) return obj; // the plugin was switched off
     if (!obj || typeof obj !== 'object' || depth > 5) return obj;
     if (seen.has(obj)) return obj;
     if (obj instanceof Node || obj === window || obj === document) return obj;

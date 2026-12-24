@@ -848,10 +848,6 @@
           },
           "tooltip": "Kies het effect dat u op de huidige regel wilt toepassen"
         },
-        "precise-timing": {
-          "label": "Zorg ervoor dat de songteksten perfect gesynchroniseerd zijn",
-          "tooltip": "Bereken tot op de milliseconde de weergave van de volgende regel (kan een kleine impact hebben op de prestaties)"
-        },
         "preferred-provider": {
           "label": "Voorkeur van Provider",
           "none": {

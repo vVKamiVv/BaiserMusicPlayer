@@ -818,10 +818,6 @@
           },
           "tooltip": "Odaberi efekt koji će biti primijenjen na trenutnoj crti"
         },
-        "precise-timing": {
-          "label": "Napravi da tekst pjesme bude izvrsno usklađen",
-          "tooltip": "Izračunaj do milisekunde prikaz sljedeće crteteksta (može malo utjecati na učinak)"
-        },
         "preferred-provider": {
           "label": "Željeni davatelj usluga",
           "none": {

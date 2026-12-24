@@ -905,10 +905,6 @@
           },
           "tooltip": "Effekt für aktive Zeile auswählen"
         },
-        "precise-timing": {
-          "label": "Den Songtext perfekt synchronisieren",
-          "tooltip": "Auf die Millisekunde genau berechnen, wann die nächste Zeile angezeigt werden soll (Kann Einfluss auf die Leistung haben)"
-        },
         "preferred-provider": {
           "label": "Bevorzugter Anbieter",
           "none": {

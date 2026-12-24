@@ -848,10 +848,6 @@
           },
           "tooltip": "Scegli l'effetto da applicare alla linea corrente"
         },
-        "precise-timing": {
-          "label": "Rendi i testi perfettamente sincronizzati",
-          "tooltip": "Calcola al millisecondo la visualizzazione della riga successiva (può avere un piccolo impatto sulle prestazioni)"
-        },
         "preferred-provider": {
           "label": "Provider preferito",
           "none": {

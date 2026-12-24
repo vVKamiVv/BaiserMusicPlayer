@@ -1,5 +1,7 @@
 import { app, screen } from 'electron';
 
+import * as appConfig from '@/config';
+
 import { getPiPBounds, MIN_WIDTH } from './bounds';
 
 import type { PictureInPicturePluginConfig } from './index';
@@ -91,7 +93,7 @@ export const onMainLoad = async ({
       send('peard:pip-toggle', false);
 
       window.setVisibleOnAllWorkspaces(false);
-      window.setAlwaysOnTop(false);
+      window.setAlwaysOnTop(appConfig.get('options.alwaysOnTop'));
 
       window.setAspectRatio(0);
       window.setMinimumSize(originalMinimumSize[0], originalMinimumSize[1]);

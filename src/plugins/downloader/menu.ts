@@ -1,10 +1,10 @@
 import { rmSync } from 'node:fs';
 
-import prompt from 'custom-electron-prompt';
 import { deepmerge } from 'deepmerge-ts';
 import { dialog } from 'electron';
 
 import { t } from '@/i18n';
+import prompt, { askingWindow } from '@/providers/prompt';
 import promptOptions from '@/providers/prompt-options';
 
 import { type DownloaderPluginConfig, defaultConfig } from './index';
@@ -34,7 +34,12 @@ const patternMenu = (
   texts: string,
   presets: [pattern: string, label: string][],
   current: string,
-  { getConfig, setConfig, refresh }: MenuContext<DownloaderPluginConfig>,
+  {
+    getConfig,
+    setConfig,
+    refresh,
+    window,
+  }: MenuContext<DownloaderPluginConfig>,
 ): MenuTemplate => [
   ...(presets.some(([pattern]) => pattern === current)
     ? presets
@@ -54,17 +59,20 @@ const patternMenu = (
   {
     label: t('plugins.downloader.menu.own-pattern'),
     async click() {
-      const pattern = await prompt({
-        title: t(`${texts}.label`),
-        label: t(`${texts}.description`),
-        type: 'input',
-        value: (await getConfig())[key],
-        inputAttrs: { type: 'text', placeholder: t(`${texts}.example`) },
-        ...promptOptions(),
-        width: 540,
-        height: 260,
-        resizable: true,
-      }).catch(console.error);
+      const pattern = await prompt(
+        {
+          title: t(`${texts}.label`),
+          label: t(`${texts}.description`),
+          type: 'input',
+          value: (await getConfig())[key],
+          inputAttrs: { type: 'text', placeholder: t(`${texts}.example`) },
+          ...promptOptions(),
+          width: 540,
+          height: 260,
+          resizable: true,
+        },
+        window,
+      ).catch(console.error);
 
       if (pattern === null || pattern === undefined) return;
 
@@ -81,10 +89,11 @@ export const onMenu = async (
 ): Promise<MenuTemplate> => {
   const { getConfig, setConfig, window } = context;
   const config = await getConfig();
-  const onFinish = deepmerge(
-    defaultConfig.downloadOnFinish,
-    config.downloadOnFinish,
-  );
+  const getOnFinish = async () =>
+    deepmerge(
+      defaultConfig.downloadOnFinish,
+      (await getConfig()).downloadOnFinish,
+    );
 
   const finishSettingsKey = (key: string) =>
     `plugins.downloader.menu.download-finish-settings.${key}`;
@@ -97,10 +106,13 @@ export const onMenu = async (
         {
           label: t(finishSettingsKey('submenu.enabled')),
           type: 'checkbox',
-          checked: onFinish.enabled,
-          click(item) {
+          checked: (await getOnFinish()).enabled,
+          async click(item) {
             setConfig({
-              downloadOnFinish: { ...onFinish, enabled: item.checked },
+              downloadOnFinish: {
+                ...(await getOnFinish()),
+                enabled: item.checked,
+              },
             });
           },
         },
@@ -110,54 +122,59 @@ export const onMenu = async (
         {
           label: t(finishSettingsKey('submenu.settings')),
           async click() {
-            const res = await prompt({
-              title: t(finishSettingsKey('prompt.title')),
-              label: t(finishSettingsKey('prompt.description')),
-              type: 'multiInput',
-              multiInputOptions: [
-                {
-                  label: t(finishSettingsKey('prompt.mode')),
-                  value: onFinish.mode,
-                  selectOptions: {
-                    seconds: t(finishSettingsKey('prompt.mode-seconds')),
-                    percent: t(finishSettingsKey('prompt.mode-percent')),
+            const onFinish = await getOnFinish();
+            const { downloadFolder } = await getConfig();
+            const res = await prompt(
+              {
+                title: t(finishSettingsKey('prompt.title')),
+                label: t(finishSettingsKey('prompt.description')),
+                type: 'multiInput',
+                multiInputOptions: [
+                  {
+                    label: t(finishSettingsKey('prompt.mode')),
+                    value: onFinish.mode,
+                    selectOptions: {
+                      seconds: t(finishSettingsKey('prompt.mode-seconds')),
+                      percent: t(finishSettingsKey('prompt.mode-percent')),
+                    },
                   },
-                },
-                {
-                  label: t(finishSettingsKey('prompt.last-seconds')),
-                  value: onFinish.seconds,
-                  inputAttrs: {
-                    type: 'number',
-                    required: true,
-                    min: '0',
-                    step: '1',
+                  {
+                    label: t(finishSettingsKey('prompt.last-seconds')),
+                    value: onFinish.seconds,
+                    inputAttrs: {
+                      type: 'number',
+                      required: true,
+                      min: '0',
+                      step: '1',
+                    },
                   },
-                },
-                {
-                  label: t(finishSettingsKey('prompt.last-percent')),
-                  value: onFinish.percent,
-                  inputAttrs: {
-                    type: 'number',
-                    required: true,
-                    min: '1',
-                    max: '100',
-                    step: '1',
+                  {
+                    label: t(finishSettingsKey('prompt.last-percent')),
+                    value: onFinish.percent,
+                    inputAttrs: {
+                      type: 'number',
+                      required: true,
+                      min: '1',
+                      max: '100',
+                      step: '1',
+                    },
                   },
-                },
-                {
-                  label: t(finishSettingsKey('prompt.folder')),
-                  value: onFinish.folder ?? '',
-                  inputAttrs: {
-                    type: 'text',
-                    placeholder: getFolder(config.downloadFolder),
+                  {
+                    label: t(finishSettingsKey('prompt.folder')),
+                    value: onFinish.folder ?? '',
+                    inputAttrs: {
+                      type: 'text',
+                      placeholder: getFolder(downloadFolder),
+                    },
                   },
-                },
-              ],
-              ...promptOptions(),
-              width: 540,
-              height: 460,
-              resizable: true,
-            }).catch(console.error);
+                ],
+                ...promptOptions(),
+                width: 540,
+                height: 460,
+                resizable: true,
+              },
+              window,
+            ).catch(console.error);
 
             if (!res) {
               return;
@@ -166,25 +183,30 @@ export const onMenu = async (
             const [mode, seconds, percent, folder] = res;
             setConfig({
               downloadOnFinish: {
-                ...onFinish,
+                ...(await getOnFinish()),
                 mode: mode === 'percent' ? 'percent' : 'seconds',
                 seconds: toWholeNumber(seconds, onFinish.seconds, 0, 3600),
                 percent: toWholeNumber(percent, onFinish.percent, 1, 100),
-                folder: folder?.trim() || undefined,
+                folder: folder?.trim() ?? '',
               },
             });
           },
         },
         {
           label: t(finishSettingsKey('submenu.choose-folder')),
-          click() {
-            const result = dialog.showOpenDialogSync({
+          async click() {
+            const { downloadFolder } = await getConfig();
+            const {
+              filePaths: [folder],
+            } = await dialog.showOpenDialog(askingWindow(window), {
               properties: ['openDirectory', 'createDirectory'],
-              defaultPath: getFolder(onFinish.folder ?? config.downloadFolder),
+              defaultPath: getFolder(
+                (await getOnFinish()).folder || downloadFolder,
+              ),
             });
-            if (result) {
+            if (folder) {
               setConfig({
-                downloadOnFinish: { ...onFinish, folder: result[0] },
+                downloadOnFinish: { ...(await getOnFinish()), folder },
               });
             }
           },
@@ -198,13 +220,15 @@ export const onMenu = async (
     },
     {
       label: t('plugins.downloader.menu.choose-download-folder'),
-      click() {
-        const result = dialog.showOpenDialogSync({
+      async click() {
+        const {
+          filePaths: [downloadFolder],
+        } = await dialog.showOpenDialog(askingWindow(window), {
           properties: ['openDirectory', 'createDirectory'],
-          defaultPath: getFolder(config.downloadFolder),
+          defaultPath: getFolder((await getConfig()).downloadFolder),
         });
-        if (result) {
-          setConfig({ downloadFolder: result[0] });
+        if (downloadFolder) {
+          setConfig({ downloadFolder });
         } // Else = user pressed cancel
       },
     },
@@ -258,26 +282,32 @@ export const onMenu = async (
           label: t('plugins.downloader.menu.custom-preset.label'),
           async click() {
             const currentPreset =
-              config.customPresetSetting ?? defaultConfig.customPresetSetting;
-            const res = await prompt({
-              title: t('plugins.downloader.menu.custom-preset.title'),
-              type: 'multiInput',
-              multiInputOptions: [
-                {
-                  label: t('plugins.downloader.menu.custom-preset.extension'),
-                  value: currentPreset.extension ?? '',
-                  inputAttrs: { type: 'text', placeholder: 'mp3' },
-                },
-                {
-                  label: t('plugins.downloader.menu.custom-preset.ffmpeg-args'),
-                  value: currentPreset.ffmpegArgs.join(' '),
-                  inputAttrs: { type: 'text', placeholder: '-b:a 320k' },
-                },
-              ],
-              ...promptOptions(),
-              height: 240,
-              resizable: true,
-            }).catch(console.error);
+              (await getConfig()).customPresetSetting ??
+              defaultConfig.customPresetSetting;
+            const res = await prompt(
+              {
+                title: t('plugins.downloader.menu.custom-preset.title'),
+                type: 'multiInput',
+                multiInputOptions: [
+                  {
+                    label: t('plugins.downloader.menu.custom-preset.extension'),
+                    value: currentPreset.extension ?? '',
+                    inputAttrs: { type: 'text', placeholder: 'mp3' },
+                  },
+                  {
+                    label: t(
+                      'plugins.downloader.menu.custom-preset.ffmpeg-args',
+                    ),
+                    value: currentPreset.ffmpegArgs.join(' '),
+                    inputAttrs: { type: 'text', placeholder: '-b:a 320k' },
+                  },
+                ],
+                ...promptOptions(),
+                height: 240,
+                resizable: true,
+              },
+              window,
+            ).catch(console.error);
 
             if (!res) {
               return;
@@ -316,7 +346,7 @@ export const onMenu = async (
     {
       label: t('plugins.downloader.menu.forget-downloaded.label'),
       async click() {
-        const { response } = await dialog.showMessageBox(window, {
+        const { response } = await dialog.showMessageBox(askingWindow(window), {
           type: 'question',
           buttons: [
             t('plugins.downloader.menu.forget-downloaded.forget'),
@@ -350,14 +380,17 @@ export const onMenu = async (
     {
       label: t('plugins.downloader.menu.playlist-max-items.label'),
       async click() {
-        const res = await prompt({
-          title: t('plugins.downloader.menu.playlist-max-items.title'),
-          label: t('plugins.downloader.menu.playlist-max-items.description'),
-          type: 'input',
-          value: String(config.playlistMaxItems ?? 0),
-          inputAttrs: { type: 'number', min: '0', step: '1' },
-          ...promptOptions(),
-        }).catch(console.error);
+        const res = await prompt(
+          {
+            title: t('plugins.downloader.menu.playlist-max-items.title'),
+            label: t('plugins.downloader.menu.playlist-max-items.description'),
+            type: 'input',
+            value: String((await getConfig()).playlistMaxItems ?? 0),
+            inputAttrs: { type: 'number', min: '0', step: '1' },
+            ...promptOptions(),
+          },
+          window,
+        ).catch(console.error);
 
         if (res === null || res === undefined) {
           return;
@@ -366,7 +399,7 @@ export const onMenu = async (
         const value = Number(res);
         setConfig({
           playlistMaxItems:
-            Number.isFinite(value) && value > 0 ? Math.floor(value) : undefined,
+            Number.isFinite(value) && value > 0 ? Math.floor(value) : 0,
         });
       },
     },

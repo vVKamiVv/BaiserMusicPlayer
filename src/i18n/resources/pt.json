@@ -848,10 +848,6 @@
           },
           "tooltip": "Escolha o efeito para aplicar à linha atual"
         },
-        "precise-timing": {
-          "label": "Sincronização perfeita da entre letra e música",
-          "tooltip": "Calcular, ao milissegundo, a exibição da linha seguinte (pode ter um pequeno impacto no desempenho)"
-        },
         "preferred-provider": {
           "label": "Serviço preferencial",
           "none": {

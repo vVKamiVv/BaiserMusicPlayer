@@ -1197,6 +1197,7 @@
             "seek-forward": "Skip Forward"
           },
           "label": "Choose Global Keybinds for Songs Control:",
+          "refused": "These key combinations could not be set. Another program may be using them.",
           "title": "Global Keybinds"
         },
         "seek-backward-seconds": {
@@ -1290,10 +1291,6 @@
             }
           },
           "tooltip": "Choose the effect to apply to the current line"
-        },
-        "precise-timing": {
-          "label": "Make the lyrics perfectly synced",
-          "tooltip": "Calculate to the milisecond the display of the next line (can have a small impact on performance)"
         },
         "romanization": {
           "label": "Romanize lyrics",

@@ -3,9 +3,8 @@ import { createRenderer } from '@/utils';
 import { waitForElement } from '@/utils/wait-for-element';
 
 import { sendLyricsToMiniPlayer } from './mini-player';
-import { disposeReactiveRoot } from './reactive-root';
-import { setConfig, setCurrentTime } from './renderer';
-import { fetchLyrics } from './store';
+import { config, setConfig, setCurrentTime } from './renderer';
+import { fetchLyrics, searchAgain } from './store';
 import { translateShownLyrics } from './translation';
 import { selectors, tabStates } from './utils';
 
@@ -26,7 +25,9 @@ export const renderer = createRenderer<
   SyncedLyricsPluginConfig
 >({
   onConfigChange(newConfig) {
+    const showedInexact = config()?.showLyricsEvenIfInexact;
     setConfig(newConfig);
+    if (newConfig.showLyricsEvenIfInexact !== showedInexact) searchAgain();
   },
 
   observerCallback(mutations: MutationRecord[]) {
@@ -88,10 +89,5 @@ export const renderer = createRenderer<
 
     sendLyricsToMiniPlayer(ctx);
     translateShownLyrics();
-  },
-
-  stop(ctx: RendererContext<SyncedLyricsPluginConfig>) {
-    disposeReactiveRoot();
-    ctx.ipc.send('synced-lyrics:mini-lyrics', { state: 'none' });
   },
 });

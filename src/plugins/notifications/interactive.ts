@@ -123,7 +123,7 @@ export default (
 
     return `\
             content="${
-              config().toastStyle
+              config().hideButtonText
                 ? ''
                 : kind.charAt(0).toUpperCase() + kind.slice(1)
             }"\

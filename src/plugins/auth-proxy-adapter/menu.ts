@@ -1,6 +1,5 @@
-import prompt from 'custom-electron-prompt';
-
 import { t } from '@/i18n';
+import prompt from '@/providers/prompt';
 import promptOptions from '@/providers/prompt-options';
 
 import { type AuthProxyConfig, defaultAuthProxyConfig } from './config';
@@ -22,21 +21,23 @@ export const onMenu = async ({
         const config = await getConfig();
 
         const newHostname =
-          (await prompt(
-            {
-              title: t('plugins.auth-proxy-adapter.prompt.hostname.title'),
-              label: t('plugins.auth-proxy-adapter.prompt.hostname.label'),
-              value: config.hostname,
-              type: 'input',
-              width: 380,
-              ...promptOptions(),
-            },
-            window,
-          )) ??
-          config.hostname ??
+          (
+            await prompt(
+              {
+                title: t('plugins.auth-proxy-adapter.prompt.hostname.title'),
+                label: t('plugins.auth-proxy-adapter.prompt.hostname.label'),
+                value: config.hostname,
+                type: 'input',
+                width: 380,
+                ...promptOptions(),
+              },
+              window,
+            )
+          )?.trim() ||
+          config.hostname ||
           defaultAuthProxyConfig.hostname;
 
-        setConfig({ ...config, hostname: newHostname });
+        setConfig({ hostname: newHostname });
       },
     },
     {
@@ -46,22 +47,24 @@ export const onMenu = async ({
         const config = await getConfig();
 
         const newPort =
-          (await prompt(
-            {
-              title: t('plugins.auth-proxy-adapter.prompt.port.title'),
-              label: t('plugins.auth-proxy-adapter.prompt.port.label'),
-              value: config.port,
-              type: 'counter',
-              counterOptions: { minimum: 0, maximum: 65535 },
-              width: 380,
-              ...promptOptions(),
-            },
-            window,
-          )) ??
-          config.port ??
+          Number(
+            await prompt(
+              {
+                title: t('plugins.auth-proxy-adapter.prompt.port.title'),
+                label: t('plugins.auth-proxy-adapter.prompt.port.label'),
+                value: config.port,
+                type: 'counter',
+                counterOptions: { minimum: 0, maximum: 65535 },
+                width: 380,
+                ...promptOptions(),
+              },
+              window,
+            ),
+          ) ||
+          config.port ||
           defaultAuthProxyConfig.port;
 
-        setConfig({ ...config, port: newPort });
+        setConfig({ port: newPort });
       },
     },
   ];

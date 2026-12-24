@@ -27,10 +27,10 @@ export const backend = createBackend<
     const config = await ctx.getConfig();
     if (!config.enabled) return; // Switched off again already
 
-    discordService = new DiscordService(ctx.window, config);
+    discordService = new DiscordService(config);
     discordService.registerRefreshCallback(() => refreshMenu());
 
-    const connect = () => discordService?.connect(!config.autoReconnect);
+    const connect = () => discordService?.connect();
     const { webContents } = ctx.window;
     // 'ready-to-show' doesn't fire again, nor in a window that is already shown
     if (webContents.getURL()) {
@@ -77,7 +77,7 @@ export const backend = createBackend<
 
     const currentlyConnected = discordService?.isConnected() ?? false;
     if (newConfig.enabled && !currentlyConnected) {
-      discordService?.connect(!newConfig.autoReconnect);
+      discordService?.connect();
     } else if (!newConfig.enabled && currentlyConnected) {
       discordService?.disconnect();
     }

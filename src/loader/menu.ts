@@ -3,7 +3,7 @@ import { allPlugins } from 'virtual:plugins';
 import * as config from '@/config';
 import { deepmerge } from '@/config/merge';
 import { t } from '@/i18n';
-import { setApplicationMenu } from '@/menu';
+import { refreshMenu } from '@/menu';
 import { LoggerPrefix } from '@/utils';
 
 import type { MenuContext } from '@/types/contexts';
@@ -31,13 +31,7 @@ const createContext = (
     );
   },
   window: win,
-  refresh: async () => {
-    await setApplicationMenu(win);
-
-    if (await config.plugins.isEnabled('in-app-menu')) {
-      win.webContents.send('refresh-in-app-menu');
-    }
-  },
+  refresh: () => refreshMenu(win),
 });
 
 export const forceLoadMenuPlugin = async (id: string, win: BrowserWindow) => {

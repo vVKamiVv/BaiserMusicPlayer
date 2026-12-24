@@ -47,10 +47,9 @@ export const onMenu = async ({
     } else if (is.windows()) {
       return [
         {
-          label: t('plugins.notifications.menu.interactive'),
+          label: `${t('plugins.notifications.menu.interactive')} (${t('main.settings.restart-tag')})`,
           type: 'checkbox',
           checked: config.interactive,
-          // Doesn't update until restart
           click: (item: MenuItem) => setConfig({ interactive: item.checked }),
         },
         {

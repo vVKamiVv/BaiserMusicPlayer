@@ -1,8 +1,7 @@
-import prompt from 'custom-electron-prompt';
 import { StatusDisplayType } from 'discord-api-types/v10';
 
-import { setMenuOptions } from '@/config/plugins';
 import { APPLICATION_NAME, t } from '@/i18n';
+import prompt from '@/providers/prompt';
 import promptOptions from '@/providers/prompt-options';
 
 import { discordService } from './main';
@@ -37,7 +36,7 @@ export const onMenu = async ({
         ? t('plugins.discord.menu.connected')
         : t('plugins.discord.menu.disconnected'),
       enabled: !discordService?.isConnected(),
-      click: () => discordService?.connect(true),
+      click: () => discordService?.connect(),
     },
     {
       label: t('plugins.discord.menu.auto-reconnect'),
@@ -51,7 +50,7 @@ export const onMenu = async ({
     },
     {
       label: t('plugins.discord.menu.clear-activity'),
-      click: () => discordService?.clearActivity(),
+      click: () => discordService?.clearCurrentSong(),
     },
     {
       label: t('plugins.discord.menu.clear-activity-after-timeout'),
@@ -101,7 +100,7 @@ export const onMenu = async ({
     },
     {
       label: t('plugins.discord.menu.set-inactivity-timeout'),
-      click: () => setInactivityTimeout(window, config),
+      click: () => setInactivityTimeout(window, getConfig, setConfig),
     },
     {
       label: t('plugins.discord.menu.set-status-display-type.label'),
@@ -132,13 +131,15 @@ export const onMenu = async ({
 
 async function setInactivityTimeout(
   win: Electron.BrowserWindow,
-  options: DiscordPluginConfig,
+  getConfig: MenuContext<DiscordPluginConfig>['getConfig'],
+  setConfig: MenuContext<DiscordPluginConfig>['setConfig'],
 ) {
+  const { activityTimeoutTime } = await getConfig();
   const output = await prompt(
     {
       title: t('plugins.discord.prompt.set-inactivity-timeout.title'),
       label: t('plugins.discord.prompt.set-inactivity-timeout.label'),
-      value: String(Math.round((options.activityTimeoutTime ?? 0) / 1e3)),
+      value: String(Math.round((activityTimeoutTime ?? 0) / 1e3)),
       type: 'counter',
       counterOptions: { minimum: 0, multiFire: true },
       width: 450,
@@ -148,7 +149,6 @@ async function setInactivityTimeout(
   );
 
   if (output) {
-    options.activityTimeoutTime = Math.round(~~output * 1e3);
-    setMenuOptions('discord', options);
+    setConfig({ activityTimeoutTime: Math.round(~~output * 1e3) });
   }
 }

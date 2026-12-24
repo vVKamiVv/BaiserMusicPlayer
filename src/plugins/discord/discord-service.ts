@@ -17,6 +17,7 @@ import {
 
 import type { DiscordPluginConfig } from './index';
 import type { SetActivity } from '@xhayper/discord-rpc/dist/structures/ClientUser';
+import type { Socket } from 'node:net';
 
 // Public API definition for the Discord Service
 export class DiscordService {
@@ -37,6 +38,10 @@ export class DiscordService {
    */
   lastSongInfo?: SongInfo;
   /**
+   * The song whose activity the user cleared, as it was then.
+   */
+  clearedSong?: Pick<SongInfo, 'videoId' | 'isPaused'>;
+  /**
    * Timestamp of the last progress update sent to Discord.
    */
   lastProgressUpdate = 0;
@@ -47,20 +52,13 @@ export class DiscordService {
   refreshCallbacks: (() => void)[] = [];
   timerManager = new TimerManager();
 
-  mainWindow: Electron.BrowserWindow;
-
   /**
-   * Initializes the Discord service with configuration and main window reference.
+   * Initializes the Discord service with configuration.
    * Sets up RPC event listeners.
-   * @param mainWindow - Electron BrowserWindow instance.
    * @param config - Plugin configuration.
    */
-  constructor(
-    mainWindow: Electron.BrowserWindow,
-    config?: DiscordPluginConfig,
-  ) {
+  constructor(config?: DiscordPluginConfig) {
     this.config = config;
-    this.mainWindow = mainWindow;
     this.autoReconnect = config?.autoReconnect ?? true; // Default autoReconnect to true
 
     this.initializeRpc();
@@ -76,13 +74,35 @@ export class DiscordService {
       this.rpc.removeAllListeners();
     }
 
-    this.rpc = new DiscordClient({ clientId });
+    const rpc = new DiscordClient({ clientId });
+    this.rpc = rpc;
+
+    const onDisconnected = () => {
+      this.resetInfo();
+      this.refreshCallbacks.forEach((cb) => cb());
+      if (this.autoReconnect) {
+        this.connectRecursive();
+      }
+    };
 
     this.rpc.on('connected', () => {
       if (is.dev()) {
         console.log(LoggerPrefix, t('plugins.discord.backend.connected'));
       }
       this.refreshCallbacks.forEach((cb) => cb());
+
+      // When the pipe ends without a goodbye from Discord, the library neither
+      // reports it nor stops its pings, and that client can't connect again
+      const transport = rpc.transport as unknown as {
+        socket?: Socket;
+        heartbeatTimer?: NodeJS.Timeout;
+      };
+      transport.socket?.once('close', () => {
+        if (this.rpc !== rpc || !this.ready) return; // Already dealt with
+        clearInterval(transport.heartbeatTimer);
+        this.initializeRpc();
+        onDisconnected();
+      });
     });
 
     this.rpc.on('ready', () => {
@@ -92,12 +112,7 @@ export class DiscordService {
       if (songInfo) this.updateActivity(songInfo);
     });
 
-    this.rpc.on('disconnected', () => {
-      this.resetInfo();
-      if (this.autoReconnect) {
-        this.connectRecursive();
-      }
-    });
+    this.rpc.on('disconnected', onDisconnected);
   }
 
   /**
@@ -137,10 +152,10 @@ export class DiscordService {
       songInfo.songDuration > 0 &&
       typeof songInfo.elapsedSeconds === 'number'
     ) {
-      const songStartTime = Date.now() - (songInfo.elapsedSeconds * 1000);
+      const songStartTime = Date.now() - songInfo.elapsedSeconds * 1000;
       activityInfo.startTimestamp = Math.floor(songStartTime / 1000);
       activityInfo.endTimestamp = Math.floor(
-        (songStartTime + (songInfo.songDuration * 1000)) / 1000,
+        (songStartTime + songInfo.songDuration * 1000) / 1000,
       );
     }
 
@@ -171,7 +186,7 @@ export class DiscordService {
   }
 
   /**
-   * Resets the internal state (except config and mainWindow), clears timers, and logs disconnection.
+   * Resets the internal state (except config), clears timers, and logs disconnection.
    */
   private resetInfo() {
     this.ready = false;
@@ -232,10 +247,9 @@ export class DiscordService {
   };
 
   /**
-   * Connects to Discord RPC. Shows an error dialog on failure if specified and not auto-reconnecting.
-   * @param showErrorDialog - Whether to show an error dialog on initial connection failure.
+   * Connects to Discord RPC.
    */
-  connect(showErrorDialog = false): void {
+  connect(): void {
     if (this.rpc.isConnected) {
       if (is.dev()) {
         console.log(
@@ -255,14 +269,10 @@ export class DiscordService {
     this.rpc.login().catch(() => {
       this.resetInfo();
 
-      if (this.autoReconnect) {
-        // For some reason @xhayper/discord-rpc leaves a dangling listener on connection failure
-        // so we destroy and recreate the RPC client before reconnecting.
-        this.initializeRpc();
-        this.connectRecursive();
-      } else if (showErrorDialog && this.mainWindow) {
-        // connection failed
-      }
+      // For some reason @xhayper/discord-rpc leaves a dangling listener on connection failure
+      // so we destroy and recreate the RPC client before reconnecting.
+      this.initializeRpc();
+      this.connectRecursive();
     });
   }
 
@@ -300,6 +310,14 @@ export class DiscordService {
       }
       return;
     }
+
+    if (
+      this.clearedSong?.videoId === songInfo.videoId &&
+      this.clearedSong.isPaused === songInfo.isPaused
+    ) {
+      return;
+    }
+    this.clearedSong = undefined;
 
     // Cache the latest song info
     this.timerManager.clear(TimerKey.ClearActivity);
@@ -390,6 +408,18 @@ export class DiscordService {
     this.lastSongInfo = undefined;
     this.timerManager.clear(TimerKey.ClearActivity);
     this.timerManager.clear(TimerKey.UpdateTimeout);
+  }
+
+  /**
+   * Clears the activity until another song plays or this one is paused or resumed.
+   */
+  clearCurrentSong(): void {
+    const songInfo = getSongInfo();
+    // A copy, as the song info is updated in place
+    this.clearedSong = songInfo
+      ? { videoId: songInfo.videoId, isPaused: songInfo.isPaused }
+      : undefined;
+    this.clearActivity();
   }
 
   /**

@@ -848,10 +848,6 @@
           },
           "tooltip": "Tria l'efecte a aplicar a la línia actual"
         },
-        "precise-timing": {
-          "label": "Fes que les lletres es sincronitzin a la perfecció",
-          "tooltip": "Calcula al mil·lisegon l'aparició de la següent línia (pot tenir un petit impacte en el rendiment)"
-        },
         "preferred-provider": {
           "label": "Proveïdor preferit",
           "none": {

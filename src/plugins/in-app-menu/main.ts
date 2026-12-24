@@ -24,19 +24,24 @@ export const onMainLoad = ({
     });
   });
 
-  handle('get-menu', () =>
-    JSON.parse(
-      JSON.stringify(Menu.getApplicationMenu(), (key: string, value: unknown) =>
+  // The menus that the page got last. Each new application menu has new ids, and
+  // an entry can be pressed before the page has the new ones.
+  let shown: Menu[] = [];
+
+  handle('get-menu', () => {
+    const menu = Menu.getApplicationMenu();
+    if (menu && menu !== shown[0]) shown = [menu, ...shown.slice(0, 1)];
+
+    return JSON.parse(
+      JSON.stringify(menu, (key: string, value: unknown) =>
         key !== 'commandsMap' && key !== 'menu' ? value : undefined,
       ),
-    ),
-  );
+    );
+  });
 
   const getMenuItemById = (commandId: number): MenuItem | null => {
-    const menu = Menu.getApplicationMenu();
-
     let target: MenuItem | null = null;
-    const stack = [...(menu?.items ?? [])];
+    const stack = shown.flatMap(({ items }) => items);
     while (stack.length > 0) {
       const now = stack.shift();
       now?.submenu?.items.forEach((item) => stack.push(item));
@@ -60,16 +65,6 @@ export const onMainLoad = ({
           args3: WebContents,
         ) => void
       )(undefined, BrowserWindow.fromWebContents(event.sender), event.sender);
-  });
-
-  handle('get-menu-by-id', (commandId: number) => {
-    const result = getMenuItemById(commandId);
-
-    return JSON.parse(
-      JSON.stringify(result, (key: string, value: unknown) =>
-        key !== 'commandsMap' && key !== 'menu' ? value : undefined,
-      ),
-    );
   });
 
   handle('window-is-maximized', () => win.isMaximized());

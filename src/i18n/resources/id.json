@@ -848,10 +848,6 @@
           },
           "tooltip": "Pilih efek yang akan diterapkan ke baris saat ini"
         },
-        "precise-timing": {
-          "label": "Buat liriknya tersinkronisasi dengan sempurna",
-          "tooltip": "Hitung hingga milidetik tampilan baris berikutnya (dapat berdampak kecil pada kinerja)"
-        },
         "preferred-provider": {
           "label": "Penyedia Pilihan",
           "none": {

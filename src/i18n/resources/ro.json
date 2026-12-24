@@ -829,10 +829,6 @@
           },
           "tooltip": "Alege efectul aplicat liniei curente"
         },
-        "precise-timing": {
-          "label": "Sincronizează versurile perfect",
-          "tooltip": "Calculează afisarea următoarei linii până la milisecundă (poate afecta performanța)"
-        },
         "preferred-provider": {
           "label": "Furnizor preferat",
           "none": {

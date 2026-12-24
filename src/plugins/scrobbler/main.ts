@@ -6,7 +6,7 @@ import {
   type SongInfo,
   SongInfoEvent,
 } from '@/providers/song-info';
-import { createBackend } from '@/utils';
+import { createBackend, LoggerPrefix } from '@/utils';
 
 import { LastFmScrobbler } from './services/lastfm';
 import { ListenbrainzScrobbler } from './services/listenbrainz';
@@ -55,9 +55,13 @@ export const backend = createBackend<
   },
 
   async createSessions(config: ScrobblerPluginConfig, setConfig: SetConfType) {
-    for (const [, scrobbler] of this.enabledScrobblers) {
+    for (const [name, scrobbler] of this.enabledScrobblers) {
       if (!scrobbler.isSessionCreated(config)) {
-        await scrobbler.createSession(config, setConfig);
+        try {
+          await scrobbler.createSession(config, setConfig);
+        } catch (error) {
+          console.error(LoggerPrefix, `Could not log in to ${name}:`, error);
+        }
       }
     }
   },
@@ -117,6 +121,9 @@ export const backend = createBackend<
   },
 
   async onConfigChange(newConfig: ScrobblerPluginConfig) {
+    // Before the login, which can fail or take long
+    const oldConfig = this.config;
+    this.config = newConfig;
     this.enabledScrobblers.clear();
 
     this.toggleScrobblers(newConfig, this.window!);
@@ -126,7 +133,7 @@ export const backend = createBackend<
       if (scrobblerConfig.enabled) {
         const scrobbler = this.enabledScrobblers.get(scrobblerName);
         if (
-          this.config?.scrobblers?.[
+          oldConfig?.scrobblers?.[
             scrobblerName as keyof typeof newConfig.scrobblers
           ]?.enabled !== scrobblerConfig.enabled &&
           scrobbler &&
@@ -137,7 +144,5 @@ export const backend = createBackend<
         }
       }
     }
-
-    this.config = newConfig;
   },
 });

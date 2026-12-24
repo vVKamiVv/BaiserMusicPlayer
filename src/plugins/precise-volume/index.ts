@@ -1,7 +1,7 @@
-import prompt, { type KeybindOptions } from 'custom-electron-prompt';
-import { globalShortcut, type MenuItem, webFrame } from 'electron';
+import { globalShortcut, webFrame } from 'electron';
 
 import { t } from '@/i18n';
+import prompt from '@/providers/prompt';
 import promptOptions from '@/providers/prompt-options';
 import { createBackend, createPlugin } from '@/utils';
 
@@ -15,6 +15,7 @@ import {
 import hudStyle from './volume-hud.css?inline';
 
 import type { BackendContext } from '@/types/contexts';
+import type { KeybindOptions } from 'custom-electron-prompt';
 
 const isValidAccelerator = (accelerator: unknown): accelerator is string => {
   if (typeof accelerator !== 'string') return false;
@@ -60,7 +61,7 @@ export default createPlugin({
     savedVolume: undefined,
   } as PreciseVolumePluginConfig,
   stylesheets: [hudStyle],
-  menu: async ({ setConfig, getConfig, window }) => {
+  menu: async ({ setConfig, getConfig, window, refresh }) => {
     const config = await getConfig();
 
     function changeOptions(
@@ -69,7 +70,7 @@ export default createPlugin({
     ) {
       Object.assign(options, changedOptions);
       // Not all options: the volume may have changed since this menu was made
-      setConfig(changedOptions);
+      return setConfig(changedOptions);
     }
 
     // Helper function for globalShortcuts prompt
@@ -103,10 +104,7 @@ export default createPlugin({
       }
     }
 
-    async function promptGlobalShortcuts(
-      options: PreciseVolumePluginConfig,
-      item: MenuItem,
-    ) {
+    async function promptGlobalShortcuts(options: PreciseVolumePluginConfig) {
       const output = await prompt(
         {
           title: t('plugins.precise-volume.prompt.global-shortcuts.title'),
@@ -143,15 +141,10 @@ export default createPlugin({
             accelerator;
         }
 
-        changeOptions({ globalShortcuts: newGlobalShortcuts }, options);
-
-        item.checked =
-          Boolean(options.globalShortcuts.volumeUp) ||
-          Boolean(options.globalShortcuts.volumeDown);
-      } else {
-        // Reset checkbox if prompt was canceled
-        item.checked = !item.checked;
+        await changeOptions({ globalShortcuts: newGlobalShortcuts }, options);
       }
+      // The click has flipped the checkbox, also if the prompt was canceled
+      await refresh();
     }
 
     return [
@@ -169,7 +162,7 @@ export default createPlugin({
         checked:
           Boolean(config.globalShortcuts?.volumeUp) ||
           Boolean(config.globalShortcuts?.volumeDown),
-        click: (item) => promptGlobalShortcuts(config, item),
+        click: () => promptGlobalShortcuts(config),
       },
       {
         label: t('plugins.precise-volume.menu.custom-volume-steps'),

@@ -848,10 +848,6 @@
           },
           "tooltip": "Pasirinkti efektą, kurį pritaikyti dabartinei linijai"
         },
-        "precise-timing": {
-          "label": "Tobulai sinchronizuoti dainos žodžius",
-          "tooltip": "Apskaičiuoti kitos eilutės rodymą milisekundės tikslumu (gali turėti nedidelę įtaką našumui)"
-        },
         "preferred-provider": {
           "label": "Pageidaujamas tiekėjas",
           "none": {

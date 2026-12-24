@@ -16,11 +16,27 @@ import type { RendererContext } from '@/types/contexts';
 import type { MusicPlayer } from '@/types/music-player';
 import type { PlayerController, PlayerElement } from '@/types/player-element';
 
+let hotkeyEvent: ReturnType<typeof toKeyEvent> | undefined;
+
+export const onRendererConfigChange = ({
+  hotkey,
+}: PictureInPicturePluginConfig) => {
+  hotkeyEvent = undefined;
+  if (!hotkey) return;
+
+  try {
+    hotkeyEvent = toKeyEvent(hotkey);
+  } catch (error) {
+    // The prompt offers keys that this does not know, such as the numpad
+    console.error('[picture-in-picture] Unknown hotkey', hotkey, error);
+  }
+};
+
 export const onPlayerApiReady = async (
   _: MusicPlayer,
   { ipc, getConfig }: RendererContext<PictureInPicturePluginConfig>,
 ) => {
-  const config = await getConfig();
+  onRendererConfigChange(await getConfig());
   const appLayout = document.querySelector<HTMLElement>('ytmusic-app-layout');
 
   const togglePictureInPicture = async () => {
@@ -45,19 +61,17 @@ export const onPlayerApiReady = async (
     return false;
   };
 
-  if (config.hotkey) {
-    const hotkeyEvent = toKeyEvent(config.hotkey);
-    window.addEventListener('keydown', (event) => {
-      if (
-        keyEventAreEqual(event, hotkeyEvent) &&
-        !(event.composedPath()[0] as Element).matches(
-          'input, textarea, [contenteditable]',
-        )
-      ) {
-        togglePictureInPicture();
-      }
-    });
-  }
+  window.addEventListener('keydown', (event) => {
+    if (
+      hotkeyEvent &&
+      keyEventAreEqual(event, hotkeyEvent) &&
+      !(event.composedPath()[0] as Element).matches(
+        'input, textarea, [contenteditable]',
+      )
+    ) {
+      togglePictureInPicture();
+    }
+  });
 
   const exitFullScreenButton = document.querySelector<HTMLButtonElement>(
     '.exit-fullscreen-button',

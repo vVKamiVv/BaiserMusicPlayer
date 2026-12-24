@@ -1,7 +1,7 @@
-import prompt from 'custom-electron-prompt';
 import { type BrowserWindow } from 'electron';
 
 import { t } from '@/i18n';
+import prompt from '@/providers/prompt';
 import promptOptions from '@/providers/prompt-options';
 
 import { type ScrobblerPluginConfig } from './index';
@@ -71,7 +71,8 @@ async function promptListenbrainzOptions(
     window,
   );
 
-  if (output) {
+  // Empty removes the token, only null is a cancel
+  if (output !== null) {
     await changeConfig((config) => {
       config.scrobblers.listenbrainz.token = output;
     });

@@ -15,9 +15,12 @@ const lyricsColors = [
   { code: '#f48fb1', key: 'pink' },
 ];
 
+export let refreshMenu = () => {};
+
 export const menu = async (
   ctx: MenuContext<MiniPlayerPluginConfig>,
 ): Promise<MenuItemConstructorOptions[]> => {
+  refreshMenu = ctx.refresh;
   const config = await ctx.getConfig();
 
   return [

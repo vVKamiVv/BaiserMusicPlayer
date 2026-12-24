@@ -848,10 +848,6 @@
           },
           "tooltip": "Chọn kiểu để áp dụng cho dòng hiện tại"
         },
-        "precise-timing": {
-          "label": "Làm cho lời bài hát được đồng bộ hoàn hảo",
-          "tooltip": "Tính toán chính xác đến mili giây thời gian hiển thị dòng tiếp theo (có thể có tác động nhỏ đến hiệu suất)"
-        },
         "preferred-provider": {
           "label": "Nhà cung cấp ưa thích",
           "none": {

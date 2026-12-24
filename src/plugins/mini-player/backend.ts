@@ -11,6 +11,8 @@ import {
 import { setupThemes } from '@/themes';
 import { createBackend } from '@/utils';
 
+import { refreshMenu } from './menu';
+
 import type { MiniPlayerPluginConfig } from './index';
 import type { BackendContext } from '@/types/contexts';
 
@@ -343,6 +345,8 @@ let getConfigRef:
 let setConfigRef:
   | ((config: Partial<Omit<MiniPlayerPluginConfig, 'enabled'>>) => unknown)
   | null = null;
+// What the menu shows and the buttons of the mini player change too
+let menuState: string | undefined;
 let lastInfo: SongInfo | null = null;
 let lastElapsed = 0;
 let lastElapsedAt = Date.now();
@@ -705,6 +709,18 @@ export const backend = createBackend({
     }
 
     pushStyle(newConfig);
+
+    const newMenuState = [
+      newConfig.visible,
+      newConfig.hideMeta,
+      newConfig.showLyricsArea,
+      newConfig.transparentBg,
+      newConfig.lyricsEmphasis,
+    ].join();
+    if (newMenuState !== menuState) {
+      menuState = newMenuState;
+      refreshMenu();
+    }
   },
 
   stop() {

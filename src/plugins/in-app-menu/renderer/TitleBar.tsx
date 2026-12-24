@@ -1,6 +1,5 @@
-import { type Menu, type MenuItem } from 'electron';
+import { type Menu } from 'electron';
 import {
-  createEffect,
   createResource,
   createSignal,
   Index,
@@ -108,11 +107,9 @@ const animationStyle = cacheNoArgs(() => ({
 export type PanelRendererProps = {
   items: Electron.Menu['items'];
   level?: number[];
-  onClick?: (commandId: number, radioGroup?: MenuItem[]) => void;
+  onClick?: () => void;
 };
 const PanelRenderer = (props: PanelRendererProps) => {
-  const radioGroup = () => props.items.filter((it) => it.type === 'radio');
-
   return (
     <Index each={props.items}>
       {(subItem) => (
@@ -122,8 +119,9 @@ const PanelRenderer = (props: PanelRendererProps) => {
               <PanelItem
                 chip={subItem().sublabel}
                 commandId={subItem().commandId}
+                disabled={!subItem().enabled}
                 name={subItem().label}
-                onClick={() => props.onClick?.(subItem().commandId)}
+                onClick={props.onClick}
                 toolTip={subItem().toolTip}
                 type={'normal'}
               />
@@ -132,6 +130,7 @@ const PanelRenderer = (props: PanelRendererProps) => {
               <PanelItem
                 chip={subItem().sublabel}
                 commandId={subItem().commandId}
+                disabled={!subItem().enabled}
                 level={[...(props.level ?? []), subItem().commandId]}
                 name={subItem().label}
                 toolTip={subItem().toolTip}
@@ -149,8 +148,9 @@ const PanelRenderer = (props: PanelRendererProps) => {
                 checked={subItem().checked}
                 chip={subItem().sublabel}
                 commandId={subItem().commandId}
+                disabled={!subItem().enabled}
                 name={subItem().label}
-                onChange={() => props.onClick?.(subItem().commandId)}
+                onClick={props.onClick}
                 toolTip={subItem().toolTip}
                 type={'checkbox'}
               />
@@ -160,10 +160,9 @@ const PanelRenderer = (props: PanelRendererProps) => {
                 checked={subItem().checked}
                 chip={subItem().sublabel}
                 commandId={subItem().commandId}
+                disabled={!subItem().enabled}
                 name={subItem().label}
-                onChange={() =>
-                  props.onClick?.(subItem().commandId, radioGroup())
-                }
+                onClick={props.onClick}
                 toolTip={subItem().toolTip}
                 type={'radio'}
               />
@@ -188,10 +187,9 @@ export const TitleBar = (props: TitleBarProps) => {
   const [collapsed, setCollapsed] = createSignal(props.initialCollapsed);
   const [ignoreTransition, setIgnoreTransition] = createSignal(false);
   const [openTarget, setOpenTarget] = createSignal<HTMLElement | null>(null);
-  const [menu, setMenu] = createSignal<Menu | null>(null);
   const [mouseY, setMouseY] = createSignal(0);
 
-  const [data, { refetch }] = createResource(
+  const [menu, { refetch }] = createResource(
     async () => (await props.ipc.invoke('get-menu')) as Promise<Menu | null>,
   );
   const [isMaximized, { refetch: refetchMaximize }] = createResource(
@@ -214,54 +212,6 @@ export const TitleBar = (props: TitleBarProps) => {
     await props.ipc.invoke('window-close');
   };
 
-  const refreshMenuItem = async (originalMenu: Menu, commandId: number) => {
-    const menuItem = (await window.ipcRenderer.invoke(
-      'get-menu-by-id',
-      commandId,
-    )) as MenuItem | null;
-
-    const newMenu = structuredClone(originalMenu);
-    const stack = [...(newMenu?.items ?? [])];
-    let now: MenuItem | undefined = stack.pop();
-    while (now) {
-      const index =
-        now?.submenu?.items?.findIndex((it) => it.commandId === commandId) ??
-        -1;
-
-      if (index >= 0) {
-        if (menuItem) now?.submenu?.items?.splice(index, 1, menuItem);
-        else now?.submenu?.items?.splice(index, 1);
-      }
-      if (now?.submenu) {
-        stack.push(...now.submenu.items);
-      }
-
-      now = stack.pop();
-    }
-
-    return newMenu;
-  };
-
-  const handleItemClick = async (
-    commandId: number,
-    radioGroup?: MenuItem[],
-  ) => {
-    const menuData = menu();
-    if (!menuData) return;
-
-    if (Array.isArray(radioGroup)) {
-      let newMenu = menuData;
-      for (const item of radioGroup) {
-        newMenu = await refreshMenuItem(newMenu, item.commandId);
-      }
-
-      setMenu(newMenu);
-      return;
-    }
-
-    setMenu(await refreshMenuItem(menuData, commandId));
-  };
-
   const listener = (e: MouseEvent) => {
     setMouseY(e.clientY);
   };
@@ -273,15 +223,13 @@ export const TitleBar = (props: TitleBarProps) => {
   onMount(() => {
     props.ipc.on('close-all-in-app-menu-panel', async () => {
       setIgnoreTransition(true);
-      setMenu(null);
+      closeMenu();
       await refetch();
-      setMenu(data() ?? null);
       setIgnoreTransition(false);
     });
     props.ipc.on('refresh-in-app-menu', async () => {
       setIgnoreTransition(true);
       await refetch();
-      setMenu(data() ?? null);
       setIgnoreTransition(false);
     });
     props.ipc.on('toggle-in-app-menu', () => {
@@ -317,12 +265,6 @@ export const TitleBar = (props: TitleBarProps) => {
         ytmusicAppLayout.classList.remove('content-scrolled');
       }
     });
-  });
-
-  createEffect(() => {
-    if (!menu() && data()) {
-      setMenu(data() ?? null);
-    }
   });
 
   onCleanup(() => {
@@ -392,7 +334,7 @@ export const TitleBar = (props: TitleBarProps) => {
 
           (element as HTMLElement).style.setProperty(
             'transition-delay',
-            `${(length * 0.025) - (index * 0.025)}s`,
+            `${length * 0.025 - index * 0.025}s`,
           );
         }}
       >
@@ -415,7 +357,7 @@ export const TitleBar = (props: TitleBarProps) => {
                 <>
                   <MenuButton
                     data-index={index}
-                    data-length={data()?.items.length}
+                    data-length={menu()?.items.length}
                     onClick={handleClick}
                     ref={setAnchor}
                     selected={openTarget() === anchor()}
@@ -429,7 +371,7 @@ export const TitleBar = (props: TitleBarProps) => {
                   >
                     <PanelRenderer
                       items={item().submenu?.items ?? []}
-                      onClick={handleItemClick}
+                      onClick={refetch}
                     />
                   </Panel>
                 </>

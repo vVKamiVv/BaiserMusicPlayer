@@ -9,4 +9,6 @@ import { deepmergeCustom } from 'deepmerge-ts';
  */
 export const deepmerge = deepmergeCustom({
   mergeArrays: false,
+  // An option that is set to undefined gets its default back
+  filterValues: false,
 });

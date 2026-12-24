@@ -10,7 +10,12 @@ import { APPLICATION_NAME, t } from '@/i18n';
 import * as config from './config';
 import { restart } from './providers/app-controls';
 import { getSongControls } from './providers/song-controls';
-import { registerCallback, SongInfoEvent } from './providers/song-info';
+import {
+  getSongInfo,
+  registerCallback,
+  type SongInfoCallback,
+  SongInfoEvent,
+} from './providers/song-info';
 import { openQuickMenu, openSettings } from './settings/window';
 
 import type { MenuTemplate } from './menu';
@@ -163,7 +168,7 @@ export const setUpTray = (app: Electron.App, win: Electron.BrowserWindow) => {
   };
   win.on('minimize', onMinimize);
 
-  const unregister = registerCallback((songInfo, event) => {
+  const showSong: SongInfoCallback = (songInfo, event) => {
     if (event === SongInfoEvent.TimeChanged) return;
 
     if (tray) {
@@ -182,7 +187,12 @@ export const setUpTray = (app: Electron.App, win: Electron.BrowserWindow) => {
 
       tray.setImage(songInfo.isPaused ? pausedTrayIcon : defaultTrayIcon);
     }
-  });
+  };
+  const unregister = registerCallback(showSong);
+  // The option can be switched on while a song plays
+  const current = getSongInfo();
+  if (current) showSong(current, SongInfoEvent.PlayOrPaused);
+
   stopFollowing = () => {
     win.off('minimize', onMinimize);
     unregister();

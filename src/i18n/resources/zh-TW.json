@@ -848,10 +848,6 @@
           },
           "tooltip": "選擇要使用的歌詞顯示效果"
         },
-        "precise-timing": {
-          "label": "使歌詞完美同步",
-          "tooltip": "更精確的計算下一行歌詞的顯示 (將會降低些許效能)"
-        },
         "preferred-provider": {
           "label": "偏好提供者",
           "none": {

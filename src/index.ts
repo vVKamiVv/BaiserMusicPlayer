@@ -66,7 +66,11 @@ import { commandFromLink } from '@/providers/protocol-link';
 import { setupSongInfo } from '@/providers/song-info';
 import { setupFind } from '@/settings/find';
 import { openWelcome } from '@/settings/welcome';
-import { isSettingsFocused, setupSettings } from '@/settings/window';
+import {
+  isSettingsFocused,
+  setupSettings,
+  waitingOptions,
+} from '@/settings/window';
 import { setupThemes } from '@/themes';
 import { hasTray, setUpTray } from '@/tray';
 import { LoggerPrefix } from '@/utils';
@@ -199,7 +203,9 @@ if (config.get('options.proxy')) {
       config.get('plugins.auth-proxy-adapter') ?? {},
     ) as typeof defaultAuthProxyConfig;
 
-    const { hostname, port } = authProxyConfig;
+    const hostname =
+      authProxyConfig.hostname || defaultAuthProxyConfig.hostname;
+    const port = Number(authProxyConfig.port) || defaultAuthProxyConfig.port;
     proxyToUse = `socks5://${hostname}:${port}`;
   } else if (config.get('options.proxy')) {
     // Use global proxy settings
@@ -306,7 +312,12 @@ const initHook = async (win: BrowserWindow) => {
 
           // The settings window has a button for that instead
           if (allPluginStubs[id]?.restartNeeded && !isSettingsFocused()) {
-            showNeedToRestartDialog(id);
+            const plugin = allPluginStubs[id];
+            const pluginName = plugin?.name?.() ?? id;
+            showNeedToRestartDialog(
+              pluginName,
+              t('main.dialog.need-to-restart.detail', { pluginName }),
+            );
           }
         }
 
@@ -323,12 +334,19 @@ const initHook = async (win: BrowserWindow) => {
         win.webContents.send('config-changed', id, config);
       }
     });
+
+    if (isSettingsFocused() || config.get('options.restartOnConfigChanges')) {
+      return;
+    }
+    const options = newValue?.options as Record<string, unknown> | undefined;
+    const oldOptions = oldValue?.options as Record<string, unknown> | undefined;
+    for (const [key, name] of waitingOptions()) {
+      if (options?.[key] !== oldOptions?.[key]) showNeedToRestartDialog(name);
+    }
   });
 };
 
-const showNeedToRestartDialog = async (id: string) => {
-  const plugin = (await allPlugins())[id];
-
+const showNeedToRestartDialog = (pluginName: string, detail?: string) => {
   const dialogOptions: Electron.MessageBoxOptions = {
     type: 'info',
     buttons: [
@@ -336,12 +354,8 @@ const showNeedToRestartDialog = async (id: string) => {
       t('main.dialog.need-to-restart.buttons.later'),
     ],
     title: t('main.dialog.need-to-restart.title'),
-    message: t('main.dialog.need-to-restart.message', {
-      pluginName: plugin?.name?.() ?? id,
-    }),
-    detail: t('main.dialog.need-to-restart.detail', {
-      pluginName: plugin?.name?.() ?? id,
-    }),
+    message: t('main.dialog.need-to-restart.message', { pluginName }),
+    detail,
     defaultId: 0,
     cancelId: 1,
   };
@@ -456,10 +470,10 @@ async function createMainWindow() {
     const scaledY = windowY;
 
     if (
-      scaledX + (scaledWidth / 2) < display.bounds.x - 8 || // Left
-      scaledX + (scaledWidth / 2) > display.bounds.x + display.bounds.width || // Right
+      scaledX + scaledWidth / 2 < display.bounds.x - 8 || // Left
+      scaledX + scaledWidth / 2 > display.bounds.x + display.bounds.width || // Right
       scaledY < display.bounds.y - 8 || // Top
-      scaledY + (scaledHeight / 2) > display.bounds.y + display.bounds.height // Bottom
+      scaledY + scaledHeight / 2 > display.bounds.y + display.bounds.height // Bottom
     ) {
       // Window is offscreen
       if (is.dev()) {
@@ -883,7 +897,7 @@ app.whenReady().then(async () => {
     removeLeftovers(process.execPath, originalFs.promises);
   }
 
-  if (!is.dev() && config.get('options.autoUpdates')) {
+  if (!is.dev()) {
     const checkForUpdates = () => {
       if (config.get('options.autoUpdates')) {
         electronUpdater.autoUpdater.checkForUpdatesAndNotify();
@@ -938,6 +952,7 @@ app.whenReady().then(async () => {
           // Disable updates
           case 2: {
             config.set('options.autoUpdates', false);
+            if (mainWindow) refreshMenu(mainWindow);
             break;
           }
 

@@ -829,10 +829,6 @@
           },
           "tooltip": "Pumili ng effect na ilalapat sa kasalukuyang linya"
         },
-        "precise-timing": {
-          "label": "Gawing perpektong naka-sync ang lyrics",
-          "tooltip": "Kalkulahin sa millisecond ang pagpapakita ng susunod na linya (maaaring magkaroon ng maliit na epekto sa performance)"
-        },
         "preferred-provider": {
           "label": "Napiling Provider",
           "none": {

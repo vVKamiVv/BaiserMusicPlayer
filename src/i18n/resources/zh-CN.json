@@ -848,10 +848,6 @@
           },
           "tooltip": "选择当前歌词行应用的特效"
         },
-        "precise-timing": {
-          "label": "让滚动歌词完全同步",
-          "tooltip": "以毫秒精度估算下句歌词的显示时间（可能对性能有小幅影响）"
-        },
         "preferred-provider": {
           "label": "首选歌词源",
           "none": {

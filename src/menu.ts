@@ -1,7 +1,6 @@
-import prompt from 'custom-electron-prompt';
 import {
   app,
-  type BrowserWindow,
+  BrowserWindow,
   clipboard,
   dialog,
   Menu,
@@ -16,10 +15,12 @@ import { allPlugins } from 'virtual:plugins';
 import { APPLICATION_NAME, setLanguage, t } from '@/i18n';
 
 import * as config from './config';
+import { portableExe } from './config/portable';
 import { getAllMenuTemplate, loadAllMenuPlugins } from './loader/menu';
 import { restart } from './providers/app-controls';
 import { startingPages } from './providers/extracted-data';
 import { continuesSong } from './providers/last-song';
+import prompt, { askingWindow } from './providers/prompt';
 import promptOptions from './providers/prompt-options';
 import { openFind } from './settings/find';
 import { openWelcome } from './settings/welcome';
@@ -35,13 +36,11 @@ import {
   setTheme,
 } from './themes';
 import { openThemeEditor } from './themes/editor/window';
+import { setUpTray } from './tray';
 
 import packageJson from '../package.json';
 
 export type MenuTemplate = Electron.MenuItemConstructorOptions[];
-
-// True only if in-app-menu was loaded on launch
-const inAppMenuActive = await config.plugins.isEnabled('in-app-menu');
 
 const pluginEnabledMenu = async (
   plugin: string,
@@ -72,9 +71,19 @@ const pluginEnabledMenu = async (
 
 export const refreshMenu = async (win: BrowserWindow) => {
   await setApplicationMenu(win);
-  if (inAppMenuActive) {
-    win.webContents.send('refresh-in-app-menu');
+  win.webContents.send('refresh-in-app-menu');
+};
+
+const setTray = (win: BrowserWindow, tray: boolean, appVisible: boolean) => {
+  config.set('options.tray', tray);
+  config.set('options.appVisible', appVisible);
+  setUpTray(app, win);
+  // Without the icon, a hidden window could not be opened
+  if (!tray) {
+    if (!win.isVisible()) win.show();
+    app.dock?.show();
   }
+  refreshMenu(win);
 };
 
 export const mainMenuTemplate = async (
@@ -307,7 +316,7 @@ export const mainMenuTemplate = async (
                   type: 'radio',
                   checked: !config.get('options.likeButtons'),
                   click() {
-                    config.set('options.likeButtons', '');
+                    config.setMenuOption('options.likeButtons', '');
                   },
                 },
                 {
@@ -317,7 +326,7 @@ export const mainMenuTemplate = async (
                   type: 'radio',
                   checked: config.get('options.likeButtons') === 'force',
                   click() {
-                    config.set('options.likeButtons', 'force');
+                    config.setMenuOption('options.likeButtons', 'force');
                   },
                 },
                 {
@@ -327,7 +336,7 @@ export const mainMenuTemplate = async (
                   type: 'radio',
                   checked: config.get('options.likeButtons') === 'hide',
                   click() {
-                    config.set('options.likeButtons', 'hide');
+                    config.setMenuOption('options.likeButtons', 'hide');
                   },
                 },
                 {
@@ -385,7 +394,7 @@ export const mainMenuTemplate = async (
                     'main.menu.options.submenu.visual-tweaks.submenu.theme.submenu.import-css-file',
                   ),
                   async click() {
-                    await importThemes(win);
+                    await importThemes(askingWindow(win));
                     innerRefreshMenu();
                   },
                 },
@@ -433,7 +442,7 @@ export const mainMenuTemplate = async (
                 click(item) {
                   config.setMenuOption('options.hideMenu', item.checked);
                   if (item.checked && !config.get('options.hideMenuWarned')) {
-                    dialog.showMessageBox(win, {
+                    dialog.showMessageBox(askingWindow(win), {
                       type: 'info',
                       title: t(
                         'main.menu.options.submenu.hide-menu.dialog.title',
@@ -456,6 +465,10 @@ export const mainMenuTemplate = async (
                 type: 'checkbox',
                 checked: config.get('options.startAtLogin'),
                 click(item) {
+                  app.setLoginItemSettings({
+                    openAtLogin: item.checked,
+                    path: portableExe,
+                  });
                   config.setMenuOption('options.startAtLogin', item.checked);
                 },
               },
@@ -469,9 +482,7 @@ export const mainMenuTemplate = async (
               type: 'radio',
               checked: !config.get('options.tray'),
               click() {
-                config.setMenuOption('options.tray', false);
-                config.setMenuOption('options.appVisible', true);
-                innerRefreshMenu();
+                setTray(win, false, true);
               },
             },
             {
@@ -482,9 +493,7 @@ export const mainMenuTemplate = async (
               checked:
                 config.get('options.tray') && config.get('options.appVisible'),
               click() {
-                config.setMenuOption('options.tray', true);
-                config.setMenuOption('options.appVisible', true);
-                innerRefreshMenu();
+                setTray(win, true, true);
               },
             },
             {
@@ -495,9 +504,7 @@ export const mainMenuTemplate = async (
               checked:
                 config.get('options.tray') && !config.get('options.appVisible'),
               click() {
-                config.setMenuOption('options.tray', true);
-                config.setMenuOption('options.appVisible', false);
-                innerRefreshMenu();
+                setTray(win, true, false);
               },
             },
             { type: 'separator' },
@@ -551,7 +558,7 @@ export const mainMenuTemplate = async (
                     config.setMenuOption('options.language', lang);
                     refreshMenu(win);
                     setLanguage(lang);
-                    dialog.showMessageBox(win, {
+                    dialog.showMessageBox(askingWindow(win), {
                       title: t(
                         'main.menu.options.submenu.language.dialog.title',
                       ),
@@ -756,7 +763,10 @@ export const mainMenuTemplate = async (
     },
   ];
 };
+let builds = 0;
+
 export const setApplicationMenu = async (win: Electron.BrowserWindow) => {
+  const build = ++builds;
   const menuTemplate: MenuTemplate = [...(await mainMenuTemplate(win))];
   if (process.platform === 'darwin') {
     const { name } = app;
@@ -781,8 +791,15 @@ export const setApplicationMenu = async (win: Electron.BrowserWindow) => {
     });
   }
 
+  // One that started later has the newer settings
+  if (build !== builds) return;
+
   const menu = Menu.buildFromTemplate(menuTemplate);
   Menu.setApplicationMenu(menu);
+  // It goes to every window, but its shortcuts are only for the main one
+  for (const other of BrowserWindow.getAllWindows()) {
+    if (other !== win) other.removeMenu();
+  }
   updateSettings();
 };
 

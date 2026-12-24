@@ -1,4 +1,3 @@
-import prompt from 'custom-electron-prompt';
 import { Innertube } from '\u0079\u006f\u0075\u0074\u0075\u0062\u0065i.js';
 
 import { t } from '@/i18n';
@@ -8,6 +7,7 @@ import { getSleepAfter } from '@/plugins/sleep-timer/timer';
 import { getNetFetchAsFetch } from '@/plugins/utils/main';
 import { setupYoutubeiEvaluator } from '@/plugins/utils/main/youtubei';
 import { getRepeatMode } from '@/providers/player-ui';
+import prompt from '@/providers/prompt';
 import promptOptions from '@/providers/prompt-options';
 import { createPlugin, LoggerPrefix } from '@/utils';
 

@@ -818,10 +818,6 @@
           },
           "tooltip": "Izaberi efekat koji će biti primenjen na trenutnoj liniji"
         },
-        "precise-timing": {
-          "label": "Učini da tekst pesme bude savršeno usklađen",
-          "tooltip": "Izračunaj do milisekunde prikaz sledeće linije teksta (može malo uticati na učinak)"
-        },
         "preferred-provider": {
           "label": "Preferirani dobavljač",
           "none": {

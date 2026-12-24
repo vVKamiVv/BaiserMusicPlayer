@@ -20,7 +20,11 @@ import { closeServer } from './close-server';
 import { registerAuth, registerControl, registerWebsocket } from './routes';
 import { JWTPayloadSchema } from './scheme';
 
-import { type APIServerConfig, AuthStrategy } from '../config';
+import {
+  type APIServerConfig,
+  AuthStrategy,
+  defaultAPIServerConfig,
+} from '../config';
 
 import type { BackendType } from './types';
 import type {
@@ -49,13 +53,14 @@ export const backend = createBackend<BackendType, APIServerConfig>({
       }),
     );
 
-    ctx.ipc.on('peard:player-api-loaded', () => {
+    const setupListeners = () => {
       ctx.ipc.send('peard:setup-seeked-listener');
       ctx.ipc.send('peard:setup-time-changed-listener');
       ctx.ipc.send('peard:setup-repeat-changed-listener');
       ctx.ipc.send('peard:setup-volume-changed-listener');
       ctx.ipc.send('peard:setup-shuffle-changed-listener');
-    });
+    };
+    ctx.ipc.on('peard:player-api-loaded', setupListeners);
 
     ctx.ipc.on(
       'peard:repeat-changed',
@@ -66,6 +71,7 @@ export const backend = createBackend<BackendType, APIServerConfig>({
       'peard:volume-changed',
       (newVolumeState: VolumeState) => (this.volumeState = newVolumeState),
     );
+    setupListeners(); // Switched on while the player runs
 
     this.run(config);
   },
@@ -190,6 +196,10 @@ export const backend = createBackend<BackendType, APIServerConfig>({
   run(config) {
     if (!this.app) return;
 
+    // An empty hostname would open the server to the whole network
+    const hostname = config.hostname || defaultAPIServerConfig.hostname;
+    const port = Number(config.port) || defaultAPIServerConfig.port;
+
     try {
       const wss = new WebSocketServer({ noServer: true });
       this.wss = wss;
@@ -197,8 +207,8 @@ export const backend = createBackend<BackendType, APIServerConfig>({
         config.useHttps && config.certPath && config.keyPath
           ? {
               fetch: this.app.fetch.bind(this.app),
-              port: config.port,
-              hostname: config.hostname,
+              port,
+              hostname,
               createServer: createHttpsServer,
               serverOptions: {
                 key: readFileSync(config.keyPath),
@@ -208,8 +218,8 @@ export const backend = createBackend<BackendType, APIServerConfig>({
             }
           : {
               fetch: this.app.fetch.bind(this.app),
-              port: config.port,
-              hostname: config.hostname,
+              port,
+              hostname,
               createServer: createHttpServer,
               websocket: { server: wss },
             };
@@ -221,6 +231,8 @@ export const backend = createBackend<BackendType, APIServerConfig>({
       );
     } catch (err) {
       console.error(err);
+      // For example a file that is not a certificate
+      dialog.showErrorBox(t('plugins.api-server.name'), String(err));
     }
   },
   end() {

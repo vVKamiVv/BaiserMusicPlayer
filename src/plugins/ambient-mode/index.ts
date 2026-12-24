@@ -143,6 +143,8 @@ export default createPlugin({
         };
 
         this.update = () => {
+          if (!video.paused) onPlay(); // the buffer sets the drawing speed
+
           const rect = video.getBoundingClientRect();
 
           const newWidth = Math.floor(video.width || rect.width);
@@ -165,7 +167,6 @@ export default createPlugin({
           blurCanvas.style.setProperty('--opacity', `${this.opacity}`);
           onSync(); // nothing else draws while the video is paused
         };
-        this.update();
 
         /* hooking */
         let canvasInterval: NodeJS.Timeout | null = null;
@@ -181,7 +182,7 @@ export default createPlugin({
             Math.max(1, Math.ceil(1000 / this.buffer)),
           );
         };
-        if (!video.paused) onPlay();
+        this.update();
         video.addEventListener('pause', onPause);
         video.addEventListener('play', onPlay);
         // A new song or place. While paused this is the only picture drawn, so
@@ -198,6 +199,7 @@ export default createPlugin({
 
         /* cleanup */
         return () => {
+          this.update = null; // it would start the interval again
           if (canvasInterval) clearInterval(canvasInterval);
 
           video.removeEventListener('pause', onPause);

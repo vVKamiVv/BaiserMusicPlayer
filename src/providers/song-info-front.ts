@@ -1,5 +1,10 @@
 import { singleton } from './decorators';
-import { getRepeatMode, getVolume, watchPlayerState } from './player-ui';
+import {
+  getRepeatMode,
+  getVolume,
+  isShuffled,
+  watchPlayerState,
+} from './player-ui';
 
 import type { SongInfo } from './song-info';
 import type { GetState } from '@/types/datahost-get-state';
@@ -69,7 +74,6 @@ export const setupRepeatChangedListener = singleton(() => {
       (repeatMode) =>
         window.ipcRenderer.send('peard:repeat-changed', repeatMode),
     );
-    window.ipcRenderer.send('peard:repeat-changed', getRepeatMode());
     return;
   }
 
@@ -89,34 +93,19 @@ export const setupRepeatChangedListener = singleton(() => {
   repeatObserver.observe(repeatButton, {
     attributeFilter: ['title'],
   });
-
-  // Emit the initial value as well; as it's persistent between launches.
-  // provided by App
-  window.ipcRenderer.send(
-    'peard:repeat-changed',
-    document
-      .querySelector<
-        HTMLElement & {
-          getState: () => GetState;
-        }
-      >('ytmusic-player-bar')
-      ?.getState().queue.repeatMode,
-  );
 });
 
+const sendVolume = (api: MusicPlayer) =>
+  window.ipcRenderer.send('peard:volume-changed', {
+    state: getVolume(),
+    isMuted: api.isMuted(),
+  });
+
 export const setupVolumeChangedListener = singleton((api: MusicPlayer) => {
-  const sendVolume = () =>
-    window.ipcRenderer.send('peard:volume-changed', {
-      state: getVolume(),
-      isMuted: api.isMuted(),
-    });
-
-  document.querySelector('video')?.addEventListener('volumechange', sendVolume);
+  const onChange = () => sendVolume(api);
+  document.querySelector('video')?.addEventListener('volumechange', onChange);
   // The legacy slider has steps too small to change the video's volume.
-  watchPlayerState(document, () => getVolume(), sendVolume);
-
-  // Emit the initial value as well; as it's persistent between launches.
-  sendVolume();
+  watchPlayerState(document, () => getVolume(), onChange);
 });
 
 export const setupShuffleChangedListener = singleton(() => {
@@ -215,16 +204,21 @@ export const setupSongInfo = (api: MusicPlayer) => {
     setupTimeChangedListener();
   });
 
+  // These send the current value each time: it lasts between launches, and may
+  // have changed while the plugin that asks was off
   window.ipcRenderer.on('peard:setup-repeat-changed-listener', () => {
     setupRepeatChangedListener();
+    window.ipcRenderer.send('peard:repeat-changed', getRepeatMode());
   });
 
   window.ipcRenderer.on('peard:setup-volume-changed-listener', () => {
     setupVolumeChangedListener(api);
+    sendVolume(api);
   });
 
   window.ipcRenderer.on('peard:setup-shuffle-changed-listener', () => {
     setupShuffleChangedListener();
+    window.ipcRenderer.send('peard:shuffle-changed', isShuffled());
   });
 
   window.ipcRenderer.on('peard:setup-fullscreen-changed-listener', () => {

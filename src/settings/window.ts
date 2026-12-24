@@ -72,6 +72,38 @@ let quickClosedAt = 0;
 /** Which plugins were on when BMP started */
 let onAtStart: Record<string, boolean> = {};
 
+/** Options that are only read when BMP starts, with their names in the menu */
+const tweak = 'main.menu.options.submenu.visual-tweaks.submenu';
+const advanced = 'main.menu.options.submenu.advanced-options.submenu';
+const restartOptions = {
+  removeUpgradeButton: `${tweak}.remove-upgrade-button`,
+  customWindowTitle: `${tweak}.custom-window-title.label`,
+  likeButtons: `${tweak}.like-buttons.label`,
+  swapLikeButtonsOrder: `${tweak}.like-buttons.swap`,
+  proxy: `${advanced}.set-proxy.label`,
+  overrideUserAgent: `${advanced}.override-user-agent`,
+  disableHardwareAcceleration: `${advanced}.disable-hardware-acceleration`,
+};
+type RestartOption = keyof typeof restartOptions;
+const readRestartOptions = () => {
+  const options = config.get('options');
+  return Object.fromEntries(
+    Object.keys(restartOptions).map((key) => [
+      key,
+      options[key as RestartOption] || '',
+    ]),
+  );
+};
+let optionsAtStart: ReturnType<typeof readRestartOptions> = {};
+
+/** The names of the changed options that wait for a restart, by their key */
+export const waitingOptions = () =>
+  new Map(
+    Object.entries(readRestartOptions())
+      .filter(([key, value]) => value !== optionsAtStart[key])
+      .map(([key]) => [key, t(restartOptions[key as RestartOption])]),
+  );
+
 const windows = new Set<BrowserWindow>();
 const openWindows = () =>
   [...windows]
@@ -167,10 +199,15 @@ const togglePin = async (plugin: string | null, at: number[]) => {
 
 const getState = async (): Promise<SettingsState> => {
   const { plugins, general, pinned } = await collect();
-  const waiting = plugins.filter(
-    ({ id, enabled, restartNeeded }) =>
-      restartNeeded && enabled !== onAtStart[id],
-  );
+  const waiting = [
+    ...waitingOptions().values(),
+    ...plugins
+      .filter(
+        ({ id, enabled, restartNeeded }) =>
+          restartNeeded && enabled !== onAtStart[id],
+      )
+      .map(({ name }) => name),
+  ];
 
   return {
     language: config.get('options.language') ?? 'en',
@@ -204,7 +241,7 @@ const getState = async (): Promise<SettingsState> => {
     restartText: waiting.length
       ? t('main.settings.restart', {
           applicationName: APPLICATION_NAME,
-          plugins: waiting.map(({ name }) => name).join(', '),
+          plugins: waiting.join(', '),
         })
       : '',
   };
@@ -213,8 +250,6 @@ const getState = async (): Promise<SettingsState> => {
 /** Shows the menu as it is now */
 export const updateSettings = async () => {
   if (!openWindows().length) return;
-  // A new application menu goes to every window
-  for (const win of openWindows()) win.removeMenu();
   const state = await getState();
   for (const win of openWindows()) {
     win.webContents.send('settings:state', state);
@@ -438,6 +473,7 @@ export const setupSettings = async (
     timer = setTimeout(rebuildMenu, 50);
   });
 
+  optionsAtStart = readRestartOptions();
   const ids = Object.keys(await allPlugins());
   onAtStart = Object.fromEntries(
     await Promise.all(

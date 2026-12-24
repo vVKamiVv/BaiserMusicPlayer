@@ -848,10 +848,6 @@
           },
           "tooltip": "Välj effekten som ska användas på den aktuella raden"
         },
-        "precise-timing": {
-          "label": "Synkronisera låttexterna exakt",
-          "tooltip": "Beräkna till millisekunden när nästa rad ska visas (kan ha en liten inverkan på prestanda)"
-        },
         "preferred-provider": {
           "label": "Föredragen leverantör",
           "none": {

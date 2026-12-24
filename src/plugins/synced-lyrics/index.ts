@@ -20,7 +20,6 @@ export default createPlugin<
   addedVersion: '3.5.X',
   config: {
     enabled: false,
-    preciseTiming: true,
     showLyricsEvenIfInexact: true,
     showTimeCodes: false,
     defaultTextString: '♪',

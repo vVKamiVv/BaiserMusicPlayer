@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import { BrowserWindow, dialog, net } from 'electron';
 
 import { t } from '@/i18n';
+import { askingWindow } from '@/providers/prompt';
 import { LoggerPrefix } from '@/utils';
 
 import { ScrobblerBase } from './base';
@@ -166,7 +167,7 @@ export class LastFmScrobbler extends ScrobblerBase {
         config.scrobblers.lastfm.sessionKey === postData.sk
       ) {
         // Without a key nothing is sent, so a cancelled login isn't asked for
-        // again with every song. Empty, as merging the config skips undefined.
+        // again with every song. Empty, as saving skips undefined.
         config.scrobblers.lastfm.sessionKey = '';
         await saveSession(config, setConfig);
         await login(config, setConfig, this.mainWindow);
@@ -187,7 +188,10 @@ const saveSession = (
   setConfig: SetConfType,
 ) =>
   setConfig({
-    scrobblers: { lastfm: { token, sessionKey } },
+    scrobblers: {
+      // Without a key, the one that another login saved stays
+      lastfm: { token, ...(sessionKey !== undefined && { sessionKey }) },
+    },
   } as ScrobblerPluginConfig);
 
 const createFormData = (parameters: LastFmSongData) => {
@@ -283,22 +287,19 @@ const authenticate = async (
       const browserWindow = new BrowserWindow({
         width: 500,
         height: 600,
-        show: false,
         webPreferences: {
           nodeIntegration: false,
         },
         autoHideMenuBar: true,
-        parent: mainWindow,
+        parent: askingWindow(mainWindow),
         minimizable: false,
         maximizable: false,
-        paintWhenInitiallyHidden: true,
         modal: true,
         center: true,
       });
       browserWindow
         .loadURL(url)
         .then(() => {
-          browserWindow.show();
           browserWindow.webContents.on('did-navigate', async (_, newUrl) => {
             const url = URL.parse(newUrl);
             if (url?.hostname.endsWith('last.fm')) {
@@ -340,7 +341,7 @@ const authenticate = async (
           console.error(LoggerPrefix, 'Last.fm login page:', error.code);
           authWindowOpened = false;
           resolve(false);
-          browserWindow.destroy();
+          if (!browserWindow.isDestroyed()) browserWindow.destroy();
         });
     } else {
       // wait for the previous window to close without blocking the main process

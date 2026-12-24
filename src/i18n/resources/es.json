@@ -848,10 +848,6 @@
           },
           "tooltip": "Elige el efecto que deseas aplicar a la línea actual"
         },
-        "precise-timing": {
-          "label": "Haz que la letra esté perfectamente sincronizada",
-          "tooltip": "Calcular al milisegundo la visualización de la siguiente línea (puede tener un pequeño impacto en el rendimiento)"
-        },
         "preferred-provider": {
           "label": "Proveedor preferido",
           "none": {

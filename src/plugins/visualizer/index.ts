@@ -1,4 +1,5 @@
 import { t } from '@/i18n';
+import { getSongAudio } from '@/providers/song-audio';
 import { createPlugin } from '@/utils';
 
 import emptyStyle from './empty-player.css?inline';
@@ -237,7 +238,7 @@ export default createPlugin({
       this.createVisualizer(newConfig);
     },
 
-    onPlayerApiReady(_, { getConfig }) {
+    async onPlayerApiReady(_, { getConfig }) {
       this.props.audioCanPlayListener = async (e) => {
         this.props.audioContext = e.detail.audioContext;
         this.props.audioSource = e.detail.audioSource;
@@ -257,6 +258,16 @@ export default createPlugin({
         this.props.audioCanPlayListener,
         { passive: true },
       );
+
+      // The event of a song that is already loaded won't come again. Without a
+      // song vudio would throw, as the video has no sound yet.
+      const songAudio = getSongAudio();
+      if (!songAudio || document.querySelector('video')?.readyState !== 4) {
+        return;
+      }
+      this.props.audioContext = songAudio.audioContext;
+      this.props.audioSource = songAudio.audioSource;
+      this.createVisualizer(await getConfig());
     },
 
     stop() {

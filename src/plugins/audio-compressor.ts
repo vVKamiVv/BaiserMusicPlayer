@@ -1,5 +1,5 @@
 import { t } from '@/i18n';
-import { type MusicPlayer } from '@/types/music-player';
+import { getSongAudio } from '@/providers/song-audio';
 import { createPlugin } from '@/utils';
 
 const lazySafeTry = (...fns: (() => void)[]) => {
@@ -27,7 +27,6 @@ const createCompressorNode = (
 class Storage {
   lastSource: AudioNode | null = null;
   lastContext: AudioContext | null = null;
-  lastCompressor: DynamicsCompressorNode | null = null;
 
   connected: WeakMap<AudioNode, DynamicsCompressorNode> = new WeakMap();
 
@@ -43,7 +42,6 @@ class Storage {
 
     this.lastSource = source;
     this.lastContext = audioContext;
-    this.lastCompressor = compressor;
 
     if (current) {
       lazySafeTry(
@@ -84,55 +82,24 @@ class Storage {
 
 const storage = new Storage();
 
-const audioCanPlayHandler = ({
-  detail: { audioSource, audioContext },
-}: CustomEvent<Compressor>) => {
-  storage.connectToCompressor(
-    audioSource,
-    audioContext,
-    createCompressorNode(audioContext),
-  );
-};
-
-const ensureAudioContextLoad = (playerApi: MusicPlayer) => {
-  const videoDetails = playerApi.getPlayerResponse()?.videoDetails;
-  if (
-    !videoDetails ||
-    playerApi.getPlayerState() !== 1 ||
-    storage.lastContext
-  ) {
-    return;
-  }
-
-  playerApi.loadVideoById(
-    videoDetails.videoId,
-    playerApi.getCurrentTime(),
-    playerApi.getUserPlaybackQualityPreference(),
-  );
-};
-
 export default createPlugin({
   name: () => t('plugins.audio-compressor.name'),
   description: () => t('plugins.audio-compressor.description'),
 
   renderer: {
-    onPlayerApiReady(playerApi) {
-      ensureAudioContextLoad(playerApi);
-    },
+    onPlayerApiReady() {
+      const songAudio = getSongAudio();
+      if (!songAudio) return;
 
-    start() {
-      document.addEventListener('peard:audio-can-play', audioCanPlayHandler, {
-        passive: true,
-      });
+      const { audioSource, audioContext } = songAudio;
       storage.connectToCompressor(
-        storage.lastSource,
-        storage.lastContext,
-        storage.lastCompressor,
+        audioSource,
+        audioContext,
+        createCompressorNode(audioContext),
       );
     },
 
     stop() {
-      document.removeEventListener('peard:audio-can-play', audioCanPlayHandler);
       storage.disconnectCompressor();
     },
   },

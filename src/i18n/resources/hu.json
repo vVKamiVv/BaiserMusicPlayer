@@ -848,10 +848,6 @@
           },
           "tooltip": "Válassza ki az aktuális sorra alkalmazandó effektust"
         },
-        "precise-timing": {
-          "label": "Dalszöveg tökéletes szinkronizálása",
-          "tooltip": "Számítsa ki az aktuális sor megjelenítésének idejét ezredmásodperc pontossággal (ez kis mértékben befolyásolhatja a teljesítményt)"
-        },
         "preferred-provider": {
           "label": "Előnyben részesített szolgáltató",
           "none": {

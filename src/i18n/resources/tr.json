@@ -848,10 +848,6 @@
           },
           "tooltip": "Geçerli satıra uygulanacak efekti seçin"
         },
-        "precise-timing": {
-          "label": "Şarkı sözlerini mükemmel şekilde senkronize edin",
-          "tooltip": "Bir sonraki satırın görüntülenmesini milisaniyesine kadar hesaplayın (performans üzerinde küçük bir etkisi olabilir)"
-        },
         "preferred-provider": {
           "label": "Tercih edilen Sağlayıcı",
           "none": {

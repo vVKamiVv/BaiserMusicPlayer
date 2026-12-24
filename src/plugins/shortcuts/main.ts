@@ -1,10 +1,12 @@
-import { type BrowserWindow, globalShortcut } from 'electron';
+import { type BrowserWindow, dialog, globalShortcut } from 'electron';
 import is from 'electron-is';
 import {
   register as registerElectronLocalShortcut,
   unregister as unregisterElectronLocalShortcut,
 } from 'electron-localshortcut';
 
+import { t } from '@/i18n';
+import { askingWindow } from '@/providers/prompt';
 import { getSongControls } from '@/providers/song-controls';
 import { MediaType, registerCallback } from '@/providers/song-info';
 import { createBackend } from '@/utils';
@@ -28,7 +30,8 @@ type ShortcutsBackend = {
   isPodcast: boolean;
   registeredGlobal: string[];
   registeredLocal: string[];
-  register(config: ShortcutsPluginConfig): void;
+  /** Returns the global shortcuts that could not be set */
+  register(config: ShortcutsPluginConfig): string[];
   unregister(): void;
 };
 
@@ -58,13 +61,28 @@ export const backend = createBackend<ShortcutsBackend, ShortcutsPluginConfig>({
 
   // Re-register so changed keybinds apply without restarting the app
   onConfigChange(newConfig) {
+    const before = JSON.stringify(this.config?.global);
     this.unregister();
-    this.register(newConfig);
+    const refused = this.register(newConfig);
+    if (
+      !this.window ||
+      !refused.length ||
+      before === JSON.stringify(newConfig.global)
+    ) {
+      return;
+    }
+    dialog.showMessageBox(askingWindow(this.window), {
+      type: 'warning',
+      title: t('plugins.shortcuts.prompt.keybind.title'),
+      message: t('plugins.shortcuts.prompt.keybind.refused'),
+      detail: refused.join('\n'),
+    });
   },
 
   register(config) {
     const window = this.window;
-    if (!window) return;
+    const refused: string[] = [];
+    if (!window) return refused;
 
     this.config = config;
 
@@ -92,9 +110,11 @@ export const backend = createBackend<ShortcutsBackend, ShortcutsPluginConfig>({
         if (globalShortcut.register(accelerator, action)) {
           this.registeredGlobal.push(accelerator);
         } else {
+          refused.push(accelerator);
           console.warn('Failed to register global shortcut', accelerator);
         }
       } catch (error) {
+        refused.push(accelerator);
         console.warn('Invalid global shortcut', accelerator, error);
       }
     };
@@ -137,6 +157,7 @@ export const backend = createBackend<ShortcutsBackend, ShortcutsPluginConfig>({
         }
       }
     }
+    return refused;
   },
 
   unregister() {
