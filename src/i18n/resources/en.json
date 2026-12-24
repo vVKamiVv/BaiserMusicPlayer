@@ -859,6 +859,10 @@
       },
       "name": "Notifications"
     },
+    "pause-on-unplug": {
+      "description": "Pauses the song when the headphones or speakers in use are unplugged or switched off",
+      "name": "Pause When Headphones Are Unplugged"
+    },
     "performance-improvement": {
       "description": "Improve performance by enabling experimental scripts",
       "name": "Performance improvement [Beta]"

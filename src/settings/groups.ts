@@ -5,6 +5,7 @@ export const groups = {
     'crossfade',
     'disable-autoplay',
     'do-not-track',
+    'pause-on-unplug',
     'playback-speed',
     'prefer-song',
     'remember-playback',
