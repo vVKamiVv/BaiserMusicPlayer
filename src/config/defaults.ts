@@ -30,6 +30,8 @@ export interface DefaultConfig {
     trayClickPlayPause: boolean;
     autoResetAppCache: boolean;
     resumeOnStart: boolean;
+    continueSong: boolean;
+    startPaused: boolean;
     likeButtons: string;
     swapLikeButtonsOrder: boolean;
     proxy: string;
@@ -68,6 +70,8 @@ export const defaultConfig: DefaultConfig = {
     trayClickPlayPause: false,
     autoResetAppCache: false,
     resumeOnStart: true,
+    continueSong: true,
+    startPaused: false,
     likeButtons: '',
     swapLikeButtonsOrder: false,
     proxy: '',

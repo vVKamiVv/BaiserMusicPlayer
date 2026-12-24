@@ -36,6 +36,10 @@ const getStore = (root: ParentNode): Store | undefined =>
 
 const getStoreState = (root: ParentNode) => getStore(root)?.getState();
 
+export const isAdPlaying = (root: ParentNode = document): boolean =>
+  !!getPlayerApi(root)?.classList.contains('ad-showing') ||
+  getStoreState(root)?.player?.adPlaying === true;
+
 export const isShuffled = (root: ParentNode = document): boolean => {
   const playerBar = getPlayerBar(root);
   if (playerBar) return playerBar.hasAttribute('shuffle-on');

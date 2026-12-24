@@ -53,6 +53,7 @@ import {
 } from '@/plugins/chromecast/auto-cast';
 import { restart, setupAppControls } from '@/providers/app-controls';
 import { downloadUpdate } from '@/providers/app-update';
+import { setupLastSong } from '@/providers/last-song';
 import {
   handleProtocol,
   setupProtocolHandler,
@@ -807,6 +808,7 @@ app.whenReady().then(async () => {
     }
   });
 
+  setupLastSong();
   mainWindow = await createMainWindow();
   await setApplicationMenu(mainWindow);
   await refreshMenu(mainWindow);

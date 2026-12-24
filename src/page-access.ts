@@ -3,6 +3,7 @@
 
 const commands = new Set([
   'peard:get-config',
+  'peard:get-last-song',
   'peard:set-config',
   'peard:player-api-loaded',
   'peard:play-or-paused',

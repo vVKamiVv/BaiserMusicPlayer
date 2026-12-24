@@ -19,6 +19,7 @@ import * as config from './config';
 import { getAllMenuTemplate, loadAllMenuPlugins } from './loader/menu';
 import { restart } from './providers/app-controls';
 import { startingPages } from './providers/extracted-data';
+import { continuesSong } from './providers/last-song';
 import promptOptions from './providers/prompt-options';
 import {
   openQuickMenu,
@@ -197,6 +198,25 @@ export const mainMenuTemplate = async (
           checked: config.get('options.resumeOnStart'),
           click(item: MenuItem) {
             config.setMenuOption('options.resumeOnStart', item.checked);
+            innerRefreshMenu();
+          },
+        },
+        {
+          label: t('main.menu.options.submenu.continue-song'),
+          type: 'checkbox',
+          checked: continuesSong(),
+          enabled: config.get('options.resumeOnStart'),
+          click(item: MenuItem) {
+            config.setMenuOption('options.continueSong', item.checked);
+          },
+        },
+        {
+          label: t('main.menu.options.submenu.start-paused'),
+          type: 'checkbox',
+          checked: config.get('options.startPaused'),
+          enabled: config.get('options.resumeOnStart'),
+          click(item: MenuItem) {
+            config.setMenuOption('options.startPaused', item.checked);
           },
         },
         {

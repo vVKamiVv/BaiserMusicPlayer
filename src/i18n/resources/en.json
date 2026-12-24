@@ -129,6 +129,7 @@
           },
           "always-on-top": "Always on top",
           "auto-update": "Auto Update",
+          "continue-song": "Continue where the song stopped",
           "hide-menu": {
             "dialog": {
               "message": "Menu will be hidden on next launch, use [Alt] to show it (or backtick [`] if using in-app-menu)",
@@ -149,6 +150,7 @@
           "resume-on-start": "Resume last song when app starts",
           "single-instance-lock": "Single Instance Lock",
           "start-at-login": "Start at login",
+          "start-paused": "Start paused",
           "starting-page": {
             "label": "Starting page",
             "unset": "Unset"
