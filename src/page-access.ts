@@ -67,5 +67,6 @@ export const pluginsSavingFromPage = new Set([
   'captions-selector',
   'custom-output-device',
   'precise-volume',
+  'remember-playback',
   'video-toggle',
 ]);

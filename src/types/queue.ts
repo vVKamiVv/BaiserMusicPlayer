@@ -7,7 +7,7 @@ export type Store = {
 
   getState: () => StoreState;
   replaceReducer: (param1: unknown) => unknown;
-  subscribe: (callback: () => void) => unknown;
+  subscribe: (callback: () => void) => () => void;
 };
 
 export type QueueElement = HTMLElement & {
@@ -17,6 +17,11 @@ export type QueueElement = HTMLElement & {
 export type QueueAPI = {
   getItems(): QueueItem[];
   shuffle?: () => void;
+  serverQueueApi?: {
+    shuffle(): Promise<
+      { queueItems?: QueueItem[]; continuation?: string } | undefined
+    >;
+  };
   store: {
     store: Store;
   };

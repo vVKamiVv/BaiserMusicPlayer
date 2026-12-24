@@ -925,6 +925,10 @@
         }
       }
     },
+    "remember-playback": {
+      "description": "Keeps shuffle and repeat the way you left them, for every new playlist and after a restart",
+      "name": "Remember Shuffle and Repeat"
+    },
     "scrobbler": {
       "description": "Add scrobbling support (etc. last.fm, Listenbrainz)",
       "dialog": {
