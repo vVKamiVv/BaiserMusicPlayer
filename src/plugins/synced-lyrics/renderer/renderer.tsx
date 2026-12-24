@@ -18,6 +18,7 @@ import {
   PlainLyrics,
 } from './components';
 import { LyricsPicker } from './components/LyricsPicker';
+import { isSyncing } from './line-sync';
 import { reactiveOwner } from './reactive-root';
 import { currentLyrics, pickerMenuOpen } from './store';
 import { selectors } from './utils';
@@ -289,6 +290,8 @@ export const LyricsRenderer = () => {
     const maxIdx = untrack(statuses).length - 1;
 
     if (!scroller() || !current.data?.lines) return;
+    // The line to click must not move away under the mouse
+    if (untrack(isSyncing) && mouseCoord !== null) return;
 
     // hacky way to make the "current" line scroll to the center of the screen
     const scrollIndex = Math.min(idx + 1, maxIdx);

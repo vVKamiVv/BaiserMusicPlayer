@@ -168,7 +168,8 @@
 
 .lyrics-picker-content {
   display: flex;
-  width: 50%;
+  flex: 1;
+  min-width: 0;
 
   flex-direction: column;
   justify-content: space-around;
@@ -196,6 +197,12 @@
   align-items: center;
 
   transition: transform 0.25s ease-in-out;
+}
+
+.lyrics-picker-item .description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .lyrics-picker-dot {
@@ -309,6 +316,143 @@ div:has(> .lyrics-picker) {
       margin-right: 12px;
     }
   }
+}
+
+.lyrics-picker-hint {
+  color: var(--bmp-text, #fff);
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Lyric search, on the body like the language menu */
+.lyrics-search-panel {
+  --width: min(400px, calc(100vw - 32px));
+  --height: clamp(260px, calc(100vh - var(--button-bottom) - 16px), 480px);
+
+  position: fixed;
+  z-index: 2200;
+  /* Under the middle of the button, but never past the edge of the window */
+  top: min(var(--button-bottom), calc(100vh - var(--height) - 16px));
+  left: clamp(
+    16px,
+    calc(var(--button-left) - var(--width) / 2),
+    calc(100vw - var(--width) - 16px)
+  );
+
+  width: var(--width);
+  max-height: var(--height);
+  display: flex;
+  box-sizing: border-box;
+  padding: 12px;
+  color: var(--bmp-text, #fff);
+  background-color: var(--bmp-panel, #000);
+  border: 1px solid var(--bmp-line, hsla(0, 0%, 100%, 0.1));
+  border-radius: var(--bmp-radius, 8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  font-family: var(--ytmusic-font-family, Roboto, 'Noto Naskh Arabic UI', Arial, sans-serif);
+  font-size: 14px;
+
+  & form {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  & button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    border-radius: var(--bmp-radius, 4px);
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--bmp-hover, hsla(0, 0%, 100%, 0.1));
+    }
+  }
+}
+
+.lyrics-search-field {
+  display: flex;
+  gap: 4px;
+
+  & input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    font: inherit;
+    color: inherit;
+    background-color: var(--bmp-hover, hsla(0, 0%, 100%, 0.1));
+    border: 1px solid var(--bmp-line, transparent);
+    border-radius: var(--bmp-radius, 4px);
+    outline: none;
+
+    &:focus {
+      border-color: var(--bmp-gold, #aaa);
+    }
+  }
+
+  & button {
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    font-size: 22px;
+  }
+}
+
+.lyrics-search-message {
+  padding: 12px 4px 4px;
+  color: var(--bmp-quiet, #aaa);
+}
+
+.lyrics-search-results {
+  margin: 8px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+
+  & button {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    width: 100%;
+    padding: 8px;
+    text-align: left;
+
+    &[aria-current='true'] {
+      background-color: var(--bmp-hover, hsla(0, 0%, 100%, 0.15));
+      box-shadow: inset 2px 0 0 var(--bmp-gold, #fff);
+    }
+  }
+
+  & span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.lyrics-search-length,
+.lyrics-search-kind {
+  text-align: right;
+}
+
+.lyrics-search-details,
+.lyrics-search-kind {
+  color: var(--bmp-quiet, #aaa);
+  font-size: 12px;
+}
+
+.lyrics-search-panel .lyrics-search-auto {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid var(--bmp-line, hsla(0, 0%, 100%, 0.2));
 }
 
 .lyrics-picker mdui-icon-error,

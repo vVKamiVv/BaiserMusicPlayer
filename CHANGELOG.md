@@ -7,6 +7,15 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 
 ## Unreleased
 
+### Added
+
+- **Synced Lyrics:** lyrics for nightcore, sped up and slowed songs. BMP looks for the original song in the video's
+  description and title, and adjusts the lines to the other speed. If it can't tell the speed, it shows only the text.
+- **Synced Lyrics:** search for lyrics yourself with the magnifying glass above the lyrics. BMP remembers what you pick
+  for that video.
+- **Synced Lyrics:** if the lines come too early or too late, press the stopwatch and click a line when you hear it,
+  then another one later in the song. BMP remembers that too.
+
 ### Changed
 
 - **Baiser Nocturne:** also colours the settings, the quick menu, the mini player, the menus in the title bar, the
@@ -17,6 +26,8 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 
 ### Fixed
 
+- **Synced Lyrics:** Escape and a click next to the language menu always close it, also while the lyrics move.
+- **Synced Lyrics:** the last line lights up again when you go back to a song.
 - **Song menu:** the Picture-in-picture entry no longer has a giant icon that covers the menu. In a low window there is
   no scrollbar at the bottom of the menu any more, and the first entry isn't hidden under the title bar.
 - **Song menu:** the Blocklist and Sleep Timer entries line up with the others.

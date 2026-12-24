@@ -38,6 +38,10 @@ test('the mini player finds timed lyrics from any source', () => {
   lyrics.YTMusic = found('from YTMusic');
   expect(text(lyrics, [null, 'YTMusic'])).toBe('from YTMusic');
   expect(text(lyrics, ['LRCLib', 'YTMusic'])).toBe('from LRCLib');
+
+  // What the user picked for this song comes first
+  lyrics.LRCLib.data!.chosen = true;
+  expect(text(lyrics, ['YTMusic', 'YTMusic'])).toBe('from LRCLib');
 });
 
 test('the mini player only says "no lyrics" once every source has answered', () => {

@@ -58,16 +58,27 @@ interface SearchCache {
 
 // TODO: Maybe use localStorage for the cache.
 const searchCache = new Map<VideoId, SearchCache>();
+
+// The latest retry of each video and provider; an older one, or the first
+// search, that finishes later must not overwrite its result
+const latestRetries = new Map<string, symbol>();
+const retryKeyOf = (videoId: VideoId, provider: ProviderName) =>
+  `${videoId}:${provider}`;
+
+// weird bug with solid-js
+const copyOf = (data: SearchCache['data']) =>
+  JSON.parse(JSON.stringify(data), (key, value: unknown) =>
+    // The last line goes on forever, which JSON turns into null
+    key === 'duration' && value === null ? Infinity : value,
+  ) as SearchCache['data'];
+
 export const fetchLyrics = (info: SongInfo) => {
   if (searchCache.has(info.videoId)) {
     const cache = searchCache.get(info.videoId)!;
 
     // If some searches still run, they add their results themselves
     if (getSongInfo().videoId === info.videoId) {
-      setLyricsStore('lyrics', () => {
-        // weird bug with solid-js
-        return JSON.parse(JSON.stringify(cache.data)) as typeof cache.data;
-      });
+      setLyricsStore('lyrics', () => copyOf(cache.data));
     }
 
     return;
@@ -80,10 +91,7 @@ export const fetchLyrics = (info: SongInfo) => {
 
   searchCache.set(info.videoId, cache);
   if (getSongInfo().videoId === info.videoId) {
-    setLyricsStore('lyrics', () => {
-      // weird bug with solid-js
-      return JSON.parse(JSON.stringify(cache.data)) as typeof cache.data;
-    });
+    setLyricsStore('lyrics', () => copyOf(cache.data));
   }
 
   const tasks: Promise<void>[] = [];
@@ -96,11 +104,14 @@ export const fetchLyrics = (info: SongInfo) => {
   ][]
     ) {
     const pCache = cache.data[providerName];
+    const retryKey = retryKeyOf(info.videoId, providerName);
 
     tasks.push(
       provider
         .search(info)
         .then((res) => {
+          if (latestRetries.has(retryKey)) return;
+
           pCache.state = 'done';
           pCache.data = res;
 
@@ -118,6 +129,8 @@ export const fetchLyrics = (info: SongInfo) => {
           }
         })
         .catch((error: Error) => {
+          if (latestRetries.has(retryKey)) return;
+
           pCache.state = 'error';
           pCache.error = error;
 
@@ -141,32 +154,33 @@ export const fetchLyrics = (info: SongInfo) => {
   });
 };
 
-// The latest retry of each video and provider; an older one that finishes
-// later must not overwrite its result
-const latestRetries = new Map<string, symbol>();
+export const setLyricsResult = (
+  provider: ProviderName,
+  videoId: VideoId,
+  state: ProviderState,
+) => {
+  const cached = searchCache.get(videoId)?.data[provider];
+  if (cached) Object.assign(cached, state);
+
+  // The song may have changed while searching
+  if (getSongInfo().videoId !== videoId) return;
+  setLyricsStore('lyrics', (old) => ({ ...old, [provider]: state }));
+};
 
 export const retrySearch = (provider: ProviderName, info: SongInfo) => {
-  const retryKey = `${info.videoId}:${provider}`;
+  const retryKey = retryKeyOf(info.videoId, provider);
   const retry = Symbol(retryKey);
   latestRetries.set(retryKey, retry);
 
-  const setProviderState = (state: ProviderState) => {
-    // The song may have changed while searching
-    if (getSongInfo().videoId !== info.videoId) return;
-    setLyricsStore('lyrics', (old) => ({ ...old, [provider]: state }));
-  };
-
-  setProviderState({ state: 'fetching', data: null, error: null });
-
-  const cached = searchCache.get(info.videoId)?.data[provider];
-  if (cached) Object.assign(cached, { state: 'fetching', data: null });
+  setLyricsResult(provider, info.videoId, {
+    state: 'fetching',
+    data: null,
+    error: null,
+  });
 
   const finish = (state: ProviderState) => {
     if (latestRetries.get(retryKey) !== retry) return;
-    latestRetries.delete(retryKey);
-
-    if (cached) Object.assign(cached, state);
-    setProviderState(state);
+    setLyricsResult(provider, info.videoId, state);
   };
 
   providers[provider]

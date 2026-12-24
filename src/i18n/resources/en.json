@@ -1148,6 +1148,10 @@
           "tooltip": "Convert Chinese character to Traditional or Simplified"
         }
       },
+      "line-sync": {
+        "hint": "Click a line when you hear it. Then do it again later in the song.",
+        "tooltip": "Match the lines to the song"
+      },
       "lyrics-language": {
         "auto": "Auto",
         "chinese": "Chinese",
@@ -1155,6 +1159,16 @@
         "korean": "Korean",
         "romanized": "Romanized",
         "tooltip": "Preferred language for this song"
+      },
+      "lyrics-search": {
+        "auto": "Find lyrics automatically again",
+        "error": "The search didn't work. Please try again later.",
+        "nothing": "No lyrics found.",
+        "placeholder": "Song and artist",
+        "plain": "Text only",
+        "searching": "Searching...",
+        "synced": "Synced",
+        "tooltip": "Search lyrics for this song"
       },
       "name": "Synced Lyrics",
       "refetch-btn": {

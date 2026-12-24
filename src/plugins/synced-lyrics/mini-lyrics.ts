@@ -12,7 +12,8 @@ export const getMiniLyrics = (
   lyrics: Record<ProviderName, ProviderState>,
   preferred: (ProviderName | null | undefined)[],
 ) => {
-  for (const name of [...preferred, ...providerNames]) {
+  const chosen = providerNames.find((name) => lyrics[name].data?.chosen);
+  for (const name of [chosen, ...preferred, ...providerNames]) {
     const lines = name && lyrics[name].data?.lines;
     if (lines?.length) {
       return {

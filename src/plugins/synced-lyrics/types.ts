@@ -1,5 +1,6 @@
 import type { LyricsLanguage } from './lyrics-language';
 import type { ProviderName } from './providers';
+import type { Timing } from './timing';
 import type { SongInfo } from '@/providers/song-info';
 
 export type SyncedLyricsPluginConfig = {
@@ -41,6 +42,11 @@ export interface LyricResult {
   language?: LyricsLanguage;
   /** Languages found among all matching results */
   languages?: LyricsLanguage[];
+
+  /** Where the lyrics come from, to keep them and to change their timing */
+  entry?: { id: number; timing: Timing };
+  /** Picked by the user for this video */
+  chosen?: boolean;
 }
 
 // prettier-ignore

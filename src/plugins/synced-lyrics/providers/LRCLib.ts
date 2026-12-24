@@ -1,5 +1,6 @@
 import { jaroWinkler } from '@skyra/jaro-winkler';
 
+import { getLyricsChoice } from '../lyrics-choice';
 import {
   detectLyricsLanguage,
   getPreferredLanguage,
@@ -7,8 +8,22 @@ import {
   type LyricsLanguage,
   sameLyrics,
 } from '../lyrics-language';
+import {
+  alteredWord,
+  findOriginals,
+  isAltered,
+  isSlower,
+} from '../original-song';
 import { LRC } from '../parsers/lrc';
 import { config } from '../renderer/renderer';
+import {
+  isTimedForVersion,
+  retimeLines,
+  SAME_TIMING,
+  type Timing,
+  timingFromLength,
+} from '../timing';
+import { fetchVideoDetails } from '../video-details';
 
 import type {
   LineLyrics,
@@ -36,6 +51,11 @@ const SIMILAR_ALBUM_BONUS = 2;
 const CONSENSUS_BONUS = 2;
 // How much of each result's lyrics is compared for the consensus
 const CONSENSUS_SAMPLE_LENGTH = 400;
+// How far (in seconds) the length of lyrics made for a nightcore or slowed
+// version may be from the song's; there are many versions of the same song
+const MAX_VERSION_DURATION_DIFF = 2;
+// How many guesses at the original song are looked up
+const MAX_ORIGINALS = 4;
 
 // Words that mark a different version of a song. A result whose title has one
 // of these, while the song's title doesn't, is most likely the wrong track.
@@ -56,7 +76,7 @@ const VERSION_MARKERS = [
   'vip',
 ];
 
-type LRCLIBItem = LRCLIBSearchResponse[number];
+export type LRCLIBItem = LRCLIBSearchResponse[number];
 
 interface Candidate {
   item: LRCLIBItem;
@@ -115,6 +135,27 @@ const parseTimedLines = (item: LRCLIBItem) => {
     !lrcText.trim() || !plainText.trim() || sameLyrics(lrcText, plainText);
 
   return { lines, consistent };
+};
+
+const languagesOf = (candidates: Pick<Candidate, 'language'>[]) => [
+  ...new Set(
+    candidates.map((c) => c.language).filter((l): l is LyricsLanguage => !!l),
+  ),
+];
+
+/** The length most of the results have, give or take a little */
+const typicalDuration = (items: LRCLIBItem[]) => {
+  const near = ({ duration }: LRCLIBItem) =>
+    items.filter((item) => Math.abs(item.duration - duration) <= 2).length;
+  return [...items].sort((a, b) => near(b) - near(a))[0]?.duration;
+};
+
+const sharesLines = (lines: { text: string }[], original: string) => {
+  const simplify = (text: string) =>
+    text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+  const known = new Set(original.split('\n').map(simplify));
+  const texts = lines.map((line) => simplify(line.text)).filter(Boolean);
+  return texts.filter((text) => known.has(text)).length >= texts.length / 2;
 };
 
 export class LRCLib implements LyricProvider {
@@ -285,7 +326,203 @@ export class LRCLib implements LyricProvider {
     );
   }
 
+  /**
+   * Everything found for a text the user typed. Of the same lyrics only one
+   * entry is left, the one with `shownId` if it is among them.
+   */
+  async searchText(text: string, shownId?: number): Promise<LRCLIBItem[]> {
+    const items = new Map<string, LRCLIBItem>();
+    for (const item of await this.fetchResults({ q: text })) {
+      if (!item.syncedLyrics && !item.plainLyrics) continue;
+
+      const key = [
+        item.trackName.toLowerCase(),
+        item.artistName.toLowerCase(),
+        Math.round(item.duration),
+        !!item.syncedLyrics,
+      ].join('\n');
+      if (!items.has(key) || item.id === shownId) items.set(key, item);
+    }
+    return [...items.values()];
+  }
+
+  private toResult(
+    {
+      item,
+      lines,
+      plain,
+      language,
+    }: Pick<Candidate, 'item' | 'lines' | 'plain' | 'language'>,
+    // Without one, the lines don't fit the song and are shown as plain text
+    timing: Timing | null = SAME_TIMING,
+  ): LyricResult {
+    return {
+      title: item.trackName,
+      artists: item.artistName.split(/[&,]/g),
+      lines:
+        timing && lines
+          ? retimeLines(lines, SAME_TIMING, timing).map((line) => ({
+              ...line,
+              status: 'upcoming' as const,
+            }))
+          : undefined,
+      lyrics: plain ?? lines?.map((line) => line.text).join('\n'),
+      language,
+      entry: { id: item.id, timing: timing ?? SAME_TIMING },
+    };
+  }
+
+  /** The lyrics the user picked, or null if LRCLIB doesn't have them any more */
+  private async fetchChoice(
+    songInfo: SearchSongInfo,
+  ): Promise<LyricResult | null> {
+    const choice = getLyricsChoice(songInfo.videoId);
+    if (!choice) return null;
+
+    const response = await fetch(`${this.baseUrl}/api/get/${choice.id}`);
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`bad HTTPStatus(${response.status})`);
+
+    const item = (await response.json()) as LRCLIBItem;
+    const { lines } = parseTimedLines(item);
+    const plain = item.plainLyrics?.trim() || undefined;
+    const language = detectLyricsLanguage(
+      lines?.map((line) => line.text).join('\n') ?? plain ?? '',
+    );
+    return {
+      ...this.toResult(
+        { item, lines, plain, language },
+        choice.timing ??
+          this.guessTiming(songInfo, item.duration) ??
+          SAME_TIMING,
+      ),
+      languages: languagesOf([{ language }]),
+      chosen: true,
+    };
+  }
+
+  private guessTiming(
+    { title, alternativeTitle, songDuration }: SearchSongInfo,
+    originalDuration: number,
+  ) {
+    const word = alteredWord(alternativeTitle, title);
+    if (!word) return SAME_TIMING;
+    return timingFromLength(songDuration, originalDuration, isSlower(word));
+  }
+
   async search(songInfo: SearchSongInfo): Promise<LyricResult | null> {
+    const choice = await this.fetchChoice(songInfo);
+    if (choice) return choice;
+
+    const { title, alternativeTitle } = songInfo;
+    const inexact = !!config()?.showLyricsEvenIfInexact;
+    if (!inexact || !isAltered(alternativeTitle, title)) {
+      return this.searchSong(songInfo, inexact);
+    }
+
+    const found = await this.searchSong(songInfo, false);
+    if (found?.lines && isAltered(found.title)) return found;
+
+    const original = await this.searchOriginal(songInfo).catch(
+      (error: Error) => {
+        // A failing second search shouldn't throw away what was found
+        if (!found) throw error;
+        console.warn('[synced-lyrics] No original song:', error);
+        return null;
+      },
+    );
+    return original ?? found ?? this.searchSong(songInfo, true);
+  }
+
+  /**
+   * Lyrics for a nightcore, sped up or slowed song: made for that version if
+   * there are any, otherwise the original's, stretched to its length.
+   */
+  private async searchOriginal(
+    songInfo: SearchSongInfo,
+  ): Promise<LyricResult | null> {
+    const { title, alternativeTitle, artist, songDuration, tags, videoId } =
+      songInfo;
+    const word = alteredWord(alternativeTitle, title)!;
+    const videoTitle = isAltered(alternativeTitle) ? alternativeTitle! : title;
+
+    const details = await fetchVideoDetails(videoId).catch((error: Error) => {
+      console.warn('[synced-lyrics] No video description:', error);
+      return { credits: [], description: '' };
+    });
+    const originals = findOriginals(videoTitle, artist, details);
+
+    for (const original of originals.slice(0, MAX_ORIGINALS)) {
+      const [data, versions] = await Promise.all([
+        this.fetchResults(
+          original.artist
+            ? { track_name: original.title, artist_name: original.artist }
+            : { q: original.title },
+        ),
+        this.fetchResults({ q: `${original.title} ${word}` }).catch(() => []),
+      ]);
+
+      const info: SearchSongInfo = {
+        ...original,
+        videoId,
+        // Without an artist, the video's tags have to name them
+        tags: original.artist ? undefined : tags,
+        songDuration,
+      };
+      const wanted = normalizeTitle(original.title);
+      const markers = versionMarkersOf(original.title);
+      const matching = data.filter(
+        (item) =>
+          jaroWinkler(wanted, normalizeTitle(item.trackName)) >=
+            MIN_TITLE_RATIO &&
+          versionMarkersOf(item.trackName).every((m) => markers.includes(m)) &&
+          this.artistRatio(info.artist, info.tags, item.artistName) >
+            MIN_ARTIST_RATIO,
+      );
+      const candidates = this.rank(
+        this.toCandidates(matching, {
+          ...info,
+          songDuration: typicalDuration(matching),
+        }),
+        getPreferredLanguage(videoId),
+        hasNativeTitle(original.title, title, alternativeTitle),
+      );
+      const best = candidates.at(0);
+      if (!best) continue;
+      const languages = languagesOf(candidates);
+
+      const text = best.plain ?? best.lines!.map((l) => l.text).join('\n');
+      for (const item of versions) {
+        if (
+          Math.abs(item.duration - songDuration) > MAX_VERSION_DURATION_DIFF ||
+          !isAltered(item.trackName, item.albumName, item.artistName)
+        ) {
+          continue;
+        }
+
+        const { lines } = parseTimedLines(item);
+        const original = { lines: best.lines, duration: best.item.duration };
+        if (
+          lines &&
+          isTimedForVersion(lines, songDuration, original) &&
+          sharesLines(lines, text)
+        ) {
+          const { language } = best;
+          return { ...this.toResult({ item, lines, language }), languages };
+        }
+      }
+
+      const timing = this.guessTiming(songInfo, best.item.duration);
+      return { ...this.toResult(best, timing), languages };
+    }
+
+    return null;
+  }
+
+  private async searchSong(
+    songInfo: SearchSongInfo,
+    inexact: boolean,
+  ): Promise<LyricResult | null> {
     const { title, alternativeTitle, artist, album, videoId } = songInfo;
     const preferred = getPreferredLanguage(videoId);
     const nativeTitle = hasNativeTitle(title, alternativeTitle);
@@ -301,7 +538,7 @@ export class LRCLib implements LyricProvider {
       });
     }
     searches.push({ artist_name: artist, track_name: title });
-    if (config()?.showLyricsEvenIfInexact) {
+    if (inexact) {
       searches.push({ q: alternativeTitle || title });
       if (alternativeTitle) searches.push({ q: title });
     }
@@ -347,23 +584,7 @@ export class LRCLib implements LyricProvider {
     const best = this.rank(candidates, preferred, nativeTitle)[0];
     if (!best) return null;
 
-    return {
-      title: best.item.trackName,
-      artists: best.item.artistName.split(/[&,]/g),
-      lines: best.lines?.map((l) => ({
-        ...l,
-        status: 'upcoming' as const,
-      })),
-      lyrics: best.plain,
-      language: best.language,
-      languages: [
-        ...new Set(
-          candidates
-            .map((c) => c.language)
-            .filter((l): l is LyricsLanguage => !!l),
-        ),
-      ],
-    };
+    return { ...this.toResult(best), languages: languagesOf(candidates) };
   }
 }
 

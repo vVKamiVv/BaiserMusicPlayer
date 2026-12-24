@@ -1,10 +1,13 @@
 /* oxlint-disable @stylistic/no-mixed-operators */
 import { IconCheckCircle } from '@mdui/icons/check-circle.js';
+import { IconCheck } from '@mdui/icons/check.js';
 import { IconChevronLeft } from '@mdui/icons/chevron-left.js';
 import { IconChevronRight } from '@mdui/icons/chevron-right.js';
 import { IconError } from '@mdui/icons/error.js';
+import { IconSearch } from '@mdui/icons/search.js';
 import { IconStarBorder } from '@mdui/icons/star-border.js';
 import { IconStar } from '@mdui/icons/star.js';
+import { IconTimer } from '@mdui/icons/timer.js';
 import { IconTranslate } from '@mdui/icons/translate.js';
 import { IconWarning } from '@mdui/icons/warning.js';
 import {
@@ -29,6 +32,10 @@ import { t } from '@/i18n';
 import { getSongInfo } from '@/providers/song-info-front';
 import { LitElementWrapper } from '@/solit';
 
+import { LyricsSearch } from './LyricsSearch';
+import { createPopover } from './popover';
+
+import { setLyricsChoice } from '../../lyrics-choice';
 import {
   getPreferredLanguage,
   type LyricsLanguage,
@@ -43,6 +50,7 @@ import {
   type ProviderState,
 } from '../../providers';
 import { _ytAPI } from '../index';
+import { isSyncing, setIsSyncing, toggleSyncing } from '../line-sync';
 import { reactiveOwner } from '../reactive-root';
 import { config } from '../renderer';
 import {
@@ -152,6 +160,7 @@ export const LyricsPicker = (props: {
     if (id === null || language === preferredLanguage()) return;
 
     setPreferredLanguage(id, language);
+    setLyricsChoice(id, null);
     setPreferredLanguageSignal(language);
 
     setHasManuallySwitchedProvider(true);
@@ -159,71 +168,37 @@ export const LyricsPicker = (props: {
     retrySearch(ProviderNames.LRCLib, getSongInfo());
   };
 
-  // The picker clips and transforms its content, so the menu is rendered on
-  // the body, positioned under the button (and kept there while the lyrics
-  // scroll, since the picker is sticky)
-  const [languageMenuAt, setLanguageMenuAt] = createSignal<{
-    top: number;
-    left: number;
-  } | null>(null);
+  const languageMenu = createPopover();
+  const lyricsSearch = createPopover();
 
-  let languageButton: HTMLElement | null = null;
-  const placeLanguageMenu = () => {
-    if (!languageButton?.isConnected) {
-      setLanguageMenuAt(null);
-      return;
-    }
-
-    const rect = languageButton.getBoundingClientRect();
-    setLanguageMenuAt({ top: rect.bottom + 4, left: rect.left + rect.width / 2 });
-  };
-
-  const toggleLanguageMenu = (button: HTMLElement) => {
-    if (languageMenuAt()) {
-      setLanguageMenuAt(null);
-      return;
-    }
-
-    languageButton = button;
-    placeLanguageMenu();
-  };
-
-  const closeLanguageMenu = () => setLanguageMenuAt(null);
-  const onKeyDown = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') closeLanguageMenu();
-  };
+  // Timing can be changed when LRCLib's lines are shown
+  const canSync = () =>
+    lyricsStore.provider === ProviderNames.LRCLib && !!lrcLibResult()?.lines;
 
   createEffect(() => {
-    if (!languageMenuAt()) return;
-
-    // Deferred so the click that opened the menu doesn't close it
-    const timer = setTimeout(() => {
-      document.addEventListener('click', closeLanguageMenu);
-      document.addEventListener('keydown', onKeyDown);
-      window.addEventListener('resize', placeLanguageMenu);
-      document.addEventListener('scroll', placeLanguageMenu, true);
-    });
-
-    onCleanup(() => {
-      clearTimeout(timer);
-      document.removeEventListener('click', closeLanguageMenu);
-      document.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('resize', placeLanguageMenu);
-      document.removeEventListener('scroll', placeLanguageMenu, true);
-    });
+    if (!canSync()) setIsSyncing(false);
   });
 
-  createEffect(() => setPickerMenuOpen(languageMenuAt() !== null));
-  onCleanup(() => setPickerMenuOpen(false));
+  createEffect(() =>
+    setPickerMenuOpen(
+      languageMenu.isOpen() || lyricsSearch.isOpen() || isSyncing(),
+    ),
+  );
+  onCleanup(() => {
+    setPickerMenuOpen(false);
+    setIsSyncing(false);
+  });
 
-  // Close it when the song changes
+  // Close them when the song changes
   createEffect(() => {
     videoId();
-    closeLanguageMenu();
+    languageMenu.close();
+    lyricsSearch.close();
+    setIsSyncing(false);
   });
 
   const LanguageMenu = (): JSX.Element => (
-    <Show when={languageMenuAt()}>
+    <Show when={languageMenu.at()}>
       {(at) => (
         <Portal mount={document.body}>
           <mdui-menu
@@ -245,7 +220,7 @@ export const LyricsPicker = (props: {
                   : undefined
               }
               onClick={() => {
-                closeLanguageMenu();
+                languageMenu.close();
                 chooseLanguage(null);
               }}
               value="auto"
@@ -256,7 +231,7 @@ export const LyricsPicker = (props: {
               {(language) => (
                 <mdui-menu-item
                   onClick={() => {
-                    closeLanguageMenu();
+                    languageMenu.close();
                     chooseLanguage(language);
                   }}
                   value={language}
@@ -268,6 +243,32 @@ export const LyricsPicker = (props: {
           </mdui-menu>
         </Portal>
       )}
+    </Show>
+  );
+
+  const SearchPanel = (): JSX.Element => (
+    <Show when={lyricsSearch.isOpen()}>
+      <Portal mount={document.body}>
+        <div
+          class="lyrics-search-panel"
+          ref={lyricsSearch.setPanel}
+          style={{
+            '--button-bottom': `${lyricsSearch.at()?.top ?? 0}px`,
+            '--button-left': `${lyricsSearch.at()?.left ?? 0}px`,
+          }}
+        >
+          <LyricsSearch
+            onChoose={(id) => {
+              lyricsSearch.close();
+              setHasManuallySwitchedProvider(id !== null);
+              if (id === null) return;
+
+              setLyricsStore('provider', ProviderNames.LRCLib);
+              removeOtherStar();
+            }}
+          />
+        </div>
+      </Portal>
     </Show>
   );
 
@@ -293,6 +294,15 @@ export const LyricsPicker = (props: {
     });
   };
 
+  // Lyrics that were picked or matched by hand win over an older star
+  const removeOtherStar = () => {
+    const id = videoId();
+    if (id === null || starredProvider() === ProviderNames.LRCLib) return;
+
+    localStorage.removeItem(`ytmd-sl-starred-${id}`);
+    setStarredProvider(null);
+  };
+
   const videoDataChangeHandler = (
     name: string,
     { videoId }: PlayerAPIEvents['videodatachange']['value'],
@@ -314,6 +324,11 @@ export const LyricsPicker = (props: {
       const starred = starredProvider();
       if (starred !== null) {
         setLyricsStore('provider', starred);
+        return;
+      }
+
+      if (lrcLibResult()?.chosen) {
+        setLyricsStore('provider', ProviderNames.LRCLib);
         return;
       }
 
@@ -353,6 +368,7 @@ export const LyricsPicker = (props: {
   return (
     <div class="lyrics-picker" ref={props.setStickRef}>
       <LanguageMenu />
+      <SearchPanel />
       <div class="lyrics-picker-left">
         <mdui-button-icon>
           <LitElementWrapper
@@ -372,6 +388,7 @@ export const LyricsPicker = (props: {
             {(provider) => (
               <div
                 class="lyrics-picker-item"
+                inert={provider() !== lyricsStore.provider}
                 style={{
                   transform: `translateX(${providerIdx() * -100 - 5}%)`,
                 }}
@@ -436,15 +453,51 @@ export const LyricsPicker = (props: {
                   >
                     <mdui-button-icon
                       onClick={(e: MouseEvent) =>
-                        toggleLanguageMenu(e.currentTarget as HTMLElement)
+                        languageMenu.toggle(e.currentTarget as HTMLElement)
                       }
-                      tabindex={-1}
                     >
                       <LitElementWrapper elementClass={IconTranslate} />
                     </mdui-button-icon>
                   </mdui-tooltip>
                 </Show>
-                <mdui-button-icon onClick={toggleStar} tabindex={-1}>
+                <Show when={provider() === ProviderNames.LRCLib && canSync()}>
+                  <mdui-tooltip
+                    content={t('plugins.synced-lyrics.line-sync.tooltip')}
+                  >
+                    <mdui-button-icon
+                      aria-label={t('plugins.synced-lyrics.line-sync.tooltip')}
+                      aria-pressed={isSyncing()}
+                      onClick={() => {
+                        toggleSyncing();
+                        removeOtherStar();
+                      }}
+                    >
+                      <Show
+                        fallback={
+                          <LitElementWrapper elementClass={IconTimer} />
+                        }
+                        when={isSyncing()}
+                      >
+                        <LitElementWrapper elementClass={IconCheck} />
+                      </Show>
+                    </mdui-button-icon>
+                  </mdui-tooltip>
+                </Show>
+                <mdui-tooltip
+                  content={t('plugins.synced-lyrics.lyrics-search.tooltip')}
+                >
+                  <mdui-button-icon
+                    aria-label={t(
+                      'plugins.synced-lyrics.lyrics-search.tooltip',
+                    )}
+                    onClick={(e: MouseEvent) =>
+                      lyricsSearch.toggle(e.currentTarget as HTMLElement)
+                    }
+                  >
+                    <LitElementWrapper elementClass={IconSearch} />
+                  </mdui-button-icon>
+                </mdui-tooltip>
+                <mdui-button-icon onClick={toggleStar}>
                   <Show
                     fallback={
                       <LitElementWrapper elementClass={IconStarBorder} />
@@ -459,19 +512,30 @@ export const LyricsPicker = (props: {
           </Index>
         </div>
 
-        <ul class="lyrics-picker-content-dots">
-          <For each={providerNames}>
-            {(_, idx) => (
-              <li
-                class="lyrics-picker-dot"
-                onClick={() => setLyricsStore('provider', providerNames[idx()])}
-                style={{
-                  background: idx() === providerIdx() ? 'white' : 'black',
-                }}
-              />
-            )}
-          </For>
-        </ul>
+        <Show
+          fallback={
+            <ul class="lyrics-picker-content-dots">
+              <For each={providerNames}>
+                {(_, idx) => (
+                  <li
+                    class="lyrics-picker-dot"
+                    onClick={() =>
+                      setLyricsStore('provider', providerNames[idx()])
+                    }
+                    style={{
+                      background: idx() === providerIdx() ? 'white' : 'black',
+                    }}
+                  />
+                )}
+              </For>
+            </ul>
+          }
+          when={isSyncing()}
+        >
+          <div class="lyrics-picker-hint" role="status">
+            {t('plugins.synced-lyrics.line-sync.hint')}
+          </div>
+        </Show>
       </div>
 
       <div class="lyrics-picker-left">

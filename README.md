@@ -36,6 +36,7 @@ settings, so both can be installed at the same time.
 
 - [Download](#download)
 - [Settings](#settings)
+- [Lyrics](#lyrics)
 - [Ad blocking](#ad-blocking)
 - [Themes](#themes)
 - [Dev](#dev)
@@ -68,6 +69,20 @@ Ctrl+, opens the settings window. It has a switch for every plugin, their option
 
 The quick menu holds only the settings you pick: press the pin next to a setting to add it or take it out. Open the quick
 menu with Ctrl+. or the button in the top bar.
+
+## Lyrics
+
+The **Synced Lyrics** plugin shows the lines of a song as they are sung. It is off at first. Turn it on in the settings
+under Lyrics and video.
+
+It also works for nightcore, sped up and slowed songs: BMP looks up the original song and estimates the timing. If it
+can't tell the timing, it shows only the text. Two buttons above the lyrics help when something is wrong:
+
+- The magnifying glass searches for other lyrics.
+- The stopwatch matches the lines to the song: click a line when you hear it, then another one later in the song. It is
+  there when LRCLib's lyrics with timed lines are shown.
+
+BMP remembers both for each video. Choosing another language for the lyrics clears them.
 
 ## Ad blocking
 

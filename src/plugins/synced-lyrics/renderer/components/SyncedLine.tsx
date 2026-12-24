@@ -3,7 +3,7 @@ import { type VirtualizerHandle } from 'virtua/solid';
 
 import { type LineLyrics } from '@/plugins/synced-lyrics/types';
 
-import { _ytAPI } from '..';
+import { clickLine } from '../line-sync';
 import { config, currentTime } from '../renderer';
 import {
   canonicalize,
@@ -37,9 +37,7 @@ const EmptyLine = (props: SyncedLineProps) => {
   return (
     <div
       class={`synced-line ${props.status}`}
-      onClick={() => {
-        _ytAPI?.seekTo((props.line.timeInMs + 10) / 1000);
-      }}
+      onClick={() => clickLine(props.line)}
     >
       <div class="description ytmusic-description-shelf-renderer" dir="auto">
         <yt-formatted-string
@@ -107,9 +105,7 @@ export const SyncedLine = (props: SyncedLineProps) => {
     <Show fallback={<EmptyLine {...props} />} when={text()}>
       <div
         class={`synced-line ${props.status}`}
-        onClick={() => {
-          _ytAPI?.seekTo((props.line.timeInMs + 10) / 1000);
-        }}
+        onClick={() => clickLine(props.line)}
       >
         <div class="description ytmusic-description-shelf-renderer" dir="auto">
           <yt-formatted-string
