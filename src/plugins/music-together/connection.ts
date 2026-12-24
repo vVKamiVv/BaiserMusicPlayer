@@ -7,6 +7,8 @@ import {
   PeerErrorType,
 } from 'peerjs';
 
+import { isRemoteEvent } from './protocol';
+
 import type { Permission, Profile, VideoData } from './types';
 
 export type ConnectionEventMap = {
@@ -51,6 +53,9 @@ const RECOVERABLE_PEER_ERRORS = new Set([
   PeerErrorType.SocketClosed,
 ]);
 
+/** How long to try to reach the server or a host. */
+const GIVE_UP_MS = 60_000;
+
 export class Connection {
   private peer: Peer;
   private _mode: ConnectionMode = 'disconnected';
@@ -58,6 +63,7 @@ export class Connection {
 
   private isDestroyed = false;
   private isReconnecting = false;
+  private giveUpTimer?: ReturnType<typeof setTimeout>;
 
   private waitOpen: PromiseUtil<string> = {} as PromiseUtil<string>;
   private listeners: ConnectionListener[] = [];
@@ -95,13 +101,20 @@ export class Connection {
       this.waitOpen.reject = reject;
     });
 
+    this.startGiveUpTimer();
+
     this.peer.on('open', (id) => {
+      this.stopGiveUpTimer();
       if (this._mode === 'disconnected') this._mode = 'host';
       this.waitOpen.resolve(id);
     });
 
     this.peer.on('connection', async (conn) => {
-      this._mode = 'host';
+      if (this._mode === 'guest') {
+        conn.on('open', () => conn.close());
+        return;
+      }
+
       try {
         await this.registerConnection(conn);
       } catch {
@@ -112,6 +125,7 @@ export class Connection {
     this.peer.on('disconnected', async () => {
       if (this.isDestroyed) return;
       console.warn('Music Together: lost server connection, reconnecting...');
+      this.startGiveUpTimer();
       await this.reconnectLoop();
     });
 
@@ -124,11 +138,18 @@ export class Connection {
         return;
       }
       if (err.type === 'peer-unavailable') return;
+      // Someone else's failed connection must not end a working session
+      if (
+        err.type === 'webrtc' &&
+        (this._mode === 'host' || this.getConnections().length > 0)
+      ) {
+        console.warn('Music Together: a peer could not connect', err);
+        return;
+      }
       if (err.type === 'unavailable-id') {
         console.warn(
           'Music Together: id no longer available, staying on existing connections.',
         );
-        this.isReconnecting = false;
         return;
       }
 
@@ -144,12 +165,17 @@ export class Connection {
   }
 
   async connect(id: string) {
+    if (this.isDestroyed) throw new Error('Connection closed');
+
     this._mode = 'guest';
     const conn = this.peer.connect(id, {
       reliable: true,
     });
 
-    const unavailable = new Promise<never>((_, reject) => {
+    const failed = new Promise<never>((_, reject) => {
+      setTimeout(() => reject(new Error('Joining timed out')), GIVE_UP_MS);
+      this.peer.once('close', () => reject(new Error('Connection closed')));
+
       const onError = (err: PeerError<`${PeerErrorType}`>) => {
         if (err.type === 'peer-unavailable') {
           this.peer.off('error', onError);
@@ -161,7 +187,7 @@ export class Connection {
       conn.once('close', () => this.peer.off('error', onError));
     });
 
-    await Promise.race([this.registerConnection(conn), unavailable]);
+    await Promise.race([this.registerConnection(conn), failed]);
     return conn;
   }
 
@@ -218,9 +244,26 @@ export class Connection {
   }
 
   /* privates */
+  private startGiveUpTimer() {
+    this.giveUpTimer ??= setTimeout(() => {
+      this.stopGiveUpTimer();
+      // Open connections work without the server
+      if (this.getConnections().length > 0) this.startGiveUpTimer();
+      else this.disconnect();
+    }, GIVE_UP_MS);
+  }
+
+  private stopGiveUpTimer() {
+    clearTimeout(this.giveUpTimer);
+    this.giveUpTimer = undefined;
+  }
+
   private async reconnectLoop() {
     if (this.isDestroyed || this.isReconnecting || this.peer.destroyed) return;
     this.isReconnecting = true;
+
+    // Peer.destroy() reports 'disconnected' before it is marked as destroyed
+    await Promise.resolve();
 
     let attempt = 0;
     while (
@@ -244,6 +287,9 @@ export class Connection {
   }
 
   private cleanup() {
+    this.isDestroyed = true;
+    this.stopGiveUpTimer();
+    this.waitOpen.reject(new Error('Connection closed'));
     this._mode = 'disconnected';
     this.connections = {};
 
@@ -264,19 +310,13 @@ export class Connection {
         this.connectionListeners.forEach((listener) => listener(conn));
 
         conn.on('data', (data) => {
-          if (
-            !data ||
-            typeof data !== 'object' ||
-            !('type' in data) ||
-            !('payload' in data) ||
-            !data.type
-          ) {
+          if (!isRemoteEvent(data)) {
             console.warn('Music Together: Invalid data', data);
             return;
           }
 
           for (const listener of this.listeners) {
-            listener(data as ConnectionEventUnion, conn);
+            listener(data, conn);
           }
         });
       });
@@ -291,9 +331,6 @@ export class Connection {
         delete this.connections[conn.connectionId];
 
         if (err) {
-          if (err.type === 'connection-closed') {
-            this.connectionListeners.forEach((listener) => listener());
-          }
           reject(err);
         } else {
           this.connectionListeners.forEach((listener) => listener(conn));

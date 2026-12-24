@@ -29,11 +29,17 @@ type CastService = {
 };
 
 type CastBrowser = {
-  on: (event: 'up' | 'down', listener: (service: CastService) => void) => void;
+  on: (
+    event: 'up' | 'srv-update' | 'txt-update' | 'down',
+    listener: (service: CastService, previous?: CastService) => void,
+  ) => void;
   start?: () => void;
   stop: () => void;
   update?: () => void;
 };
+
+type MdnsRecord = { type: string; name: string; ttl?: number; data: unknown };
+type MdnsPacket = { answers: MdnsRecord[]; additionals: MdnsRecord[] };
 
 function txtField(
   txt: Record<string, unknown> | undefined,
@@ -63,11 +69,10 @@ function pickHost(service: CastService): string | null {
   return null;
 }
 
-function receiverId(service: CastService, host: string): string | null {
+function serviceId(service: CastService): string | null {
   return (
     normalizeReceiverId(txtField(service.txt, 'id')) ??
-    normalizeReceiverId(service.fqdn) ??
-    normalizeReceiverId(host.replace(/\./g, '-'))
+    normalizeReceiverId(service.fqdn)
   );
 }
 
@@ -75,9 +80,12 @@ export type CastDiscovery = { search: () => void; stop: () => void };
 
 export function startCastDiscovery(
   onChange: (list: DiscoveredReceiver[]) => void,
+  bonjour: Pick<Bonjour, 'server' | 'find' | 'destroy'> = new Bonjour(),
 ): CastDiscovery {
-  const bonjour = new Bonjour();
-  const byId = new Map<string, DiscoveredReceiver>();
+  const byId = new Map<
+    string,
+    DiscoveredReceiver & { fqdn?: string; mdnsHost?: string }
+  >();
   const browser = bonjour.find({ type: 'googlecast' }) as CastBrowser;
   const queryTimers: ReturnType<typeof setTimeout>[] = [];
   let stopped = false;
@@ -119,30 +127,66 @@ export function startCastDiscovery(
     }
   };
 
-  browser.on('up', (service: CastService) => {
+  // The browser's own copy of a service can lack the TXT record with the ID
+  const remove = (service: CastService, exceptId?: string) => {
+    const fqdn = service.fqdn?.toLowerCase();
+    for (const receiver of byId.values()) {
+      if (receiver.fqdn === fqdn && receiver.id !== exceptId)
+        byId.delete(receiver.id);
+    }
+  };
+
+  const onService = (service: CastService, previous?: CastService) => {
     try {
+      // An answer without TXT also counts as an update, but it has no ID or name
+      if (previous && !service.txt) return;
       const host = pickHost(service);
       if (!host) return;
-      const id = receiverId(service, host);
+      const id =
+        serviceId(service) ?? normalizeReceiverId(host.replace(/\./g, '-'));
       if (!id) return;
+      remove(service, id);
       const name = sanitizeReceiverName(
         txtField(service.txt, 'fn') ||
           txtField(service.txt, 'md') ||
           service.name,
       );
       const port = Number(service.port) || 8009;
-      byId.set(id, { id, name, host, port });
+      const fqdn = service.fqdn?.toLowerCase();
+      const mdnsHost = service.host?.toLowerCase();
+      byId.set(id, { id, name, host, port, fqdn, mdnsHost });
       emit();
     } catch (err) {
       log.warn('discovery up failed', err);
     }
+  };
+  browser.on('up', onService);
+  browser.on('srv-update', onService);
+  browser.on('txt-update', onService);
+
+  // bonjour-service reports no update when only the address changed
+  bonjour.server.mdns.on('response', (packet: MdnsPacket) => {
+    const records = [...packet.answers, ...packet.additionals];
+    let changed = false;
+    for (const receiver of byId.values()) {
+      const addresses = records
+        .filter(
+          (record) =>
+            record.type === 'A' &&
+            record.ttl !== 0 &&
+            record.name.toLowerCase() === receiver.mdnsHost,
+        )
+        .map((record) => record.data);
+      const host = addresses.find(isSafeCastHost);
+      if (!host || addresses.includes(receiver.host)) continue;
+      byId.set(receiver.id, { ...receiver, host });
+      changed = true;
+    }
+    if (changed) emit();
   });
 
   browser.on('down', (service: CastService) => {
-    const id =
-      normalizeReceiverId(txtField(service.txt, 'id')) ??
-      normalizeReceiverId(service.fqdn);
-    if (id) byId.delete(id);
+    remove(service);
     emit();
   });
 

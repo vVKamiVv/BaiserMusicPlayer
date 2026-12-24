@@ -7,6 +7,7 @@ import { createPlugin } from '@/utils';
 import { waitForElement } from '@/utils/wait-for-element';
 
 import { Connection, type ConnectionEventUnion } from './connection';
+import { isAllowedFromGuest, isInQueue } from './protocol';
 import { Queue } from './queue';
 import style from './style.css?inline';
 import settingHTML from './templates/setting.html?raw';
@@ -160,9 +161,15 @@ export default createPlugin<
 
     /* connection */
     async onHost() {
-      this.connection = new Connection();
-      const wait = await this.connection.waitForReady().catch(() => null);
-      if (!wait) return false;
+      this.connection?.disconnect(); // Two sessions would share one queue
+      const connection = new Connection();
+      this.connection = connection;
+      const wait = await connection.waitForReady().catch(() => null);
+      // Another session can be started while this one waits
+      if (!wait || this.connection !== connection) {
+        connection.disconnect();
+        return false;
+      }
 
       if (!this.me) this.me = getDefaultProfile(this.connection.id);
 
@@ -218,15 +225,16 @@ export default createPlugin<
       ) => {
         this.ignoreChange = true;
 
+        if (conn && !isAllowedFromGuest(this.permission, event.type)) {
+          await this.connection?.broadcast('SYNC_QUEUE', {
+            videoList: this.queue?.videoList ?? [],
+          });
+          return;
+        }
+        if (conn && !isInQueue(event, this.queue?.rawItems.length)) return;
+
         switch (event.type) {
           case 'CLEAR_QUEUE': {
-            if (conn && this.permission === 'host-only') {
-              await this.connection?.broadcast('SYNC_QUEUE', {
-                videoList: this.queue?.videoList ?? [],
-              });
-              return;
-            }
-
             this.queue?.clear();
             await this.connection?.broadcast('CLEAR_QUEUE', null);
             break;
@@ -239,13 +247,6 @@ export default createPlugin<
             break;
           }
           case 'ADD_SONGS': {
-            if (conn && this.permission === 'host-only') {
-              await this.connection?.broadcast('SYNC_QUEUE', {
-                videoList: this.queue?.videoList ?? [],
-              });
-              return;
-            }
-
             const videoList: VideoData[] = event.payload.videoList.map(
               (it) => ({
                 ...it,
@@ -254,16 +255,19 @@ export default createPlugin<
             );
 
             await this.queue?.addVideos(videoList, event.payload.index);
+            const after = event.after?.filter((it) =>
+              isInQueue(it, this.queue?.rawItems.length),
+            );
             await this.connection?.broadcast(
               'ADD_SONGS',
               {
                 ...event.payload,
                 videoList,
               },
-              event.after,
+              after,
             );
 
-            const afterevent = event.after?.at(0);
+            const afterevent = after?.at(0);
             if (afterevent?.type === 'SET_INDEX') {
               this.queue?.setIndex(afterevent.payload.index);
             }
@@ -271,25 +275,11 @@ export default createPlugin<
             break;
           }
           case 'REMOVE_SONG': {
-            if (conn && this.permission === 'host-only') {
-              await this.connection?.broadcast('SYNC_QUEUE', {
-                videoList: this.queue?.videoList ?? [],
-              });
-              return;
-            }
-
             this.queue?.removeVideo(event.payload.index);
             await this.connection?.broadcast('REMOVE_SONG', event.payload);
             break;
           }
           case 'MOVE_SONG': {
-            if (conn && this.permission === 'host-only') {
-              await this.connection?.broadcast('SYNC_QUEUE', {
-                videoList: this.queue?.videoList ?? [],
-              });
-              break;
-            }
-
             this.queue?.moveItem(
               event.payload.fromIndex,
               event.payload.toIndex,
@@ -393,9 +383,14 @@ export default createPlugin<
     },
 
     async onJoin() {
-      this.connection = new Connection();
-      const wait = await this.connection.waitForReady().catch(() => null);
-      if (!wait) return false;
+      this.connection?.disconnect();
+      const connection = new Connection();
+      this.connection = connection;
+      const wait = await connection.waitForReady().catch(() => null);
+      if (!wait || this.connection !== connection) {
+        connection.disconnect();
+        return false;
+      }
 
       this.profiles = {};
 
@@ -403,10 +398,17 @@ export default createPlugin<
         t('plugins.music-together.name'),
         t('plugins.music-together.dialog.enter-host'),
       );
-      if (typeof id !== 'string') return false;
+      // The prompt doesn't stop the user from starting another session
+      const joined =
+        typeof id === 'string' &&
+        this.connection === connection &&
+        (await connection.connect(id).catch(() => false));
+      if (!joined) {
+        connection.disconnect();
+        return false;
+      }
 
-      const connection = await this.connection.connect(id).catch(() => false);
-      if (!connection) return false;
+      const ownPermission = this.permission;
       this.connection.onConnections((connection) => {
         if (!connection?.open) {
           this.api?.handleAddToToastAction?.(
@@ -469,6 +471,13 @@ export default createPlugin<
         }, 16); // wait 1 frame
       };
       const listener = async (event: ConnectionEventUnion) => {
+        // The host's index can be ahead of this queue, its progress still counts
+        if (
+          event.type !== 'SYNC_PROGRESS' &&
+          !isInQueue(event, this.queue?.rawItems.length)
+        )
+          return;
+
         this.ignoreChange = true;
         switch (event.type) {
           case 'CLEAR_QUEUE': {
@@ -490,7 +499,10 @@ export default createPlugin<
             await this.queue?.addVideos(videoList, event.payload.index);
 
             const afterevent = event.after?.at(0);
-            if (afterevent?.type === 'SET_INDEX') {
+            if (
+              afterevent?.type === 'SET_INDEX' &&
+              isInQueue(afterevent, this.queue?.rawItems.length)
+            ) {
               this.queue?.setIndex(afterevent.payload.index);
             }
 
@@ -542,7 +554,10 @@ export default createPlugin<
               if (event.payload?.state === 2) this.playerApi?.pauseVideo();
               if (event.payload?.state === 1) this.playerApi?.playVideo();
             }
-            if (typeof event.payload?.index === 'number') {
+            if (
+              typeof event.payload?.index === 'number' &&
+              isInQueue(event, this.queue?.rawItems.length)
+            ) {
               const nowIndex = this.queue?.selectedIndex ?? 0;
 
               if (nowIndex !== event.payload.index) {
@@ -579,6 +594,10 @@ export default createPlugin<
           }
           case 'CONNECTION_CLOSED': {
             this.queue?.off(queueListener);
+            this.permission = ownPermission;
+            this.popups.guest.setPermission(this.permission);
+            this.popups.host.setPermission(this.permission);
+            this.popups.setting.setPermission(this.permission);
             break;
           }
           default: {
@@ -657,9 +676,7 @@ export default createPlugin<
     },
 
     onStop() {
-      if (this.connection?.mode !== 'disconnected') {
-        this.connection?.disconnect();
-      }
+      this.connection?.disconnect();
       this.queue?.rollbackInjection();
       this.queue?.removeQueueOwner();
       if (this.rollbackInjector) {

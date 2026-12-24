@@ -253,7 +253,7 @@ export class Queue {
   moveItem(fromIndex: number, toIndex: number) {
     this.internalDispatch = true;
     const data = this._videoList.splice(fromIndex, 1)[0];
-    this._videoList.splice(toIndex, 0, data);
+    if (data) this._videoList.splice(toIndex, 0, data);
     this.queue?.dispatch({
       type: 'MOVE_ITEM',
       payload: {
@@ -294,8 +294,8 @@ export class Queue {
     }
 
     if (this.originalDispatch)
-      this.queue.queue.store.store.dispatch = this
-        .originalDispatch as Store['dispatch'];
+      this.queue.queue.store.store.dispatch =
+        this.originalDispatch as Store['dispatch'];
   }
 
   injection() {
@@ -335,7 +335,6 @@ export class Queue {
                 }
               ).items,
             );
-            const index = this._videoList.length;
 
             if (videoList.length > 0) {
               this._videoList = [
@@ -354,7 +353,8 @@ export class Queue {
                   {
                     type: 'SET_INDEX',
                     payload: {
-                      index,
+                      // CLEAR came first, but a guest's own list still has the old songs
+                      index: 0,
                     },
                   },
                 ],

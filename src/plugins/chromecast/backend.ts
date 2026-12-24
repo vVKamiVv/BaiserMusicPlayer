@@ -158,6 +158,8 @@ export class CastBackend {
       })
       .catch((error: unknown) => {
         console.warn('[Google Cast] automatic connection failed', error);
+        // The receiver may have a new address
+        this.discovery?.search();
         return null;
       })
       .finally(() => {
