@@ -30,6 +30,10 @@ the same time.
 >
 > BMP is at an early stage. It is not affiliated with Google or YouTube, see the [disclaimer](#disclaimer).
 
+<p align="center">
+  <img src="docs/readme/player.webp" alt="The player page with the theme Baiser Nocturne: the cover of the song on the left, the queue on the right." width="100%">
+</p>
+
 ## What it does
 
 Almost all of this comes from [plugins](#plugins). Switch on the ones you want in the [settings](#settings).
@@ -50,6 +54,11 @@ Almost all of this comes from [plugins](#plugins). Switch on the ones you want i
 - **Tells other apps what plays.** Discord, Last.fm, ListenBrainz, OBS and more.
 - **Changes its look.** Choose the dark theme Baiser Nocturne, make your own in the theme editor, or import one. See [Themes](#themes).
 - **Puts everything in one place.** The settings window has a switch for every plugin, and a search.
+
+<p align="center">
+  <img src="docs/readme/now-playing.webp" alt="Now Playing in full screen: a large cover, the title, the progress bar and the playback buttons." width="62%">
+  <img src="docs/readme/mini-player.webp" alt="The mini player: a small window with the cover, the title, the buttons and the progress bar." width="36%">
+</p>
 
 ## Plugins
 
@@ -111,6 +120,10 @@ On the first start, a welcome window helps you choose the first plugins and a th
 The quick menu holds only the settings you pick: press the pin next to a setting to add it or take it out. Open the quick
 menu with **Ctrl+.** or the button in the top bar.
 
+<p align="center">
+  <img src="docs/readme/settings.webp" alt="The settings window: the pages on the left, switches with a pin next to each on the right." width="75%">
+</p>
+
 ## Lyrics
 
 The **Synced Lyrics** plugin shows the lines of a song as they are sung. It is off at first. Turn it on in the settings
@@ -140,6 +153,10 @@ Themes change the look of the app. Switch each one on or off under **Options > V
 
 The **theme editor** makes a theme without CSS: choose **Create theme…** there, pick the colours, and save it. It then
 appears in the list with the others.
+
+<p align="center">
+  <img src="docs/readme/theme-editor.webp" alt="The theme editor: colours, round corners, a font, a background picture and a name." width="40%">
+</p>
 
 You can also import your own CSS files: they change the main window, not the settings, the quick menu or the mini player.
 If two themes change the same thing, the one you switched on last wins.
