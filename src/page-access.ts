@@ -18,6 +18,7 @@ const commands = new Set([
   'downloader:retry',
   'get-menu',
   'get-menu-by-id',
+  'listening-stats:heard',
   'mini-player:time',
   'music-together:prompt',
   'peard:captions-selector',

@@ -50,7 +50,7 @@ export const groups = {
     'taskbar-mediacontrol',
     'touchbar',
   ],
-  library: ['album-actions', 'downloader'],
+  library: ['album-actions', 'downloader', 'listening-stats'],
   connections: [
     'amuse',
     'api-server',
