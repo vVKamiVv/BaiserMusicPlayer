@@ -131,6 +131,14 @@ test('cuts a line at its words only if they are all there', () => {
   ]);
   expect(cut('When the truth', 'When', 'truth')).toEqual([]);
   expect(fitWords('a', [{ word: 'a', timeInMs: NaN }])).toEqual([]);
+
+  const mixedUp = [1000, 3000, 2000].map((timeInMs, i) => ({
+    word: 'abc'[i],
+    timeInMs,
+  }));
+  expect(fitWords('a b c', mixedUp).map(({ timeInMs }) => timeInMs)).toEqual([
+    1000, 3000, 3000,
+  ]);
 });
 
 test('nightcore changes the times of the words too', () => {

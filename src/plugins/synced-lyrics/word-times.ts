@@ -29,8 +29,10 @@ export const fitWords = (text: string, words: TimedWord[]): TimedWord[] => {
     end = start + word.trim().length;
   }
 
+  // No word lights up before the one in front of it
+  let latest = -Infinity;
   return sung.map(({ timeInMs }, i) => ({
-    timeInMs,
+    timeInMs: (latest = Math.max(latest, timeInMs)),
     word: text.slice(i ? starts[i] : 0, starts[i + 1]),
   }));
 };

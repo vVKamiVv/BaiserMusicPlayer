@@ -12,8 +12,9 @@ import { getSongInfo } from '@/providers/song-info-front';
 import { type GeniusTranslation, getGeniusTranslation } from './genius';
 import { reactiveOwner } from './reactive-root';
 import { config, isVisible } from './renderer';
-import { currentTexts } from './store';
+import { currentTexts, lyricsStore } from './store';
 
+import { providerNames } from '../providers';
 import {
   lineKey,
   linesToTranslate,
@@ -97,6 +98,14 @@ export const translateShownLyrics = () =>
   runWithOwner(reactiveOwner, () => {
     const request = createMemo(() => {
       if (!config()?.translation || !isVisible()) return '';
+      // The shown lyrics can change until all sources have answered
+      if (
+        providerNames.some(
+          (name) => lyricsStore.lyrics[name].state === 'fetching',
+        )
+      ) {
+        return '';
+      }
       const lines = linesToTranslate(currentTexts());
       if (!lines.length) return '';
       return [

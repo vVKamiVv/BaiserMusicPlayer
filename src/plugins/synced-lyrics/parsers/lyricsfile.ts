@@ -10,7 +10,14 @@ export interface LyricsFileLine extends TimedText {
 const ENTRY = /^(\s*)(- +)?(\w+):(?: +(.*))?$/;
 
 const parseText = (value: string): string => {
-  if (value.startsWith('"')) return JSON.parse(value) as string;
+  if (value.startsWith('"')) {
+    try {
+      return JSON.parse(value) as string;
+    } catch {
+      // YAML has more escapes. Only this line goes without word times.
+      return '';
+    }
+  }
   if (/^'.*'$/.test(value)) return value.slice(1, -1).replaceAll("''", "'");
   if (/^['|>&*!]/.test(value)) throw new Error(`Unknown text: ${value}`);
   return value;
