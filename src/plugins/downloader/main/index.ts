@@ -41,6 +41,7 @@ import {
 } from '@/providers/song-info';
 import { LoggerPrefix } from '@/utils';
 
+import { getDownloadedSongs, rememberDownloadedSong } from './downloaded-songs';
 import { fetchFFmpegCore } from './ffmpeg-core';
 import { findLyrics, getLyricsArgs, getLyricsTags } from './lyrics';
 import {
@@ -63,6 +64,7 @@ import { findSongFile, saveFile, songUrl } from './song-file';
 import { fillPattern, songFolder, type SongValues } from './song-path';
 import {
   cropMaxWidth,
+  downloadedSongsFile,
   getFolder,
   sendFeedback as sendFeedback_,
 } from './utils';
@@ -114,6 +116,7 @@ interface SongRequest {
   /** Folder of the playlist, used when there is no pattern for the folders */
   playlistFolder?: string;
   trackId?: string;
+  playlistId?: string;
   playlistTitle?: string;
   playlistIndex?: number;
   playlistSize?: number;
@@ -480,6 +483,18 @@ const isRetryableError = (error: unknown) =>
   !(error instanceof DownloadCancelledError) &&
   !(error instanceof PermanentDownloadError);
 
+/** Notes a song of a playlist for the "only new songs" option */
+const rememberPlaylistSong = ({ id, playlistId }: SongRequest) => {
+  if (!config.onlyNewSongs || !id || !playlistId) return;
+
+  try {
+    rememberDownloadedSong(downloadedSongsFile(), playlistId, id);
+  } catch (error: unknown) {
+    // The song itself is saved, so this must not count as a failed download
+    console.error('[downloader] could not remember', id, error);
+  }
+};
+
 type DownloadOutcome = 'done' | 'cancelled' | 'error';
 
 /** Runs a download job, handles retries and reports the result to the panel */
@@ -498,6 +513,7 @@ const runSongDownload = async (
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
       try {
         await downloadSongUnsafe(request, taskId);
+        rememberPlaylistSong(request);
         retryRequests.delete(taskId);
         return 'done';
       } catch (error: unknown) {
@@ -816,7 +832,9 @@ async function downloadSongUnsafe(request: SongRequest, taskId: string) {
     config.skipExisting,
   );
 
-  if (config.skipExisting && exists) {
+  const skipExisting =
+    config.skipExisting || (config.onlyNewSongs && !!request.playlistId);
+  if (skipExisting && exists) {
     feedback(null);
     finishTask(taskId, 'skipped');
     return;
@@ -1058,6 +1076,8 @@ interface PlaylistItem {
   title: string;
   artist?: string;
   /** 1-based position inside the playlist */
+  position: number;
+  /** 1-based position among the songs to download */
   index: number;
   /** Task of the attempt that failed, dropped once a retry works */
   failedTaskId?: string;
@@ -1157,11 +1177,41 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
   const selectedItems =
     maxItems && maxItems > 0 ? items.slice(0, maxItems) : items;
 
-  if (selectedItems.length === 1 && !config.folderPattern) {
+  if (
+    selectedItems.length === 1 &&
+    !config.folderPattern &&
+    !config.onlyNewSongs
+  ) {
     sendFeedback(
       t('plugins.downloader.backend.feedback.playlist-has-only-one-song'),
     );
     downloadSongFromId(selectedItems.at(0)!.id!);
+    return;
+  }
+
+  const downloaded = config.onlyNewSongs
+    ? getDownloadedSongs(downloadedSongsFile(), playlistId)
+    : new Set<string>();
+  const songs = selectedItems
+    .map((song, index) => ({
+      id: song.id!,
+      title: song.title ?? song.id!,
+      artist: song.author?.name,
+      position: index + 1,
+    }))
+    .filter((song) => !downloaded.has(song.id))
+    .map((song, index): PlaylistItem => ({ ...song, index: index + 1 }));
+
+  if (songs.length === 0 && selectedItems.length > 0) {
+    sendFeedback();
+    dialog.showMessageBox(win, {
+      type: 'info',
+      title: t('plugins.downloader.backend.dialog.nothing-new.title'),
+      message: t('plugins.downloader.backend.dialog.nothing-new.message', {
+        playlistTitle,
+      }),
+      detail: t('plugins.downloader.backend.dialog.nothing-new.detail'),
+    });
     return;
   }
 
@@ -1181,7 +1231,7 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
   const playlistFolder = join(folder, safePlaylistTitle);
 
   if (existsSync(playlistFolder)) {
-    if (!config.skipExisting && !config.folderPattern) {
+    if (!config.skipExisting && !config.folderPattern && !config.onlyNewSongs) {
       const { response } = await dialog.showMessageBox(win, {
         type: 'question',
         buttons: [
@@ -1218,7 +1268,7 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
     console.log(
       t('plugins.downloader.backend.feedback.downloading-playlist', {
         playlistTitle,
-        playlistSize: selectedItems.length,
+        playlistSize: songs.length,
         playlistId,
       }),
     );
@@ -1233,7 +1283,7 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
         artist: item.artist,
         playlistTitle,
         playlistIndex: item.index,
-        playlistSize: selectedItems.length,
+        playlistSize: songs.length,
         retryable: true,
       });
 
@@ -1243,10 +1293,11 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
           id: item.id,
           folder,
           playlistFolder,
-          trackId: isAlbum ? String(item.index) : undefined,
+          trackId: isAlbum ? String(item.position) : undefined,
+          playlistId,
           playlistTitle,
           playlistIndex: item.index,
-          playlistSize: selectedItems.length,
+          playlistSize: songs.length,
         },
         taskId,
       );
@@ -1255,21 +1306,13 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
     };
 
     try {
-      let counter = 1;
-      for (const song of selectedItems) {
+      for (const item of songs) {
         sendFeedback(
           t('plugins.downloader.backend.feedback.downloading-counter', {
-            current: counter,
-            total: selectedItems.length,
+            current: item.index,
+            total: songs.length,
           }),
         );
-
-        const item: PlaylistItem = {
-          id: song.id!,
-          title: song.title ?? song.id!,
-          artist: song.author?.name,
-          index: counter,
-        };
 
         const { outcome, taskId } = await downloadItem(item);
         // The panel only shows the current song, so its cancel button has to
@@ -1278,10 +1321,9 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
         if (outcome === 'error') {
           failed.push({ ...item, failedTaskId: taskId });
         }
-        counter++;
 
         // A short breather keeps a long playlist from hammering the servers
-        if (counter <= selectedItems.length) {
+        if (item.index < songs.length) {
           await sleep(PLAYLIST_ITEM_PAUSE);
         }
       }

@@ -1,3 +1,5 @@
+import { rmSync } from 'node:fs';
+
 import prompt from 'custom-electron-prompt';
 import { deepmerge } from 'deepmerge-ts';
 import { dialog } from 'electron';
@@ -7,7 +9,7 @@ import promptOptions from '@/providers/prompt-options';
 
 import { type DownloaderPluginConfig, defaultConfig } from './index';
 import { downloadPlaylist } from './main';
-import { getFolder } from './main/utils';
+import { downloadedSongsFile, getFolder } from './main/utils';
 import { DefaultPresetList } from './types';
 
 import type { MenuTemplate } from '@/menu';
@@ -77,7 +79,7 @@ const patternMenu = (
 export const onMenu = async (
   context: MenuContext<DownloaderPluginConfig>,
 ): Promise<MenuTemplate> => {
-  const { getConfig, setConfig } = context;
+  const { getConfig, setConfig, window } = context;
   const config = await getConfig();
   const onFinish = deepmerge(
     defaultConfig.downloadOnFinish,
@@ -301,6 +303,32 @@ export const onMenu = async (
       checked: config.skipExisting,
       click(item) {
         setConfig({ skipExisting: item.checked });
+      },
+    },
+    {
+      label: t('plugins.downloader.menu.only-new-songs'),
+      type: 'checkbox',
+      checked: config.onlyNewSongs,
+      click(item) {
+        setConfig({ onlyNewSongs: item.checked });
+      },
+    },
+    {
+      label: t('plugins.downloader.menu.forget-downloaded.label'),
+      async click() {
+        const { response } = await dialog.showMessageBox(window, {
+          type: 'question',
+          buttons: [
+            t('plugins.downloader.menu.forget-downloaded.forget'),
+            t('plugins.downloader.menu.forget-downloaded.cancel'),
+          ],
+          defaultId: 1,
+          cancelId: 1,
+          title: t('plugins.downloader.menu.forget-downloaded.label'),
+          message: t('plugins.downloader.menu.forget-downloaded.message'),
+          detail: t('plugins.downloader.menu.forget-downloaded.detail'),
+        });
+        if (response === 0) rmSync(downloadedSongsFile(), { force: true });
       },
     },
     {

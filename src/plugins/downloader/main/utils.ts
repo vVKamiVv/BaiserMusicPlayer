@@ -1,3 +1,5 @@
+import { join } from 'node:path';
+
 import { app, type BrowserWindow } from 'electron';
 import is from 'electron-is';
 
@@ -9,6 +11,10 @@ import is from 'electron-is';
  */
 export const getFolder = (customFolder?: string) =>
   customFolder || app.getPath('downloads');
+
+/** Remembers which songs of a playlist were downloaded */
+export const downloadedSongsFile = () =>
+  join(app.getPath('userData'), 'downloaded-songs.json');
 
 /** Pushes a status message to the download button in the renderer */
 export const sendFeedback = (win: BrowserWindow, message?: unknown) => {

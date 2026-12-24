@@ -30,6 +30,8 @@ export type DownloaderPluginConfig = {
   skipExisting: boolean;
   /** Puts the lyrics from LRCLIB into the files */
   saveLyrics: boolean;
+  /** Leaves out what was downloaded from a playlist before */
+  onlyNewSongs: boolean;
   playlistMaxItems?: number;
   /** Shows the download progress panel inside the app */
   showProgress: boolean;
@@ -51,6 +53,7 @@ export const defaultConfig: DownloaderPluginConfig = {
   customPresetSetting: DefaultPresetList['mp3 (256kbps)'], // Presets
   skipExisting: false,
   saveLyrics: false,
+  onlyNewSongs: false,
   playlistMaxItems: undefined,
   showProgress: true,
 };
