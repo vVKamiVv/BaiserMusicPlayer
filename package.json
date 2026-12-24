@@ -3,7 +3,7 @@
   "name": "baiser-music-player",
   "desktopName": "com.github.vvkamivv.baiser-music-player",
   "productName": "BaiserMusicPlayer",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A desktop music player for YouTube Music, based on Pear Desktop",
   "main": "./dist/main/index.js",
   "type": "module",

@@ -99,7 +99,7 @@ To check first that your file is the one from the release page, open a Command P
 type this, with the name of your file:
 
 ```
-certutil -hashfile BaiserMusicPlayer-Setup-0.2.0-x64.exe SHA256
+certutil -hashfile BaiserMusicPlayer-Setup-0.2.1-x64.exe SHA256
 ```
 
 Compare the result with the line for that file in `SHA256SUMS.txt`, which is under **Assets** too. If they differ, delete

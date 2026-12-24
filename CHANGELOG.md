@@ -5,6 +5,44 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 [Semantic Versioning](https://semver.org/). Older changes are in
 [Pear Desktop's changelog](https://github.com/pear-devs/pear-desktop/blob/master/changelog.md).
 
+## v0.2.1 — 2026-12-24
+
+### Changed
+
+- **Restart notes:** options that only work after a restart now say so, also the general ones such as the proxy and the
+  like buttons.
+- **Tray, Start at login, Discord, Disable Autoplay, Video Toggle, Precise Volume, Picture-in-picture and Audio
+  Compressor:** more of their options work at once, without a restart.
+- **Interactive Notifications:** the buttons show their text unless you switch on "Hide button text".
+- **Synced Lyrics:** the option "Make the lyrics perfectly synced" is gone. It did nothing any more.
+
+### Fixed
+
+- **Menu in the title bar:** options keep working after you choose a language or another option that changes the menu.
+  Until now every later click did nothing, and only a restart helped.
+- **Settings:** a question that an option asks opens in front of the settings window. It could hide behind it and lock
+  the main window.
+- **Settings:** clearing an option, such as the ListenBrainz token or the Downloader's folder, is saved.
+- **API Server and Auth Proxy Adapter:** an empty hostname no longer opens them to your whole network. Now they stay on
+  this PC.
+- **Auth Proxy Adapter:** switching it off or changing its port no longer cuts off YouTube Music until the restart.
+- **API Server:** volume, repeat and shuffle are right as soon as you switch it on, and you get a message when the HTTPS
+  certificate can't be used.
+- **Discord:** changing the inactivity time no longer undoes other options, "Clear activity" stays cleared, and the menu
+  shows when the connection is lost.
+- **Downloader:** options you change one after another no longer overwrite each other, and choosing a folder no longer
+  freezes BMP.
+- **Mini Player:** the menu follows when you open or close it.
+- **Picture-in-picture:** BMP stays on top afterwards if "Always on top" is on, and a hotkey it doesn't know no longer
+  removes its buttons.
+- **Scrobbler:** its options work when Last.fm can't be reached.
+- **Shortcuts:** the full stop works in key combinations, and you get a message when a combination can't be set.
+- **Synced Lyrics:** "Show lyrics even if inexact" also applies to the current song.
+- **Visualizer:** starts at once when you switch it on while a song plays.
+- **Ambient Mode:** a cover fills the window in full screen without being stretched.
+- **Ad Blocker:** stops changing YouTube Music's data when you switch it off.
+- **Music Together and Video Quality Changer:** no error any more when you switch them off.
+
 ## v0.2.0 — 2026-12-24
 
 ### Added
