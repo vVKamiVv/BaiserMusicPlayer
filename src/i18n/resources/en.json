@@ -841,6 +841,20 @@
       },
       "name": "Notifications"
     },
+    "now-playing": {
+      "description": "A button in the top bar shows the song in full screen, with a large cover. Shows the lyrics too if the Synced Lyrics plugin is on",
+      "name": "Now Playing",
+      "templates": {
+        "close": "Close",
+        "next": "Next song",
+        "nothing": "Nothing is playing",
+        "open": "Show the song in full screen",
+        "pause": "Pause",
+        "play": "Play",
+        "position": "Position in the song",
+        "previous": "Previous song"
+      }
+    },
     "performance-improvement": {
       "description": "Improve performance by enabling experimental scripts",
       "name": "Performance improvement [Beta]"

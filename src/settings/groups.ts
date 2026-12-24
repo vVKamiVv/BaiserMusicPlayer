@@ -37,6 +37,7 @@ export const groups = {
     'clock',
     'in-app-menu',
     'navigation',
+    'now-playing',
     'transparent-player',
     'unobtrusive-player',
   ],
