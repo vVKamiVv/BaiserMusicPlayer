@@ -706,6 +706,42 @@
       },
       "name": "In-App Menu"
     },
+    "listening-stats": {
+      "description": "Counts what you listen to, only on this PC, and shows your hours, top songs and top artists",
+      "menu": {
+        "open": "Show the stats…"
+      },
+      "name": "Listening Stats",
+      "window": {
+        "delete": "Delete all",
+        "empty": "Nothing here yet. A song counts once you have listened to it for 30 seconds, or to half of it if it is shorter.",
+        "export": "Export as CSV",
+        "periods": {
+          "all": "All time",
+          "month": "Last 30 days",
+          "week": "Last 7 days",
+          "year": "Last 12 months"
+        },
+        "play": "Play {{title}} by {{artist}}",
+        "plays_one": "{{count}} play",
+        "plays_other": "{{count}} plays",
+        "privacy": "This is only kept on this PC.",
+        "question": {
+          "cancel": "Cancel",
+          "detail": "Every play that was counted until now is removed from this PC. This can't be undone.",
+          "message": "Delete all listening stats?"
+        },
+        "tiles": {
+          "days-in-a-row": "Days in a row",
+          "plays": "Plays",
+          "time": "Listened"
+        },
+        "time-per-day": "Time per day",
+        "time-per-month": "Time per month",
+        "top-artists": "Top artists",
+        "top-songs": "Top songs"
+      }
+    },
     "lumiastream": {
       "description": "Adds Lumia Stream support",
       "name": "Lumia Stream [Beta]"

@@ -104,6 +104,7 @@ export default defineConfig(({ mode }) => {
         input: {
           preload: './src/preload.ts',
           settings: './src/settings/preload.ts',
+          'listening-stats': './src/plugins/listening-stats/preload.ts',
         },
         output: {
           format: 'cjs',
