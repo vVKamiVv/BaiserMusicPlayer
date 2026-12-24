@@ -16,6 +16,7 @@ export type SyncedLyricsPluginConfig = {
   translation: boolean;
   /** The language of the app if there is none */
   translationLanguage?: string;
+  wordByWord: boolean;
   convertChineseCharacter?:
     | 'simplifiedToTraditional'
     | 'traditionalToSimplified'
@@ -24,12 +25,16 @@ export type SyncedLyricsPluginConfig = {
 
 export type LineLyricsStatus = 'previous' | 'current' | 'upcoming';
 
+export type TimedWord = { timeInMs: number; word: string };
+
 export type LineLyrics = {
   time: string;
   timeInMs: number;
   duration: number;
 
   text: string;
+  /** Together they are the text */
+  words?: TimedWord[];
   status: LineLyricsStatus;
 };
 

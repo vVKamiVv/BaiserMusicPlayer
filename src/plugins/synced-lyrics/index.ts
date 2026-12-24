@@ -28,6 +28,7 @@ export default createPlugin<
     romanization: true,
     furigana: false,
     translation: false,
+    wordByWord: true,
   },
 
   menu,

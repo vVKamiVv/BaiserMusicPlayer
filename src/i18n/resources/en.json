@@ -1119,6 +1119,10 @@
             }
           },
           "tooltip": "Convert Chinese character to Traditional or Simplified"
+        },
+        "word-by-word": {
+          "label": "Word by word",
+          "tooltip": "Light up each word when it is sung, if the lyrics have times for the words"
         }
       },
       "line-sync": {

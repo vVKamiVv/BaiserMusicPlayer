@@ -21,7 +21,7 @@ const tagRegex = /^\[(?<tag>\w+):\s*(?<value>.+?)\s*\]$/;
 const timestampRegex = /^\[(?<minutes>\d+):(?<seconds>\d+)\.(?<centiseconds>\d+)\]/m;
 
 // prettier-ignore
-const wordRegex = /<(?<minutes>\d+):(?<seconds>\d+)\.(?<centiseconds>\d+)> *(?<word>\w+)/g;
+const wordRegex = /<(?<minutes>\d+):(?<seconds>\d+)\.(?<centiseconds>\d+)>(?<word>[^<]+)/g;
 
 export const LRC = {
   parse: (text: string): ParsedLRC => {
@@ -79,11 +79,14 @@ export const LRC = {
           (parseInt(seconds) * 1000) +
           parseInt(milliseconds);
 
-        return { timeInMs, word };
-      });
+        return { timeInMs, word: word.trim() };
+      }).filter(({ word }) => word);
 
       if (words.length) {
-        text = words.map(({ word }) => word).join(' ');
+        text = text
+          .replace(/<\d+:\d+\.\d+>/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
       }
 
       for (const { time, timeInMs } of timestamps) {

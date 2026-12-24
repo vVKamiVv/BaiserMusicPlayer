@@ -1,4 +1,12 @@
-import { createEffect, For, Show, createSignal, createMemo } from 'solid-js';
+import {
+  createEffect,
+  For,
+  Match,
+  Show,
+  Switch,
+  createSignal,
+  createMemo,
+} from 'solid-js';
 import { type VirtualizerHandle } from 'virtua/solid';
 
 import { type LineLyrics } from '@/plugins/synced-lyrics/types';
@@ -84,16 +92,18 @@ const EmptyLine = (props: SyncedLineProps) => {
   );
 };
 
+const convertText = (text: string) => {
+  const mode = config()?.convertChineseCharacter;
+  return mode && mode !== 'disabled'
+    ? convertChineseCharacter(text, mode)
+    : text;
+};
+
 export const SyncedLine = (props: SyncedLineProps) => {
-  const text = createMemo(() => {
-    let line = props.line.text;
-    const convertChineseText = config()?.convertChineseCharacter;
-    if (convertChineseText && convertChineseText !== 'disabled') {
-      line = convertChineseCharacter(line, convertChineseText);
-    }
-    return line.trim();
-  });
+  const text = createMemo(() => convertText(props.line.text).trim());
   const furigana = createFurigana(text);
+  const timedWords = () =>
+    config()?.wordByWord && props.line.words?.length ? props.line.words : null;
 
   const [romanization, setRomanization] = createSignal('');
   createEffect(() => {
@@ -135,7 +145,7 @@ export const SyncedLine = (props: SyncedLineProps) => {
             style={{ 'display': 'flex', 'flex-direction': 'column' }}
           >
             <span>
-              <Show
+              <Switch
                 fallback={
                   <For each={text().split(' ')}>
                     {(word, index) => {
@@ -156,14 +166,33 @@ export const SyncedLine = (props: SyncedLineProps) => {
                     }}
                   </For>
                 }
-                when={furigana()}
               >
-                {(pieces) => (
-                  <span lang="ja">
-                    <Furigana pieces={pieces()} />
-                  </span>
-                )}
-              </Show>
+                <Match when={furigana()}>
+                  {(pieces) => (
+                    <span lang="ja">
+                      <Furigana pieces={pieces()} />
+                    </span>
+                  )}
+                </Match>
+                <Match when={timedWords()}>
+                  {(words) => (
+                    <For each={words()}>
+                      {(word) => (
+                        <span
+                          class="timed-word"
+                          classList={{
+                            sung:
+                              props.status === 'current' &&
+                              currentTime() >= word.timeInMs,
+                          }}
+                        >
+                          {convertText(word.word)}
+                        </span>
+                      )}
+                    </For>
+                  )}
+                </Match>
+              </Switch>
             </span>
 
             <Show

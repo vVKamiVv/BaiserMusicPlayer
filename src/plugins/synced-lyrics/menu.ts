@@ -59,6 +59,15 @@ export const menu = async (
       },
     },
     {
+      label: t('plugins.synced-lyrics.menu.word-by-word.label'),
+      toolTip: t('plugins.synced-lyrics.menu.word-by-word.tooltip'),
+      type: 'checkbox',
+      checked: config.wordByWord,
+      click(item) {
+        ctx.setConfig({ wordByWord: item.checked });
+      },
+    },
+    {
       label: t('plugins.synced-lyrics.menu.line-effect.label'),
       toolTip: t('plugins.synced-lyrics.menu.line-effect.tooltip'),
       type: 'submenu',

@@ -163,6 +163,25 @@
   animation: var(--lyrics-animations);
 }
 
+/* Inline, so that a line can't break between the syllables of a word */
+.text-lyrics > span > .timed-word {
+  display: inline;
+  transition-duration: 0.15s;
+}
+
+.current .text-lyrics > span > .timed-word:not(.sung) {
+  opacity: var(--lyrics-inactive-opacity);
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-lyrics,
+  .text-lyrics > span > span {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 .lyrics-renderer {
   display: flex;
   flex-direction: column;

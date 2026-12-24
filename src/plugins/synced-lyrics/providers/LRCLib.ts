@@ -24,6 +24,7 @@ import {
   timingFromLength,
 } from '../timing';
 import { fetchVideoDetails } from '../video-details';
+import { addWordTimes } from '../word-times';
 
 import type {
   LineLyrics,
@@ -361,10 +362,11 @@ export class LRCLib implements LyricProvider {
       artists: item.artistName.split(/[&,]/g),
       lines:
         timing && lines
-          ? retimeLines(lines, SAME_TIMING, timing).map((line) => ({
-              ...line,
-              status: 'upcoming' as const,
-            }))
+          ? retimeLines(
+              addWordTimes(lines, item.lyricsfile),
+              SAME_TIMING,
+              timing,
+            ).map((line) => ({ ...line, status: 'upcoming' as const }))
           : undefined,
       lyrics: plain ?? lines?.map((line) => line.text).join('\n'),
       language,
@@ -598,4 +600,6 @@ type LRCLIBSearchResponse = {
   instrumental: boolean;
   plainLyrics: string;
   syncedLyrics: string;
+  /** YAML with the time of each word */
+  lyricsfile?: string | null;
 }[];
