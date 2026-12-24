@@ -138,11 +138,11 @@ test('sums up a period', () => {
 
 test('the CSV has quotes where it needs them and no formulas', () => {
   const [head, row] = toCsv([
-    play(0, { title: '=1+1', artist: 'One, "Two"' }),
+    play(0, { title: '=1+1; =2', artist: 'One, "Two"' }),
   ]).split('\r\n');
   expect(head).toBe('\uFEFFStart,Title,Artist,Album,Seconds,Video ID,Cover');
   expect(row).toBe(
-    `${new Date(play(0).start).toISOString()},'=1+1,"One, ""Two""",,60,${A},`,
+    `${new Date(play(0).start).toISOString()},'=1+1; '=2,"One, ""Two""",,60,${A},`,
   );
 });
 

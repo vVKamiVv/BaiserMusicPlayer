@@ -86,8 +86,9 @@ export const summarize = (all: Play[], period: Period, now: number) => {
 };
 
 const cell = (value: string | number) => {
-  // Excel would run a title that begins like a formula
-  const text = String(value).replace(/^[=+\-@\t\r]/, "'$&");
+  // Excel would run a title that begins like a formula. In some countries it
+  // also begins a new cell after each semicolon
+  const text = String(value).replace(/(^|;\s*)(?=[=+\-@\t\r])/g, "$1'");
   return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 };
 

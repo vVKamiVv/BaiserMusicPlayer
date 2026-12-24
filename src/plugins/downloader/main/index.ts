@@ -829,7 +829,8 @@ async function downloadSongUnsafe(request: SongRequest, taskId: string) {
     name,
     targetFileExtension,
     id,
-    config.skipExisting,
+    // With another name, it can be a song of somebody else
+    config.skipExisting && !config.fileNamePattern,
   );
 
   const skipExisting =

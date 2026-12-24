@@ -14,19 +14,6 @@ const getOutputs = async () =>
     ({ kind }) => kind === 'audiooutput',
   );
 
-/** The page only gets to know the devices once it may use a microphone */
-const getNamedOutputs = async () => {
-  const outputs = await getOutputs();
-  if (outputs.some(({ deviceId }) => deviceId)) return outputs;
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    for (const track of stream.getTracks()) track.stop();
-  } catch (error) {
-    console.warn('[pause-on-unplug] cannot tell the devices apart', error);
-  }
-  return getOutputs();
-};
-
 export default createPlugin({
   name: () => t('plugins.pause-on-unplug.name'),
   description: () => t('plugins.pause-on-unplug.description'),
@@ -40,7 +27,7 @@ export default createPlugin({
       this.controller?.abort();
       const { signal } = (this.controller = new AbortController());
 
-      const watcher = watchOutputs(await getNamedOutputs());
+      const watcher = watchOutputs(await getOutputs());
       if (signal.aborted) return;
 
       const check = async () => {

@@ -58,7 +58,7 @@ export const LRC = {
         const tag = line.match(tagRegex)?.groups;
         if (tag) {
           if (tag.tag === 'offset') {
-            offset = parseInt(tag.value);
+            offset = parseInt(tag.value) || 0;
             continue;
           }
 
