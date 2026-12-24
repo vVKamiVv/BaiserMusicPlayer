@@ -160,7 +160,7 @@ jobs:
 
             Thanks to all contributors! 🏅
 
-            (Note for Windows: `BaiserMusicPlayer-Web-Setup-${{ env.VERSION_TAG }}.exe` is an installer, and `BaiserMusicPlayer-${{ env.VERSION_TAG }}.exe` is a portable version)
+            (Note for Windows: `BaiserMusicPlayer-Setup-${{ env.VERSION_TAG }}.exe` is an installer, and `BaiserMusicPlayer-${{ env.VERSION_TAG }}.exe` is a portable version)
 
       - name: Update changelog
         if: ${{ env.VERSION_HASH == '' }}

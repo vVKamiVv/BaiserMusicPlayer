@@ -31,10 +31,6 @@ mac:
 win:
   icon: assets/generated/icons/win/icon.ico
   target:
-    - target: nsis-web
-      arch:
-        - x64
-        - arm64
     - target: nsis
       arch:
         - x64
@@ -44,8 +40,6 @@ win:
         - x64
         - arm64
   compression: maximum
-nsisWeb:
-  runAfterFinish: false
 portable:
   # Unpack to a new folder at every start. In a fixed one, starting BMP a second time deletes the files of the
   # running copy. The builder's documentation says "false" does this, but its code wants "true".
@@ -53,7 +47,8 @@ portable:
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
-  runAfterFinish: false
+  # One installer per architecture, instead of one for both that is twice as large
+  buildUniversalInstaller: false
 linux:
   icon: assets/generated/icons/png
   category: AudioVideo
