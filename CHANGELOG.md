@@ -72,6 +72,7 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 - **Music Together:** guests can no longer change the song or end the session when only the host has control.
 - **Music Together:** hosting or joining no longer hangs while offline, and you can try again after a failed join.
 - **Music Together:** after you leave a session, your own setting for guests is back.
+- **Music Together:** someone whose connection breaks no longer stays in the list.
 - **Google Cast:** a device that gets a new network address is found again without a restart.
 - **API Server:** switching it off disconnects all programs, and two programs you allow at the same time both stay.
 - **API Server:** requests no longer wait forever when the player gives no answer, and the highest port is 65535.

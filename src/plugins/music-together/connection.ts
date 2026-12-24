@@ -309,6 +309,13 @@ export class Connection {
         resolve(conn);
         this.connectionListeners.forEach((listener) => listener(conn));
 
+        // PeerJS waits for iceConnectionState, which can stay 'disconnected'
+        // for good when the other side is gone without saying goodbye
+        const { peerConnection } = conn;
+        peerConnection.addEventListener('connectionstatechange', () => {
+          if (peerConnection.connectionState === 'failed') conn.close();
+        });
+
         conn.on('data', (data) => {
           if (!isRemoteEvent(data)) {
             console.warn('Music Together: Invalid data', data);

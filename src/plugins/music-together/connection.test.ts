@@ -17,6 +17,7 @@ registerHooks({
 // Fakes for everything PeerJS would use to reach the network
 const sockets: FakeSocket[] = [];
 const channels: FakeChannel[] = [];
+const peers: FakePeerConnection[] = [];
 let online = true;
 
 class FakeSocket {
@@ -62,7 +63,17 @@ class FakeChannel {
   close() {}
 }
 
-class FakePeerConnection {
+class FakePeerConnection extends EventTarget {
+  connectionState = 'connected';
+
+  constructor() {
+    super();
+    peers.push(this);
+  }
+  fail() {
+    this.connectionState = 'failed';
+    this.dispatchEvent(new Event('connectionstatechange'));
+  }
   createDataChannel() {
     return new FakeChannel();
   }
@@ -111,6 +122,7 @@ const withConnection = async (
   online = startOnline;
   sockets.length = 0;
   channels.length = 0;
+  peers.length = 0;
   for (const [key, value] of Object.entries(fakes))
     Object.defineProperty(globalThis, key, {
       value,
@@ -226,4 +238,18 @@ test('a broken offer from someone else does not end a joined session', () =>
     await settle();
     expect(connection.mode).toBe('guest');
     expect(connection.getConnections()).toHaveLength(1);
+  }));
+
+test('someone who is gone without saying goodbye is removed', () =>
+  withConnection(async (connection) => {
+    await connection.waitForReady();
+    const joined = connection.connect('host-id');
+    channels.at(-1)!.onopen!();
+    await joined;
+
+    const seen: (boolean | undefined)[] = [];
+    connection.onConnections((conn) => seen.push(conn?.open));
+    peers.at(-1)!.fail();
+    expect(seen).toEqual([false]);
+    expect(connection.getConnections()).toHaveLength(0);
   }));
