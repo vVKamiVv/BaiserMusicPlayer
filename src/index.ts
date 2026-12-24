@@ -62,7 +62,7 @@ import { commandFromLink } from '@/providers/protocol-link';
 import { setupSongInfo } from '@/providers/song-info';
 import { isSettingsFocused, setupSettings } from '@/settings/window';
 import { setupThemes } from '@/themes';
-import { setUpTray } from '@/tray';
+import { hasTray, setUpTray } from '@/tray';
 import { LoggerPrefix } from '@/utils';
 
 import packageJson from '../package.json';
@@ -952,15 +952,13 @@ app.whenReady().then(async () => {
     forceQuit = true;
   });
 
-  if (is.macOS() || config.get('options.tray')) {
-    mainWindow.on('close', (event) => {
-      // Hide the window instead of quitting (quit is available in tray options)
-      if (!forceQuit) {
-        event.preventDefault();
-        mainWindow!.hide();
-      }
-    });
-  }
+  mainWindow.on('close', (event) => {
+    // Hide the window instead of quitting (quit is available in tray options)
+    if (!forceQuit && (is.macOS() || hasTray())) {
+      event.preventDefault();
+      mainWindow!.hide();
+    }
+  });
 });
 
 function showCrashDialog(

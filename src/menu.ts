@@ -453,6 +453,7 @@ export const mainMenuTemplate = async (
               click() {
                 config.setMenuOption('options.tray', false);
                 config.setMenuOption('options.appVisible', true);
+                innerRefreshMenu();
               },
             },
             {
@@ -465,6 +466,7 @@ export const mainMenuTemplate = async (
               click() {
                 config.setMenuOption('options.tray', true);
                 config.setMenuOption('options.appVisible', true);
+                innerRefreshMenu();
               },
             },
             {
@@ -477,6 +479,7 @@ export const mainMenuTemplate = async (
               click() {
                 config.setMenuOption('options.tray', true);
                 config.setMenuOption('options.appVisible', false);
+                innerRefreshMenu();
               },
             },
             { type: 'separator' },
@@ -491,6 +494,17 @@ export const mainMenuTemplate = async (
                   'options.trayClickPlayPause',
                   item.checked,
                 );
+              },
+            },
+            {
+              label: t(
+                'main.menu.options.submenu.tray.submenu.minimize-to-tray',
+              ),
+              type: 'checkbox',
+              checked: config.get('options.minimizeToTray'),
+              enabled: config.get('options.tray'),
+              click(item: MenuItem) {
+                config.setMenuOption('options.minimizeToTray', item.checked);
               },
             },
           ],

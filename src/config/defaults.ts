@@ -28,6 +28,7 @@ export interface DefaultConfig {
     removeUpgradeButton: boolean;
     restartOnConfigChanges: boolean;
     trayClickPlayPause: boolean;
+    minimizeToTray: boolean;
     autoResetAppCache: boolean;
     resumeOnStart: boolean;
     continueSong: boolean;
@@ -68,6 +69,7 @@ export const defaultConfig: DefaultConfig = {
     removeUpgradeButton: false,
     restartOnConfigChanges: false,
     trayClickPlayPause: false,
+    minimizeToTray: false,
     autoResetAppCache: false,
     resumeOnStart: true,
     continueSong: true,

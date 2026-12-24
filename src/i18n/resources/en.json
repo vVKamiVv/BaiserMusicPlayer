@@ -161,6 +161,7 @@
               "disabled": "Disabled",
               "enabled-and-hide-app": "Enabled and hide app",
               "enabled-and-show-app": "Enabled and show app",
+              "minimize-to-tray": "Minimise to the tray",
               "play-pause-on-click": "Play/Pause on click"
             }
           },
