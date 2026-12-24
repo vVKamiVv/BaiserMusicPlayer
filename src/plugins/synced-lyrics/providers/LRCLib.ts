@@ -15,7 +15,6 @@ import {
   isSlower,
 } from '../original-song';
 import { LRC } from '../parsers/lrc';
-import { config } from '../renderer/renderer';
 import {
   isTimedForVersion,
   retimeLines,
@@ -162,11 +161,18 @@ export class LRCLib implements LyricProvider {
   name = 'LRCLib';
   baseUrl = 'https://lrclib.net';
 
+  /** The downloader uses this in the main process, with its own `request` */
+  constructor(
+    private readonly showInexact: () => boolean,
+    private readonly request: typeof fetch = (input, init) =>
+      fetch(input, init),
+  ) {}
+
   private async fetchResults(
     params: Record<string, string>,
   ): Promise<LRCLIBSearchResponse> {
     const query = new URLSearchParams(params);
-    const response = await fetch(
+    const response = await this.request(
       `${this.baseUrl}/api/search?${query.toString()}`,
     );
 
@@ -379,7 +385,7 @@ export class LRCLib implements LyricProvider {
     const choice = getLyricsChoice(songInfo.videoId);
     if (!choice) return null;
 
-    const response = await fetch(`${this.baseUrl}/api/get/${choice.id}`);
+    const response = await this.request(`${this.baseUrl}/api/get/${choice.id}`);
     if (response.status === 404) return null;
     if (!response.ok) throw new Error(`bad HTTPStatus(${response.status})`);
 
@@ -415,7 +421,7 @@ export class LRCLib implements LyricProvider {
     if (choice) return choice;
 
     const { title, alternativeTitle } = songInfo;
-    const inexact = !!config()?.showLyricsEvenIfInexact;
+    const inexact = this.showInexact();
     if (!inexact || !isAltered(alternativeTitle, title)) {
       return this.searchSong(songInfo, inexact);
     }

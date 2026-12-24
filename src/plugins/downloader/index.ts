@@ -14,6 +14,10 @@ import { DefaultPresetList, type Preset } from './types';
 export type DownloaderPluginConfig = {
   enabled: boolean;
   downloadFolder?: string;
+  /** Folders for the songs, such as "{artist}/{album}". Empty: one folder */
+  folderPattern: string;
+  /** Such as "{track} {title}". Empty: the artist and the full title */
+  fileNamePattern: string;
   downloadOnFinish?: {
     enabled: boolean;
     seconds: number;
@@ -24,6 +28,10 @@ export type DownloaderPluginConfig = {
   selectedPreset: string;
   customPresetSetting: Preset;
   skipExisting: boolean;
+  /** Puts the lyrics from LRCLIB into the files */
+  saveLyrics: boolean;
+  /** Leaves out what was downloaded from a playlist before */
+  onlyNewSongs: boolean;
   playlistMaxItems?: number;
   /** Shows the download progress panel inside the app */
   showProgress: boolean;
@@ -32,6 +40,8 @@ export type DownloaderPluginConfig = {
 export const defaultConfig: DownloaderPluginConfig = {
   enabled: false,
   downloadFolder: undefined,
+  folderPattern: '',
+  fileNamePattern: '',
   downloadOnFinish: {
     enabled: false,
     seconds: 20,
@@ -42,6 +52,8 @@ export const defaultConfig: DownloaderPluginConfig = {
   selectedPreset: 'mp3 (256kbps)', // Selected preset
   customPresetSetting: DefaultPresetList['mp3 (256kbps)'], // Presets
   skipExisting: false,
+  saveLyrics: false,
+  onlyNewSongs: false,
   playlistMaxItems: undefined,
   showProgress: true,
 };

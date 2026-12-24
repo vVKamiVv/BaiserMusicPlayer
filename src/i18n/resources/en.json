@@ -586,6 +586,11 @@
             },
             "message": "This playlist folder already exists",
             "title": "Folder already exists"
+          },
+          "nothing-new": {
+            "detail": "To download them again, choose \"Forget downloaded songs\" in the menu of the Downloader first.",
+            "message": "All songs of \"{{playlistTitle}}\" were downloaded before",
+            "title": "No new songs"
           }
         },
         "feedback": {
@@ -640,12 +645,36 @@
           }
         },
         "download-playlist": "Download playlist",
+        "file-name-pattern": {
+          "description": "You can use {artist}, {album}, {title}, {year}, {track} and {playlist}. What a song doesn't have is left out. Songs only have a track number when you download their whole album.",
+          "example": "{artist} - {title} ({year})",
+          "label": "File names",
+          "standard": "Artist and full title"
+        },
+        "folder-pattern": {
+          "artist": "Folder per artist",
+          "artist-and-album": "Folder per artist and album",
+          "description": "Folders inside the download folder, with a / between them. You can use {artist}, {album}, {title}, {year}, {track} and {playlist}. What a song doesn't have is left out.",
+          "example": "{artist}/{year} {album}",
+          "label": "Folders",
+          "one-folder": "All in one folder"
+        },
+        "forget-downloaded": {
+          "cancel": "Cancel",
+          "detail": "The next download of a playlist then fetches every song it can't find on the disk under its name. No files are deleted.",
+          "forget": "Forget",
+          "label": "Forget downloaded songs",
+          "message": "Forget which songs of your playlists were downloaded?"
+        },
+        "only-new-songs": "Only new songs of a playlist",
+        "own-pattern": "Own pattern…",
         "playlist-max-items": {
           "description": "Maximum number of songs per playlist download (0 = no limit)",
           "label": "Playlist item limit",
           "title": "Playlist item limit"
         },
         "presets": "Presets",
+        "save-lyrics": "Save lyrics in the file",
         "show-progress": "Show download progress",
         "skip-existing": "Skip existing files"
       },
