@@ -14,6 +14,7 @@ time. New plugins are switched off at first.
 
 - **Settings window:** all plugins and options in one place, with search. Open it with Ctrl+, or in the Options menu.
 - **Quick menu:** a small menu with the settings you pin. Open it with Ctrl+. or the button in the top bar.
+- **Baiser Nocturne:** a dark theme with gold and magenta, under Options > Visual Tweaks > Theme.
 - **Mini Player:** a small window that stays on top, with controls and lyrics.
 - **Normalize Volume:** plays every song about equally loud.
 - **Sleep Timer:** pauses after some minutes or at the end of the song.

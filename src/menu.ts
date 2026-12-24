@@ -327,16 +327,6 @@ export const mainMenuTemplate = async (
                 'main.menu.options.submenu.visual-tweaks.submenu.theme.label',
               ),
               submenu: [
-                ...(themes.length
-                  ? []
-                  : [
-                      {
-                        label: t(
-                          'main.menu.options.submenu.visual-tweaks.submenu.theme.submenu.no-theme',
-                        ),
-                        enabled: false,
-                      },
-                    ]),
                 ...themes.map(({ file, name, active, missing }) => ({
                   type: 'checkbox' as const,
                   label: missing

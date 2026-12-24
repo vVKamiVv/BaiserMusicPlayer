@@ -8,6 +8,11 @@ import { t } from '@/i18n';
 import musicPlayerCss from '@/music-player.css?inline';
 import { LoggerPrefix } from '@/utils';
 
+import baiserNocturne from './baiser-nocturne.css?inline';
+
+/** The themes that come with the app. Without .css, so no file has their name */
+const builtIn = new Map([['Baiser Nocturne', baiserNocturne]]);
+
 /** Imported themes are copied here, so moving the original does no harm */
 const themesFolder = path.join(app.getPath('userData'), 'themes');
 
@@ -19,7 +24,7 @@ const locate = (file: string) => path.resolve(themesFolder, file);
 
 const getActive = (): string[] => config.get('options.themes') ?? [];
 
-/** The files in our folder, and active ones from elsewhere */
+/** Ours, the files in our folder, and active ones from elsewhere */
 export const listThemes = () => {
   const own = fs.existsSync(themesFolder)
     ? fs
@@ -27,11 +32,11 @@ export const listThemes = () => {
         .filter((name) => name.toLowerCase().endsWith('.css'))
     : [];
   const active = getActive();
-  return [...new Set([...own, ...active])].map((file) => ({
+  return [...new Set([...builtIn.keys(), ...own, ...active])].map((file) => ({
     file,
     name: path.parse(file).name,
     active: active.includes(file),
-    missing: !fs.existsSync(locate(file)),
+    missing: !builtIn.has(file) && !fs.existsSync(locate(file)),
   }));
 };
 
@@ -79,6 +84,8 @@ export const setupThemes = ({ webContents }: BrowserWindow) => {
   const applied = new Map<string, Promise<string | undefined>>();
 
   const read = (file: string) => {
+    const css = builtIn.get(file);
+    if (css) return css;
     try {
       return fs.readFileSync(locate(file), 'utf-8');
     } catch {

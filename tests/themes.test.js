@@ -24,6 +24,7 @@ test('Themes switch on and off without a restart', async () => {
           '--test-theme',
         ),
       );
+    const own = 'Baiser Nocturne: false';
     /** The theme entries, after a click on one of them */
     const themes = (click) =>
       app.evaluate(({ Menu }, click) => {
@@ -55,16 +56,30 @@ test('Themes switch on and off without a restart', async () => {
     await player.waitForLoadState();
     expect(await shown()).toBe('');
 
+    // The app's own theme is there, off until chosen
+    const background = () =>
+      player.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const plain = await background();
+    expect(await themes()).toEqual([own]);
+    await themes('Baiser Nocturne');
+    await expect.poll(background).toBe('rgb(8, 10, 18)');
+    await player.reload();
+    expect(await background()).toBe('rgb(8, 10, 18)');
+    await themes('Baiser Nocturne');
+    await expect.poll(background).toBe(plain);
+
     // An import is added, and applies at once
     await importFile(source);
     await expect.poll(shown).toBe('blue');
-    await expect.poll(() => themes()).toEqual(['Blue: true']);
+    await expect.poll(() => themes()).toEqual([own, 'Blue: true']);
 
     // Another theme of the same name doesn't replace the first one
     fs.writeFileSync(source, 'html { --test-theme: navy; }');
     await importFile(source);
     await expect.poll(shown).toBe('navy');
-    await expect.poll(() => themes()).toEqual(['Blue (2): true', 'Blue: true']);
+    await expect
+      .poll(() => themes())
+      .toEqual([own, 'Blue (2): true', 'Blue: true']);
     // The same one again does nothing
     await importFile(source);
     expect(fs.readdirSync(folder)).toEqual(['Blue (2).css', 'Blue.css']);
@@ -75,7 +90,7 @@ test('Themes switch on and off without a restart', async () => {
     await expect.poll(shown).toBe('');
     await expect
       .poll(() => themes())
-      .toEqual(['Blue (2): false', 'Blue: false']);
+      .toEqual([own, 'Blue (2): false', 'Blue: false']);
 
     // It is still there after a reload, and says when its file is gone
     await themes('Blue');
@@ -86,9 +101,9 @@ test('Themes switch on and off without a restart', async () => {
     await themes('Blue (2)');
     await expect
       .poll(() => themes())
-      .toEqual(['Blue (2): true', 'Blue (file is missing): true']);
+      .toEqual([own, 'Blue (2): true', 'Blue (file is missing): true']);
     await themes('Blue (file is missing)');
-    await expect.poll(() => themes()).toEqual(['Blue (2): true']);
+    await expect.poll(() => themes()).toEqual([own, 'Blue (2): true']);
     // Only the name is saved, since the portable version can move
     const config = fs.readFileSync(path.join(profile, 'config.json'), 'utf-8');
     expect(JSON.parse(config).options.themes).toEqual(['Blue (2).css']);
