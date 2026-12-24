@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" þarf að endurræsa",
         "title": "Endurræsa Krafist"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Hætta",
-          "relaunch": "Endurræsa",
-          "wait": "Bíddu"
+          "relaunch": "Endurræsa"
         },
-        "detail": "Við biðjumst velvirðingar á óþægindunum! vinsamlegast veldu hvað á að gera:",
-        "message": "Umsóknin svarar ekki",
-        "title": "Gluggi er svarar ekki"
+        "detail": "Við biðjumst velvirðingar á óþægindunum! vinsamlegast veldu hvað á að gera:"
       },
       "update-available": {
         "buttons": {

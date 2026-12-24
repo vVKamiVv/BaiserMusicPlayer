@@ -57,15 +57,12 @@
         "message": "„{{pluginName}}“ reikia perkrovimo",
         "title": "Reikiamas perkrovimas"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Baigti",
-          "relaunch": "Perleisti",
-          "wait": "Palaukti"
+          "relaunch": "Perleisti"
         },
-        "detail": "Mes apgailestaujame dėl nepatogumų! Prašome pasirinkti ką daryti:",
-        "message": "Programa Neatsako",
-        "title": "Langas Neatsako"
+        "detail": "Mes apgailestaujame dėl nepatogumų! Prašome pasirinkti ką daryti:"
       },
       "update-available": {
         "buttons": {

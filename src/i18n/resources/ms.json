@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" perlu dimulakan semula",
         "title": "Mulakan Semula Diperlukan"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Berhenti",
-          "relaunch": "Lancar Semula",
-          "wait": "Tunggu"
+          "relaunch": "Lancar Semula"
         },
-        "detail": "Kami memohon maaf atas kesulitan! sila pilih apa yang perlu dilakukan:",
-        "message": "Aplikasi Tidak Responsif",
-        "title": "Window Tidak Responsif"
+        "detail": "Kami memohon maaf atas kesulitan! sila pilih apa yang perlu dilakukan:"
       },
       "update-available": {
         "buttons": {

@@ -4,9 +4,8 @@ import { app, type BrowserWindow } from 'electron';
 
 import { portableExe } from '@/config/portable';
 
+import { APP_PROTOCOL } from './protocol-link';
 import { getSongControls } from './song-controls';
-
-export const APP_PROTOCOL = 'baisermusicplayer';
 
 let protocolHandler: ((cmd: string, ...args: string[]) => void) | undefined;
 
@@ -21,7 +20,8 @@ export function setupProtocolHandler(win: BrowserWindow) {
 
   const songControls = getSongControls(win);
 
-  protocolHandler = ((cmd: keyof typeof songControls, ...args) => {
+  // A plugin may already have put in its own, they start before this
+  protocolHandler ??= ((cmd: keyof typeof songControls, ...args) => {
     if (Object.keys(songControls).includes(cmd)) {
       // @ts-expect-error: cmd is a key of songControls
       songControls[cmd](...args);

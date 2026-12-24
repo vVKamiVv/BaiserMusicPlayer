@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" potřebuje restartovat",
         "title": "Restart vyžadován"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Ukončit",
-          "relaunch": "Spustit znovu",
-          "wait": "Počkat"
+          "relaunch": "Spustit znovu"
         },
-        "detail": "Omlouváme se za způsobené nepříjemnosti! prosím vyberte, co dělat:",
-        "message": "Aplikace nereaguje",
-        "title": "Okno nereaguje"
+        "detail": "Omlouváme se za způsobené nepříjemnosti! prosím vyberte, co dělat:"
       },
       "update-available": {
         "buttons": {

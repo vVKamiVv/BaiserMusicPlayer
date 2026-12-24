@@ -57,15 +57,12 @@
         "message": "Tillägget \"{{pluginName}}\" kräver att appen startas om",
         "title": "Omstart krävs"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Avsluta",
-          "relaunch": "Starta om",
-          "wait": "Vänta"
+          "relaunch": "Starta om"
         },
-        "detail": "Vi beklagar besväret! Välj vad du vill göra:",
-        "message": "Programmet svarar inte",
-        "title": "Fönstret svarar inte"
+        "detail": "Vi beklagar besväret! Välj vad du vill göra:"
       },
       "update-available": {
         "buttons": {

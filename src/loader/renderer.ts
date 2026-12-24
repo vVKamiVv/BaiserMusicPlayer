@@ -4,6 +4,8 @@ import { deepmerge } from '@/config/merge';
 import { t } from '@/i18n';
 import { LoggerPrefix, startPlugin, stopPlugin } from '@/utils';
 
+import { keepsRunning } from './keeps-running';
+
 import type { RendererContext } from '@/types/contexts';
 import type { PluginConfig, PluginDef } from '@/types/plugins';
 
@@ -47,6 +49,9 @@ export const createContext = <Config extends PluginConfig>(
 });
 
 export const forceUnloadRendererPlugin = async (id: string) => {
+  const loaded = loadedPluginMap[id];
+  if (loaded && keepsRunning(loaded, 'renderer')) return;
+
   unregisterStyleMap[id]?.forEach((unregister) => unregister());
 
   delete unregisterStyleMap[id];
@@ -139,12 +144,6 @@ export const loadAllRendererPlugins = async () => {
         await forceUnloadRendererPlugin(pluginId);
       }
     }
-  }
-};
-
-export const unloadAllRendererPlugins = async () => {
-  for (const id of Object.keys(loadedPluginMap)) {
-    await forceUnloadRendererPlugin(id);
   }
 };
 

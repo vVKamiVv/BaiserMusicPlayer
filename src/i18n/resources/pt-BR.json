@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" precisa reiniciar",
         "title": "Necessário reiniciar"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Fechar",
-          "relaunch": "Reiniciar",
-          "wait": "Aguardar"
+          "relaunch": "Reiniciar"
         },
-        "detail": "Lamentamos o inconveniente! Por favor, escolha o que fazer:",
-        "message": "O aplicativo não está respondendo",
-        "title": "Janela não responde"
+        "detail": "Lamentamos o inconveniente! Por favor, escolha o que fazer:"
       },
       "update-available": {
         "buttons": {

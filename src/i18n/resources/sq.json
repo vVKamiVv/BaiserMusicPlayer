@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" kerkon restart",
         "title": "Kërkohet Rinisja"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Dil",
-          "relaunch": "Rinis",
-          "wait": "Prit"
+          "relaunch": "Rinis"
         },
-        "detail": "Na vjen keq për shqetësimin! Ju lutemi zgjidhni çfarë të bëhet:",
-        "message": "Aplikacioni nuk përgjigjet",
-        "title": "Dritarja nuk përgjigjet"
+        "detail": "Na vjen keq për shqetësimin! Ju lutemi zgjidhni çfarë të bëhet:"
       },
       "update-available": {
         "buttons": {

@@ -6,6 +6,8 @@ import { deepmerge } from '@/config/merge';
 import { t } from '@/i18n';
 import { LoggerPrefix, startPlugin, stopPlugin } from '@/utils';
 
+import { keepsRunning } from './keeps-running';
+
 import type { BackendContext } from '@/types/contexts';
 import type { PluginConfig, PluginDef } from '@/types/plugins';
 
@@ -72,7 +74,7 @@ export const forceUnloadMainPlugin = async (
   win: BrowserWindow,
 ): Promise<void> => {
   const plugin = loadedPluginMap[id];
-  if (!plugin) return;
+  if (!plugin || keepsRunning(plugin, 'backend')) return;
 
   removeIpcListeners(id);
 
@@ -116,6 +118,7 @@ export const forceLoadMainPlugin = async (
 ): Promise<void> => {
   const plugin = (await mainPlugins())[id];
   if (!plugin) return;
+  if (loadedPluginMap[id] && keepsRunning(plugin, 'backend')) return;
 
   removeIpcListeners(id); // of an earlier start that failed halfway
 
@@ -163,18 +166,6 @@ export const loadAllMainPlugins = async (win: BrowserWindow) => {
   }
 
   await Promise.allSettled(queue);
-};
-
-export const unloadAllMainPlugins = async (win: BrowserWindow) => {
-  for (const id of Object.keys(loadedPluginMap)) {
-    await forceUnloadMainPlugin(id, win);
-  }
-};
-
-export const getLoadedMainPlugin = (
-  id: string,
-): PluginDef<unknown, unknown, unknown> | undefined => {
-  return loadedPluginMap[id];
 };
 
 export const getAllLoadedMainPlugins = () => {

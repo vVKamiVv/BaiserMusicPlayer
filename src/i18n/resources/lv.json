@@ -57,15 +57,12 @@
         "message": "{{pluginName}} pieprasa restartēšanu",
         "title": "Vajadzīga restartēšana"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Iziet",
-          "relaunch": "Restartēt",
-          "wait": "Pagaidat"
+          "relaunch": "Restartēt"
         },
-        "detail": "Atvainojamies par neērtībām! Lūdzu izvēlaties ko darīt:",
-        "message": "Lietotne neatbild",
-        "title": "Logs neatbild"
+        "detail": "Atvainojamies par neērtībām! Lūdzu izvēlaties ko darīt:"
       },
       "update-available": {
         "buttons": {

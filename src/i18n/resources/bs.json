@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" potrebno je resetovat",
         "title": "Restart je potreban"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Napusti",
-          "relaunch": "Ponovo otvori",
-          "wait": "Pricekajte"
+          "relaunch": "Ponovo otvori"
         },
-        "detail": "Izvinjavamo se zbog zabune! molimo vas da odaberete sta zelite uciniti",
-        "message": "Aplikacija ne reagira",
-        "title": "Prozor ne reagira"
+        "detail": "Izvinjavamo se zbog zabune! molimo vas da odaberete sta zelite uciniti"
       },
       "update-available": {
         "buttons": {

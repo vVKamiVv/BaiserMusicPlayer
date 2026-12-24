@@ -57,15 +57,12 @@
         "message": "Tem que reiniciar \"{{pluginName}}\"",
         "title": "Tem que reiniciar"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Fechar",
-          "relaunch": "Reiniciar",
-          "wait": "Esperar"
+          "relaunch": "Reiniciar"
         },
-        "detail": "Lamentamos o incómodo! Por favor, escolha o que fazer:",
-        "message": "A aplicação não está a responder",
-        "title": "A janela não está a responder"
+        "detail": "Lamentamos o incómodo! Por favor, escolha o que fazer:"
       },
       "update-available": {
         "buttons": {

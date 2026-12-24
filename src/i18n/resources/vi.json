@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" cần khởi động lại",
         "title": "Yêu cầu khởi động lại"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Thoát",
-          "relaunch": "Khởi chạy lại",
-          "wait": "Đợi"
+          "relaunch": "Khởi chạy lại"
         },
-        "detail": "Chúng tôi xin lỗi về sự bất tiện này! hãy chọn việc cần làm:",
-        "message": "Ứng dụng không phản hồi",
-        "title": "Cửa sổ không phản hồi"
+        "detail": "Chúng tôi xin lỗi về sự bất tiện này! hãy chọn việc cần làm:"
       },
       "update-available": {
         "buttons": {

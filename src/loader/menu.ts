@@ -15,10 +15,13 @@ const createContext = (
   id: string,
   win: BrowserWindow,
 ): MenuContext<PluginConfig> => ({
+  // A copy: menus change it, and merging hands out parts of the defaults
   getConfig: async () =>
-    deepmerge(
-      (await allPlugins())[id].config ?? { enabled: false },
-      config.get(`plugins.${id}`) ?? {},
+    structuredClone(
+      deepmerge(
+        (await allPlugins())[id].config ?? { enabled: false },
+        config.get(`plugins.${id}`) ?? {},
+      ),
     ) as PluginConfig,
   setConfig: async (newConfig) => {
     config.setPartial(
@@ -80,12 +83,6 @@ export const loadAllMenuPlugins = async (win: BrowserWindow) => {
       await forceLoadMenuPlugin(pluginId, win);
     }
   }
-};
-
-export const getMenuTemplate = (
-  id: string,
-): MenuItemConstructorOptions[] | undefined => {
-  return menuTemplateMap[id];
 };
 
 export const getAllMenuTemplate = () => {

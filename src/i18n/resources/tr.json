@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" eklentisi için uygulamanın yeniden başlatılması gerekiyor",
         "title": "Uygulamanın yeniden başlatılması gerekiyor"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Çıkış",
-          "relaunch": "Tekrar Başlat",
-          "wait": "Bekle"
+          "relaunch": "Tekrar Başlat"
         },
-        "detail": "Rahatsızlık için özür dileriz! Lütfen ne yapacağınızı seçin:",
-        "message": "Uygulama yanıt vermiyor",
-        "title": "Pencere yanıt vermiyor"
+        "detail": "Rahatsızlık için özür dileriz! Lütfen ne yapacağınızı seçin:"
       },
       "update-available": {
         "buttons": {

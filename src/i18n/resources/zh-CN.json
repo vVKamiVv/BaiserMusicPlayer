@@ -57,15 +57,12 @@
         "message": "“{{pluginName}}” 需要重启",
         "title": "需要重启"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "退出",
-          "relaunch": "重启",
-          "wait": "等待"
+          "relaunch": "重启"
         },
-        "detail": "对产生的不便我们表示抱歉！请选择接下来要做什么：",
-        "message": "应用程序无响应",
-        "title": "窗口无响应"
+        "detail": "对产生的不便我们表示抱歉！请选择接下来要做什么："
       },
       "update-available": {
         "buttons": {

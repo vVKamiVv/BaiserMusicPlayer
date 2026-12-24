@@ -57,15 +57,12 @@
         "message": "”{{pluginName}}”は再起動が必要です",
         "title": "再起動が必要"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "閉じる",
-          "relaunch": "再起動",
-          "wait": "待つ"
+          "relaunch": "再起動"
         },
-        "detail": "ご不便をおかけして申し訳ございません! 何をするか選んでください:",
-        "message": "アプリケーションは応答していません",
-        "title": "ウィンドウが応答していません"
+        "detail": "ご不便をおかけして申し訳ございません! 何をするか選んでください:"
       },
       "update-available": {
         "buttons": {

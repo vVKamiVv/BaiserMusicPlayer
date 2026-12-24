@@ -47,15 +47,12 @@
         "message": "{{pluginName}} moet herbegin",
         "title": "Herbegin is vereis"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Bedank",
-          "relaunch": "Herbegin",
-          "wait": "Wag"
+          "relaunch": "Herbegin"
         },
-        "detail": "Ons is jammer vir die ongerief! kies asseblief wat om te doen:",
-        "message": "Die applikasie is onreagerend",
-        "title": "Venster Onreagerend"
+        "detail": "Ons is jammer vir die ongerief! kies asseblief wat om te doen:"
       },
       "update-available": {
         "buttons": {

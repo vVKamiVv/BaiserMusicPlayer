@@ -1,4 +1,3 @@
-import i18next from 'i18next';
 import { setTheme } from 'mdui/functions/setTheme.js';
 import 'mdui/mdui.css';
 import 'mdui';
@@ -173,8 +172,9 @@ async function onApiLoaded() {
     api?.pauseVideo();
   });
   window.ipcRenderer.on('peard:toggle-play', (_) => {
-    if (api?.getPlayerState() === 2) api?.playVideo();
-    else api?.pauseVideo();
+    // Playing or loading. After the last song of the queue it is neither.
+    if ([1, 3].includes(api!.getPlayerState())) api!.pauseVideo();
+    else api!.playVideo();
   });
   window.ipcRenderer.on('peard:seek-to', (_, t: number) => api!.seekTo(t));
   window.ipcRenderer.on('peard:seek-by', (_, t: number) => api!.seekBy(t));
@@ -545,9 +545,6 @@ const definePearTransElements = () => {
 const preload = async () => {
   await loadI18n();
   await setLanguage(window.mainConfig.get('options.language') ?? 'en');
-  window.i18n = {
-    t: i18t.bind(i18next),
-  };
   definePearTransElements();
   if (document.body?.dataset?.os) {
     document.body.dataset.os = navigator.userAgent;
@@ -562,6 +559,7 @@ const main = async () => {
     await forceUnloadRendererPlugin(id);
   });
   window.ipcRenderer.on('plugin:enable', async (_event, id: string) => {
+    if (getLoadedRendererPlugin(id)) return; // still running, see keepsRunning
     await forceLoadRendererPlugin(id);
     if (api) {
       const plugin = getLoadedRendererPlugin(id);

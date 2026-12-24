@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" necessita reiniciar-se",
         "title": "Es requereix reiniciar"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Marxar",
-          "relaunch": "Rellançar",
-          "wait": "Espera"
+          "relaunch": "Rellançar"
         },
-        "detail": "Ho sentim per les molèsties! si us plau, tria què fer:",
-        "message": "L'aplicació ha deixat de respondre",
-        "title": "La finestra ha deixat de respondre"
+        "detail": "Ho sentim per les molèsties! si us plau, tria què fer:"
       },
       "update-available": {
         "buttons": {

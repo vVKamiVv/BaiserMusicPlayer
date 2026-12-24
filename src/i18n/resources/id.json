@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" harus dimulai ulang",
         "title": "Restart Diperlukan"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Keluar",
-          "relaunch": "Luncurkan kembali",
-          "wait": "Tunggu"
+          "relaunch": "Luncurkan kembali"
         },
-        "detail": "Kami mohon maaf atas ketidaknyamanan ini. silakan pilih apa yang harus dilakukan:",
-        "message": "Aplikasi Tidak Responsif",
-        "title": "Jendela Tidak Responsif"
+        "detail": "Kami mohon maaf atas ketidaknyamanan ini. silakan pilih apa yang harus dilakukan:"
       },
       "update-available": {
         "buttons": {

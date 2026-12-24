@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" üçün proqram yenidən başlamalıdır",
         "title": "Yenidən başlatmaq tələb edilir"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Tərk et",
-          "relaunch": "Yenidən işə sal",
-          "wait": "Gözləyin"
+          "relaunch": "Yenidən işə sal"
         },
-        "detail": "Narahatçılıq üçün üzr istəyirik! Nə etməli olduğumuzu seçin:",
-        "message": "Proqram cavab vermir",
-        "title": "Pəncərə Cavab vermir"
+        "detail": "Narahatçılıq üçün üzr istəyirik! Nə etməli olduğumuzu seçin:"
       },
       "update-available": {
         "buttons": {

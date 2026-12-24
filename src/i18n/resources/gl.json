@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" precisa reiniciar",
         "title": "Requírese reinicio"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Saír",
-          "relaunch": "Lanzar de novo",
-          "wait": "Agardar"
+          "relaunch": "Lanzar de novo"
         },
-        "detail": "Desculpa o inconveniente! Por favor escolle que facer:",
-        "message": "A aplicación non responde",
-        "title": "A xanela non responde"
+        "detail": "Desculpa o inconveniente! Por favor escolle que facer:"
       },
       "update-available": {
         "buttons": {

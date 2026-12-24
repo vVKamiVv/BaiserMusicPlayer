@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" se treba ponovo pokreniti",
         "title": "Potrebno Ponovno Pokretanje"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Izađi",
-          "relaunch": "Ponovno Pokretanje",
-          "wait": "Čekaj"
+          "relaunch": "Ponovno Pokretanje"
         },
-        "detail": "Ispričavamo se zbog neugodnosti! izaberite sljedeću radnju:",
-        "message": "Aplikacija je Neresponzivna",
-        "title": "Prozor je Neresponzivan"
+        "detail": "Ispričavamo se zbog neugodnosti! izaberite sljedeću radnju:"
       },
       "update-available": {
         "buttons": {

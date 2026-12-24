@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" 需要重啟應用",
         "title": "需要重新啟動應用程式"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "離開",
-          "relaunch": "重啟應用程式",
-          "wait": "稍等"
+          "relaunch": "重啟應用程式"
         },
-        "detail": "造成不便我們深表歉意！請選擇動作:",
-        "message": "應用程式沒有回應",
-        "title": "視窗沒有回應"
+        "detail": "造成不便我們深表歉意！請選擇動作:"
       },
       "update-available": {
         "buttons": {

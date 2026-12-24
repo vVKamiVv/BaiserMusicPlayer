@@ -35,13 +35,11 @@
           "restart-now": "Рестартирај Сега"
         }
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Откажи",
-          "relaunch": "Рестартиран",
-          "wait": "Почекај"
-        },
-        "title": "Прозорецот не реагира"
+          "relaunch": "Рестартиран"
+        }
       },
       "update-available": {
         "buttons": {

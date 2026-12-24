@@ -29,11 +29,10 @@
         "message": "\"{{pluginName}}\" патрабуе перазапуску",
         "title": "Патрабуецца перазапуск"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Выйсці",
-          "relaunch": "Перазапусціць",
-          "wait": "Чакаць"
+          "relaunch": "Перазапусціць"
         }
       },
       "update-available": {

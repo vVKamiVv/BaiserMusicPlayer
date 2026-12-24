@@ -57,15 +57,14 @@
         "message": "\"{{pluginName}}\" needs to restart",
         "title": "Restart Required"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Quit",
-          "relaunch": "Relaunch",
-          "wait": "Wait"
+          "relaunch": "Relaunch"
         },
         "detail": "We are sorry for the inconvenience! please choose what to do:",
-        "message": "The Application is Unresponsive",
-        "title": "Window Unresponsive"
+        "message": "The player has crashed",
+        "title": "BaiserMusicPlayer has crashed"
       },
       "update-available": {
         "buttons": {

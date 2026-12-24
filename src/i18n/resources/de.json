@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" muss neugestartet werden",
         "title": "Neustart erforderlich"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Verlassen",
-          "relaunch": "Neustarten",
-          "wait": "Warten"
+          "relaunch": "Neustarten"
         },
-        "detail": "Wir entschuldigen uns für die Unannehmlichkeiten! Bitte entscheide, was du tun möchtest:",
-        "message": "Die Anwendung reagiert nicht",
-        "title": "Fenster reagiert nicht"
+        "detail": "Wir entschuldigen uns für die Unannehmlichkeiten! Bitte entscheide, was du tun möchtest:"
       },
       "update-available": {
         "buttons": {

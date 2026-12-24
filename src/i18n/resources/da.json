@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" skal genstarte",
         "title": "Genstart krævet"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Afslut",
-          "relaunch": "Genåben",
-          "wait": "Vent"
+          "relaunch": "Genåben"
         },
-        "detail": "Vi undskylder for ubelejligheden! Vælg næste handling:",
-        "message": "Appen svarer ikke",
-        "title": "Vindue svarer ikke"
+        "detail": "Vi undskylder for ubelejligheden! Vælg næste handling:"
       },
       "update-available": {
         "buttons": {

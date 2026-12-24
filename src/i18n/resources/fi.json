@@ -57,15 +57,12 @@
         "message": "{{pluginName}} vaatii uudelleen käynnistyksen YT musicille",
         "title": "Uudelleen käynnistä sovellus"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Poistu",
-          "relaunch": "Uudelleen käynnistä",
-          "wait": "Odotas vähän"
+          "relaunch": "Uudelleen käynnistä"
         },
-        "detail": "Pahoittelemme häiriötä! ole hyvä ja valitse mitä teet:",
-        "message": "Sovellus ei ole saataville eli tapahtui virhe",
-        "title": "Ikkuna ei vastaa"
+        "detail": "Pahoittelemme häiriötä! ole hyvä ja valitse mitä teet:"
       },
       "update-available": {
         "buttons": {

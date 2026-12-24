@@ -46,14 +46,17 @@ export interface SongInfo {
 }
 
 // Grab the native image using the src
-export const getImage = async (src: string): Promise<Electron.NativeImage> => {
-  const result = await net.fetch(src);
+export const getImage = async (
+  src: string,
+  signal?: AbortSignal,
+): Promise<Electron.NativeImage> => {
+  const result = await net.fetch(src, { signal });
   const output = nativeImage.createFromBuffer(
     Buffer.from(await result.arrayBuffer()),
   );
   if (output.isEmpty() && !src.endsWith('.jpg') && src.includes('.jpg')) {
     // Fix hidden webp files (https://github.com/pear-devs/pear-desktop/issues/315)
-    return getImage(src.slice(0, src.lastIndexOf('.jpg') + 4));
+    return getImage(src.slice(0, src.lastIndexOf('.jpg') + 4), signal);
   }
 
   return output;
@@ -62,6 +65,7 @@ export const getImage = async (src: string): Promise<Electron.NativeImage> => {
 const handleData = async (
   data: GetPlayerResponse,
   win: Electron.BrowserWindow,
+  signal: AbortSignal,
 ): Promise<SongInfo | null> => {
   if (!data) {
     return null;
@@ -156,12 +160,14 @@ const handleData = async (
     try {
       if (
         songInfo.imageSrc &&
-        !(await net.fetch(songInfo.imageSrc, { method: 'HEAD' })).ok
+        !(await net.fetch(songInfo.imageSrc, { method: 'HEAD', signal })).ok
       ) {
         songInfo.imageSrc = thumbnails.at(-1)?.url;
       }
 
-      if (songInfo.imageSrc) songInfo.image = await getImage(songInfo.imageSrc);
+      if (songInfo.imageSrc) {
+        songInfo.image = await getImage(songInfo.imageSrc, signal);
+      }
     } catch (error) {
       console.warn('Could not load the cover', error);
     }
@@ -199,12 +205,21 @@ export const getSongInfo = () => songInfo;
 
 const registerProvider = (win: BrowserWindow) => {
   const dataMutex = new Mutex();
+  // Everything else about a song waits for its cover
+  let coverOfLastSong = new AbortController();
 
   // This will be called when the song-info-front finds a new request with song data
   ipcMain.on('peard:video-src-changed', async (_, data: GetPlayerResponse) => {
+    coverOfLastSong.abort();
+    const cover = (coverOfLastSong = new AbortController());
+
     const tempSongInfo = await dataMutex.runExclusive<SongInfo | null>(
       async () => {
-        songInfo = await handleData(data, win);
+        songInfo = await handleData(
+          data,
+          win,
+          AbortSignal.any([cover.signal, AbortSignal.timeout(5000)]),
+        );
         return songInfo;
       },
     );

@@ -5,6 +5,8 @@ import { deepmerge } from '@/config/merge';
 import { t } from '@/i18n';
 import { LoggerPrefix, startPlugin, stopPlugin } from '@/utils';
 
+import { keepsRunning } from './keeps-running';
+
 import type { PreloadContext } from '@/types/contexts';
 import type { PluginConfig, PluginDef } from '@/types/plugins';
 
@@ -36,7 +38,9 @@ const createContext = (id: string): PreloadContext<PluginConfig> => ({
 });
 
 export const forceUnloadPreloadPlugin = async (id: string) => {
-  if (!loadedPluginMap[id]) return;
+  if (!loadedPluginMap[id] || keepsRunning(loadedPluginMap[id], 'preload')) {
+    return;
+  }
 
   const hasStopped = await stopPlugin(id, loadedPluginMap[id], {
     ctx: 'preload',
@@ -60,6 +64,7 @@ export const forceLoadPreloadPlugin = async (id: string) => {
   try {
     const plugin = (await preloadPlugins())[id];
     if (!plugin) return;
+    if (loadedPluginMap[id] && keepsRunning(plugin, 'preload')) return;
 
     const hasStarted = await startPlugin(id, plugin, {
       ctx: 'preload',
@@ -105,20 +110,4 @@ export const loadAllPreloadPlugins = async () => {
       }
     }
   }
-};
-
-export const unloadAllPreloadPlugins = async () => {
-  for (const id of Object.keys(loadedPluginMap)) {
-    await forceUnloadPreloadPlugin(id);
-  }
-};
-
-export const getLoadedPreloadPlugin = (
-  id: string,
-): PluginDef<unknown, unknown, unknown> | undefined => {
-  return loadedPluginMap[id];
-};
-
-export const getAllLoadedPreloadPlugins = () => {
-  return loadedPluginMap;
 };

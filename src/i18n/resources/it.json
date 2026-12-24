@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" deve essere riavviato",
         "title": "Riavvio richiesto"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Arresta",
-          "relaunch": "Riavvia",
-          "wait": "Attendi"
+          "relaunch": "Riavvia"
         },
-        "detail": "Ci dispiace per l'inconveniente! Scegli cosa fare:",
-        "message": "L'applicazione non risponde",
-        "title": "La finestra non risponde"
+        "detail": "Ci dispiace per l'inconveniente! Scegli cosa fare:"
       },
       "update-available": {
         "buttons": {

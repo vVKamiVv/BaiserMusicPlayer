@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" je potrebno ponovno zagnati",
         "title": "Potreben je ponovni zagon"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Zapri",
-          "relaunch": "Ponovno zaženi",
-          "wait": "Počakaj"
+          "relaunch": "Ponovno zaženi"
         },
-        "detail": "Opravičujemo se za nevšečnost! Prosim odločite se kaj narediti:",
-        "message": "Aplikacija se ne odziva",
-        "title": "Okno se ne odziva"
+        "detail": "Opravičujemo se za nevšečnost! Prosim odločite se kaj narediti:"
       },
       "update-available": {
         "buttons": {

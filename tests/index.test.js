@@ -48,7 +48,7 @@ test('BaiserMusicPlayer - With default settings, app is launched and visible', a
       }
     }, channel);
   await expect.poll(() => send('window-is-maximized')).toBe('sent');
-  expect(await send('peard:restart')).toContain('may not use this command');
+  expect(await send('peard:reload')).toContain('may not use this command');
 
   await app.close();
   fs.rmSync(profile, { recursive: true, force: true });

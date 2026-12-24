@@ -57,15 +57,12 @@
         "message": "Kinakailangan ng \"{{pluginName}}\" na mag-restart",
         "title": "Kinakailangan ng Restart"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Umalis",
-          "relaunch": "Muling patakbuhin",
-          "wait": "Maghintay"
+          "relaunch": "Muling patakbuhin"
         },
-        "detail": "Ikinalulungkot namin ang abala! piliin kung ano ang gagawin:",
-        "message": "Ang Application ay Hindi Tumutugon",
-        "title": "Di tumutugon ang Window"
+        "detail": "Ikinalulungkot namin ang abala! piliin kung ano ang gagawin:"
       },
       "update-available": {
         "buttons": {

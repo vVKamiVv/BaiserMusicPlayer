@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" potrzebuje ponownego uruchomienia",
         "title": "Ponowne uruchomienie potrzebne"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Wyjdź",
-          "relaunch": "Ponownie uruchom",
-          "wait": "Czekać"
+          "relaunch": "Ponownie uruchom"
         },
-        "detail": "Przepraszamy za niedogodność! Proszę wybierz co zrobić:",
-        "message": "Aplikacja nie reaguje",
-        "title": "Okno nie reaguje"
+        "detail": "Przepraszamy za niedogodność! Proszę wybierz co zrobić:"
       },
       "update-available": {
         "buttons": {

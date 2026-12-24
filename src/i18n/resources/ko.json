@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\"은(는) 재시작이 필요합니다",
         "title": "재시작 필요함"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "종료",
-          "relaunch": "재시작",
-          "wait": "기다리기"
+          "relaunch": "재시작"
         },
-        "detail": "불편을 드려 죄송합니다! 다음 중 하나를 선택해 주세요.",
-        "message": "애플리케이션이 응답하지 않습니다",
-        "title": "창이 응답하지 않음"
+        "detail": "불편을 드려 죄송합니다! 다음 중 하나를 선택해 주세요."
       },
       "update-available": {
         "buttons": {

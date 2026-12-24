@@ -57,15 +57,12 @@
         "message": "„{{pluginName}}“ lisamoodul eeldab rakenduse taaskäivitamist",
         "title": "Palun käivita rakendus uuesti"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Välju",
-          "relaunch": "Käivita uuesti",
-          "wait": "Oota"
+          "relaunch": "Käivita uuesti"
         },
-        "detail": "Vabandame ebamugavuste pärast! Palun vali kuidas jätkata:",
-        "message": "Rakendus ei vasta ega reageeri",
-        "title": "Aken ei vasta ega reageeri"
+        "detail": "Vabandame ebamugavuste pärast! Palun vali kuidas jätkata:"
       },
       "update-available": {
         "buttons": {

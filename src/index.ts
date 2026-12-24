@@ -28,7 +28,7 @@ import { deepEqual } from 'fast-equals';
 import { parse } from 'node-html-parser';
 import originalFs from 'original-fs';
 import { availableLanguages } from 'virtual:i18n';
-import { allPlugins, mainPlugins } from 'virtual:plugins';
+import { allPlugins } from 'virtual:plugins';
 
 import * as config from '@/config';
 import { deepmerge } from '@/config/merge';
@@ -54,10 +54,10 @@ import {
 import { restart, setupAppControls } from '@/providers/app-controls';
 import { downloadUpdate } from '@/providers/app-update';
 import {
-  APP_PROTOCOL,
   handleProtocol,
   setupProtocolHandler,
 } from '@/providers/protocol-handler';
+import { commandFromLink } from '@/providers/protocol-link';
 import { setupSongInfo } from '@/providers/song-info';
 import { isSettingsFocused, setupSettings } from '@/settings/window';
 import { setupThemes } from '@/themes';
@@ -198,7 +198,11 @@ if (config.get('options.proxy')) {
     // Use global proxy settings
     proxyToUse = config.get('options.proxy');
   }
-  console.log(LoggerPrefix, `Using proxy: ${proxyToUse}`);
+  console.log(
+    LoggerPrefix,
+    // Without the name and password
+    `Using proxy: ${proxyToUse.replace(/^(\w+:\/\/)?.*@/, '$1')}`,
+  );
   app.commandLine.appendSwitch('proxy-server', proxyToUse);
 }
 
@@ -210,8 +214,6 @@ electronDebug({
 let icon = 'assets/icon.png';
 if (process.platform === 'win32') {
   icon = 'assets/generated/icons/win/icon.ico';
-} else if (process.platform === 'darwin') {
-  icon = 'assets/generated/icons/mac/icon.icns';
 }
 
 // Without this, Electron's default About panel shows the raw app id instead of a proper name, and no icon.
@@ -228,10 +230,6 @@ function onClosed() {
   // For multiple Windows store them in an array
   mainWindow = null;
 }
-
-ipcMain.handle('peard:get-main-plugin-names', async () =>
-  Object.keys(await mainPlugins()),
-);
 
 const initHook = async (win: BrowserWindow) => {
   const allPluginStubs = await allPlugins();
@@ -484,55 +482,40 @@ async function createMainWindow() {
       : config.defaultConfig.url;
   win.on('closed', onClosed);
 
-  win.on('move', () => {
-    if (win.isMaximized()) {
-      return;
-    }
+  let boundsTimer: NodeJS.Timeout | undefined;
 
-    const [x, y] = win.getPosition();
-    lateSave('window-position', { x, y });
-  });
+  const saveBounds = () => {
+    clearTimeout(boundsTimer);
+    boundsTimer = undefined;
+    const pip = config.plugins.getOptions<{
+      enabled?: boolean;
+      isInPiP?: boolean;
+    }>('picture-in-picture');
+    // Not how the window should look at the next start
+    if (win.isFullScreen() || win.isMinimized()) return;
+    if (pip?.enabled && pip.isInPiP) return;
 
-  let winWasMaximized: boolean;
-
-  win.on('resize', () => {
-    const [width, height] = win.getSize();
     const isMaximized = win.isMaximized();
+    config.set('window-maximized', isMaximized);
+    if (isMaximized) return;
 
-    if (winWasMaximized !== isMaximized) {
-      winWasMaximized = isMaximized;
-      config.set('window-maximized', isMaximized);
-    }
+    const { x, y, width, height } = win.getBounds();
+    config.set('window-position', { x, y });
+    config.set('window-size', { width, height });
+  };
+  const saveBoundsSoon = () => {
+    clearTimeout(boundsTimer);
+    boundsTimer = setTimeout(saveBounds, 600);
+  };
 
-    if (isMaximized) {
-      return;
-    }
-
-    lateSave('window-size', {
-      width,
-      height,
-    });
+  win.on('move', saveBoundsSoon);
+  win.on('resize', saveBoundsSoon);
+  win.on('close', () => {
+    if (boundsTimer) saveBounds();
   });
 
-  const savedTimeouts: Record<string, NodeJS.Timeout | undefined> = {};
-
-  function lateSave(
-    key: string,
-    value: unknown,
-    fn: (key: string, value: unknown) => void = config.set,
-  ) {
-    if (savedTimeouts[key]) {
-      clearTimeout(savedTimeouts[key]);
-    }
-
-    savedTimeouts[key] = setTimeout(() => {
-      fn(key, value);
-      savedTimeouts[key] = undefined;
-    }, 600);
-  }
-
-  app.on('render-process-gone', (_event, _webContents, details) => {
-    showUnresponsiveDialog(win, details);
+  win.webContents.on('render-process-gone', (_event, details) => {
+    showCrashDialog(win, details);
   });
 
   // 'ready-to-show' only fires once the remote page has painted, which takes
@@ -832,22 +815,27 @@ app.whenReady().then(async () => {
 
   setupProtocolHandler(mainWindow);
 
+  // BMP was started by a link: run it once the player can do something with it
+  const firstCommand = commandFromLink(process.argv);
+  if (firstCommand) {
+    ipcMain.once('peard:player-api-loaded', () =>
+      handleProtocol(...firstCommand),
+    );
+  }
+
   app.on('second-instance', (_, commandLine) => {
-    const uri = `${APP_PROTOCOL}://`;
-    const protocolArgv = commandLine.find((arg) => arg.startsWith(uri));
-    if (protocolArgv) {
-      const lastIndex = protocolArgv.endsWith('/') ? -1 : undefined;
-      const command = protocolArgv.slice(uri.length, lastIndex);
+    const command = commandFromLink(commandLine);
+    if (command) {
       if (is.dev()) {
         console.debug(
           LoggerPrefix,
-          t('main.console.second-instance.receive-command', { command }),
+          t('main.console.second-instance.receive-command', {
+            command: command.join(' '),
+          }),
         );
       }
 
-      const splited = decodeURIComponent(command).split(' ');
-
-      handleProtocol(splited.shift()!, ...splited);
+      handleProtocol(...command);
       return;
     }
 
@@ -877,11 +865,18 @@ app.whenReady().then(async () => {
   }
 
   if (!is.dev() && config.get('options.autoUpdates')) {
-    const updateTimeout = setTimeout(() => {
-      electronUpdater.autoUpdater.checkForUpdatesAndNotify();
-      clearTimeout(updateTimeout);
-    }, 2000);
+    const checkForUpdates = () => {
+      if (config.get('options.autoUpdates')) {
+        electronUpdater.autoUpdater.checkForUpdatesAndNotify();
+      }
+    };
+    setTimeout(checkForUpdates, 2000);
+    // BMP may stay open for days
+    setInterval(checkForUpdates, 24 * 60 * 60 * 1000);
+    let shownVersion: string | undefined;
     electronUpdater.autoUpdater.on('update-available', ({ version }) => {
+      if (version === shownVersion) return;
+      shownVersion = version;
       const canInstall = isInstalledCopy(process.execPath);
       const downloadLink =
         'https://github.com/vVKamiVv/BaiserMusicPlayer/releases/latest';
@@ -940,6 +935,7 @@ app.whenReady().then(async () => {
       type: 'info',
       title: t('main.dialog.hide-menu-enabled.title'),
       message: t('main.dialog.hide-menu-enabled.message'),
+      detail: t('main.dialog.hide-menu-enabled.detail'),
     });
     config.set('options.hideMenuWarned', true);
   }
@@ -965,44 +961,32 @@ app.whenReady().then(async () => {
   }
 });
 
-function showUnresponsiveDialog(
+function showCrashDialog(
   win: BrowserWindow,
   details: Electron.RenderProcessGoneDetails,
 ) {
-  if (details) {
-    console.error(
-      LoggerPrefix,
-      t('main.console.unresponsive.details', {
-        error: JSON.stringify(details, null, '\t'),
-      }),
-    );
-  }
+  console.error(
+    LoggerPrefix,
+    t('main.console.unresponsive.details', {
+      error: JSON.stringify(details, null, '\t'),
+    }),
+  );
 
   dialog
     .showMessageBox(win, {
       type: 'error',
-      title: t('main.dialog.unresponsive.title'),
-      message: t('main.dialog.unresponsive.message'),
-      detail: t('main.dialog.unresponsive.detail'),
+      title: t('main.dialog.crashed.title'),
+      message: t('main.dialog.crashed.message'),
+      detail: t('main.dialog.crashed.detail'),
       buttons: [
-        t('main.dialog.unresponsive.buttons.wait'),
-        t('main.dialog.unresponsive.buttons.relaunch'),
-        t('main.dialog.unresponsive.buttons.quit'),
+        t('main.dialog.crashed.buttons.relaunch'),
+        t('main.dialog.crashed.buttons.quit'),
       ],
-      cancelId: 0,
+      cancelId: 1,
     })
-    .then((result) => {
-      switch (result.response) {
-        case 1: {
-          restart();
-          break;
-        }
-
-        case 2: {
-          app.quit();
-          break;
-        }
-      }
+    .then(({ response }) => {
+      if (response === 0) restart();
+      else app.quit();
     });
 }
 

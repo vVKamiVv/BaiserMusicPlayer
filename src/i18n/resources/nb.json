@@ -57,15 +57,12 @@
         "message": "{{pluginName}}-programtillegget krever programomstart.",
         "title": "Programomstart kreves"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Avslutt",
-          "relaunch": "Start igjen",
-          "wait": "Vent"
+          "relaunch": "Start igjen"
         },
-        "detail": "Velg blandt følgende:",
-        "message": "Programmet svarer ikke",
-        "title": "Vinduet svarer ikke"
+        "detail": "Velg blandt følgende:"
       },
       "update-available": {
         "buttons": {

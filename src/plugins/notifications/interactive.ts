@@ -4,10 +4,8 @@ import playIcon from '@assets/media-icons-black/play.png?asset&asarUnpack';
 import previousIcon from '@assets/media-icons-black/previous.png?asset&asarUnpack';
 import { app, type BrowserWindow, Notification } from 'electron';
 
-import {
-  APP_PROTOCOL,
-  changeProtocolHandler,
-} from '@/providers/protocol-handler';
+import { changeProtocolHandler } from '@/providers/protocol-handler';
+import { APP_PROTOCOL } from '@/providers/protocol-link';
 import { getSongControls } from '@/providers/song-controls';
 import {
   registerCallback,

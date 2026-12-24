@@ -56,11 +56,6 @@
         "message": "\"{{pluginName}}\" మరల రీస్టార్ట్ అవసరం",
         "title": "రీస్టార్ట్ అవసరం"
       },
-      "unresponsive": {
-        "buttons": {
-          "wait": "వేచి ఉండండి"
-        }
-      },
       "update-available": {
         "buttons": {
           "download": "డౌన్లోడ్",

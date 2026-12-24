@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" nevű bővítményt újra kell indítani",
         "title": "Újraindítás szükséges"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Kilépés",
-          "relaunch": "Újraindítás",
-          "wait": "Várj"
+          "relaunch": "Újraindítás"
         },
-        "detail": "Elnézést a kellemetlenségért! Válaszdd ki mi történjen:",
-        "message": "Az alkalmazás nem válaszol",
-        "title": "Az ablak nem válaszol"
+        "detail": "Elnézést a kellemetlenségért! Válaszdd ki mi történjen:"
       },
       "update-available": {
         "buttons": {

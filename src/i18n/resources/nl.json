@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" moet opnieuw worden opgestart",
         "title": "Herstart Vereist"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Stoppen",
-          "relaunch": "Opnieuw starten",
-          "wait": "Wachten"
+          "relaunch": "Opnieuw starten"
         },
-        "detail": "Het programma reageert niet! Kies wat u wilt doen:",
-        "message": "De applicatie reageert niet",
-        "title": "Venster reageert niet"
+        "detail": "Het programma reageert niet! Kies wat u wilt doen:"
       },
       "update-available": {
         "buttons": {

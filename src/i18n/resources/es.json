@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" necesita reiniciar",
         "title": "Se requiere reinicio"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Salir",
-          "relaunch": "Volver a abrir",
-          "wait": "Espera"
+          "relaunch": "Volver a abrir"
         },
-        "detail": "Sentimos las molestias. Por favor, elija qué hacer:",
-        "message": "La aplicación no responde",
-        "title": "La ventana no responde"
+        "detail": "Sentimos las molestias. Por favor, elija qué hacer:"
       },
       "update-available": {
         "buttons": {

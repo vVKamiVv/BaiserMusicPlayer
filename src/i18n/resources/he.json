@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" דורש אתחול",
         "title": "נדרשת פתיחה מחדש"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "יציאה",
-          "relaunch": "פתיחה מחדש",
-          "wait": "נא להמתין"
+          "relaunch": "פתיחה מחדש"
         },
-        "detail": "אנו מצטערים על אי הנוחות! נא לבחור מה לעשות:",
-        "message": "היישום לא מגיב",
-        "title": "החלון אינו מגיב"
+        "detail": "אנו מצטערים על אי הנוחות! נא לבחור מה לעשות:"
       },
       "update-available": {
         "buttons": {

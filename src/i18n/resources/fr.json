@@ -57,15 +57,12 @@
         "message": "\"{{pluginName}}\" a besoin d'un redémarrage",
         "title": "Redémarrage requis"
       },
-      "unresponsive": {
+      "crashed": {
         "buttons": {
           "quit": "Quitter",
-          "relaunch": "Relancer",
-          "wait": "Attendre"
+          "relaunch": "Relancer"
         },
-        "detail": "Nous sommes désolés du dérangement ! veuillez choisir quoi faire :",
-        "message": "L'application ne répond pas",
-        "title": "La fenêtre ne répond pas"
+        "detail": "Nous sommes désolés du dérangement ! veuillez choisir quoi faire :"
       },
       "update-available": {
         "buttons": {
