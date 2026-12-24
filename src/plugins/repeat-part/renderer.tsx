@@ -8,6 +8,7 @@ import {
   getRepeatedPart,
   hasReachedEnd,
   setRepeatedPart,
+  startMarking,
   type Position,
 } from './part';
 
@@ -105,7 +106,7 @@ export const onPlayerApiReady = (api: MusicPlayer) => {
     if (left > 0 && left < 0.3) timer = setTimeout(check, left * 1000);
   };
 
-  // The time that passes while the player seeks isn't playing time
+  // The time that passes while the player seeks or is paused isn't playing time
   const onSeek = () => {
     last.at = performance.now();
   };
@@ -122,6 +123,7 @@ export const onPlayerApiReady = (api: MusicPlayer) => {
       start = now.time;
       setMark({ start: (start / duration) * 100, length: 0 });
       setStep('mark-end');
+      startMarking();
       return;
     }
 
@@ -180,6 +182,7 @@ export const onPlayerApiReady = (api: MusicPlayer) => {
   video.addEventListener('timeupdate', check);
   video.addEventListener('seeking', onSeek);
   video.addEventListener('seeked', onSeek);
+  video.addEventListener('playing', onSeek);
 
   stop = () => {
     api.removeEventListener('videodatachange', followSong);
@@ -187,6 +190,7 @@ export const onPlayerApiReady = (api: MusicPlayer) => {
     video.removeEventListener('timeupdate', check);
     video.removeEventListener('seeking', onSeek);
     video.removeEventListener('seeked', onSeek);
+    video.removeEventListener('playing', onSeek);
     clear();
     for (const dispose of disposers) dispose();
     button.remove();

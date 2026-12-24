@@ -4,6 +4,7 @@ import {
   createPart,
   hasReachedEnd,
   setRepeatedPart,
+  startMarking,
   willRepeatPart,
 } from './part';
 
@@ -47,8 +48,11 @@ test('leaves the song alone that was moved past the end', () => {
 
 test('knows whether the song still gets back to the start', () => {
   expect(willRepeatPart(30)).toBe(false);
+  startMarking();
+  expect(willRepeatPart(190)).toBe(true);
   setRepeatedPart(part);
   expect(willRepeatPart(30)).toBe(true);
+  expect(willRepeatPart(50.2)).toBe(true);
   expect(willRepeatPart(60)).toBe(false);
   setRepeatedPart();
   expect(willRepeatPart(30)).toBe(false);

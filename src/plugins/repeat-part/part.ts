@@ -36,12 +36,19 @@ export const hasReachedEnd = (
 };
 
 let repeated: Part | undefined;
+let isMarking = false;
 
+/** The start is marked, the end isn't yet */
+export const startMarking = () => {
+  isMarking = true;
+};
 export const setRepeatedPart = (part?: Part) => {
   repeated = part;
+  isMarking = false;
 };
 export const getRepeatedPart = () => repeated;
 
-/** Whether the song goes back before it gets to its end */
+/** Whether the song must not go over to the next one yet */
 export const willRepeatPart = (time: number) =>
-  !!repeated && time < repeated.end;
+  // Shortly after the end, it is about to go back
+  isMarking || (!!repeated && time < repeated.end + MAX_STEP);
