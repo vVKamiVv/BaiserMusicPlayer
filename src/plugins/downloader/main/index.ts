@@ -59,6 +59,7 @@ import {
 } from './progress';
 import { enqueue, isQueued } from './queue';
 import { findSongFile, saveFile, songUrl } from './song-file';
+import { fillPattern, songFolder, type SongValues } from './song-path';
 import {
   cropMaxWidth,
   getFolder,
@@ -105,6 +106,8 @@ interface SongRequest {
   url?: string;
   /** Target folder; falls back to the configured download folder */
   folder?: string;
+  /** Folder of the playlist, used when there is no pattern for the folders */
+  playlistFolder?: string;
   trackId?: string;
   playlistTitle?: string;
   playlistIndex?: number;
@@ -413,7 +416,9 @@ const defaultDownloadFolder = () =>
 
 /** Key a request is deduplicated by inside the queue */
 const requestKeyOf = (request: SongRequest) =>
-  `song:${request.id ?? request.url ?? ''}:${request.folder ?? ''}`;
+  `song:${request.id ?? request.url ?? ''}:${
+    request.playlistFolder ?? request.folder ?? ''
+  }`;
 
 /** Placeholder for the panel, until the real title is resolved */
 const taskLabelOf = (request: SongRequest) =>
@@ -737,11 +742,23 @@ async function downloadSongUnsafe(request: SongRequest, taskId: string) {
   metadata.trackId = request.trackId;
   metadata.url = songUrl(id);
 
-  const dir = request.folder || defaultDownloadFolder();
-  // The full title, as the clean one is the same for a song and its live version
-  const name = `${metadata.artist ? `${metadata.artist} - ` : ''}${
-    info.basic_info.title
-  }`;
+  const baseFolder = request.folder || defaultDownloadFolder();
+  const fullTitle = info.basic_info.title ?? '';
+  const values: SongValues = {
+    artist: metadata.artist,
+    album: metadata.album,
+    // The clean title is the same for a song and its live version
+    title: /[([]live[)\]]$/i.test(fullTitle) ? fullTitle : metadata.title,
+    year: getYear(info, id),
+    track: request.trackId?.padStart(2, '0'),
+    playlist: request.playlistTitle,
+  };
+  const dir = config.folderPattern
+    ? songFolder(baseFolder, config.folderPattern, values)
+    : (request.playlistFolder ?? baseFolder);
+  const name =
+    fillPattern(config.fileNamePattern, values) ||
+    `${metadata.artist ? `${metadata.artist} - ` : ''}${fullTitle}`;
   updateTask(taskId, { title: metadata.title, artist: metadata.artist });
 
   let playabilityStatus = info.playability_status;
@@ -1118,12 +1135,12 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
       ?.at(2)
       ?.as(YTNodes.MusicResponsiveListItemFlexColumn)?.title?.text ??
     'NO_TITLE';
-  const isAlbum = !normalPlaylistTitle;
+  const isAlbum = !normalPlaylistTitle || playlistId.startsWith('OLAK5uy_');
 
   const selectedItems =
     maxItems && maxItems > 0 ? items.slice(0, maxItems) : items;
 
-  if (selectedItems.length === 1) {
+  if (selectedItems.length === 1 && !config.folderPattern) {
     sendFeedback(
       t('plugins.downloader.backend.feedback.playlist-has-only-one-song'),
     );
@@ -1147,7 +1164,7 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
   const playlistFolder = join(folder, safePlaylistTitle);
 
   if (existsSync(playlistFolder)) {
-    if (!config.skipExisting) {
+    if (!config.skipExisting && !config.folderPattern) {
       const { response } = await dialog.showMessageBox(win, {
         type: 'question',
         buttons: [
@@ -1176,7 +1193,7 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
         return;
       }
     }
-  } else {
+  } else if (!config.folderPattern) {
     mkdirSync(playlistFolder, { recursive: true });
   }
 
@@ -1207,7 +1224,8 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
       const outcome = await runSongDownload(
         {
           id: item.id,
-          folder: playlistFolder,
+          folder,
+          playlistFolder,
           trackId: isAlbum ? String(item.index) : undefined,
           playlistTitle,
           playlistIndex: item.index,
@@ -1331,6 +1349,13 @@ const getMetadata = (info: YTMusic.TrackInfo): CustomSongInfo => ({
   songDuration: info.basic_info.duration!,
   mediaType: MediaType.Audio,
 });
+
+/** Year of the album. Music videos and uploads have none. */
+const getYear = (info: YTMusic.TrackInfo, id: string) =>
+  info.page[1]?.contents_memo
+    ?.getType(YTNodes.PlaylistPanelVideo)
+    .find((video) => video.video_id === id)
+    ?.album?.year?.match(/^\d{4}$/)?.[0];
 
 /** Streaming data of a video, over the client that ignores age restrictions */
 const getAndroidTvInfo = async (id: string): Promise<YT.VideoInfo> => {

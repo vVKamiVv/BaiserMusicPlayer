@@ -14,6 +14,10 @@ import { DefaultPresetList, type Preset } from './types';
 export type DownloaderPluginConfig = {
   enabled: boolean;
   downloadFolder?: string;
+  /** Folders for the songs, such as "{artist}/{album}". Empty: one folder */
+  folderPattern: string;
+  /** Such as "{track} {title}". Empty: the artist and the full title */
+  fileNamePattern: string;
   downloadOnFinish?: {
     enabled: boolean;
     seconds: number;
@@ -32,6 +36,8 @@ export type DownloaderPluginConfig = {
 export const defaultConfig: DownloaderPluginConfig = {
   enabled: false,
   downloadFolder: undefined,
+  folderPattern: '',
+  fileNamePattern: '',
   downloadOnFinish: {
     enabled: false,
     seconds: 20,

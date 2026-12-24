@@ -26,11 +26,58 @@ const toWholeNumber = (
   return Math.min(Math.max(Math.round(parsed), min), max);
 };
 
+/** Choices for the pattern of the folders or file names, and one to type */
+const patternMenu = (
+  key: 'folderPattern' | 'fileNamePattern',
+  texts: string,
+  presets: [pattern: string, label: string][],
+  current: string,
+  { getConfig, setConfig, refresh }: MenuContext<DownloaderPluginConfig>,
+): MenuTemplate => [
+  ...(presets.some(([pattern]) => pattern === current)
+    ? presets
+    : [...presets, [current, current]]
+  ).map(
+    ([pattern, label]) =>
+      ({
+        label,
+        type: 'radio',
+        checked: current === pattern,
+        click() {
+          setConfig({ [key]: pattern });
+        },
+      }) satisfies MenuTemplate[number],
+  ),
+  { type: 'separator' },
+  {
+    label: t('plugins.downloader.menu.own-pattern'),
+    async click() {
+      const pattern = await prompt({
+        title: t(`${texts}.label`),
+        label: t(`${texts}.description`),
+        type: 'input',
+        value: (await getConfig())[key],
+        inputAttrs: { type: 'text', placeholder: t(`${texts}.example`) },
+        ...promptOptions(),
+        width: 540,
+        height: 260,
+        resizable: true,
+      }).catch(console.error);
+
+      if (pattern === null || pattern === undefined) return;
+
+      await setConfig({ [key]: pattern.trim() });
+      // So that the new pattern is among the choices
+      await refresh();
+    },
+  },
+];
+
 /** Builds the plugin's menu entries */
-export const onMenu = async ({
-  getConfig,
-  setConfig,
-}: MenuContext<DownloaderPluginConfig>): Promise<MenuTemplate> => {
+export const onMenu = async (
+  context: MenuContext<DownloaderPluginConfig>,
+): Promise<MenuTemplate> => {
+  const { getConfig, setConfig } = context;
   const config = await getConfig();
   const onFinish = deepmerge(
     defaultConfig.downloadOnFinish,
@@ -158,6 +205,37 @@ export const onMenu = async ({
           setConfig({ downloadFolder: result[0] });
         } // Else = user pressed cancel
       },
+    },
+    {
+      label: t('plugins.downloader.menu.folder-pattern.label'),
+      submenu: patternMenu(
+        'folderPattern',
+        'plugins.downloader.menu.folder-pattern',
+        [
+          ['', t('plugins.downloader.menu.folder-pattern.one-folder')],
+          ['{artist}', t('plugins.downloader.menu.folder-pattern.artist')],
+          [
+            '{artist}/{album}',
+            t('plugins.downloader.menu.folder-pattern.artist-and-album'),
+          ],
+        ],
+        config.folderPattern,
+        context,
+      ),
+    },
+    {
+      label: t('plugins.downloader.menu.file-name-pattern.label'),
+      submenu: patternMenu(
+        'fileNamePattern',
+        'plugins.downloader.menu.file-name-pattern',
+        [
+          ['', t('plugins.downloader.menu.file-name-pattern.standard')],
+          ['{artist} - {title}', '{artist} - {title}'],
+          ['{track} {title}', '{track} {title}'],
+        ],
+        config.fileNamePattern,
+        context,
+      ),
     },
     {
       label: t('plugins.downloader.menu.presets'),

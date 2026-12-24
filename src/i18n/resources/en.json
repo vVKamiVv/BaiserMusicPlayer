@@ -640,6 +640,21 @@
           }
         },
         "download-playlist": "Download playlist",
+        "file-name-pattern": {
+          "description": "You can use {artist}, {album}, {title}, {year}, {track} and {playlist}. What a song doesn't have is left out. Songs only have a track number when you download their whole album.",
+          "example": "{artist} - {title} ({year})",
+          "label": "File names",
+          "standard": "Artist and full title"
+        },
+        "folder-pattern": {
+          "artist": "Folder per artist",
+          "artist-and-album": "Folder per artist and album",
+          "description": "Folders inside the download folder, with a / between them. You can use {artist}, {album}, {title}, {year}, {track} and {playlist}. What a song doesn't have is left out.",
+          "example": "{artist}/{year} {album}",
+          "label": "Folders",
+          "one-folder": "All in one folder"
+        },
+        "own-pattern": "Own pattern…",
         "playlist-max-items": {
           "description": "Maximum number of songs per playlist download (0 = no limit)",
           "label": "Playlist item limit",
