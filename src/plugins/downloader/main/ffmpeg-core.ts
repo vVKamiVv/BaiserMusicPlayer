@@ -21,21 +21,22 @@ export const fetchFFmpegCore = async (
   hashes: Record<string, string> = files,
 ) => {
   await fs.mkdir(folder, { recursive: true });
-  await Promise.all(
-    Object.entries(hashes).map(async ([name, hash]) => {
-      const file = path.join(folder, name);
-      const isRight = (data: Buffer) =>
-        createHash('sha256').update(data).digest('hex') === hash;
+  // The code is CommonJS, whatever a package.json further up says
+  await fs.writeFile(path.join(folder, 'package.json'), '{"type":"commonjs"}');
 
-      const saved = await fs.readFile(file).catch(() => null);
-      if (saved && isRight(saved)) return;
+  for (const [name, hash] of Object.entries(hashes)) {
+    const file = path.join(folder, name);
+    const isRight = (data: Buffer) =>
+      createHash('sha256').update(data).digest('hex') === hash;
 
-      const response = await fetch(source + name);
-      if (!response.ok) throw new Error(`FFmpeg: ${response.status} ${name}`);
-      const data = Buffer.from(await response.arrayBuffer());
-      // It runs with the rights of the app, so nothing else may take its place
-      if (!isRight(data)) throw new Error(`FFmpeg: unexpected ${name}`);
-      await fs.writeFile(file, data);
-    }),
-  );
+    const saved = await fs.readFile(file).catch(() => null);
+    if (saved && isRight(saved)) continue;
+
+    const response = await fetch(source + name);
+    if (!response.ok) throw new Error(`FFmpeg: ${response.status} ${name}`);
+    const data = Buffer.from(await response.arrayBuffer());
+    // It runs with the rights of the app, so nothing else may take its place
+    if (!isRight(data)) throw new Error(`FFmpeg: unexpected ${name}`);
+    await fs.writeFile(file, data);
+  }
 };

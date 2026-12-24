@@ -916,6 +916,7 @@ async function iterableStreamToProcessedUint8Array({
     if (!ffmpegInstance.isLoaded()) {
       await fetchFFmpegCore(ffmpegFolder(), getNetFetchAsFetch());
       await ffmpegInstance.load();
+      throwIfCancelled(taskId);
     }
 
     updateTask(taskId, {
