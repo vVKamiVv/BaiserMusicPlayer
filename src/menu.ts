@@ -31,6 +31,7 @@ import {
   openThemesFolder,
   setTheme,
 } from './themes';
+import { openThemeEditor } from './themes/editor/window';
 
 import packageJson from '../package.json';
 
@@ -342,6 +343,21 @@ export const mainMenuTemplate = async (
                   },
                 })),
                 { type: 'separator' },
+                {
+                  label: t(
+                    'main.menu.options.submenu.visual-tweaks.submenu.theme.submenu.create',
+                  ),
+                  click: () => openThemeEditor(win, innerRefreshMenu),
+                },
+                ...themes
+                  .filter(({ editable }) => editable)
+                  .map(({ file, name }) => ({
+                    label: t(
+                      'main.menu.options.submenu.visual-tweaks.submenu.theme.submenu.edit',
+                      { theme: name },
+                    ),
+                    click: () => openThemeEditor(win, innerRefreshMenu, file),
+                  })),
                 {
                   label: t(
                     'main.menu.options.submenu.visual-tweaks.submenu.theme.submenu.import-css-file',
