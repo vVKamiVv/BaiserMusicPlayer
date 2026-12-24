@@ -211,7 +211,8 @@
           "zoom-in": "Zoom In",
           "zoom-out": "Zoom Out"
         }
-      }
+      },
+      "welcome": "Welcome"
     },
     "tray": {
       "dislike": "Dislike",
@@ -251,6 +252,20 @@
       "restart-tag": "needs a restart",
       "search": "Search",
       "title": "Settings"
+    },
+    "welcome": {
+      "hints": {
+        "ad-blocker": "Plays your music without ads.",
+        "normalize-volume": "Plays every song about equally loud.",
+        "synced-lyrics": "Shows the lyrics line by line while the song plays. Needs a restart.",
+        "theme": "A dark blue look with gold lines and magenta marks.",
+        "tray": "BMP goes on playing in the tray when you close its window."
+      },
+      "later": "You can change all of this later in the settings.",
+      "start": "Start",
+      "text": "Choose what you want to use.",
+      "title": "Welcome to {{applicationName}}",
+      "tray": "Tray icon"
     }
   },
   "plugins": {

@@ -21,6 +21,7 @@ import { restart } from './providers/app-controls';
 import { startingPages } from './providers/extracted-data';
 import { continuesSong } from './providers/last-song';
 import promptOptions from './providers/prompt-options';
+import { openWelcome } from './settings/welcome';
 import {
   openQuickMenu,
   openSettings,
@@ -723,7 +724,10 @@ export const mainMenuTemplate = async (
     },
     {
       label: t('main.menu.about'),
-      submenu: [{ role: 'about' }],
+      submenu: [
+        { label: t('main.menu.welcome'), click: () => openWelcome(win) },
+        { role: 'about' },
+      ],
     },
   ];
 };

@@ -72,9 +72,9 @@ let quickClosedAt = 0;
 /** Which plugins were on when BMP started */
 let onAtStart: Record<string, boolean> = {};
 
+const windows = new Set<BrowserWindow>();
 const openWindows = () =>
-  [settingsWindow, quickWindow]
-    .filter((win) => win !== undefined)
+  [...windows]
     // One that is closing loses its page shortly before it is gone itself
     .filter(({ webContents }) => !webContents.isDestroyed());
 
@@ -222,10 +222,10 @@ export const updateSettings = async () => {
 };
 
 export const isSettingsFocused = () =>
-  openWindows().some((win) => win.isFocused());
+  [settingsWindow, quickWindow].some((win) => win?.isFocused());
 
 /** A window with our page. Only it can send these messages, YouTube's page can't. */
-const createWindow = (
+export const createWindow = (
   options: Electron.BrowserWindowConstructorOptions,
   page: string,
 ) => {
@@ -242,6 +242,8 @@ const createWindow = (
     },
   });
   win.removeMenu();
+  windows.add(win);
+  win.on('closed', () => windows.delete(win));
 
   const { ipc } = win.webContents;
   ipc.handle('settings:get', getState);

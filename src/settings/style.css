@@ -395,6 +395,20 @@ h1 {
   bottom: 0;
 }
 
+/* The window of the first start */
+.welcome {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.welcome main {
+  padding: 0 20px 16px;
+  scrollbar-gutter: auto;
+}
+
+.welcome p {
+  margin: 0 0 16px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

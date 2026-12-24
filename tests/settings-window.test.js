@@ -8,6 +8,8 @@ const appPath = path.resolve(import.meta.dirname, '..');
 
 test('The settings window and the menu change the same settings', async () => {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'bmp-test-'));
+  // With settings, so that the window of the first start stays away
+  fs.writeFileSync(path.join(profile, 'config.json'), '{}');
   const app = await electron.launch({
     cwd: appPath,
     args: [appPath, `--user-data-dir=${profile}`, '--mute-audio'],
