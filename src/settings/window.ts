@@ -279,7 +279,8 @@ const createWindow = (
   setupThemes(win, false);
 
   // The preload script fills the page. Nothing else may run in it. The fonts are for themes.
-  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src https://fonts.gstatic.com"></head><body></body></html>`;
+  const html =
+    '<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; font-src https://fonts.gstatic.com"></head><body></body></html>';
   win.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
   return win;
 };

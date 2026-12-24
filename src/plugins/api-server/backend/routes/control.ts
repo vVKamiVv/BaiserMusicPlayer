@@ -858,6 +858,6 @@ export const register = (
     }
 
     ctx.status(200);
-    return ctx.json(response as object);
+    return ctx.json(response);
   });
 };

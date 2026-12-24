@@ -102,77 +102,80 @@ export default createRenderer<
       ? MiniplayerCaptionsButton
       : CaptionsSettingButton;
 
+    const chooseCaptions = async () => {
+      const appApi = document.querySelector<AppElement>('ytmusic-app');
+      const captionTracks = getCaptionTracks(playerApi);
+
+      if (captionTracks.length) {
+        const currentCaptionTrack = playerApi.getOption<LanguageOptions>(
+          'captions',
+          'track',
+        );
+
+        let currentIndex = currentCaptionTrack
+          ? captionTracks.indexOf(
+              captionTracks.find(
+                (track) =>
+                  track.languageCode === currentCaptionTrack.languageCode,
+              )!,
+            )
+          : null;
+
+        const captionLabels = [
+          ...captionTracks.map((track) => track.displayName),
+          'None',
+        ];
+
+        currentIndex = (await ipc.invoke(
+          'peard:captions-selector',
+          captionLabels,
+          currentIndex,
+        )) as number;
+        if (currentIndex === null) {
+          return;
+        }
+
+        const newCaptions = captionTracks[currentIndex];
+        // Saving skips undefined values, which would keep the last language
+        setConfig({
+          lastCaptionsCode: newCaptions?.languageCode ?? '',
+        });
+        if (newCaptions) {
+          playerApi.setOption('captions', 'track', {
+            languageCode: newCaptions.languageCode,
+          });
+          appApi?.handleAddToToastAction?.(
+            createAddToToastAction(
+              t('plugins.captions-selector.toast.caption-changed', {
+                language: newCaptions.displayName,
+              }),
+            ),
+          );
+        } else {
+          playerApi.setOption('captions', 'track', {});
+          appApi?.handleAddToToastAction?.(
+            createAddToToastAction(
+              t('plugins.captions-selector.toast.caption-disabled'),
+            ),
+          );
+        }
+
+        setTimeout(() => playerApi.playVideo());
+      } else {
+        appApi?.handleAddToToastAction?.(
+          createAddToToastAction(
+            t('plugins.captions-selector.toast.no-captions'),
+          ),
+        );
+      }
+    };
+
     disposeButton = render(
       () => (
         <Show when={!hidden()}>
           <Button
             label={t('plugins.captions-selector.templates.title')}
-            onClick={async () => {
-              const appApi = document.querySelector<AppElement>('ytmusic-app');
-              const captionTracks = getCaptionTracks(playerApi);
-
-              if (captionTracks.length) {
-                const currentCaptionTrack =
-                  playerApi.getOption<LanguageOptions>('captions', 'track');
-
-                let currentIndex = currentCaptionTrack
-                  ? captionTracks.indexOf(
-                      captionTracks.find(
-                        (track) =>
-                          track.languageCode ===
-                          currentCaptionTrack.languageCode,
-                      )!,
-                    )
-                  : null;
-
-                const captionLabels = [
-                  ...captionTracks.map((track) => track.displayName),
-                  'None',
-                ];
-
-                currentIndex = (await ipc.invoke(
-                  'peard:captions-selector',
-                  captionLabels,
-                  currentIndex,
-                )) as number;
-                if (currentIndex === null) {
-                  return;
-                }
-
-                const newCaptions = captionTracks[currentIndex];
-                // Saving skips undefined values, which would keep the last language
-                setConfig({
-                  lastCaptionsCode: newCaptions?.languageCode ?? '',
-                });
-                if (newCaptions) {
-                  playerApi.setOption('captions', 'track', {
-                    languageCode: newCaptions.languageCode,
-                  });
-                  appApi?.handleAddToToastAction?.(
-                    createAddToToastAction(
-                      t('plugins.captions-selector.toast.caption-changed', {
-                        language: newCaptions.displayName,
-                      }),
-                    ),
-                  );
-                } else {
-                  playerApi.setOption('captions', 'track', {});
-                  appApi?.handleAddToToastAction?.(
-                    createAddToToastAction(
-                      t('plugins.captions-selector.toast.caption-disabled'),
-                    ),
-                  );
-                }
-
-                setTimeout(() => playerApi.playVideo());
-              } else {
-                appApi?.handleAddToToastAction?.(
-                  createAddToToastAction(
-                    t('plugins.captions-selector.toast.no-captions'),
-                  ),
-                );
-              }
-            }}
+            onClick={chooseCaptions}
           />
         </Show>
       ),

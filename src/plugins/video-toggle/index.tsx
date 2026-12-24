@@ -160,7 +160,7 @@ export default createPlugin({
       const moveVolumeHud = (await window.mainConfig.plugins.isEnabled(
         'precise-volume',
       ))
-        ? (preciseVolumeMoveVolumeHud as (_: boolean) => void)
+        ? preciseVolumeMoveVolumeHud
         : () => {};
 
       const player = document.querySelector<

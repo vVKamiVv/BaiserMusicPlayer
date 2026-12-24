@@ -25,29 +25,29 @@ type PopupProps = {
   anchorAt?: Placement;
   popupAt?: Placement;
 };
-export const Popup = (props: PopupProps) => {
+export const Popup = (options: PopupProps) => {
   const popup = ElementFromHtml(popupHTML);
   const container = popup.querySelector<HTMLElement>(
     '.music-together-popup-container',
   )!;
-  const items = props.data
-    .map((props) => {
-      if (props.type === 'item')
+  const items = options.data
+    .map((item) => {
+      if (item.type === 'item')
         return {
           type: 'item' as const,
-          ...ItemRenderer(props),
+          ...ItemRenderer(item),
         };
-      if (props.type === 'divider')
+      if (item.type === 'divider')
         return {
           type: 'divider' as const,
           element: ElementFromHtml(
             '<div class="music-together-divider horizontal"></div>',
           ),
         };
-      if (props.type === 'custom')
+      if (item.type === 'custom')
         return {
           type: 'custom' as const,
-          element: props.element,
+          element: item.element,
         };
 
       return null;
@@ -70,16 +70,18 @@ export const Popup = (props: PopupProps) => {
       let top = y;
 
       if (anchor) {
-        if (props.anchorAt?.includes('right')) left += anchor.clientWidth;
-        if (props.anchorAt?.includes('bottom')) top += anchor.clientHeight;
-        if (props.anchorAt?.includes('center')) left += anchor.clientWidth / 2;
-        if (props.anchorAt?.includes('middle')) top += anchor.clientHeight / 2;
+        if (options.anchorAt?.includes('right')) left += anchor.clientWidth;
+        if (options.anchorAt?.includes('bottom')) top += anchor.clientHeight;
+        if (options.anchorAt?.includes('center'))
+          left += anchor.clientWidth / 2;
+        if (options.anchorAt?.includes('middle'))
+          top += anchor.clientHeight / 2;
       }
 
-      if (props.popupAt?.includes('right')) left -= popup.clientWidth;
-      if (props.popupAt?.includes('bottom')) top -= popup.clientHeight;
-      if (props.popupAt?.includes('center')) left -= popup.clientWidth / 2;
-      if (props.popupAt?.includes('middle')) top -= popup.clientHeight / 2;
+      if (options.popupAt?.includes('right')) left -= popup.clientWidth;
+      if (options.popupAt?.includes('bottom')) top -= popup.clientHeight;
+      if (options.popupAt?.includes('center')) left -= popup.clientWidth / 2;
+      if (options.popupAt?.includes('middle')) top -= popup.clientHeight / 2;
 
       popup.style.setProperty('left', `${left}px`);
       popup.style.setProperty('top', `${top}px`);
@@ -121,19 +123,19 @@ type ItemRendererProps = {
   text: string;
   onClick?: () => void;
 };
-export const ItemRenderer = (props: ItemRendererProps) => {
+export const ItemRenderer = (options: ItemRendererProps) => {
   const element = ElementFromHtml(itemHTML);
   const iconContainer = element.querySelector<HTMLElement>('div.icon')!;
   const textContainer = element.querySelector<HTMLElement>('div.text')!;
-  if (props.icon) iconContainer.appendChild(props.icon);
-  textContainer.append(props.text);
+  if (options.icon) iconContainer.appendChild(options.icon);
+  textContainer.append(options.text);
 
-  if (props.onClick) {
+  if (options.onClick) {
     element.addEventListener('click', () => {
-      props.onClick?.();
+      options.onClick?.();
     });
   }
-  if (props.id) element.id = props.id;
+  if (options.id) element.id = options.id;
 
   return {
     element,
@@ -143,6 +145,6 @@ export const ItemRenderer = (props: ItemRendererProps) => {
     setText(text: string) {
       textContainer.replaceChildren(text);
     },
-    id: props.id,
+    id: options.id,
   };
 };

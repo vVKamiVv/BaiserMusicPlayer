@@ -467,18 +467,7 @@ export class Queue {
         if (event.type === 'ADD_AUTOMIX_ITEMS') return;
       }
 
-      const fakeContext = {
-        ...this.queue,
-        queue: {
-          ...this.queue.queue,
-          store: {
-            ...this.queue.queue.store,
-            dispatch: this.originalDispatch,
-          },
-        },
-      };
-      this.originalDispatch?.call(
-        fakeContext,
+      this.originalDispatch?.(
         event as {
           type: string;
           payload?: { items?: QueueItem[] | undefined } | undefined;

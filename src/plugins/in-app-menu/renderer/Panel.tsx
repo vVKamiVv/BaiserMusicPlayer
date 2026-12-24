@@ -119,8 +119,9 @@ export type PanelProps = JSX.HTMLAttributes<HTMLUListElement> & {
   offset?: OffsetOptions;
 };
 export const Panel = (props: PanelProps) => {
+  const merged = mergeProps({ placement: 'bottom' }, props);
   const [elements, local, leftProps] = splitProps(
-    mergeProps({ placement: 'bottom' }, props),
+    merged,
     ['anchor', 'children'],
     ['open', 'placement', 'offset'],
   );
@@ -132,28 +133,32 @@ export const Panel = (props: PanelProps) => {
       return { reference: elements.anchor, floating: panel() };
     },
     whileElementsMounted: autoUpdate,
-    placement: local.placement as Placement,
+    get placement() {
+      return local.placement as Placement;
+    },
     strategy: 'fixed',
-    middleware: [
-      offset(local.offset),
-      size({
-        padding: 8,
-        apply({ elements, availableWidth, availableHeight }) {
-          elements.floating.style.setProperty(
-            '--max-width',
-            `${Math.max(200, availableWidth)}px`,
-          );
-          elements.floating.style.setProperty(
-            '--max-height',
-            `${Math.max(200, availableHeight)}px`,
-          );
-        },
-      }),
-      flip({ fallbackStrategy: 'initialPlacement' }),
-      // Narrow windows have room on neither side of a panel for a submenu:
-      // slide it back into view, over its parent
-      shift({ crossAxis: true, padding: 8 }),
-    ],
+    get middleware() {
+      return [
+        offset(local.offset),
+        size({
+          padding: 8,
+          apply({ elements, availableWidth, availableHeight }) {
+            elements.floating.style.setProperty(
+              '--max-width',
+              `${Math.max(200, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              '--max-height',
+              `${Math.max(200, availableHeight)}px`,
+            );
+          },
+        }),
+        flip({ fallbackStrategy: 'initialPlacement' }),
+        // Narrow windows have room on neither side of a panel for a submenu:
+        // slide it back into view, over its parent
+        shift({ crossAxis: true, padding: 8 }),
+      ];
+    },
   });
 
   const originX = () => {
