@@ -883,13 +883,26 @@
       }
     },
     "playback-speed": {
-      "description": "Listen fast, listen slow! Adds a slider that controls song speed",
+      "description": "Listen fast, listen slow! Adds a speed slider, presets and reverb to the song menu",
       "menu": {
-        "pitch-follows-speed": "Pitch follows speed (like a record player)"
+        "pitch-follows-speed": "Pitch follows speed (like a record player)",
+        "remember-per-song": "Remember for each song"
       },
       "name": "Playback Speed",
       "templates": {
-        "button": "Speed"
+        "button": "Speed",
+        "presets": {
+          "label": "Presets",
+          "nightcore": "Nightcore",
+          "normal": "Normal",
+          "slowed": "Slowed"
+        },
+        "reverb": {
+          "label": "Reverb",
+          "light": "Light",
+          "off": "Off",
+          "strong": "Strong"
+        }
       }
     },
     "precise-volume": {
@@ -940,6 +953,15 @@
     "remember-playback": {
       "description": "Keeps shuffle and repeat the way you left them, for every new playlist and after a restart",
       "name": "Remember Shuffle and Repeat"
+    },
+    "repeat-part": {
+      "description": "Plays a part of a song again and again. A button in the player bar marks its start and its end",
+      "name": "Repeat a Part",
+      "templates": {
+        "mark-end": "Repeat a part: mark the end here",
+        "mark-start": "Repeat a part: mark the start here",
+        "stop": "Stop repeating this part"
+      }
     },
     "scrobbler": {
       "description": "Add scrobbling support (etc. last.fm, Listenbrainz)",

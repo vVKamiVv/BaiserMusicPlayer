@@ -1,0 +1,59 @@
+.right-controls-buttons .repeat-part-button {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-right: 8px;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--bmp-radius, 50%);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.right-controls-buttons .repeat-part-button:hover {
+  background: var(--bmp-hover, rgba(255, 255, 255, 0.1));
+}
+
+.right-controls-buttons .repeat-part-button:focus-visible {
+  outline: 2px solid var(--bmp-text, #fff);
+  outline-offset: -2px;
+}
+
+.repeat-part-button svg {
+  display: block;
+  fill: currentColor;
+  pointer-events: none;
+}
+
+/* Lights up like YTM's repeat button, first only the bracket of the start */
+.right-controls-buttons .repeat-part-button:not([data-next='mark-start']) {
+  color: var(--bmp-text, #fff);
+}
+
+.repeat-part-button[data-next='mark-end'] path + path {
+  opacity: 0.4;
+}
+
+/* Its icons are smaller, and white from the start */
+ytmusic-miniplayer .repeat-part-button svg {
+  width: 16px;
+  height: 16px;
+}
+ytmusic-miniplayer .repeat-part-button[data-next='mark-start'] path {
+  opacity: 0.6;
+}
+
+.repeat-part-mark {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  box-sizing: border-box;
+  min-width: 2px;
+  height: 8px;
+  margin-top: -4px;
+  border: solid var(--bmp-text, #fff);
+  border-width: 0 2px;
+  background: color-mix(in srgb, var(--bmp-text, #fff) 40%, transparent);
+  pointer-events: none;
+}

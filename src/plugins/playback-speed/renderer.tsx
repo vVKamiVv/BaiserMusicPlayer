@@ -1,4 +1,4 @@
-import { createSignal } from 'solid-js';
+import { createSignal, untrack } from 'solid-js';
 import { render } from 'solid-js/web';
 
 import { t } from '@/i18n';
@@ -8,138 +8,172 @@ import {
 } from '@/plugins/utils/renderer/check';
 import { getSongMenu } from '@/providers/dom-elements';
 
+import { SoundExtras } from './components/extras';
 import { PlaybackSpeedSlider } from './components/slider';
+import { setReverb } from './reverb';
+import {
+  findSound,
+  MAX_SPEED,
+  MIN_SPEED,
+  NORMAL,
+  withSound,
+  type Sound,
+} from './songs';
 
 import type { PlaybackSpeedConfig } from './index';
 import type { RendererContext } from '@/types/contexts';
 import type { MusicPlayer } from '@/types/music-player';
 
-const MIN_PLAYBACK_SPEED = 0.07;
-const MAX_PLAYBACK_SPEED = 16;
-
-const forcePlaybackRate = (e: Event) => {
-  if (e.target instanceof HTMLVideoElement) {
-    const videoElement = e.target;
-    if (videoElement.playbackRate !== speed()) {
-      videoElement.playbackRate = speed();
-    }
-  }
-};
+const STORAGE_KEY = 'bmp-playback-speed-songs';
 
 const roundToTwo = (n: number) => Math.round(n * 1e2) / 1e2;
 
-const [speed, setSpeed] = createSignal(1);
-const sliderContainer = document.createElement('div');
-let disposeSlider: (() => void) | undefined;
-let popupObserver: MutationObserver | undefined;
+const [sound, setSound] = createSignal(NORMAL);
+let config: PlaybackSpeedConfig;
+/** The song that `sound` belongs to */
+let songId: string | undefined;
+let stop: (() => void) | undefined;
 
-export const onConfigChange = (config: PlaybackSpeedConfig) => {
+const applySound = () => {
+  const { speed, pitchFollows, reverb } = untrack(sound);
   const video = document.querySelector<HTMLVideoElement>('video');
-  if (video) video.preservesPitch = !config.pitchFollowsSpeed;
+  if (video) {
+    video.playbackRate = speed;
+    video.preservesPitch = !(pitchFollows || config.pitchFollowsSpeed);
+  }
+  setReverb(reverb);
 };
 
-export const onPlayerApiReady = async (
-  _: MusicPlayer,
-  { getConfig }: RendererContext<PlaybackSpeedConfig>,
-) => {
-  const observePopupContainer = () => {
-    const updatePlayBackSpeed = () => {
-      const videoElement = document.querySelector<HTMLVideoElement>('video');
-      if (videoElement) {
-        videoElement.playbackRate = speed();
-      }
+// YouTube Music sets every song back to 1x
+const forceSpeed = (e: Event) => {
+  const video = e.target as HTMLVideoElement;
+  const { speed } = untrack(sound);
+  if (video.playbackRate !== speed) video.playbackRate = speed;
+};
 
-      setSpeed(speed());
-    };
+const saveSound = () => {
+  if (!config.rememberPerSong || !songId) return;
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      withSound(localStorage.getItem(STORAGE_KEY), songId, sound()),
+    );
+  } catch {
+    // Storage unavailable: the song just won't be remembered
+  }
+};
 
-    disposeSlider = render(
-      () => (
+const changeSound = (change: Partial<Sound>) => {
+  setSound({ ...sound(), ...change });
+  applySound();
+  saveSound();
+};
+
+const changeSpeed = (speed: number) =>
+  changeSound({
+    speed: Math.min(Math.max(speed, MIN_SPEED), MAX_SPEED),
+    pitchFollows: false,
+  });
+
+export const start = async ({
+  getConfig,
+}: RendererContext<PlaybackSpeedConfig>) => {
+  config = await getConfig();
+};
+
+export const onConfigChange = (newConfig: PlaybackSpeedConfig) => {
+  const startsRemembering =
+    newConfig.rememberPerSong && !config.rememberPerSong;
+  config = newConfig;
+  if (!stop) return;
+  applySound();
+  if (startsRemembering) saveSound();
+};
+
+export const onPlayerApiReady = (api: MusicPlayer) => {
+  const video = document.querySelector<HTMLVideoElement>('video');
+  const popups = document.querySelector('ytmusic-popup-container');
+  if (!video || !popups) return;
+
+  const container = document.createElement('div');
+  const dispose = render(
+    () => (
+      <>
         <PlaybackSpeedSlider
-          onImmediateValueChanged={(e) => {
-            let targetSpeed = Number(e.detail.value ?? MIN_PLAYBACK_SPEED);
-
-            if (isNaN(targetSpeed)) {
-              targetSpeed = 1;
-            }
-
-            targetSpeed = Math.min(
-              Math.max(MIN_PLAYBACK_SPEED, targetSpeed),
-              MAX_PLAYBACK_SPEED,
-            );
-
-            setSpeed(targetSpeed);
-            updatePlayBackSpeed();
-          }}
+          onSpeedChange={changeSpeed}
           onWheel={(e) => {
             e.preventDefault();
-
-            if (isNaN(speed())) {
-              setSpeed(1);
-            }
-
             // E.deltaY < 0 means wheel-up
-            setSpeed((prev) =>
-              roundToTwo(
-                e.deltaY < 0
-                  ? Math.min(prev + 0.01, MAX_PLAYBACK_SPEED)
-                  : Math.max(prev - 0.01, MIN_PLAYBACK_SPEED),
-              ),
+            changeSpeed(
+              roundToTwo(sound().speed + (e.deltaY < 0 ? 0.01 : -0.01)),
             );
-
-            updatePlayBackSpeed();
           }}
-          speed={speed()}
+          speed={sound().speed}
           title={t('plugins.playback-speed.templates.button')}
         />
-      ),
-      sliderContainer,
-    );
+        <SoundExtras onChange={changeSound} sound={sound()} />
+      </>
+    ),
+    container,
+  );
 
-    popupObserver = new MutationObserver(() => {
-      const menu = getSongMenu();
-
-      if (
-        menu &&
-        !menu.contains(sliderContainer) &&
-        isMusicOrVideoTrack() &&
-        isPlayerMenu(menu)
-      ) {
-        menu.prepend(sliderContainer);
-      }
-    });
-
-    const popupContainer = document.querySelector('ytmusic-popup-container');
-    if (popupContainer) {
-      popupObserver.observe(popupContainer, {
-        childList: true,
-        subtree: true,
-      });
+  const popupObserver = new MutationObserver(() => {
+    const menu = getSongMenu();
+    // The page uses the same menu for every song
+    if (!isPlayerMenu(menu)) {
+      container.remove();
+      return;
     }
+    if (!menu?.contains(container) && isMusicOrVideoTrack()) {
+      menu?.prepend(container);
+    }
+  });
+  popupObserver.observe(popups, { childList: true, subtree: true });
+
+  const followSong = () => {
+    const videoId = api.getVideoData()?.video_id;
+    if (!videoId || videoId === songId) return;
+    songId = videoId;
+    if (!config.rememberPerSong) return;
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      // Storage unavailable: every song starts normal
+    }
+    setSound(findSound(saved, videoId));
+    applySound();
   };
 
-  const observeVideo = () => {
-    const video = document.querySelector<HTMLVideoElement>('video');
-    if (video) {
-      video.addEventListener('ratechange', forcePlaybackRate);
-      video.addEventListener('peard:src-changed', forcePlaybackRate);
-    }
+  api.addEventListener('videodatachange', followSong);
+  // Comes before `videodatachange`
+  video.addEventListener('emptied', followSong);
+  video.addEventListener('ratechange', forceSpeed);
+  video.addEventListener('peard:src-changed', forceSpeed);
+
+  stop = () => {
+    api.removeEventListener('videodatachange', followSong);
+    video.removeEventListener('emptied', followSong);
+    video.removeEventListener('ratechange', forceSpeed);
+    video.removeEventListener('peard:src-changed', forceSpeed);
+    popupObserver.disconnect();
+    dispose();
+    container.remove();
   };
 
-  observePopupContainer();
-  observeVideo();
-  onConfigChange(await getConfig());
+  applySound();
+  followSong();
 };
 
 export const onUnload = () => {
+  stop?.();
+  stop = undefined;
+  songId = undefined;
+  setSound(NORMAL);
+  setReverb('off');
   const video = document.querySelector<HTMLVideoElement>('video');
   if (video) {
-    video.removeEventListener('ratechange', forcePlaybackRate);
-    video.removeEventListener('peard:src-changed', forcePlaybackRate);
     video.playbackRate = 1;
     video.preservesPitch = true;
   }
-  setSpeed(1);
-  popupObserver?.disconnect();
-  disposeSlider?.();
-  sliderContainer.remove();
 };

@@ -31,7 +31,7 @@ const setFilters = (config?: EqualizerPluginConfig) => {
       )
     : [];
 
-  const { audioContext, player, mediaSource } = songAudio;
+  const { audioContext, player, equalized } = songAudio;
   player.disconnect();
   filters
     .reduce<AudioNode>(
@@ -41,7 +41,7 @@ const setFilters = (config?: EqualizerPluginConfig) => {
         ),
       player,
     )
-    .connect(mediaSource);
+    .connect(equalized);
 };
 
 export default createPlugin({

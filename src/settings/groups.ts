@@ -8,6 +8,7 @@ export const groups = {
     'playback-speed',
     'prefer-song',
     'remember-playback',
+    'repeat-part',
     'skip-ai-music',
     'skip-disliked-songs',
     'skip-silences',
