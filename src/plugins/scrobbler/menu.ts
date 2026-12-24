@@ -5,15 +5,18 @@ import { t } from '@/i18n';
 import promptOptions from '@/providers/prompt-options';
 
 import { type ScrobblerPluginConfig } from './index';
-import { type SetConfType, backend } from './main';
 import { login } from './services/lastfm';
 
 import type { MenuTemplate } from '@/menu';
 import type { MenuContext } from '@/types/contexts';
 
+type ChangeConfig = (
+  change: (config: ScrobblerPluginConfig) => void,
+) => Promise<void>;
+
 async function promptLastFmOptions(
   options: ScrobblerPluginConfig,
-  setConfig: SetConfType,
+  changeConfig: ChangeConfig,
   window: BrowserWindow,
 ) {
   const output = await prompt(
@@ -45,21 +48,16 @@ async function promptLastFmOptions(
   );
 
   if (output) {
-    if (output[0]) {
-      options.scrobblers.lastfm.apiKey = output[0];
-    }
-
-    if (output[1]) {
-      options.scrobblers.lastfm.secret = output[1];
-    }
-
-    setConfig(options);
+    await changeConfig(({ scrobblers: { lastfm } }) => {
+      if (output[0]) lastfm.apiKey = output[0];
+      if (output[1]) lastfm.secret = output[1];
+    });
   }
 }
 
 async function promptListenbrainzOptions(
   options: ScrobblerPluginConfig,
-  setConfig: SetConfType,
+  changeConfig: ChangeConfig,
   window: BrowserWindow,
 ) {
   const output = await prompt(
@@ -74,8 +72,9 @@ async function promptListenbrainzOptions(
   );
 
   if (output) {
-    options.scrobblers.listenbrainz.token = output;
-    setConfig(options);
+    await changeConfig((config) => {
+      config.scrobblers.listenbrainz.token = output;
+    });
   }
 }
 
@@ -85,6 +84,13 @@ export const onMenu = async ({
   setConfig,
 }: MenuContext<ScrobblerPluginConfig>): Promise<MenuTemplate> => {
   const config = await getConfig();
+  // Starts from the settings as they are now: `config` is from when the menu was
+  // made, and would bring back the Last.fm session from before a new login
+  const changeConfig: ChangeConfig = async (change) => {
+    const newConfig = await getConfig();
+    change(newConfig);
+    await setConfig(newConfig);
+  };
 
   return [
     {
@@ -92,8 +98,9 @@ export const onMenu = async ({
       type: 'checkbox',
       checked: Boolean(config.scrobbleOtherMedia),
       click(item) {
-        config.scrobbleOtherMedia = item.checked;
-        setConfig(config);
+        changeConfig((it) => {
+          it.scrobbleOtherMedia = item.checked;
+        });
       },
     },
     {
@@ -101,8 +108,9 @@ export const onMenu = async ({
       type: 'checkbox',
       checked: Boolean(config.alternativeTitles),
       click(item) {
-        config.alternativeTitles = item.checked;
-        setConfig(config);
+        changeConfig((it) => {
+          it.alternativeTitles = item.checked;
+        });
       },
     },
     {
@@ -110,8 +118,9 @@ export const onMenu = async ({
       type: 'checkbox',
       checked: Boolean(config.alternativeArtist),
       click(item) {
-        config.alternativeArtist = item.checked;
-        setConfig(config);
+        changeConfig((it) => {
+          it.alternativeArtist = item.checked;
+        });
       },
     },
     {
@@ -122,21 +131,21 @@ export const onMenu = async ({
           type: 'checkbox',
           checked: Boolean(config.scrobblers.lastfm?.enabled),
           click(item) {
-            backend.toggleScrobblers(config, window);
-            config.scrobblers.lastfm.enabled = item.checked;
-            setConfig(config);
+            changeConfig((it) => {
+              it.scrobblers.lastfm.enabled = item.checked;
+            });
           },
         },
         {
           label: t('plugins.scrobbler.menu.lastfm.login'),
-          click() {
-            login(config, setConfig, window);
+          async click() {
+            login(await getConfig(), setConfig, window);
           },
         },
         {
           label: t('plugins.scrobbler.menu.lastfm.api-settings'),
-          click() {
-            promptLastFmOptions(config, setConfig, window);
+          async click() {
+            promptLastFmOptions(await getConfig(), changeConfig, window);
           },
         },
       ],
@@ -149,15 +158,15 @@ export const onMenu = async ({
           type: 'checkbox',
           checked: Boolean(config.scrobblers.listenbrainz?.enabled),
           click(item) {
-            backend.toggleScrobblers(config, window);
-            config.scrobblers.listenbrainz.enabled = item.checked;
-            setConfig(config);
+            changeConfig((it) => {
+              it.scrobblers.listenbrainz.enabled = item.checked;
+            });
           },
         },
         {
           label: t('plugins.scrobbler.menu.listenbrainz.token'),
-          click() {
-            promptListenbrainzOptions(config, setConfig, window);
+          async click() {
+            promptListenbrainzOptions(await getConfig(), changeConfig, window);
           },
         },
       ],

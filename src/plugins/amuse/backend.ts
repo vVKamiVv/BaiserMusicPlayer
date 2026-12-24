@@ -1,4 +1,5 @@
 import { serve } from '@hono/node-server';
+import { dialog } from 'electron';
 import { type Context, Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { t } from 'i18next';
@@ -9,17 +10,11 @@ import {
   type SongInfo,
 } from '@/providers/song-info';
 import { createBackend } from '@/utils';
+import { formatSeconds } from '@/utils/format-seconds';
 
 import type { AmuseSongInfo } from './types';
 
 const amusePort = 9863;
-
-const toHumanTime = (seconds: number) => {
-  const safeSeconds = Math.max(0, Math.floor(seconds));
-  const minutes = Math.floor(safeSeconds / 60);
-  const remaining = safeSeconds % 60;
-  return `${minutes}:${remaining.toString().padStart(2, '0')}`;
-};
 
 // 6K Labs clients (e.g. the Amuse app) read every field of the query response
 // and treat missing keys as a malformed provider, so each one must always be
@@ -64,7 +59,7 @@ const formatSongInfo = (info: SongInfo): AmuseSongInfo => {
       isPaused: info.isPaused ?? false,
       volumePercent: 0,
       seekbarCurrentPosition: elapsedSeconds,
-      seekbarCurrentPositionHuman: toHumanTime(elapsedSeconds),
+      seekbarCurrentPositionHuman: formatSeconds(elapsedSeconds),
       statePercent:
         duration > 0 ? Math.round((elapsedSeconds / duration) * 100) : 0,
       likeStatus: 'INDIFFERENT',
@@ -76,7 +71,7 @@ const formatSongInfo = (info: SongInfo): AmuseSongInfo => {
       album: info.album ?? '',
       cover: info.imageSrc ?? '',
       duration,
-      durationHuman: toHumanTime(duration),
+      durationHuman: formatSeconds(duration),
       url: info.url ?? '',
       id: info.videoId,
       isVideo: info.mediaType !== MediaType.Audio,
@@ -112,7 +107,12 @@ export default createBackend({
       this.server = serve({
         fetch: this.app.fetch.bind(this.app),
         port: amusePort,
+        hostname: '127.0.0.1',
       });
+      // For example a port in use
+      this.server.on('error', (err: Error) =>
+        dialog.showErrorBox(t('plugins.amuse.name'), String(err)),
+      );
     } catch (err) {
       console.error(err);
     }

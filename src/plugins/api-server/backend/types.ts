@@ -5,11 +5,14 @@ import type { APIServerConfig } from '../config';
 import type { SongInfo } from '@/providers/song-info';
 import type { BackendContext } from '@/types/contexts';
 import type { RepeatMode, VolumeState } from '@/types/datahost-get-state';
+import type { WebSocketServer } from 'ws';
 
 export type HonoApp = Hono;
 export type BackendType = {
   app?: HonoApp;
   server?: ReturnType<typeof serve>;
+  wss?: WebSocketServer;
+  cleanups: (() => void)[];
   oldConfig?: APIServerConfig;
   songInfo?: SongInfo;
   currentRepeatMode?: RepeatMode;

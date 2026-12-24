@@ -1,8 +1,10 @@
 import { net } from 'electron';
 
 import { APPLICATION_NAME } from '@/i18n';
+import { LoggerPrefix } from '@/utils';
 
 import { ScrobblerBase } from './base';
+import { getStartTime } from './submission';
 
 import type { ScrobblerPluginConfig } from '../index';
 import type { SetConfType } from '../main';
@@ -67,7 +69,7 @@ export class ListenbrainzScrobbler extends ScrobblerBase {
     }
 
     const body = createRequestBody('single', songInfo, config);
-    body.payload[0].listened_at = Math.trunc(Date.now() / 1000);
+    body.payload[0].listened_at = getStartTime(songInfo.elapsedSeconds);
 
     submitListen(body, config);
   }
@@ -122,6 +124,14 @@ function submitListen(
         'Authorization': 'Token ' + config.scrobblers.listenbrainz.token,
         'Content-Type': 'application/json',
       },
+    })
+    .then((response) => {
+      if (!response.ok) {
+        console.error(
+          LoggerPrefix,
+          `ListenBrainz refused a listen: HTTP ${response.status}`,
+        );
+      }
     })
     .catch(console.error);
 }

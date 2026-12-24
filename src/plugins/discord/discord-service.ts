@@ -3,6 +3,7 @@ import { ActivityType } from 'discord-api-types/v10';
 import is from 'electron-is';
 
 import { t } from '@/i18n';
+import { getSongInfo, type SongInfo } from '@/providers/song-info';
 import { LoggerPrefix } from '@/utils';
 
 import { clientId, PROGRESS_THROTTLE_MS, TimerKey } from './constants';
@@ -15,7 +16,6 @@ import {
 } from './utils';
 
 import type { DiscordPluginConfig } from './index';
-import type { SongInfo } from '@/providers/song-info';
 import type { SetActivity } from '@xhayper/discord-rpc/dist/structures/ClientUser';
 
 // Public API definition for the Discord Service
@@ -87,9 +87,9 @@ export class DiscordService {
 
     this.rpc.on('ready', () => {
       this.ready = true;
-      if (this.lastSongInfo && this.config) {
-        this.updateActivity(this.lastSongInfo);
-      }
+      // The song may have started before Discord or this plugin did
+      const songInfo = getSongInfo();
+      if (songInfo) this.updateActivity(songInfo);
     });
 
     this.rpc.on('disconnected', () => {
@@ -110,6 +110,7 @@ export class DiscordService {
     songInfo: SongInfo,
     config: DiscordPluginConfig,
   ): SetActivity {
+    songInfo = { ...songInfo }; // Other plugins use the same object
     padHangulFields(songInfo);
 
     const activityInfo: SetActivity = {
@@ -272,6 +273,8 @@ export class DiscordService {
     this.autoReconnect = false;
     this.timerManager.clear(TimerKey.DiscordConnectRetry);
     this.timerManager.clear(TimerKey.ClearActivity);
+    // shortcut: a connection that is just being opened isn't closed by this and
+    // stays idle; close it once it is open if that ever matters
     try {
       this.rpc.removeAllListeners();
       this.rpc.destroy();

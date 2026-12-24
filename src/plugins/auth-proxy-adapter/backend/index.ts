@@ -6,25 +6,12 @@ import { SocksClient, type SocksClientOptions } from 'socks';
 import * as config from '@/config';
 import { createBackend, LoggerPrefix } from '@/utils';
 
+import { parseSocksUrl, withoutCredentials } from './proxy-url';
+
 import { type AuthProxyConfig, defaultAuthProxyConfig } from '../config';
 
 import type { BackendType } from './types';
 import type { BackendContext } from '@/types/contexts';
-
-// Parsing the upstream authentication SOCK proxy URL
-const parseSocksUrl = (socksUrl: string) => {
-  // Format: socks5://username:password@your_server_ip:port
-
-  const url = URL.parse(socksUrl);
-  if (!url) return null;
-  return {
-    host: url.hostname,
-    port: parseInt(url.port, 10),
-    type: url.protocol === 'socks5:' ? 5 : 4,
-    username: url.username,
-    password: url.password,
-  };
-};
 
 export const backend = createBackend<BackendType, AuthProxyConfig>({
   async start(ctx: BackendContext<AuthProxyConfig>) {
@@ -88,7 +75,7 @@ export const backend = createBackend<BackendType, AuthProxyConfig>({
       );
       console.log(
         LoggerPrefix,
-        `[Auth-Proxy-Adapter] Using upstream proxy: ${upstreamProxyUrl}`,
+        `[Auth-Proxy-Adapter] Using upstream proxy: ${withoutCredentials(upstreamProxyUrl)}`,
       );
       console.log(LoggerPrefix, '===========================================');
     });
@@ -225,8 +212,13 @@ export const backend = createBackend<BackendType, AuthProxyConfig>({
           if (proxySocket.writable) proxySocket.end();
         });
       })
-      .catch((error) => {
-        console.error(LoggerPrefix, '[SOCKS5] Connection error:', error);
+      .catch((error: Error) => {
+        // The error object also holds the name and password
+        console.error(
+          LoggerPrefix,
+          '[SOCKS5] Connection error:',
+          error.message,
+        );
         // Send failure response to client
         clientSocket.write(
           Buffer.from([0x05, 0x05, 0x00, 0x01, 0, 0, 0, 0, 0, 0]),

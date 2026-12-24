@@ -2,6 +2,7 @@ import { createRoute, z } from '@hono/zod-openapi';
 import { ipcMain } from 'electron';
 import { HTTPException } from 'hono/http-exception';
 
+import { requestFromRenderer } from '@/providers/renderer-request';
 import { getSongControls } from '@/providers/song-controls';
 import {
   LikeType,
@@ -32,6 +33,8 @@ import type { SongInfo } from '@/providers/song-info';
 import type { BackendContext } from '@/types/contexts';
 import type { QueueResponse } from '@/types/music-player-desktop-internal';
 import type { Context } from 'hono';
+
+const RENDERER_TIMEOUT_MS = 5000;
 
 const routes = {
   previous: createRoute({
@@ -351,6 +354,9 @@ const routes = {
           },
         },
       },
+      504: {
+        description: 'No answer from the player',
+      },
     },
   }),
   oldQueueInfo: createRoute({
@@ -649,21 +655,15 @@ export const register = (
   });
 
   app.openapi(routes.getShuffleState, async (ctx) => {
-    const stateResponsePromise = new Promise<boolean>((resolve) => {
-      ipcMain.once(
-        'peard:get-shuffle-response',
-        (_, isShuffled: boolean | undefined) => {
-          return resolve(!!isShuffled);
-        },
-      );
-
-      controller.requestShuffleInformation();
-    });
-
-    const isShuffled = await stateResponsePromise;
+    const isShuffled = await requestFromRenderer<boolean>(
+      ipcMain,
+      () => controller.requestShuffleInformation(),
+      'peard:get-shuffle-response',
+      RENDERER_TIMEOUT_MS,
+    );
 
     ctx.status(200);
-    return ctx.json({ state: isShuffled });
+    return ctx.json({ state: isShuffled ?? null });
   });
 
   app.openapi(routes.shuffle, (ctx) => {
@@ -712,18 +712,15 @@ export const register = (
   });
 
   app.openapi(routes.getFullscreenState, async (ctx) => {
-    const stateResponsePromise = new Promise<boolean>((resolve) => {
-      ipcMain.once(
-        'peard:set-fullscreen',
-        (_, isFullscreen: boolean | undefined) => {
-          return resolve(!!isFullscreen);
-        },
-      );
-
-      controller.requestFullscreenInformation();
-    });
-
-    const fullscreen = await stateResponsePromise;
+    const fullscreen = await requestFromRenderer<boolean>(
+      ipcMain,
+      () => controller.requestFullscreenInformation(),
+      'peard:set-fullscreen',
+      RENDERER_TIMEOUT_MS,
+    );
+    if (fullscreen === undefined) {
+      throw new HTTPException(504, { message: 'No answer from the player' });
+    }
 
     ctx.status(200);
     return ctx.json({ state: fullscreen });
@@ -747,16 +744,16 @@ export const register = (
   app.openapi(routes.songInfo, songInfo);
 
   // Queue
+  const requestQueue = () =>
+    requestFromRenderer<QueueResponse>(
+      ipcMain,
+      () => controller.requestQueueInformation(),
+      'peard:get-queue-response',
+      RENDERER_TIMEOUT_MS,
+    );
+
   const queueInfo = async (ctx: Context) => {
-    const queueResponsePromise = new Promise<QueueResponse>((resolve) => {
-      ipcMain.once('peard:get-queue-response', (_, queue: QueueResponse) => {
-        return resolve(queue);
-      });
-
-      controller.requestQueueInformation();
-    });
-
-    const info = await queueResponsePromise;
+    const info = await requestQueue();
 
     if (!info) {
       ctx.status(204);
@@ -770,15 +767,7 @@ export const register = (
   app.openapi(routes.queueInfo, queueInfo);
 
   app.openapi(routes.nextSongInfo, async (ctx) => {
-    const queueResponsePromise = new Promise<QueueResponse>((resolve) => {
-      ipcMain.once('peard:get-queue-response', (_, queue: QueueResponse) => {
-        return resolve(queue);
-      });
-
-      controller.requestQueueInformation();
-    });
-
-    const queue = await queueResponsePromise;
+    const queue = await requestQueue();
 
     if (!queue?.items || queue.items.length === 0) {
       ctx.status(204);

@@ -97,14 +97,15 @@ export const backend = createBackend<
           const timeToWait =
             (scrobbleTime - (songInfo.elapsedSeconds ?? 0)) * 1000;
           scrobbleTimer = setTimeout(
-            (info, config) => {
+            (info) => {
+              // The login may have changed since the song started
               this.enabledScrobblers.forEach((scrobbler) =>
-                scrobbler.addScrobble(info, config, setConfig),
+                scrobbler.addScrobble(info, this.config!, setConfig),
               );
             },
             timeToWait,
-            songInfo,
-            configNonnull,
+            // The shared songInfo has the time of the last event, not of now
+            { ...songInfo, elapsedSeconds: scrobbleTime },
           );
         }
 

@@ -3,7 +3,6 @@ import { StatusDisplayType } from 'discord-api-types/v10';
 
 import { setMenuOptions } from '@/config/plugins';
 import { APPLICATION_NAME, t } from '@/i18n';
-import { singleton } from '@/providers/decorators';
 import promptOptions from '@/providers/prompt-options';
 
 import { discordService } from './main';
@@ -12,9 +11,7 @@ import type { DiscordPluginConfig } from './index';
 import type { MenuTemplate } from '@/menu';
 import type { MenuContext } from '@/types/contexts';
 
-const registerRefreshOnce = singleton((refreshMenu: () => void) => {
-  discordService?.registerRefreshCallback(refreshMenu);
-});
+export let refreshMenu = () => {};
 
 const DiscordStatusDisplayTypeLabels: Record<StatusDisplayType, string> = {
   [StatusDisplayType.Name]:
@@ -32,7 +29,7 @@ export const onMenu = async ({
   refresh,
 }: MenuContext<DiscordPluginConfig>): Promise<MenuTemplate> => {
   const config = await getConfig();
-  registerRefreshOnce(refresh);
+  refreshMenu = refresh;
 
   return [
     {

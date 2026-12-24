@@ -1,7 +1,7 @@
 import { net } from 'electron';
 
 import { t } from '@/i18n';
-import { registerCallback } from '@/providers/song-info';
+import { registerCallback, SongInfoEvent } from '@/providers/song-info';
 import { createPlugin } from '@/utils';
 
 type LumiaData = {
@@ -33,7 +33,7 @@ export default createPlugin({
   backend({ ipc }) {
     const secToMilisec = (t?: number) =>
       t ? Math.round(Number(t) * 1e3) : undefined;
-    const previousStatePaused = null;
+    let previousStatePaused: boolean | undefined;
 
     const data: LumiaData = {
       origin:
@@ -70,16 +70,18 @@ export default createPlugin({
       ipc.send('peard:setup-time-changed-listener'),
     );
 
-    registerCallback((songInfo) => {
+    registerCallback((songInfo, event) => {
       if (!songInfo.title && !songInfo.artist) {
         return;
       }
 
-      if (previousStatePaused === null) {
-        data.eventType = 'switchSong';
-      } else if (previousStatePaused !== songInfo.isPaused) {
-        data.eventType = 'playPause';
-      }
+      data.eventType =
+        event !== SongInfoEvent.VideoSrcChanged &&
+        previousStatePaused !== undefined &&
+        previousStatePaused !== songInfo.isPaused
+          ? 'playPause'
+          : 'switchSong';
+      previousStatePaused = songInfo.isPaused;
 
       data.duration = secToMilisec(songInfo.songDuration);
       data.progress = secToMilisec(songInfo.elapsedSeconds);

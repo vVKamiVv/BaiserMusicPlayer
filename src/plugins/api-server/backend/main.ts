@@ -12,10 +12,11 @@ import { WebSocketServer } from 'ws';
 
 import { APPLICATION_NAME, t } from '@/i18n';
 import { requestFromRenderer } from '@/providers/renderer-request';
-import { registerCallback } from '@/providers/song-info';
+import { getSongInfo, registerCallback } from '@/providers/song-info';
 import { createBackend } from '@/utils';
 
 import { API_VERSION } from './api-version';
+import { closeServer } from './close-server';
 import { registerAuth, registerControl, registerWebsocket } from './routes';
 import { JWTPayloadSchema } from './scheme';
 
@@ -32,19 +33,26 @@ import type { MiddlewareHandler } from 'hono';
 const LIKE_STATUS_TIMEOUT_MS = 1000;
 
 export const backend = createBackend<BackendType, APIServerConfig>({
+  cleanups: [],
+
   async start(ctx) {
     const config = await ctx.getConfig();
+    // Otherwise the first allowed client restarts the server, which cuts off
+    // the answer it is waiting for
+    this.oldConfig = config;
 
     this.init(ctx);
-    registerCallback((songInfo) => {
-      this.songInfo = songInfo;
-    });
+    this.songInfo = getSongInfo() ?? undefined;
+    this.cleanups.push(
+      registerCallback((songInfo) => {
+        this.songInfo = songInfo;
+      }),
+    );
 
     ctx.ipc.on('peard:player-api-loaded', () => {
       ctx.ipc.send('peard:setup-seeked-listener');
       ctx.ipc.send('peard:setup-time-changed-listener');
       ctx.ipc.send('peard:setup-repeat-changed-listener');
-      ctx.ipc.send('peard:setup-like-changed-listener');
       ctx.ipc.send('peard:setup-volume-changed-listener');
       ctx.ipc.send('peard:setup-shuffle-changed-listener');
     });
@@ -63,6 +71,8 @@ export const backend = createBackend<BackendType, APIServerConfig>({
   },
   stop() {
     this.end();
+    this.cleanups.forEach((cleanup) => cleanup());
+    this.cleanups = [];
   },
   onConfigChange(config) {
     const old = this.oldConfig;
@@ -146,7 +156,9 @@ export const backend = createBackend<BackendType, APIServerConfig>({
       () => this.volumeState,
     );
     registerAuth(this.app, backendCtx);
-    registerWebsocket(this.app, backendCtx, upgradeWebSocket);
+    this.cleanups.push(
+      registerWebsocket(this.app, backendCtx, upgradeWebSocket),
+    );
 
     // swagger
     this.app.openAPIRegistry.registerComponent(
@@ -180,6 +192,7 @@ export const backend = createBackend<BackendType, APIServerConfig>({
 
     try {
       const wss = new WebSocketServer({ noServer: true });
+      this.wss = wss;
       const serveOptions =
         config.useHttps && config.certPath && config.keyPath
           ? {
@@ -211,7 +224,8 @@ export const backend = createBackend<BackendType, APIServerConfig>({
     }
   },
   end() {
-    this.server?.close();
+    closeServer(this.server, this.wss);
     this.server = undefined;
+    this.wss = undefined;
   },
 });

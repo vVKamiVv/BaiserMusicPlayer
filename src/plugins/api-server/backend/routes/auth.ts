@@ -74,14 +74,14 @@ export const register = (
       }
     }
 
+    // The question may have been open for long, with others allowed meanwhile
+    const { authStrategy, authorizedClients, secret } = await getConfig();
+
     // Clients nobody was asked about shouldn't stay allowed once
     // authorization is switched on
-    if (
-      config.authStrategy !== AuthStrategy.NONE &&
-      !config.authorizedClients.includes(id)
-    ) {
+    if (authStrategy !== AuthStrategy.NONE && !authorizedClients.includes(id)) {
       setConfig({
-        authorizedClients: [...config.authorizedClients, id],
+        authorizedClients: [...authorizedClients, id],
       });
     }
 
@@ -90,7 +90,7 @@ export const register = (
         id,
         iat: ~~(Date.now() / 1000),
       } satisfies JWTPayload,
-      config.secret,
+      secret,
     );
 
     ctx.status(200);

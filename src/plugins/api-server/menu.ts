@@ -58,7 +58,7 @@ export const onMenu = async ({
               label: t('plugins.api-server.prompt.port.label'),
               value: config.port,
               type: 'counter',
-              counterOptions: { minimum: 0, maximum: 65565 },
+              counterOptions: { minimum: 0, maximum: 65535 },
               width: 380,
               ...promptOptions(),
             },

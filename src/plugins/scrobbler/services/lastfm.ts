@@ -3,8 +3,10 @@ import crypto from 'node:crypto';
 import { BrowserWindow, dialog, net } from 'electron';
 
 import { t } from '@/i18n';
+import { LoggerPrefix } from '@/utils';
 
 import { ScrobblerBase } from './base';
+import { getLastFmError, getStartTime, INVALID_SESSION } from './submission';
 
 import type { ScrobblerPluginConfig } from '../index';
 import type { SetConfType } from '../main';
@@ -70,14 +72,14 @@ export class LastFmScrobbler extends ScrobblerBase {
           this.createSession(config, setConfig);
         } else {
           // failed
-          setConfig(config);
+          saveSession(config, setConfig);
         }
       });
     }
     if (json.session) {
       config.scrobblers.lastfm.sessionKey = json.session.key;
     }
-    setConfig(config);
+    saveSession(config, setConfig);
     return config;
   }
 
@@ -109,9 +111,7 @@ export class LastFmScrobbler extends ScrobblerBase {
     // This adds one scrobbled song to last.fm
     const data = {
       method: 'track.scrobble',
-      timestamp: Math.trunc(
-        (Date.now() - (songInfo.elapsedSeconds ?? 0)) / 1000,
-      ),
+      timestamp: getStartTime(songInfo.elapsedSeconds),
     };
     this.postSongDataToAPI(songInfo, config, data, setConfig);
   }
@@ -150,39 +150,45 @@ export class LastFmScrobbler extends ScrobblerBase {
 
     postData.api_sig = createApiSig(postData, config.scrobblers.lastfm.secret);
     const formData = createFormData(postData);
-    net
-      .fetch('https://ws.audioscrobbler.com/2.0/', {
+    try {
+      const response = await net.fetch('https://ws.audioscrobbler.com/2.0/', {
         method: 'POST',
         body: formData,
         redirect: 'error',
-      })
-      .catch(
-        async (error: {
-          response?: {
-            data?: {
-              error: number;
-            };
-          };
-        }) => {
-          if (error?.response?.data?.error === 9) {
-            // Session key is invalid, so remove it from the config and reauthenticate
-            config.scrobblers.lastfm.sessionKey = undefined;
-            config.scrobblers.lastfm.token = await createToken(config);
-            authenticate(config, this.mainWindow).then((it) => {
-              if (it) {
-                this.createSession(config, setConfig);
-              } else {
-                // failed
-                setConfig(config);
-              }
-            });
-          } else {
-            console.error(error);
-          }
-        },
-      );
+      });
+      const error = await getLastFmError(response);
+      if (!error) return;
+
+      console.error(LoggerPrefix, `Last.fm refused ${data.method}:`, error);
+      if (
+        error.code === INVALID_SESSION &&
+        // Another request may have removed or replaced it already
+        config.scrobblers.lastfm.sessionKey === postData.sk
+      ) {
+        // Without a key nothing is sent, so a cancelled login isn't asked for
+        // again with every song. Empty, as merging the config skips undefined.
+        config.scrobblers.lastfm.sessionKey = '';
+        await saveSession(config, setConfig);
+        await login(config, setConfig, this.mainWindow);
+      }
+    } catch (error) {
+      console.error(LoggerPrefix, 'Could not reach Last.fm:', error);
+    }
   }
 }
+
+/** Not all settings: others may have changed while the login window was open */
+const saveSession = (
+  {
+    scrobblers: {
+      lastfm: { token, sessionKey },
+    },
+  }: ScrobblerPluginConfig,
+  setConfig: SetConfType,
+) =>
+  setConfig({
+    scrobblers: { lastfm: { token, sessionKey } },
+  } as ScrobblerPluginConfig);
 
 const createFormData = (parameters: LastFmSongData) => {
   // Creates the body for in the post request
@@ -289,42 +295,53 @@ const authenticate = async (
         modal: true,
         center: true,
       });
-      browserWindow.loadURL(url).then(() => {
-        browserWindow.show();
-        browserWindow.webContents.on('did-navigate', async (_, newUrl) => {
-          const url = URL.parse(newUrl);
-          if (url?.hostname.endsWith('last.fm')) {
-            if (url.pathname === '/api/auth') {
-              const isApproveScreen =
-                (await browserWindow.webContents.executeJavaScript(
-                  "!!document.getElementsByName('confirm').length",
-                )) as boolean;
-              // successful authentication
-              if (!isApproveScreen) {
-                resolve(true);
-                latestAuthResult = true;
+      browserWindow
+        .loadURL(url)
+        .then(() => {
+          browserWindow.show();
+          browserWindow.webContents.on('did-navigate', async (_, newUrl) => {
+            const url = URL.parse(newUrl);
+            if (url?.hostname.endsWith('last.fm')) {
+              if (url.pathname === '/api/auth') {
+                const isApproveScreen =
+                  (await browserWindow.webContents.executeJavaScript(
+                    "!!document.getElementsByName('confirm').length",
+                  )) as boolean;
+                // successful authentication
+                if (!isApproveScreen) {
+                  resolve(true);
+                  latestAuthResult = true;
+                  browserWindow.close();
+                }
+              } else if (url.pathname === '/api/None') {
+                resolve(false);
+                latestAuthResult = false;
                 browserWindow.close();
               }
-            } else if (url.pathname === '/api/None') {
-              resolve(false);
-              latestAuthResult = false;
-              browserWindow.close();
             }
-          }
-        });
-        browserWindow.on('closed', () => {
-          if (!latestAuthResult) {
-            // closing without approval must still settle loginInFlight
-            resolve(false);
-            dialog.showMessageBox({
-              title: t('plugins.scrobbler.dialog.lastfm.auth-failed.title'),
-              message: t('plugins.scrobbler.dialog.lastfm.auth-failed.message'),
-              type: 'error',
-            });
-          }
+          });
+          browserWindow.on('closed', () => {
+            if (!latestAuthResult) {
+              // closing without approval must still settle loginInFlight
+              resolve(false);
+              dialog.showMessageBox({
+                title: t('plugins.scrobbler.dialog.lastfm.auth-failed.title'),
+                message: t(
+                  'plugins.scrobbler.dialog.lastfm.auth-failed.message',
+                ),
+                type: 'error',
+              });
+            }
+            authWindowOpened = false;
+          });
+        })
+        .catch((error: { code?: string }) => {
+          // Only the code: the message has the address with the token
+          console.error(LoggerPrefix, 'Last.fm login page:', error.code);
           authWindowOpened = false;
+          resolve(false);
+          browserWindow.destroy();
         });
-      });
     } else {
       // wait for the previous window to close without blocking the main process
       const timer = setInterval(() => {

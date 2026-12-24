@@ -3,6 +3,7 @@ import { app as electronApp } from 'electron';
 import { verify } from 'hono/jwt';
 
 import {
+  getSongInfo,
   registerCallback,
   type SongInfo,
   SongInfoEvent,
@@ -48,7 +49,7 @@ export const register = (
   let volumeState: VolumeState | undefined = undefined;
   let repeat: RepeatMode = 'NONE';
   let shuffle = false;
-  let lastSongInfo: SongInfo | undefined = undefined;
+  let lastSongInfo: SongInfo | undefined = getSongInfo() ?? undefined;
 
   const sockets = new Set<WSContext<WebSocketLike>>();
 
@@ -78,14 +79,15 @@ export const register = (
     shuffle,
   });
 
-  electronApp.once('before-quit', () => {
+  const onBeforeQuit = () => {
     send(DataTypes.PlayerStateChanged, {
       isPlaying: false,
       position: lastSongInfo?.elapsedSeconds ?? 0,
     });
-  });
+  };
+  electronApp.once('before-quit', onBeforeQuit);
 
-  registerCallback((songInfo, event) => {
+  const unregisterCallback = registerCallback((songInfo, event) => {
     if (event === SongInfoEvent.VideoSrcChanged) {
       send(DataTypes.VideoChanged, { song: songInfo, position: 0 });
     }
@@ -196,4 +198,9 @@ export const register = (
       },
     })) as (ctx: Context, next: Next) => Promise<Response>,
   );
+
+  return () => {
+    unregisterCallback();
+    electronApp.removeListener('before-quit', onBeforeQuit);
+  };
 };
