@@ -8,15 +8,16 @@ import {
   Show,
 } from 'solid-js';
 
+import { areJapanese } from '@/plugins/synced-lyrics/lyrics-language';
 import { config } from '@/plugins/synced-lyrics/renderer/renderer';
 import { romanize } from '@/plugins/synced-lyrics/renderer/utils';
 
 export type Line = { timeInMs: number; text: string };
 
-const Romanized = (props: { text: string }) => {
+const Romanized = (props: { text: string; isJapanese: boolean }) => {
   const [romanized] = createResource(
-    () => props.text,
-    (text) => romanize(text).catch(() => text),
+    () => ({ text: props.text, isJapanese: props.isJapanese }),
+    ({ text, isJapanese }) => romanize(text, isJapanese).catch(() => text),
   );
   return (
     <Show when={romanized() !== props.text && romanized()}>
@@ -38,6 +39,10 @@ export const Lyrics = (props: {
     const now = props.time * 1000;
     return props.lines.filter(({ timeInMs }) => timeInMs <= now).length - 1;
   });
+
+  const isJapanese = createMemo(() =>
+    areJapanese(props.lines.map((line) => line.text)),
+  );
 
   const center = (behavior: ScrollBehavior) => {
     const line = list.children[Math.max(0, current())] as
@@ -78,7 +83,7 @@ export const Lyrics = (props: {
             >
               {line.text.trim() || '♪'}
               <Show when={config()?.romanization}>
-                <Romanized text={line.text} />
+                <Romanized isJapanese={isJapanese()} text={line.text} />
               </Show>
             </button>
           )}

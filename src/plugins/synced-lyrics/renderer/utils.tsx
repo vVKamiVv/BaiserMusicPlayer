@@ -264,8 +264,8 @@ const handlers: Record<string, (line: string) => Promise<string> | string> = {
   hi: romanizeHindi,
 };
 
-export const romanize = async (line: string) => {
-  const lang = detect(line);
+export const romanize = async (line: string, isJapaneseSong = false) => {
+  const lang = isJapaneseSong && hasChinese([line]) ? 'ja' : detect(line);
 
   const handler = handlers[lang];
   if (handler) {

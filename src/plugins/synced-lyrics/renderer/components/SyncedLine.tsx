@@ -15,6 +15,7 @@ import { createFurigana, Furigana } from './Furigana';
 
 import { clickLine } from '../line-sync';
 import { config, currentTime } from '../renderer';
+import { isJapaneseSong } from '../store';
 import { translationOf } from '../translation';
 import {
   canonicalize,
@@ -110,7 +111,7 @@ export const SyncedLine = (props: SyncedLineProps) => {
     const input = canonicalize(text());
     if (!config()?.romanization) return;
 
-    romanize(input).then((result) => {
+    romanize(input, isJapaneseSong()).then((result) => {
       setRomanization(canonicalize(result));
     });
   });

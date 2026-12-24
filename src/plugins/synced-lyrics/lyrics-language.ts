@@ -14,8 +14,7 @@ const KANA = /[぀-ヿㇰ-ㇿｦ-ﾟ]/g;
 const HAN = /[㐀-䶿一-鿿豈-﫿]/g;
 const LATIN = /[a-zÀ-ɏ]/gi;
 
-const count = (text: string, regex: RegExp) =>
-  text.match(regex)?.length ?? 0;
+const count = (text: string, regex: RegExp) => text.match(regex)?.length ?? 0;
 
 /**
  * Guesses the language of lyrics from the scripts they are written in.
@@ -42,6 +41,10 @@ export const detectLyricsLanguage = (
   if (kana * 10 >= cjk) return 'japanese';
   return 'chinese';
 };
+
+/** Then a line without kana is Japanese too, and not Chinese */
+export const areJapanese = (lines: string[]) =>
+  detectLyricsLanguage(lines.join('\n')) === 'japanese';
 
 /** A title written in Korean, Japanese or Chinese, so its lyrics should be too */
 export const hasNativeTitle = (...titles: (string | undefined)[]) =>

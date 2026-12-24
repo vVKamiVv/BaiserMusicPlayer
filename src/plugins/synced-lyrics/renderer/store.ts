@@ -5,7 +5,7 @@ import { getSongInfo } from '@/providers/song-info-front';
 
 import { reactiveOwner } from './reactive-root';
 
-import { detectLyricsLanguage } from '../lyrics-language';
+import { areJapanese } from '../lyrics-language';
 import {
   type ProviderName,
   providerNames,
@@ -59,9 +59,7 @@ export const currentTexts = runWithOwner(reactiveOwner, () =>
 )!;
 
 export const isJapaneseSong = runWithOwner(reactiveOwner, () =>
-  createMemo(
-    () => detectLyricsLanguage(currentTexts().join('\n')) === 'japanese',
-  ),
+  createMemo(() => areJapanese(currentTexts())),
 )!;
 
 type VideoId = string;

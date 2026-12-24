@@ -3,6 +3,7 @@ import { createEffect, createMemo, createSignal, Show } from 'solid-js';
 import { createFurigana, Furigana } from './Furigana';
 
 import { config } from '../renderer';
+import { isJapaneseSong } from '../store';
 import { translationOf } from '../translation';
 import {
   canonicalize,
@@ -31,7 +32,7 @@ export const PlainLyrics = (props: PlainLyricsProps) => {
     if (!config()?.romanization) return;
 
     const input = canonicalize(text());
-    romanize(input).then((result) => {
+    romanize(input, isJapaneseSong()).then((result) => {
       setRomanization(canonicalize(result));
     });
   });
