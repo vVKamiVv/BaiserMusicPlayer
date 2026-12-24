@@ -120,7 +120,7 @@ export const importThemes = async (win: BrowserWindow) => {
 };
 
 /** The updates of all pages that follow the themes */
-const updates = new Set<(changed?: string) => void>();
+const updates = new Set<(again?: boolean) => void>();
 /** What the theme editor shows. Empty while it is closed. */
 let draft: string[] = [];
 
@@ -134,7 +134,8 @@ const makeCss = (values: ThemeValues, picture: string) =>
 /** Shows a theme in YouTube Music's page without saving it, or what is active again */
 export const previewTheme = (values?: ThemeValues, picture = '') => {
   draft = values ? makeCss(values, picture) : [];
-  for (const update of updates) update();
+  // The one that comes back would else win against those that stayed
+  for (const update of updates) update(!values);
 };
 
 export const openMadeTheme = (file: string) => {
@@ -185,10 +186,15 @@ export const saveMadeTheme = (
     throw error;
   }
 
-  const others = getActive().filter(
-    (other) => other !== before && other !== file && !isWholeLook(other),
+  const active = getActive().filter(
+    (other) => other === before || (other !== file && !isWholeLook(other)),
   );
-  config.set('options.themes', [...others, file]);
+  config.set(
+    'options.themes',
+    before && active.includes(before)
+      ? active.map((other) => (other === before ? file : other))
+      : [...active, file],
+  );
   if (old !== undefined && !isOld) {
     try {
       fs.rmSync(locate(old));
@@ -197,7 +203,7 @@ export const saveMadeTheme = (
     }
   }
   draft = [];
-  for (const update of updates) update(file);
+  for (const update of updates) update(true);
   return undefined;
 };
 
@@ -240,14 +246,12 @@ export const setupThemes = (
     return !!values && !findProblems(values).length;
   };
 
-  /** `changed` is an active file with new content */
-  const update = (changed?: string) => {
+  /** `again` inserts all of them anew, in their order and with their new content */
+  const update = (again = false) => {
     if (webContents.isDestroyed() || !webContents.getURL()) return;
     const shown = isYouTube ? draft : [];
     const active = [...getActive().filter(isForUs), ...shown];
-    const gone = [...applied].filter(
-      ([css]) => css === changed || !active.includes(css),
-    );
+    const gone = [...applied].filter(([css]) => again || !active.includes(css));
     for (const [css] of gone) applied.delete(css);
     for (const css of active) {
       if (applied.has(css)) continue;

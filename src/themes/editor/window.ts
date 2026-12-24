@@ -13,6 +13,7 @@ import { cleanValues, isPicture, presets, type ThemeValues } from '../made';
 
 const textIds = [
   'accent',
+  'album-colors',
   'background',
   'blur',
   'cancel',
@@ -51,6 +52,8 @@ export type EditorState = {
   name: string;
   values: ThemeValues;
   hasPicture: boolean;
+  /** Album Color Theme changes the background */
+  hasAlbumColors: boolean;
 };
 
 const WIDTH = 400;
@@ -113,7 +116,7 @@ export const openThemeEditor = (
   win.removeMenu();
 
   const { ipc } = win.webContents;
-  ipc.handle('theme-editor:get', (): EditorState => ({
+  ipc.handle('theme-editor:get', async (): Promise<EditorState> => ({
     language: config.get('options.language') ?? 'en',
     texts: Object.fromEntries(
       textIds.map((id) => [id, t(`main.theme-editor.${id}`)]),
@@ -122,6 +125,7 @@ export const openThemeEditor = (
     name,
     values,
     hasPicture: !!picture,
+    hasAlbumColors: await config.plugins.isEnabled('album-color-theme'),
   }));
   ipc.on('theme-editor:values', (_, given: unknown) => {
     values = cleanValues(given);

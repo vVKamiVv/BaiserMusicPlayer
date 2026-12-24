@@ -111,6 +111,7 @@ const createEditor = ({
   name,
   values,
   hasPicture,
+  hasAlbumColors,
 }: EditorState) => {
   /** Dragging in the colour picker gives many values at once */
   let waiting: number | undefined;
@@ -312,7 +313,13 @@ const createEditor = ({
           startFrom(texts['preset-nocturne'], 'nocturne'),
         ),
       ),
-      section(texts.colors, ...colorInputs.map(({ line }) => line)),
+      section(
+        texts.colors,
+        ...colorInputs.map(({ line }) => line),
+        ...(hasAlbumColors
+          ? [el('small', { className: 'note' }, texts['album-colors'])]
+          : []),
+      ),
       warnings,
       section(texts.shape, radius.line, row(texts.font, fontSelect), fontName),
       section(

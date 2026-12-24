@@ -263,6 +263,7 @@
     },
     "theme-editor": {
       "accent": "Accent",
+      "album-colors": "Album Color Theme is on. It mixes the background and the surfaces with the colors of the cover.",
       "background": "Background",
       "bad-name": "A theme can't have this name. Some characters, such as : and ?, are not possible.",
       "blur": "Blur",

@@ -29,6 +29,10 @@ h2 {
   flex: 1;
 }
 
+small.note {
+  padding: 10px 14px;
+}
+
 .buttons {
   display: flex;
   flex-wrap: wrap;
