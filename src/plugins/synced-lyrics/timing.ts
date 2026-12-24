@@ -58,11 +58,17 @@ export const retimeLines = <T extends Omit<LineLyrics, 'status'>>(
 ): T[] => {
   if (from.rate === to.rate && from.start === to.start) return lines;
 
+  const move = (time: number) =>
+    ((time - from.start) / from.rate) * to.rate + to.start;
+
   return lines.map((line) => {
-    const time = (line.timeInMs - from.start) / from.rate;
-    const timeInMs = time * to.rate + to.start;
+    const timeInMs = move(line.timeInMs);
     return {
       ...line,
+      words: line.words?.map((word) => ({
+        ...word,
+        timeInMs: move(word.timeInMs),
+      })),
       time: formatTime(timeInMs),
       timeInMs,
       duration: (line.duration / from.rate) * to.rate,

@@ -16,14 +16,23 @@ import {
   NotFoundKaomoji,
   SyncedLine,
   PlainLyrics,
+  TranslationCredit,
 } from './components';
 import { LyricsPicker } from './components/LyricsPicker';
 import { isSyncing } from './line-sync';
 import { reactiveOwner } from './reactive-root';
 import { currentLyrics, pickerMenuOpen } from './store';
+import { translationCredit } from './translation';
 import { selectors } from './utils';
 
-import type { LineLyrics, SyncedLyricsPluginConfig } from '../types';
+import type { LineLyrics, SyncedLyricsPluginConfig, TextSize } from '../types';
+
+const textSizes: Record<TextSize, number> = {
+  'small': 0.8,
+  'normal': 1,
+  'large': 1.25,
+  'very-large': 1.5,
+};
 
 export const [isVisible, setIsVisible] = createSignal<boolean>(false);
 export const [config, setConfig] =
@@ -33,6 +42,12 @@ runWithOwner(reactiveOwner, () => {
   createEffect(() => {
     if (!config()?.enabled) return;
     const root = document.documentElement;
+
+    root.dataset.lyricsAlignment = config()?.textAlignment;
+    root.style.setProperty(
+      '--lyrics-text-size',
+      `${textSizes[config()?.textSize ?? 'normal'] ?? 1}`,
+    );
 
     // Set the line effect
     switch (config()?.lineEffect) {
@@ -100,7 +115,10 @@ runWithOwner(reactiveOwner, () => {
         root.style.setProperty('--lyrics-active-font-weight', '700');
         root.style.setProperty('--lyrics-active-opacity', '1');
         root.style.setProperty('--lyrics-active-scale', '1');
-        root.style.setProperty('--lyrics-active-offset', '5%');
+        root.style.setProperty(
+          '--lyrics-active-offset',
+          config()?.textAlignment === 'right' ? '-5%' : '5%',
+        );
         break;
       case 'focus':
         root.style.setProperty(
@@ -141,9 +159,11 @@ type LyricsRendererChild =
   | {
       kind: 'PlainLine';
       line: string;
-    };
+    }
+  | { kind: 'TranslationCredit' };
 
 const lyricsPicker: LyricsRendererChild = { kind: 'LyricsPicker' };
+const credit: LyricsRendererChild = { kind: 'TranslationCredit' };
 
 export const [currentTime, setCurrentTime] = createSignal<number>(-1);
 export const LyricsRenderer = () => {
@@ -312,7 +332,11 @@ export const LyricsRenderer = () => {
           keepMounted: [0],
           overscan: 4,
         }}
-        data={[lyricsPicker, ...children()]}
+        data={[
+          lyricsPicker,
+          ...children(),
+          ...(translationCredit() ? [credit] : []),
+        ]}
       >
         {(props, idx) => {
           if (typeof props === 'undefined') return null;
@@ -338,6 +362,8 @@ export const LyricsRenderer = () => {
             case 'PlainLine': {
               return <PlainLyrics {...props} />;
             }
+            case 'TranslationCredit':
+              return <TranslationCredit />;
           }
         }}
       </VList>

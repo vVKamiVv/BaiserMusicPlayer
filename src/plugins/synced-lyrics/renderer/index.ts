@@ -6,6 +6,7 @@ import { sendLyricsToMiniPlayer } from './mini-player';
 import { disposeReactiveRoot } from './reactive-root';
 import { setConfig, setCurrentTime } from './renderer';
 import { fetchLyrics } from './store';
+import { translateShownLyrics } from './translation';
 import { selectors, tabStates } from './utils';
 
 import type { SyncedLyricsPluginConfig } from '../types';
@@ -86,6 +87,7 @@ export const renderer = createRenderer<
     if (current.videoId) fetchLyrics(current);
 
     sendLyricsToMiniPlayer(ctx);
+    translateShownLyrics();
   },
 
   stop(ctx: RendererContext<SyncedLyricsPluginConfig>) {
