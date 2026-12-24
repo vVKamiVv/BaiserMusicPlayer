@@ -34,9 +34,6 @@ importers:
       '@electron/remote':
         specifier: 2.1.4
         version: 2.1.4(electron@45.8.2(supports-color@7.2.0))
-      '@ffmpeg.wasm/core-mt':
-        specifier: 0.12.0
-        version: 0.12.0
       '@ffmpeg.wasm/main':
         specifier: 0.12.0
         version: 0.12.0
@@ -687,9 +684,6 @@ packages:
   '@eslint/plugin-kit@0.4.1':
     resolution: {integrity: sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
-
-  '@ffmpeg.wasm/core-mt@0.12.0':
-    resolution: {integrity: sha512-M9pjL7JQX4AYl3WI8vGcPGPTz/O7JmhW8ac/fHA3oXTxoRAPwYSY/OsY1N9C0XahIM0+fxa1QSLN9Ekz8sBM/Q==}
 
   '@ffmpeg.wasm/main@0.12.0':
     resolution: {integrity: sha512-LILAKTrU3Rga2iXLsF9jeFxe2hNQFjWlrKuXPWSdCFeQ7Kg69fO4WwjNJ0CzjOyO6qtndRQMNKqf//N4fLYUBA==}
@@ -4695,8 +4689,6 @@ snapshots:
     dependencies:
       '@eslint/core': 0.17.0
       levn: 0.4.1
-
-  '@ffmpeg.wasm/core-mt@0.12.0': {}
 
   '@ffmpeg.wasm/main@0.12.0':
     dependencies:

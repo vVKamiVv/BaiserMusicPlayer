@@ -41,6 +41,7 @@ import {
 } from '@/providers/song-info';
 import { LoggerPrefix } from '@/utils';
 
+import { fetchFFmpegCore } from './ffmpeg-core';
 import {
   attachWindow,
   clearFinishedTasks,
@@ -127,8 +128,10 @@ const AUTO_DOWNLOAD_MEMORY = 500;
 /** Resolves after the given delay */
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+const ffmpegFolder = () => join(app.getPath('userData'), 'ffmpeg');
 const ffmpeg = lazyVar.lazy(async () =>
   (await import('@ffmpeg.wasm/main')).createFFmpeg({
+    corePath: join(ffmpegFolder(), 'ffmpeg-core.js'),
     log: false,
     logger() {}, // Console.log,
     progress() {}, // Console.log,
@@ -911,6 +914,7 @@ async function iterableStreamToProcessedUint8Array({
 
     const ffmpegInstance = await ffmpeg.get();
     if (!ffmpegInstance.isLoaded()) {
+      await fetchFFmpegCore(ffmpegFolder(), getNetFetchAsFetch());
       await ffmpegInstance.load();
     }
 
