@@ -1,9 +1,12 @@
 export interface PlaybackSpeedSliderProps {
   speed: number;
   title: string;
-  onImmediateValueChanged?: (value: CustomEvent<{ value: number }>) => void;
+  onSpeedChange?: (speed: number) => void;
   onWheel?: (event: WheelEvent) => void;
 }
+
+/** Where the knob goes: the slider only has steps of 0.125, up to 2 */
+const toKnob = (speed: number) => Math.min(Math.round(speed * 8) / 8, 2);
 
 export const PlaybackSpeedSlider = (props: PlaybackSpeedSliderProps) => (
   <div
@@ -28,14 +31,19 @@ export const PlaybackSpeedSlider = (props: PlaybackSpeedSliderProps) => (
         dir="ltr"
         max="2"
         min="0"
-        on:immediate-value-changed={(e) => props.onImmediateValueChanged?.(e)}
+        on:immediate-value-changed={({
+          detail: { value },
+        }: CustomEvent<{ value: number }>) => {
+          // Also comes when the knob follows a speed that was set elsewhere
+          if (value !== toKnob(props.speed)) props.onSpeedChange?.(value);
+        }}
         onWheel={(e) => props.onWheel?.(e)}
         role="slider"
         step="0.125"
         style={{ 'display': 'inherit !important' }}
         tabindex="0"
         title={props.title}
-        value={props.speed}
+        value={toKnob(props.speed)}
       >
         <div class="style-scope tp-yt-paper-slider" id="sliderContainer">
           <div class="bar-container style-scope tp-yt-paper-slider">

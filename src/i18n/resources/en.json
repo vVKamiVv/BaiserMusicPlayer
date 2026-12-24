@@ -869,13 +869,26 @@
       }
     },
     "playback-speed": {
-      "description": "Listen fast, listen slow! Adds a slider that controls song speed",
+      "description": "Listen fast, listen slow! Adds a speed slider, presets and reverb to the song menu",
       "menu": {
-        "pitch-follows-speed": "Pitch follows speed (like a record player)"
+        "pitch-follows-speed": "Pitch follows speed (like a record player)",
+        "remember-per-song": "Remember for each song"
       },
       "name": "Playback Speed",
       "templates": {
-        "button": "Speed"
+        "button": "Speed",
+        "presets": {
+          "label": "Presets",
+          "nightcore": "Nightcore",
+          "normal": "Normal",
+          "slowed": "Slowed"
+        },
+        "reverb": {
+          "label": "Reverb",
+          "light": "Light",
+          "off": "Off",
+          "strong": "Strong"
+        }
       }
     },
     "precise-volume": {

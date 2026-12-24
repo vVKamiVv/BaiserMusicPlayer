@@ -1,0 +1,52 @@
+.playback-speed-presets,
+.playback-speed-reverb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 0 16px;
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.playback-speed-reverb {
+  height: 48px;
+}
+
+.playback-speed-presets button,
+.playback-speed-reverb select {
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid var(--bmp-line, #aaa);
+  border-radius: var(--bmp-radius, 8px);
+  background: var(--bmp-background, #212121);
+  color: inherit;
+  color-scheme: dark;
+  font: inherit;
+}
+
+.playback-speed-reverb select {
+  margin-left: auto;
+}
+
+.playback-speed-presets button {
+  flex: 1 1 auto;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.playback-speed-presets button:hover {
+  background: var(--bmp-hover, #3d3d3d);
+}
+
+.playback-speed-presets button[aria-pressed='true'] {
+  border-color: var(--bmp-text, #fff);
+  background: var(--bmp-text, #fff);
+  color: var(--bmp-background, #212121);
+}
+
+.playback-speed-presets button:focus-visible,
+.playback-speed-reverb select:focus-visible {
+  outline: 2px solid var(--bmp-text, #fff);
+  outline-offset: 2px;
+}

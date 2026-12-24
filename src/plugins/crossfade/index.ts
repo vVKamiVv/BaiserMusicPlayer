@@ -326,6 +326,7 @@ export default createPlugin<
           return;
         }
         songSpeed = video.playbackRate;
+        audio.preservesPitch = video.preservesPitch;
         transitionFactor = getSongFactor(api);
         const offset = audio.currentTime - songTime();
         if (Math.abs(offset) > 0.5) {
