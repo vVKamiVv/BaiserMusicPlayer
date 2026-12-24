@@ -17,29 +17,23 @@ import type { MenuTemplate } from './menu';
 
 // Prevent tray being garbage collected
 let tray: Electron.Tray | undefined;
+// What plugins want a click to do. They start before the tray is there.
+let onClick: (() => boolean) | undefined;
+let onDoubleClick: TrayEvent | undefined;
 
 type TrayEvent = (
   event: Electron.KeyboardEvent,
   bounds: Electron.Rectangle,
 ) => void;
 
-export const setTrayOnClick = (fn: TrayEvent) => {
-  if (!tray) {
-    return;
-  }
-
-  tray.removeAllListeners('click');
-  tray.on('click', fn);
+/** `fn` returns false when it did nothing, so that the usual click follows */
+export const setTrayOnClick = (fn: () => boolean) => {
+  onClick = fn;
 };
 
 // Won't do anything on macOS since its disabled
 export const setTrayOnDoubleClick = (fn: TrayEvent) => {
-  if (!tray) {
-    return;
-  }
-
-  tray.removeAllListeners('double-click');
-  tray.on('double-click', fn);
+  onDoubleClick = fn;
 };
 
 export const setUpTray = (app: Electron.App, win: Electron.BrowserWindow) => {
@@ -78,9 +72,12 @@ export const setUpTray = (app: Electron.App, win: Electron.BrowserWindow) => {
   // MacOS only
   tray.setIgnoreDoubleClickEvents(true);
 
+  tray.on('double-click', (event, bounds) => onDoubleClick?.(event, bounds));
   tray.on('click', () => {
     if (config.get('options.trayClickPlayPause')) {
       playPause();
+    } else if (onClick?.()) {
+      // A plugin did something
     } else if (win.isVisible()) {
       win.hide();
       app.dock?.hide();

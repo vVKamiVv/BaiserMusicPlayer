@@ -4,6 +4,7 @@ import { createSignal, For, onMount, Show } from 'solid-js';
 import { t } from '@/i18n';
 import { getSongInfo } from '@/providers/song-info-front';
 import { LitElementWrapper } from '@/solit';
+import { formatSeconds } from '@/utils/format-seconds';
 
 import { getLyricsChoice, setLyricsChoice } from '../../lyrics-choice';
 import { cleanTitle, isAltered } from '../../original-song';
@@ -12,11 +13,6 @@ import { providers } from '../../providers/renderer';
 import { lyricsStore, retrySearch } from '../store';
 
 import type { LRCLIBItem } from '../../providers/LRCLib';
-
-const formatLength = (seconds: number) =>
-  `${Math.floor(seconds / 60)}:${Math.floor(seconds % 60)
-    .toString()
-    .padStart(2, '0')}`;
 
 /** What to look for first: the lyrics shown now, or else the song's name */
 const firstQuery = () => {
@@ -134,7 +130,7 @@ export const LyricsSearch = (props: {
               >
                 <span class="lyrics-search-title">{item.trackName}</span>
                 <span class="lyrics-search-length">
-                  {formatLength(item.duration)}
+                  {formatSeconds(item.duration)}
                 </span>
                 <span class="lyrics-search-details">
                   {[item.artistName, item.albumName]

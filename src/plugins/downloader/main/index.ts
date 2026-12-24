@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { types } from 'node:util';
 
@@ -58,6 +58,7 @@ import {
   updateTask,
 } from './progress';
 import { enqueue, isQueued } from './queue';
+import { findSongFile, saveFile, songUrl } from './song-file';
 import {
   cropMaxWidth,
   getFolder,
@@ -734,10 +735,12 @@ async function downloadSongUnsafe(request: SongRequest, taskId: string) {
   }
 
   metadata.trackId = request.trackId;
+  metadata.url = songUrl(id);
 
   const dir = request.folder || defaultDownloadFolder();
+  // The full title, as the clean one is the same for a song and its live version
   const name = `${metadata.artist ? `${metadata.artist} - ` : ''}${
-    metadata.title
+    info.basic_info.title
   }`;
   updateTask(taskId, { title: metadata.title, artist: metadata.artist });
 
@@ -783,16 +786,15 @@ async function downloadSongUnsafe(request: SongRequest, taskId: string) {
     targetFileExtension = presetSetting?.extension ?? 'mp3';
   }
 
-  let filename = filenamify(`${name}.${targetFileExtension}`, {
-    replacement: '_',
-    maxLength: 255,
-  });
-  if (!is.macOS()) {
-    filename = filename.normalize('NFC');
-  }
-  const filePath = join(dir, filename);
+  const { path: filePath, exists } = findSongFile(
+    dir,
+    name,
+    targetFileExtension,
+    id,
+    config.skipExisting,
+  );
 
-  if (config.skipExisting && existsSync(filePath)) {
+  if (config.skipExisting && exists) {
     feedback(null);
     finishTask(taskId, 'skipped');
     return;
@@ -839,7 +841,7 @@ async function downloadSongUnsafe(request: SongRequest, taskId: string) {
   if (fileBuffer) {
     updateTask(taskId, { status: 'saving', progress: 0.98 });
     feedback(t('plugins.downloader.backend.feedback.saving'));
-    writeFileSync(filePath, fileBuffer);
+    saveFile(filePath, fileBuffer);
   }
 
   feedback(null);
@@ -1004,6 +1006,10 @@ async function writeID3(buffer: Buffer, metadata: CustomSongInfo) {
     );
   }
 
+  if (metadata.url) {
+    tags.audioSourceUrl = metadata.url;
+  }
+
   if (metadata.trackId) {
     tags.trackNumber = metadata.trackId;
   }
@@ -1057,6 +1063,7 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
 
   let playlist: YTMusic.Playlist;
   const items: YTNodes.MusicResponsiveListItem[] = [];
+  const maxItems = config.playlistMaxItems;
   try {
     await waitForSession();
     playlist = await yt.music.getPlaylist(playlistId);
@@ -1067,6 +1074,18 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
       );
 
       items.push(...filteredItems);
+
+      let page = playlist;
+      while (page.has_continuation && (!maxItems || items.length < maxItems)) {
+        page = await page.getContinuation();
+
+        items.push(
+          ...page.items.filter(
+            (item): item is YTNodes.MusicResponsiveListItem =>
+              item instanceof YTNodes.MusicResponsiveListItem,
+          ),
+        );
+      }
     }
   } catch (error: unknown) {
     sendFeedback();
@@ -1100,18 +1119,6 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
       ?.as(YTNodes.MusicResponsiveListItemFlexColumn)?.title?.text ??
     'NO_TITLE';
   const isAlbum = !normalPlaylistTitle;
-
-  const maxItems = config.playlistMaxItems;
-  while (playlist.has_continuation && (!maxItems || items.length < maxItems)) {
-    playlist = await playlist.getContinuation();
-
-    const filteredItems = playlist.items.filter(
-      (item): item is YTNodes.MusicResponsiveListItem =>
-        item instanceof YTNodes.MusicResponsiveListItem,
-    );
-
-    items.push(...filteredItems);
-  }
 
   const selectedItems =
     maxItems && maxItems > 0 ? items.slice(0, maxItems) : items;
@@ -1284,6 +1291,7 @@ function getFFmpegMetadataArgs(metadata: CustomSongInfo) {
     ...(metadata.title ? ['-metadata', `title=${metadata.title}`] : []),
     ...(metadata.artist ? ['-metadata', `artist=${metadata.artist}`] : []),
     ...(metadata.album ? ['-metadata', `album=${metadata.album}`] : []),
+    ...(metadata.url ? ['-metadata', `comment=${metadata.url}`] : []),
     ...(metadata.trackId ? ['-metadata', `track=${metadata.trackId}`] : []),
   ];
 }

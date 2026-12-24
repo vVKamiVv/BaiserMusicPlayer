@@ -80,9 +80,3 @@ export const snakeToCamel = (string_: string) =>
   string_.replaceAll(/([-_][a-z]|^[a-z])/g, (group) =>
     group.toUpperCase().replace('-', ' ').replace('_', ' '),
   );
-
-export const secondsToMinutes = (seconds: number) => {
-  const minutes = Math.floor(seconds / 60);
-  const secondsLeft = seconds % 60;
-  return `${minutes}:${secondsLeft < 10 ? '0' : ''}${secondsLeft}`;
-};

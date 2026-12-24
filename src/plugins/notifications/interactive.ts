@@ -14,8 +14,10 @@ import {
 } from '@/providers/song-info';
 import { setTrayOnClick, setTrayOnDoubleClick } from '@/tray';
 import { mediaIcons } from '@/types/media-icons';
+import { formatSeconds } from '@/utils/format-seconds';
 
-import { notificationImage, secondsToMinutes, ToastStyles } from './utils';
+import { escapeXml } from './escape-xml';
+import { notificationImage, ToastStyles } from './utils';
 
 import type { NotificationsPluginConfig } from './index';
 import type { BackendContext } from '@/types/contexts';
@@ -42,7 +44,7 @@ export default (
       icon = iconSrc;
     }
 
-    savedNotification = new Notification({
+    const notification = new Notification({
       title: songInfo.title || 'Playing',
       body: songInfo.artist,
       icon: iconSrc,
@@ -54,14 +56,19 @@ export default (
       toastXml: getXml(songInfo, icon),
     });
 
-    // To fix the notification not closing
-    setTimeout(() => savedNotification?.close(), 5000);
+    savedNotification = notification;
 
-    savedNotification.on('close', () => {
-      savedNotification = undefined;
+    // To fix the notification not closing
+    setTimeout(() => {
+      if (savedNotification === notification) notification.close();
+    }, 5000);
+
+    notification.on('close', () => {
+      // The next song may have its notification already
+      if (savedNotification === notification) savedNotification = undefined;
     });
 
-    savedNotification.show();
+    notification.show();
   };
 
   const getXml = (songInfo: SongInfo, iconSrc: string) => {
@@ -120,7 +127,7 @@ export default (
                 ? ''
                 : kind.charAt(0).toUpperCase() + kind.slice(1)
             }"\
-            imageUri="file:///${selectIcon(kind)}"
+            imageUri="file:///${escapeXml(selectIcon(kind))}"
         `;
   };
 
@@ -156,9 +163,9 @@ export default (
   ) =>
     toast(
       `\
-            <image id="1" src="${imgSrc}" name="Image" ${placement}/>
-            <text id="1">${title}</text>
-            <text id="2">${artist}</text>\
+            <image id="1" src="${escapeXml(imgSrc)}" name="Image" ${placement}/>
+            <text id="1">${escapeXml(title)}</text>
+            <text id="2">${escapeXml(artist)}</text>\
 `,
       isPaused ?? false,
     );
@@ -175,12 +182,12 @@ export default (
   const xmlBannerTopCustom = (songInfo: SongInfo, imgSrc: string) =>
     toast(
       `\
-            <image id="1" src="${imgSrc}" name="Image" />
+            <image id="1" src="${escapeXml(imgSrc)}" name="Image" />
             <text>ㅤ</text>
             <group>
                 <subgroup>
-                    <text hint-style="body">${songInfo.title}</text>
-                    <text hint-style="captionSubtle">${songInfo.artist}</text>
+                    <text hint-style="body">${escapeXml(songInfo.title)}</text>
+                    <text hint-style="captionSubtle">${escapeXml(songInfo.artist)}</text>
                 </subgroup>
                 ${xmlMoreData(songInfo)}
             </group>\
@@ -192,12 +199,12 @@ export default (
 <subgroup hint-textStacking="bottom">
     ${
       album
-        ? `<text hint-style="captionSubtle" hint-wrap="true" hint-align="right">${album}</text>`
+        ? `<text hint-style="captionSubtle" hint-wrap="true" hint-align="right">${escapeXml(album)}</text>`
         : ''
     }
-    <text hint-style="captionSubtle" hint-wrap="true" hint-align="right">${secondsToMinutes(
+    <text hint-style="captionSubtle" hint-wrap="true" hint-align="right">${formatSeconds(
       elapsedSeconds ?? 0,
-    )} / ${secondsToMinutes(songDuration)}</text>
+    )} / ${formatSeconds(songDuration)}</text>
 </subgroup>\
 `;
 
@@ -212,11 +219,11 @@ export default (
                 <subgroup hint-weight="1" hint-textStacking="center">
                     <text hint-align="center" hint-style="${titleFontPicker(
                       title,
-                    )}">${title}</text>
-                    <text hint-align="center" hint-style="SubtitleSubtle">${artist}</text>
+                    )}">${escapeXml(title)}</text>
+                    <text hint-align="center" hint-style="SubtitleSubtle">${escapeXml(artist)}</text>
                 </subgroup>
             </group>
-            <image id="1" src="${imgSrc}" name="Image"  hint-removeMargin="true" />\
+            <image id="1" src="${escapeXml(imgSrc)}" name="Image"  hint-removeMargin="true" />\
 `,
       isPaused ?? false,
     );
@@ -227,14 +234,14 @@ export default (
   ) =>
     toast(
       `\
-            <image id="1" src="${imgSrc}" name="Image" />
+            <image id="1" src="${escapeXml(imgSrc)}" name="Image" />
             <text>ㅤ</text>
             <group>
                 <subgroup hint-weight="1" hint-textStacking="center">
                     <text hint-align="center" hint-style="${titleFontPicker(
                       title,
-                    )}">${title}</text>
-                    <text hint-align="center" hint-style="SubtitleSubtle">${artist}</text>
+                    )}">${escapeXml(title)}</text>
+                    <text hint-align="center" hint-style="SubtitleSubtle">${escapeXml(artist)}</text>
                 </subgroup>
             </group>\
 `,
@@ -287,27 +294,32 @@ export default (
     }
   });
 
-  if (config().trayControls) {
-    setTrayOnClick(() => {
-      if (savedNotification) {
-        savedNotification.close();
-        savedNotification = undefined;
-      } else if (savedSongInfo) {
-        sendNotification({
-          ...savedSongInfo,
-          elapsedSeconds: currentSeconds,
-        });
-      }
-    });
+  setTrayOnClick(() => {
+    if (!config().trayControls) return false;
 
-    setTrayOnDoubleClick(() => {
-      if (win.isVisible()) {
-        win.hide();
-      } else {
-        win.show();
-      }
-    });
-  }
+    if (savedNotification) {
+      savedNotification.close();
+      savedNotification = undefined;
+    } else if (savedSongInfo) {
+      sendNotification({
+        ...savedSongInfo,
+        elapsedSeconds: currentSeconds,
+      });
+    } else {
+      return false;
+    }
+    return true;
+  });
+
+  setTrayOnDoubleClick(() => {
+    if (!config().trayControls) return;
+
+    if (win.isVisible()) {
+      win.hide();
+    } else {
+      win.show();
+    }
+  });
 
   app.once('before-quit', () => {
     savedNotification?.close();
