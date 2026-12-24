@@ -27,6 +27,8 @@ const resolveAlias = {
 
 export default defineConfig(({ mode }) => {
   const isDev = mode === 'development';
+  // The notices of all bundled packages. electron-builder.yml puts them next to the app
+  const license = { fileName: 'licenses.md' };
 
   const mainAndPreloadExcludes = ['electron', 'original-fs', 'custom-electron-prompt', ...builtinModules];
   const mainConfig: MainViteConfig = {
@@ -72,6 +74,7 @@ export default defineConfig(({ mode }) => {
       minify: !isDev,
       cssMinify: !isDev,
       sourcemap: isDev ? 'inline' : undefined,
+      license,
       externalizeDeps: false,
     },
     resolve: {
@@ -113,6 +116,7 @@ export default defineConfig(({ mode }) => {
       minify: !isDev,
       cssMinify: !isDev,
       sourcemap: isDev ? 'inline' : undefined,
+      license,
       externalizeDeps: false,
     },
     resolve: {
@@ -150,6 +154,7 @@ export default defineConfig(({ mode }) => {
       minify: !isDev,
       cssMinify: !isDev,
       sourcemap: isDev ? 'inline' : undefined,
+      license,
     },
     resolve: {
       alias: resolveAlias,
