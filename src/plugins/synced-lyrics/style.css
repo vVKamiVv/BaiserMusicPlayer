@@ -172,6 +172,27 @@
   font-size: 0.7em;
 }
 
+.translation-credit {
+  padding: 1.6rem 1.5rem;
+  color: var(--ytmusic-text-secondary);
+  font-size: 1.3rem;
+  text-align: var(--lyrics-alignment);
+
+  & a {
+    color: inherit;
+    text-decoration: underline;
+
+    &:hover {
+      color: var(--ytmusic-text-primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentcolor;
+      outline-offset: 2px;
+    }
+  }
+}
+
 .text-lyrics > span > span {
   display: inline-block;
   white-space: pre-wrap;

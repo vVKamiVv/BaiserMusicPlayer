@@ -9,12 +9,17 @@ import type {
   SyncedLyricsPluginConfig,
   TextAlignment,
   TextSize,
+  TranslationSource,
 } from './types';
 import type { MenuContext } from '@/types/contexts';
 import type { MenuItemConstructorOptions } from 'electron';
 
 const textSizes: TextSize[] = ['small', 'normal', 'large', 'very-large'];
 const textAlignments: TextAlignment[] = ['left', 'center', 'right'];
+const translationSources: TranslationSource[] = [
+  'genius-then-google',
+  'only-genius',
+];
 
 export const menu = async (
   ctx: MenuContext<SyncedLyricsPluginConfig>,
@@ -218,6 +223,21 @@ export const menu = async (
       click(item) {
         ctx.setConfig({ translation: item.checked });
       },
+    },
+    {
+      label: t('plugins.synced-lyrics.menu.translation-source.label'),
+      toolTip: t('plugins.synced-lyrics.menu.translation-source.tooltip'),
+      type: 'submenu',
+      submenu: translationSources.map((translationSource) => ({
+        label: t(
+          `plugins.synced-lyrics.menu.translation-source.submenu.${translationSource}`,
+        ),
+        type: 'radio',
+        checked: config.translationSource === translationSource,
+        click() {
+          ctx.setConfig({ translationSource });
+        },
+      })),
     },
     {
       label: t('plugins.synced-lyrics.menu.translation-language.label'),

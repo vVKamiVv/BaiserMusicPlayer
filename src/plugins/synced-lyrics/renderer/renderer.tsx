@@ -16,11 +16,13 @@ import {
   NotFoundKaomoji,
   SyncedLine,
   PlainLyrics,
+  TranslationCredit,
 } from './components';
 import { LyricsPicker } from './components/LyricsPicker';
 import { isSyncing } from './line-sync';
 import { reactiveOwner } from './reactive-root';
 import { currentLyrics, pickerMenuOpen } from './store';
+import { translationCredit } from './translation';
 import { selectors } from './utils';
 
 import type { LineLyrics, SyncedLyricsPluginConfig, TextSize } from '../types';
@@ -157,9 +159,11 @@ type LyricsRendererChild =
   | {
       kind: 'PlainLine';
       line: string;
-    };
+    }
+  | { kind: 'TranslationCredit' };
 
 const lyricsPicker: LyricsRendererChild = { kind: 'LyricsPicker' };
+const credit: LyricsRendererChild = { kind: 'TranslationCredit' };
 
 export const [currentTime, setCurrentTime] = createSignal<number>(-1);
 export const LyricsRenderer = () => {
@@ -328,7 +332,11 @@ export const LyricsRenderer = () => {
           keepMounted: [0],
           overscan: 4,
         }}
-        data={[lyricsPicker, ...children()]}
+        data={[
+          lyricsPicker,
+          ...children(),
+          ...(translationCredit() ? [credit] : []),
+        ]}
       >
         {(props, idx) => {
           if (typeof props === 'undefined') return null;
@@ -354,6 +362,8 @@ export const LyricsRenderer = () => {
             case 'PlainLine': {
               return <PlainLyrics {...props} />;
             }
+            case 'TranslationCredit':
+              return <TranslationCredit />;
           }
         }}
       </VList>

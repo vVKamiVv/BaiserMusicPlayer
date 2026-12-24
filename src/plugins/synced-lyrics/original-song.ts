@@ -16,8 +16,8 @@ const ALTERED =
 // Say something about the video at the end of a title, not about the song
 const VIDEO_WORDS =
   /(?:[\s\-–—|~+&/]*\b(?:lyrics?|official|audio|video|mv|hd|hq|4k|reverb|(?:male|female|rock) version|switching vocals|bass boosted)\b)+[\s\-–—|~+&/]*$/iu;
-const FEATURING = /\s[([]?(?:feat|ft|featuring|prod)\b.*$/iu;
-const ARTIST_SEPARATOR =
+export const FEATURING = /\s[([]?(?:feat|ft|featuring|prod)\b.*$/iu;
+export const ARTIST_SEPARATOR =
   /\s*[,&|]\s*|\s+\/\s+|\s+(?:feat|ft|featuring|with|x|vs)\b\.?\s*/iu;
 const LINK = /:\/\/|www\.|\.[a-z]+\//iu;
 const DASH = /\s+[-–—|~]+\s+/u;

@@ -4,8 +4,12 @@ import {
   createSignal,
   onCleanup,
   runWithOwner,
+  untrack,
 } from 'solid-js';
 
+import { getSongInfo } from '@/providers/song-info-front';
+
+import { type GeniusTranslation, getGeniusTranslation } from './genius';
 import { reactiveOwner } from './reactive-root';
 import { config, isVisible } from './renderer';
 import { currentTexts } from './store';
@@ -20,17 +24,28 @@ import {
 
 type Translations = Map<string, string>;
 
-const [translations, setTranslations] = createSignal<Translations>(new Map());
+const [fromGenius, setFromGenius] = createSignal<GeniusTranslation>();
+const [fromGoogle, setFromGoogle] = createSignal<Translations>(new Map());
 
-export const translationOf = (line: string) =>
-  config()?.translation ? translations().get(lineKey(line)) : undefined;
+export const translationOf = (line: string) => {
+  if (!config()?.translation) return undefined;
+  const key = lineKey(line);
+  return fromGenius()?.lines.get(key) ?? fromGoogle().get(key);
+};
+
+/** Who made the translation that is shown. Null without one. */
+export const translationCredit = () => {
+  const geniusUrl = fromGenius()?.url;
+  const google = fromGoogle().size > 0;
+  return config()?.translation && (geniusUrl || google)
+    ? { geniusUrl, google }
+    : null;
+};
 
 const translationLanguage = () =>
-  toServiceCode(
-    config()?.translationLanguage ??
-      window.mainConfig.get('options.language') ??
-      'en',
-  );
+  config()?.translationLanguage ??
+  window.mainConfig.get('options.language') ??
+  'en';
 
 const fetchTranslations = async (
   lines: string[],
@@ -83,17 +98,37 @@ export const translateShownLyrics = () =>
     const request = createMemo(() => {
       if (!config()?.translation || !isVisible()) return '';
       const lines = linesToTranslate(currentTexts());
-      return lines.length ? [translationLanguage(), ...lines].join('\n') : '';
+      if (!lines.length) return '';
+      return [
+        getSongInfo().videoId,
+        translationLanguage(),
+        config()?.translationSource,
+        ...lines,
+      ].join('\n');
     });
 
     createEffect(() => {
-      setTranslations(new Map<string, string>());
+      setFromGenius(undefined);
+      setFromGoogle(new Map<string, string>());
       if (!request()) return;
 
       let outdated = false;
       onCleanup(() => (outdated = true));
-      getTranslations(request()).then((result) => {
-        if (!outdated) setTranslations(result);
-      });
+
+      const [, language, source, ...lines] = request().split('\n');
+      const translate = async () => {
+        const genius = await getGeniusTranslation(language, lines);
+        if (outdated) return;
+        setFromGenius(genius);
+        if (source === 'only-genius') return;
+
+        const missing = lines.filter((line) => !genius?.lines.has(line));
+        if (!missing.length) return;
+        const google = await getTranslations(
+          [toServiceCode(language), ...missing].join('\n'),
+        );
+        if (!outdated) setFromGoogle(google);
+      };
+      untrack(translate);
     });
   });

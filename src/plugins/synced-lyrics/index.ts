@@ -28,6 +28,7 @@ export default createPlugin<
     romanization: true,
     furigana: false,
     translation: false,
+    translationSource: 'genius-then-google',
     wordByWord: true,
     textSize: 'normal',
     textAlignment: 'left',

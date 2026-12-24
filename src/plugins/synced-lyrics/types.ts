@@ -16,6 +16,7 @@ export type SyncedLyricsPluginConfig = {
   translation: boolean;
   /** The language of the app if there is none */
   translationLanguage?: string;
+  translationSource: TranslationSource;
   wordByWord: boolean;
   textSize: TextSize;
   textAlignment: TextAlignment;
@@ -40,6 +41,7 @@ export type LineLyrics = {
   status: LineLyricsStatus;
 };
 
+export type TranslationSource = 'genius-then-google' | 'only-genius';
 export type TextSize = 'small' | 'normal' | 'large' | 'very-large';
 export type TextAlignment = 'left' | 'center' | 'right';
 export type LineEffect = 'fancy' | 'scale' | 'offset' | 'focus';

@@ -1112,12 +1112,20 @@
           }
         },
         "translation": {
-          "label": "Translation (sends the lyrics to Google)",
-          "tooltip": "Show a translation under each line. The lyrics are sent to Google Translate for this."
+          "label": "Translation (uses Genius and Google)",
+          "tooltip": "Show a translation under each line. Genius gets the names of the song and the artist for this, and Google Translate gets the lyrics that Genius has no translation for."
         },
         "translation-language": {
           "label": "Translation language",
           "tooltip": "Choose the language the lyrics are translated into"
+        },
+        "translation-source": {
+          "label": "Translations from",
+          "submenu": {
+            "genius-then-google": "Genius, then Google",
+            "only-genius": "Only Genius"
+          },
+          "tooltip": "People translate songs on Genius, and Google Translate fills in the missing lines. With \"Only Genius\", nothing is sent to Google."
         },
         "convert-chinese-character": {
           "label": "Convert Chinese character",
@@ -1167,6 +1175,11 @@
       "name": "Synced Lyrics",
       "refetch-btn": {
         "normal": "Refetch lyrics"
+      },
+      "translation-credit": {
+        "genius": "Genius community",
+        "google": "Google",
+        "label": "Translation:"
       }
     },
     "taskbar-mediacontrol": {
