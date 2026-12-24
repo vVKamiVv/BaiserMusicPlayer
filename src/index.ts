@@ -32,7 +32,11 @@ import { allPlugins, mainPlugins } from 'virtual:plugins';
 
 import * as config from '@/config';
 import { deepmerge } from '@/config/merge';
-import { portableExe, removeLeftovers } from '@/config/portable';
+import {
+  isInstalledCopy,
+  portableExe,
+  removeLeftovers,
+} from '@/config/portable';
 import { APPLICATION_NAME, loadI18n, setLanguage, t } from '@/i18n';
 import {
   forceLoadMainPlugin,
@@ -50,6 +54,7 @@ import {
 } from '@/plugins/chromecast/auto-cast';
 import { fileExists, injectCSS, injectCSSAsFile } from '@/plugins/utils/main';
 import { restart, setupAppControls } from '@/providers/app-controls';
+import { downloadUpdate } from '@/providers/app-update';
 import {
   APP_PROTOCOL,
   handleProtocol,
@@ -892,19 +897,26 @@ app.whenReady().then(async () => {
       electronUpdater.autoUpdater.checkForUpdatesAndNotify();
       clearTimeout(updateTimeout);
     }, 2000);
-    electronUpdater.autoUpdater.on('update-available', () => {
+    electronUpdater.autoUpdater.on('update-available', ({ version }) => {
+      const canInstall = isInstalledCopy(process.execPath);
       const downloadLink =
         'https://github.com/vVKamiVv/BaiserMusicPlayer/releases/latest';
       const dialogOptions: Electron.MessageBoxOptions = {
         type: 'info',
         buttons: [
-          t('main.dialog.update-available.buttons.ok'),
-          t('main.dialog.update-available.buttons.download'),
+          canInstall
+            ? t('main.dialog.update-ready.buttons.later')
+            : t('main.dialog.update-available.buttons.ok'),
+          canInstall
+            ? t('main.dialog.update-available.buttons.update')
+            : t('main.dialog.update-available.buttons.download'),
           t('main.dialog.update-available.buttons.disable'),
         ],
         title: t('main.dialog.update-available.title'),
         message: t('main.dialog.update-available.message'),
-        detail: t('main.dialog.update-available.detail', { downloadLink }),
+        detail: canInstall
+          ? t('main.dialog.update-available.detail-install', { version })
+          : t('main.dialog.update-available.detail', { downloadLink }),
         defaultId: 1,
         cancelId: 0,
       };
@@ -920,7 +932,8 @@ app.whenReady().then(async () => {
         switch (dialogOutput.response) {
           // Download
           case 1: {
-            shell.openExternal(downloadLink);
+            if (canInstall) downloadUpdate(mainWindow, downloadLink);
+            else shell.openExternal(downloadLink);
             break;
           }
 

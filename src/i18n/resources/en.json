@@ -71,11 +71,27 @@
         "buttons": {
           "disable": "Disable Updates",
           "download": "Download",
-          "ok": "OK"
+          "ok": "OK",
+          "update": "Update"
         },
         "detail": "A new version is available and can be downloaded at {{downloadLink}}",
+        "detail-install": "BMP downloads version {{version}} while the music goes on, and asks before it restarts.",
         "message": "A new version is available",
         "title": "Update Available"
+      },
+      "update-failed": {
+        "detail": "You can get the new version at {{downloadLink}}",
+        "message": "The update could not be downloaded",
+        "title": "Update Failed"
+      },
+      "update-ready": {
+        "buttons": {
+          "later": "Later",
+          "restart": "Restart Now"
+        },
+        "detail": "Restarting takes a few seconds. With \"Later\", the update is installed when you close BMP.",
+        "message": "The update is ready",
+        "title": "Update Ready"
       }
     },
     "menu": {

@@ -18,7 +18,21 @@ export const setupAppControls = () => {
   );
 };
 
+let installUpdate: (() => void) | undefined;
+/**
+ * A downloaded update is installed when BMP closes. That would also close the
+ * copy a normal restart has just started, so the update does the restart.
+ */
+export const setUpdateInstaller = (install: () => void) => {
+  installUpdate = install;
+};
+
 function restartInternal() {
+  if (installUpdate) {
+    installUpdate();
+    return;
+  }
+
   app.relaunch({ execPath: portableExe });
   // ExecPath will be undefined if not running portable app, resulting in default behavior
   app.quit();

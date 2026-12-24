@@ -15,6 +15,12 @@ export const getPortableExe = (env: NodeJS.ProcessEnv) =>
 
 export const portableExe = getPortableExe(process.env);
 
+/** The Windows installer puts its uninstaller next to the program */
+export const isInstalledCopy = (exe: string) =>
+  fs.existsSync(
+    path.join(path.dirname(exe), `Uninstall ${path.basename(exe)}`),
+  );
+
 /** Creates the folder next to the .exe. Throws if BMP can't write there. */
 export const createPortableFolder = (exe: string) => {
   const folder = path.join(
