@@ -17,6 +17,8 @@ export type SyncedLyricsPluginConfig = {
   /** The language of the app if there is none */
   translationLanguage?: string;
   wordByWord: boolean;
+  textSize: TextSize;
+  textAlignment: TextAlignment;
   convertChineseCharacter?:
     | 'simplifiedToTraditional'
     | 'traditionalToSimplified'
@@ -38,6 +40,8 @@ export type LineLyrics = {
   status: LineLyricsStatus;
 };
 
+export type TextSize = 'small' | 'normal' | 'large' | 'very-large';
+export type TextAlignment = 'left' | 'center' | 'right';
 export type LineEffect = 'fancy' | 'scale' | 'offset' | 'focus';
 
 export interface LyricResult {

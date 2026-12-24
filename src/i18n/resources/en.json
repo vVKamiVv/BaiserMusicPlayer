@@ -1094,6 +1094,23 @@
           "label": "Show time codes",
           "tooltip": "Show the time codes next to the lyrics"
         },
+        "text-alignment": {
+          "label": "Text alignment",
+          "submenu": {
+            "center": "Center",
+            "left": "Left",
+            "right": "Right"
+          }
+        },
+        "text-size": {
+          "label": "Text size",
+          "submenu": {
+            "large": "Large",
+            "normal": "Normal",
+            "small": "Small",
+            "very-large": "Very large"
+          }
+        },
         "translation": {
           "label": "Translation (sends the lyrics to Google)",
           "tooltip": "Show a translation under each line. The lyrics are sent to Google Translate for this."

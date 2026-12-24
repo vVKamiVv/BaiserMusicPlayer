@@ -23,7 +23,14 @@ import { reactiveOwner } from './reactive-root';
 import { currentLyrics, pickerMenuOpen } from './store';
 import { selectors } from './utils';
 
-import type { LineLyrics, SyncedLyricsPluginConfig } from '../types';
+import type { LineLyrics, SyncedLyricsPluginConfig, TextSize } from '../types';
+
+const textSizes: Record<TextSize, number> = {
+  'small': 0.8,
+  'normal': 1,
+  'large': 1.25,
+  'very-large': 1.5,
+};
 
 export const [isVisible, setIsVisible] = createSignal<boolean>(false);
 export const [config, setConfig] =
@@ -33,6 +40,12 @@ runWithOwner(reactiveOwner, () => {
   createEffect(() => {
     if (!config()?.enabled) return;
     const root = document.documentElement;
+
+    root.dataset.lyricsAlignment = config()?.textAlignment;
+    root.style.setProperty(
+      '--lyrics-text-size',
+      `${textSizes[config()?.textSize ?? 'normal'] ?? 1}`,
+    );
 
     // Set the line effect
     switch (config()?.lineEffect) {
@@ -100,7 +113,10 @@ runWithOwner(reactiveOwner, () => {
         root.style.setProperty('--lyrics-active-font-weight', '700');
         root.style.setProperty('--lyrics-active-opacity', '1');
         root.style.setProperty('--lyrics-active-scale', '1');
-        root.style.setProperty('--lyrics-active-offset', '5%');
+        root.style.setProperty(
+          '--lyrics-active-offset',
+          config()?.textAlignment === 'right' ? '-5%' : '5%',
+        );
         break;
       case 'focus':
         root.style.setProperty(

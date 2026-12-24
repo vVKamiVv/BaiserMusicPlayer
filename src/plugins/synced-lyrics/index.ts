@@ -29,6 +29,8 @@ export default createPlugin<
     furigana: false,
     translation: false,
     wordByWord: true,
+    textSize: 'normal',
+    textAlignment: 'left',
   },
 
   menu,

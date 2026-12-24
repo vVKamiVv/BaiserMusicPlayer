@@ -23,6 +23,10 @@
 /* Variables are overridden by selected line effect */
 :root {
   /* Layout */
+  --lyrics-alignment: left;
+  --lyrics-origin: 0 50%;
+  --lyrics-margin: 0;
+  --lyrics-padding-right: 0;
   --global-margin: 0.7rem;
   --lyrics-padding: 0;
 
@@ -61,6 +65,20 @@
   --glow-color: rgba(255, 255, 255, 0.5);
 }
 
+:root[data-lyrics-alignment='center'] {
+  --lyrics-alignment: center;
+  --lyrics-origin: 50% 50%;
+  --lyrics-margin: 0 auto;
+  --lyrics-padding-right: 1.5rem;
+}
+
+:root[data-lyrics-alignment='right'] {
+  --lyrics-alignment: right;
+  --lyrics-origin: 100% 50%;
+  --lyrics-margin: 0 0 0 auto;
+  --lyrics-padding-right: 1.5rem;
+}
+
 .lyric-container {
   padding-top: 16px;
   height: 100%;
@@ -71,18 +89,25 @@
   text-align: left !important;
 }
 
+.synced-line .description,
+.description.text-lyrics {
+  text-align: var(--lyrics-alignment) !important;
+}
+
 .synced-line {
   width: var(--lyrics-width, 100%);
+  margin: var(--lyrics-margin);
 
   & .text-lyrics {
     cursor: pointer;
     /*fix cuted lyrics-glow and romanized j at line start */
     padding-left: 1.5rem;
+    padding-right: var(--lyrics-padding-right);
   }
 
   & .text-lyrics > .romaji {
     color: var(--ytmusic-text-secondary) !important;
-    font-size: calc(var(--lyrics-font-size) * 0.7) !important;
+    font-size: 0.7em !important;
     font-style: italic !important;
   }
 }
@@ -102,7 +127,9 @@
 
 .text-lyrics {
   font-family: var(--lyrics-font-family) !important;
-  font-size: var(--lyrics-font-size) !important;
+  font-size: calc(
+    var(--lyrics-font-size) * var(--lyrics-text-size, 1)
+  ) !important;
   font-weight: var(--lyrics-inactive-font-weight) !important;
   line-height: var(--lyrics-line-height) !important;
   padding-top: var(--lyrics-padding);
@@ -114,9 +141,9 @@
     translate 0.3s ease-in-out;
 
   display: block;
-  text-align: left;
+  text-align: var(--lyrics-alignment);
   margin: var(--global-margin) 0;
-  transform-origin: 0 50%;
+  transform-origin: var(--lyrics-origin);
 
   &.lrc-header {
     color: var(--ytmusic-color-grey5) !important;
@@ -128,7 +155,7 @@
 
   & > .romaji {
     color: var(--ytmusic-text-secondary) !important;
-    font-size: calc(var(--lyrics-font-size) * 0.7) !important;
+    font-size: 0.7em !important;
     font-style: italic !important;
   }
 }

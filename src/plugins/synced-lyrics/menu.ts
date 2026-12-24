@@ -5,9 +5,16 @@ import { t } from '@/i18n';
 
 import { providerNames } from './providers';
 
-import type { SyncedLyricsPluginConfig } from './types';
+import type {
+  SyncedLyricsPluginConfig,
+  TextAlignment,
+  TextSize,
+} from './types';
 import type { MenuContext } from '@/types/contexts';
 import type { MenuItemConstructorOptions } from 'electron';
+
+const textSizes: TextSize[] = ['small', 'normal', 'large', 'very-large'];
+const textAlignments: TextAlignment[] = ['left', 'center', 'right'];
 
 export const menu = async (
   ctx: MenuContext<SyncedLyricsPluginConfig>,
@@ -133,6 +140,32 @@ export const menu = async (
           },
         },
       ],
+    },
+    {
+      label: t('plugins.synced-lyrics.menu.text-size.label'),
+      type: 'submenu',
+      submenu: textSizes.map((textSize) => ({
+        label: t(`plugins.synced-lyrics.menu.text-size.submenu.${textSize}`),
+        type: 'radio',
+        checked: config.textSize === textSize,
+        click() {
+          ctx.setConfig({ textSize });
+        },
+      })),
+    },
+    {
+      label: t('plugins.synced-lyrics.menu.text-alignment.label'),
+      type: 'submenu',
+      submenu: textAlignments.map((textAlignment) => ({
+        label: t(
+          `plugins.synced-lyrics.menu.text-alignment.submenu.${textAlignment}`,
+        ),
+        type: 'radio',
+        checked: config.textAlignment === textAlignment,
+        click() {
+          ctx.setConfig({ textAlignment });
+        },
+      })),
     },
     {
       label: t('plugins.synced-lyrics.menu.default-text-string.label'),
