@@ -1,6 +1,19 @@
 .clock {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  align-self: center;
+  margin: 0 16px;
+  white-space: nowrap;
+}
+
+/* No room for it */
+@media (max-width: 700px) {
+  .clock {
+    display: none;
+  }
+}
+
+/* Here YouTube Music places the search box and the buttons by themselves, so
+   the clock would be under the buttons */
+@media (max-width: 1400px) {
+  [is-search-page] .clock {
+    display: none;
+  }
 }

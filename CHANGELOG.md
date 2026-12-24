@@ -5,6 +5,17 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 [Semantic Versioning](https://semver.org/). Older changes are in
 [Pear Desktop's changelog](https://github.com/pear-devs/pear-desktop/blob/master/changelog.md).
 
+## Unreleased
+
+### Fixed
+
+- **Song menu:** the Picture-in-picture entry no longer has a giant icon that covers the menu. In a low window there is
+  no scrollbar at the bottom of the menu any more, and the first entry isn't hidden under the title bar.
+- **Song menu:** the Blocklist and Sleep Timer entries line up with the others.
+- **Mini Player:** its button in the top bar has the right size, and the drag mark no longer sits on the cover.
+- **Clock:** no longer covers the search box. It is hidden where there is no room for it.
+- **Baiser Nocturne:** the song menu has square corners together with Album Color Theme too.
+
 ## v0.1.0 — 2026-12-24
 
 The first version, based on Pear Desktop 3.12.1. BMP keeps its own settings, so both can be installed at the same
