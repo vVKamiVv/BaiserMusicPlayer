@@ -3,8 +3,11 @@ import { type VirtualizerHandle } from 'virtua/solid';
 
 import { type LineLyrics } from '@/plugins/synced-lyrics/types';
 
+import { createFurigana, Furigana } from './Furigana';
+
 import { clickLine } from '../line-sync';
 import { config, currentTime } from '../renderer';
+import { translationOf } from '../translation';
 import {
   canonicalize,
   convertChineseCharacter,
@@ -90,6 +93,7 @@ export const SyncedLine = (props: SyncedLineProps) => {
     }
     return line.trim();
   });
+  const furigana = createFurigana(text);
 
   const [romanization, setRomanization] = createSignal('');
   createEffect(() => {
@@ -131,24 +135,35 @@ export const SyncedLine = (props: SyncedLineProps) => {
             style={{ 'display': 'flex', 'flex-direction': 'column' }}
           >
             <span>
-              <For each={text().split(' ')}>
-                {(word, index) => {
-                  return (
-                    <span
-                      style={{
-                        'transition-delay': `${index() * 0.05}s`,
-                        'animation-delay': `${index() * 0.05}s`,
-                      }}
-                    >
-                      <yt-formatted-string
-                        text={{
-                          runs: [{ text: `${word} ` }],
-                        }}
-                      />
-                    </span>
-                  );
-                }}
-              </For>
+              <Show
+                fallback={
+                  <For each={text().split(' ')}>
+                    {(word, index) => {
+                      return (
+                        <span
+                          style={{
+                            'transition-delay': `${index() * 0.05}s`,
+                            'animation-delay': `${index() * 0.05}s`,
+                          }}
+                        >
+                          <yt-formatted-string
+                            text={{
+                              runs: [{ text: `${word} ` }],
+                            }}
+                          />
+                        </span>
+                      );
+                    }}
+                  </For>
+                }
+                when={furigana()}
+              >
+                {(pieces) => (
+                  <span lang="ja">
+                    <Furigana pieces={pieces()} />
+                  </span>
+                )}
+              </Show>
             </span>
 
             <Show
@@ -177,6 +192,14 @@ export const SyncedLine = (props: SyncedLineProps) => {
                   }}
                 </For>
               </span>
+            </Show>
+
+            <Show when={translationOf(props.line.text)}>
+              {(translation) => (
+                <span class="translation" dir="auto">
+                  <span>{translation()}</span>
+                </span>
+              )}
             </Show>
           </div>
         </div>

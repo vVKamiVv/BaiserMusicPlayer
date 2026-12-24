@@ -1052,6 +1052,10 @@
           "label": "Default character between lyrics",
           "tooltip": "Choose the default character to use for the gap between lyrics"
         },
+        "furigana": {
+          "label": "Furigana",
+          "tooltip": "Show small kana above the kanji in Japanese lyrics"
+        },
         "line-effect": {
           "label": "Line effect",
           "submenu": {
@@ -1089,6 +1093,14 @@
         "show-time-codes": {
           "label": "Show time codes",
           "tooltip": "Show the time codes next to the lyrics"
+        },
+        "translation": {
+          "label": "Translation (sends the lyrics to Google)",
+          "tooltip": "Show a translation under each line. The lyrics are sent to Google Translate for this."
+        },
+        "translation-language": {
+          "label": "Translation language",
+          "tooltip": "Choose the language the lyrics are translated into"
         },
         "convert-chinese-character": {
           "label": "Convert Chinese character",

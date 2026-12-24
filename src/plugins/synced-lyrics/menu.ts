@@ -1,3 +1,6 @@
+import { availableLanguages, languageLabels } from 'virtual:i18n';
+
+import * as appConfig from '@/config';
 import { t } from '@/i18n';
 
 import { providerNames } from './providers';
@@ -10,6 +13,8 @@ export const menu = async (
   ctx: MenuContext<SyncedLyricsPluginConfig>,
 ): Promise<MenuItemConstructorOptions[]> => {
   const config = await ctx.getConfig();
+  const translationLanguage =
+    config.translationLanguage ?? appConfig.get('options.language') ?? 'en';
 
   return [
     {
@@ -153,6 +158,39 @@ export const menu = async (
           romanization: item.checked,
         });
       },
+    },
+    {
+      label: t('plugins.synced-lyrics.menu.furigana.label'),
+      toolTip: t('plugins.synced-lyrics.menu.furigana.tooltip'),
+      type: 'checkbox',
+      checked: config.furigana,
+      click(item) {
+        ctx.setConfig({ furigana: item.checked });
+      },
+    },
+    {
+      label: t('plugins.synced-lyrics.menu.translation.label'),
+      toolTip: t('plugins.synced-lyrics.menu.translation.tooltip'),
+      type: 'checkbox',
+      checked: config.translation,
+      click(item) {
+        ctx.setConfig({ translation: item.checked });
+      },
+    },
+    {
+      label: t('plugins.synced-lyrics.menu.translation-language.label'),
+      toolTip: t('plugins.synced-lyrics.menu.translation-language.tooltip'),
+      type: 'submenu',
+      submenu: availableLanguages
+        .map((language): MenuItemConstructorOptions => ({
+          label: `${languageLabels[language].name} (${languageLabels[language].localName})`,
+          type: 'radio',
+          checked: translationLanguage === language,
+          click() {
+            ctx.setConfig({ translationLanguage: language });
+          },
+        }))
+        .sort((a, b) => a.label!.localeCompare(b.label!)),
     },
     {
       label: t('plugins.synced-lyrics.menu.convert-chinese-character.label'),

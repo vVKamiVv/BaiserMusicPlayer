@@ -1,6 +1,9 @@
 import { createEffect, createMemo, createSignal, Show } from 'solid-js';
 
+import { createFurigana, Furigana } from './Furigana';
+
 import { config } from '../renderer';
+import { translationOf } from '../translation';
 import {
   canonicalize,
   convertChineseCharacter,
@@ -22,6 +25,7 @@ export const PlainLyrics = (props: PlainLyricsProps) => {
     }
     return line;
   });
+  const furigana = createFurigana(text);
 
   createEffect(() => {
     if (!config()?.romanization) return;
@@ -42,11 +46,22 @@ export const PlainLyrics = (props: PlainLyricsProps) => {
         'flex-direction': 'column',
       }}
     >
-      <yt-formatted-string
-        text={{
-          runs: [{ text: text() }],
-        }}
-      />
+      <Show
+        fallback={
+          <yt-formatted-string
+            text={{
+              runs: [{ text: text() }],
+            }}
+          />
+        }
+        when={furigana()}
+      >
+        {(pieces) => (
+          <span lang="ja">
+            <Furigana pieces={pieces()} />
+          </span>
+        )}
+      </Show>
       <Show
         when={
           config()?.romanization &&
@@ -59,6 +74,13 @@ export const PlainLyrics = (props: PlainLyricsProps) => {
             runs: [{ text: romanization() }],
           }}
         />
+      </Show>
+      <Show when={translationOf(props.line)}>
+        {(translation) => (
+          <span class="translation" dir="auto">
+            {translation()}
+          </span>
+        )}
       </Show>
     </div>
   );

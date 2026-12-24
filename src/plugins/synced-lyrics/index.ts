@@ -26,6 +26,8 @@ export default createPlugin<
     defaultTextString: '♪',
     lineEffect: 'fancy',
     romanization: true,
+    furigana: false,
+    translation: false,
   },
 
   menu,

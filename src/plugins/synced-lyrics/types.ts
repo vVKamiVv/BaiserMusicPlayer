@@ -12,6 +12,10 @@ export type SyncedLyricsPluginConfig = {
   showLyricsEvenIfInexact: boolean;
   lineEffect: LineEffect;
   romanization: boolean;
+  furigana: boolean;
+  translation: boolean;
+  /** The language of the app if there is none */
+  translationLanguage?: string;
   convertChineseCharacter?:
     | 'simplifiedToTraditional'
     | 'traditionalToSimplified'
