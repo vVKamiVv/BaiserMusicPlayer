@@ -35,6 +35,10 @@ win:
       arch:
         - x64
         - arm64
+    - target: nsis
+      arch:
+        - x64
+        - arm64
     - target: portable
       arch:
         - x64
@@ -46,6 +50,10 @@ portable:
   # Unpack to a new folder at every start. In a fixed one, starting BMP a second time deletes the files of the
   # running copy. The builder's documentation says "false" does this, but its code wants "true".
   unpackDirName: true
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  runAfterFinish: false
 linux:
   icon: assets/generated/icons/png
   category: AudioVideo
