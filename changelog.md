@@ -39,12 +39,12 @@ cancel and retry.
 - "With blocklists" blocks ads again
 - Crossfade, the output device, the speed slider and picture-in-picture work again
 - Plugins can be switched off and on again without a restart
-- YouTube's page can no longer read files or change settings through the app, and the API server asks before it lets
-  another program in
+- YouTube's page can no longer read files on your PC through the app, and the API server is only open to your own PC
+  unless you change that
 
 **Good to know**
 
-- Tested on Windows, mostly without signing in. Premium features were not tried. There is no macOS or Linux version yet.
+- Tested on Windows 11, mostly without signing in. Premium features were not tried. There is no macOS or Linux version yet.
 - The Ad Blocker plugin is off at first. Turn it on under Plugins > Ad Blocker.
 - The Discord plugin still uses Pear Desktop's Discord application.
 
