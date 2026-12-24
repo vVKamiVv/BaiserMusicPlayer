@@ -44,11 +44,14 @@ portable:
   # Unpack to a new folder at every start. In a fixed one, starting BMP a second time deletes the files of the
   # running copy. The builder's documentation says "false" does this, but its code wants "true".
   unpackDirName: true
+  artifactName: ${productName}-Portable-${version}-${arch}.${ext}
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
   # One installer per architecture, instead of one for both that is twice as large
   buildUniversalInstaller: false
+  # No spaces: GitHub would replace them, and then updates could not find the file
+  artifactName: ${productName}-Setup-${version}-${arch}.${ext}
 linux:
   icon: assets/generated/icons/png
   category: AudioVideo
