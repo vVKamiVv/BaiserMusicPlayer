@@ -88,6 +88,24 @@ tp-yt-paper-dialog {
   app-region: no-drag;
 }
 
+/* The song menu. In a low window it scrolls: with YouTube Music's fixed width
+   the scrollbar covers the entries, and adds a second one at the bottom */
+ytmusic-menu-popup-renderer {
+  min-width: 240px;
+  color-scheme: dark;
+  scrollbar-width: thin;
+}
+ytmusic-menu-popup-renderer > tp-yt-paper-listbox {
+  width: auto !important;
+  max-width: 240px;
+}
+
+/* The icon of an entry that a plugin adds */
+.ytmd-menu-item {
+  width: var(--iron-icon-width, 18px);
+  height: var(--iron-icon-height, 18px);
+}
+
 /* Hidden hover/tap overlays: will-change makes long lists slow to layerize */
 .ytSpecTouchFeedbackShapeStroke,
 .ytSpecTouchFeedbackShapeFill,

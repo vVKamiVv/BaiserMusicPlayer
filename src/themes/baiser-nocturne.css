@@ -234,6 +234,7 @@ yt-img-shadow.thumbnail,
 tp-yt-paper-item,
 tp-yt-paper-item::before,
 tp-yt-paper-listbox,
+tp-yt-paper-listbox#items, /* Album Color Theme rounds it by its id */
 ytmusic-menu-popup-renderer,
 tp-yt-paper-dialog,
 yt-notification-action-renderer tp-yt-paper-toast,

@@ -3,7 +3,6 @@ import { createPlugin } from '@/utils';
 
 import { onMenu, refreshMenu } from './menu';
 import { renderer } from './renderer';
-import style from './style.css?inline';
 
 import type { Artist } from '@/providers/skip-songs';
 
@@ -24,7 +23,6 @@ export default createPlugin({
   restartNeeded: false,
   addedVersion: '0.1.X',
   config: defaultConfig,
-  stylesheets: [style],
   menu: onMenu,
   backend: {
     // Artists are also blocked from the page

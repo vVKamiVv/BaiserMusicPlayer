@@ -121,6 +121,14 @@ ytmusic-app-layout
   );
 }
 
+/* A menu that is too tall starts at the top of the window, under the title bar.
+   YouTube Music also sets `top: 0px` while it measures any menu, but max-height
+   only afterwards */
+tp-yt-iron-dropdown[style*='top: 0px']
+  ytmusic-menu-popup-renderer[style*='max-height'] {
+  border-top: var(--menu-bar-height, 32px) solid transparent !important;
+}
+
 /* ytm-bugs: see https://github.com/pear-devs/pear-desktop/issues/1737 */
 html {
   scrollbar-color: unset;
