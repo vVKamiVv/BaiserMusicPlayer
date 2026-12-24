@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "আপগ্রেড বাটন সরান",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "বাতিল",
-                    "remove": "থিম সরান"
-                  },
-                  "remove-theme": "থিম সরাতে চান?",
-                  "remove-theme-message": "এটি কাস্টম থিমটি বাদ দিয়ে দিবে"
-                },
                 "label": "থিম",
                 "submenu": {
-                  "import-css-file": "CSS ফাইল ইমপোর্ট করুন",
-                  "no-theme": "কোন থিম নেই"
+                  "import-css-file": "CSS ফাইল ইমপোর্ট করুন"
                 }
               }
             }

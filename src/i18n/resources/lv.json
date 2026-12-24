@@ -165,18 +165,9 @@
               },
               "remove-upgrade-button": "Noslēpt Premium pogu",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Atcelt",
-                    "remove": "Noņemt"
-                  },
-                  "remove-theme": "Vai tiešām, gribat noņemt šo lietotāj tēmu?",
-                  "remove-theme-message": "Šis noņems lietotāja tēmu"
-                },
                 "label": "Tēma",
                 "submenu": {
-                  "import-css-file": "Importēt CSS failu",
-                  "no-theme": "Bez tēmas"
+                  "import-css-file": "Importēt CSS failu"
                 }
               }
             }

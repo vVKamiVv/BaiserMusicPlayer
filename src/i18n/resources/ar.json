@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "ازالة زر التطوير",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "إلغاء",
-                    "remove": "ازالة"
-                  },
-                  "remove-theme": "هل أنت متأكد أنك تريد إزالة السمة المخصصة؟",
-                  "remove-theme-message": "سيؤدي هذا إلى إزالة السمة المخصصة"
-                },
                 "label": "السمة",
                 "submenu": {
-                  "import-css-file": "استيراد ملف CSS مخصص",
-                  "no-theme": "بدون سمة"
+                  "import-css-file": "استيراد ملف CSS مخصص"
                 }
               }
             }

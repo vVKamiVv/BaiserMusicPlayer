@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "Tanggalin ang upgrade na button",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Kanselahin",
-                    "remove": "Tanggalin"
-                  },
-                  "remove-theme": "Sigurado ka bang gusto mong alisin ang custom na tema?",
-                  "remove-theme-message": "Aalisin nito ang custom na tema"
-                },
                 "label": "Tema",
                 "submenu": {
-                  "import-css-file": "Mag-import ng custom na CSS file",
-                  "no-theme": "Walang tema"
+                  "import-css-file": "Mag-import ng custom na CSS file"
                 }
               }
             }

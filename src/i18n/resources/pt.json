@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "Remover botão \"Upgrade\"",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Cancelar",
-                    "remove": "Remover"
-                  },
-                  "remove-theme": "Tem a certeza de que pretende remover o tema personalizado?",
-                  "remove-theme-message": "Irá remover o tema personalizado"
-                },
                 "label": "Tema",
                 "submenu": {
-                  "import-css-file": "Importar ficheiro CSS",
-                  "no-theme": "Sem tema"
+                  "import-css-file": "Importar ficheiro CSS"
                 }
               }
             }

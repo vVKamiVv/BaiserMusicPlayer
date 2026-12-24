@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "הסר לחצן שדרוג",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "ביטול",
-                    "remove": "הסר"
-                  },
-                  "remove-theme": "האם אתה בטוח שברצונך להסיר את העיצוב המותאם אישית?",
-                  "remove-theme-message": "פעולה זו תסיר את ערכת הנושא המותאמת אישית"
-                },
                 "label": "ערכת נושא",
                 "submenu": {
-                  "import-css-file": "ייבא קובץ CSS מותאם אישית",
-                  "no-theme": "ללא ערכת נושא"
+                  "import-css-file": "ייבא קובץ CSS מותאם אישית"
                 }
               }
             }

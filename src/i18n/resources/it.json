@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "Rimuovi il pulsante aggiorna",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Annulla",
-                    "remove": "Rimuovi"
-                  },
-                  "remove-theme": "Sei sicuro di voler rimuovere il tema personalizzato?",
-                  "remove-theme-message": "Questo rimuoverà il tema personalizzato"
-                },
                 "label": "Tema",
                 "submenu": {
-                  "import-css-file": "Importa file CSS personalizzato",
-                  "no-theme": "Nessun tema"
+                  "import-css-file": "Importa file CSS personalizzato"
                 }
               }
             }

@@ -165,18 +165,9 @@
               },
               "remove-upgrade-button": "حذف دکمه ارتقا",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "لغو",
-                    "remove": "حذف"
-                  },
-                  "remove-theme": "آیا مطمئن هستید که می‌خواهید تم سفارشی را حذف کنید؟",
-                  "remove-theme-message": "این کار تم سفارشی را حذف خواهد کرد"
-                },
                 "label": "تم",
                 "submenu": {
-                  "import-css-file": "سفارشی CSS وارد کردن فایل",
-                  "no-theme": "بدون تم"
+                  "import-css-file": "سفارشی CSS وارد کردن فایل"
                 }
               }
             }

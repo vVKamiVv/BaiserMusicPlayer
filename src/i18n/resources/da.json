@@ -165,18 +165,9 @@
               },
               "remove-upgrade-button": "Fjern opgrader knappen",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Annuller",
-                    "remove": "Fjern"
-                  },
-                  "remove-theme": "Er du sikker på at du til fjerne det brugerdefinerede tema?",
-                  "remove-theme-message": "Dette vil fjerne det brugerdefinerede tema"
-                },
                 "label": "Tema",
                 "submenu": {
-                  "import-css-file": "Importer brugerdefinerede CSS fil",
-                  "no-theme": "Intet tema"
+                  "import-css-file": "Importer brugerdefinerede CSS fil"
                 }
               }
             }

@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "Retirar o botón de anovación",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Cancelar",
-                    "remove": "Retirar"
-                  },
-                  "remove-theme": "Estás certo que queres retirar o tema personalizado?",
-                  "remove-theme-message": "Isto ha retirar o tema personalizado"
-                },
                 "label": "Tema",
                 "submenu": {
-                  "import-css-file": "Importar arquivo CSS personalizado",
-                  "no-theme": "Sen tema"
+                  "import-css-file": "Importar arquivo CSS personalizado"
                 }
               }
             }

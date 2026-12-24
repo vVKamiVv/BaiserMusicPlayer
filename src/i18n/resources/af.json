@@ -94,15 +94,7 @@
               "custom-window-title": {
                 "label": "Pasgemaakte venstertitel"
               },
-              "remove-upgrade-button": "Verwyder opgraderingsknoppie",
-              "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Kanselleer",
-                    "remove": "Verwyder"
-                  }
-                }
-              }
+              "remove-upgrade-button": "Verwyder opgraderingsknoppie"
             }
           }
         }

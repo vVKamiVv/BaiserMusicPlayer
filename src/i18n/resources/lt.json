@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "Nerodyti „Patobulinti“ mygtuko",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Atšaukti",
-                    "remove": "Pašalinti"
-                  },
-                  "remove-theme": "Ar tikrai norite pašalinti pasirinktinę temą?",
-                  "remove-theme-message": "Šis veiksmas pašalins pasirinktinę temą"
-                },
                 "label": "Tema",
                 "submenu": {
-                  "import-css-file": "Įkelti pasirinktinį CSS failą",
-                  "no-theme": "Be temos"
+                  "import-css-file": "Įkelti pasirinktinį CSS failą"
                 }
               }
             }

@@ -186,7 +186,6 @@
                 "submenu": {
                   "import-css-file": "Import custom CSS file",
                   "missing": "{{theme}} (file is missing)",
-                  "no-theme": "No theme",
                   "open-folder": "Open the themes folder"
                 }
               }

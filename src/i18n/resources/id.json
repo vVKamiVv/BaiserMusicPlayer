@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "Hapus tombol peningkatan",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Batalkan",
-                    "remove": "Hapus"
-                  },
-                  "remove-theme": "Apakah kamu yakin ingin menhapus tema ini?",
-                  "remove-theme-message": "Ini akan menghapus tema ini"
-                },
                 "label": "Tema",
                 "submenu": {
-                  "import-css-file": "Impor file CSS khusus",
-                  "no-theme": "Tidak ada tema"
+                  "import-css-file": "Impor file CSS khusus"
                 }
               }
             }

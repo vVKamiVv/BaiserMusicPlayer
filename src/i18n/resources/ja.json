@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "アップグレードボタンを削除",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "キャンセル",
-                    "remove": "削除"
-                  },
-                  "remove-theme": "本当にカスタムテーマを削除しますか？",
-                  "remove-theme-message": "カスタムテーマを削除します"
-                },
                 "label": "テーマ",
                 "submenu": {
-                  "import-css-file": "CSSファイルをインポート",
-                  "no-theme": "テーマなし"
+                  "import-css-file": "CSSファイルをインポート"
                 }
               }
             }

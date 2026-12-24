@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "Eemalda upgrade nupp",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Katkesta",
-                    "remove": "Eemalda"
-                  },
-                  "remove-theme": "Kas oled kindel, et soovid enda loodud kujunduse eemaldada?",
-                  "remove-theme-message": "Sellega saab sinu loodud kujundus eemdladatud"
-                },
                 "label": "Kujundus",
                 "submenu": {
-                  "import-css-file": "Impordi kohandatud CSS fail",
-                  "no-theme": "Ilma kujunduseta"
+                  "import-css-file": "Impordi kohandatud CSS fail"
                 }
               }
             }

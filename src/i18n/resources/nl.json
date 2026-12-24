@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "Upgrade-knop verwijderen",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Annuleren",
-                    "remove": "Verwijderen"
-                  },
-                  "remove-theme": "Weet je zeker dat je het aangepaste thema wil verwijderen?",
-                  "remove-theme-message": "Dit verwijdert het aangepaste thema"
-                },
                 "label": "Thema",
                 "submenu": {
-                  "import-css-file": "Importeer aangepast CSS-bestand",
-                  "no-theme": "Geen thema"
+                  "import-css-file": "Importeer aangepast CSS-bestand"
                 }
               }
             }

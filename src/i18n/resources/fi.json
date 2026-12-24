@@ -165,18 +165,9 @@
               },
               "remove-upgrade-button": "Poista päivitys nappula",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Peruuta",
-                    "remove": "Poista"
-                  },
-                  "remove-theme": "Oletko aivan varma, että haluat poistaa kustomoidun teeman?",
-                  "remove-theme-message": "Tämä poistaa kustomoidun teeman"
-                },
                 "label": "Teema",
                 "submenu": {
-                  "import-css-file": "Liitä kustomoitu CSS tiedosto",
-                  "no-theme": "Ei teemaa"
+                  "import-css-file": "Liitä kustomoitu CSS tiedosto"
                 }
               }
             }

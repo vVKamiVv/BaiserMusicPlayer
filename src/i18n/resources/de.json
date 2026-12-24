@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "Upgrade-Schaltfläche entfernen",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Abbrechen",
-                    "remove": "Entfernen"
-                  },
-                  "remove-theme": "Sind Sie sicher, dass Sie das benutzerdefinierte Design entfernen möchten?",
-                  "remove-theme-message": "Dies entfernt das benutzerdefinierte Design"
-                },
                 "label": "Thema",
                 "submenu": {
-                  "import-css-file": "Importiere eigene CSS-Datei",
-                  "no-theme": "Kein Thema"
+                  "import-css-file": "Importiere eigene CSS-Datei"
                 }
               }
             }

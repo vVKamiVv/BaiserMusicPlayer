@@ -81,14 +81,6 @@
                 "prompt": {
                   "placeholder": "Пример:{{applicationName}}"
                 }
-              },
-              "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Откажи",
-                    "remove": "Отстрани"
-                  }
-                }
               }
             }
           }

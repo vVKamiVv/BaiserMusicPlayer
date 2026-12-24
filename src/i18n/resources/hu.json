@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "Előfizetés gombjának eltávolítása",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Mégse",
-                    "remove": "Eltávolít"
-                  },
-                  "remove-theme": "Biztos, hogy el szeretnéd távolítani az egyéni témát?",
-                  "remove-theme-message": "Ez eltávolítja az egyéni témát"
-                },
                 "label": "Téma",
                 "submenu": {
-                  "import-css-file": "Egyéni CSS fájl importálása",
-                  "no-theme": "Nincs téma"
+                  "import-css-file": "Egyéni CSS fájl importálása"
                 }
               }
             }

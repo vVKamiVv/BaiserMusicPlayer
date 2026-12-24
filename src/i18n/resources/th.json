@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "ลบปุ่มอัปเกรด",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "ยกเลิก",
-                    "remove": "ลบ"
-                  },
-                  "remove-theme": "คุณแน่ใจหรือหรือไม่ที่จะลบธีม?",
-                  "remove-theme-message": "สิ่งนี้จะลบธีมที่กำหนดเอง"
-                },
                 "label": "ธีม",
                 "submenu": {
-                  "import-css-file": "นำเข้าไฟล์ CSS ที่กำหนดเอง",
-                  "no-theme": "ไม่ใช้ธีม"
+                  "import-css-file": "นำเข้าไฟล์ CSS ที่กำหนดเอง"
                 }
               }
             }

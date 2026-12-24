@@ -165,18 +165,9 @@
               },
               "remove-upgrade-button": "Odstrani gumb za nadgradnjo",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Prekliči",
-                    "remove": "Odstrani"
-                  },
-                  "remove-theme": "Ali želite odstraniti temo po meri?",
-                  "remove-theme-message": "Tema po meri bo odstranjena"
-                },
                 "label": "Tema",
                 "submenu": {
-                  "import-css-file": "Vstavi poljubni CSS",
-                  "no-theme": "Brez teme"
+                  "import-css-file": "Vstavi poljubni CSS"
                 }
               }
             }

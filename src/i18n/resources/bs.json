@@ -165,18 +165,9 @@
               },
               "remove-upgrade-button": "Ukloni dugme za nadogradnju",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Otkaži",
-                    "remove": "Ukloni"
-                  },
-                  "remove-theme": "Jeste li sigurni da želite ukloniti prilagođenu temu?",
-                  "remove-theme-message": "Ovo će ukloniti prilagođenu temu"
-                },
                 "label": "Tema",
                 "submenu": {
-                  "import-css-file": "Uvoz prilagođene CSS datoteke",
-                  "no-theme": "Bez teme"
+                  "import-css-file": "Uvoz prilagođene CSS datoteke"
                 }
               }
             }

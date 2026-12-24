@@ -165,18 +165,9 @@
               },
               "remove-upgrade-button": "अपग्रेड बटन हटाउनुहोस्",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "रद्द गर्नुहोस्",
-                    "remove": "हटाउनुहोस्"
-                  },
-                  "remove-theme": "के तपाईँ निश्चित हुनुहुन्छ कि तपाईँ कस्टम थिम हटाउन चाहनुहुन्छ?",
-                  "remove-theme-message": "यसले कस्टम थिम हटाउनेछ"
-                },
                 "label": "थिम",
                 "submenu": {
-                  "import-css-file": "कस्टम CSS फाइल आयात गर्नुहोस्",
-                  "no-theme": "कुनै थिम छैन"
+                  "import-css-file": "कस्टम CSS फाइल आयात गर्नुहोस्"
                 }
               }
             }

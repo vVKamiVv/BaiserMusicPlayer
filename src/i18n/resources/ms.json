@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "Buang butang naik taraf",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Batalkan",
-                    "remove": "Padam"
-                  },
-                  "remove-theme": "Adakah anda pasti mahu mengalih keluar tema tersuai?",
-                  "remove-theme-message": "Ini akan membuang tema tersuai"
-                },
                 "label": "Tema",
                 "submenu": {
-                  "import-css-file": "Import fail CSS tersuai",
-                  "no-theme": "Tiada tema"
+                  "import-css-file": "Import fail CSS tersuai"
                 }
               }
             }

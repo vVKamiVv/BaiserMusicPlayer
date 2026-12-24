@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "Hiq butonin e përmirësimit",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Anulo",
-                    "remove": "Hiq"
-                  },
-                  "remove-theme": "A jeni të sigurt që doni ta hiqni temën e personalizuar?",
-                  "remove-theme-message": "Kjo do të heqë temën e personalizuar"
-                },
                 "label": "Tema",
                 "submenu": {
-                  "import-css-file": "Importo skedar CSS të personalizuar",
-                  "no-theme": "Pa temë"
+                  "import-css-file": "Importo skedar CSS të personalizuar"
                 }
               }
             }

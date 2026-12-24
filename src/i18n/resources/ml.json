@@ -153,11 +153,6 @@
               "like-buttons": {
                 "default": "സ്വതവേയുള്ളത്",
                 "hide": "മറയ്ക്കുക"
-              },
-              "theme": {
-                "submenu": {
-                  "no-theme": "തീം ഇല്ല"
-                }
               }
             }
           }

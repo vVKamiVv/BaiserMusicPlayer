@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "Elimina el botó «Actualitza a Music Premium»",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Cancel·la",
-                    "remove": "Elimina"
-                  },
-                  "remove-theme": "De debó vols eliminar el tema personalitzat?",
-                  "remove-theme-message": "Això eliminarà el tema personalitzat"
-                },
                 "label": "Tema",
                 "submenu": {
-                  "import-css-file": "Importa un arxiu CSS personalitzat",
-                  "no-theme": "Cap tema"
+                  "import-css-file": "Importa un arxiu CSS personalitzat"
                 }
               }
             }

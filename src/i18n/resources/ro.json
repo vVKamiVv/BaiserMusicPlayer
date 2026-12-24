@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "Elimina butonul de upgrade",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Anulează",
-                    "remove": "Elimină"
-                  },
-                  "remove-theme": "Ești sigur că vrei să elimini tema personalizata?",
-                  "remove-theme-message": "Acesta va elimina tema personalizata"
-                },
                 "label": "Tema",
                 "submenu": {
-                  "import-css-file": "Importa fisiere CSS proprii",
-                  "no-theme": "Fara tema"
+                  "import-css-file": "Importa fisiere CSS proprii"
                 }
               }
             }

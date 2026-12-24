@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "გააქრე \"upgrade\" ღილაკი",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "გაუქმება",
-                    "remove": "წაშლა"
-                  },
-                  "remove-theme": "დარწმუნებული ხარ რომ გინდა პერსონალიზებული თემის გათიშვა?",
-                  "remove-theme-message": "ეს პერსონალიზებულ ტემას გათიშავს"
-                },
                 "label": "თემა",
                 "submenu": {
-                  "import-css-file": "პერსონალიზებული CSS ფაილის იმპორტირება",
-                  "no-theme": "არ არის თემა"
+                  "import-css-file": "პერსონალიზებული CSS ფაილის იმპორტირება"
                 }
               }
             }

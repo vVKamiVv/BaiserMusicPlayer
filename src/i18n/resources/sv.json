@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "Ta bort knappen för uppgradering",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Avbryt",
-                    "remove": "Ta bort"
-                  },
-                  "remove-theme": "Vill du verkligen ta bort det anpassade temat?",
-                  "remove-theme-message": "Det anpassade temat tas bort"
-                },
                 "label": "Tema",
                 "submenu": {
-                  "import-css-file": "Importera en anpassad CSS-fil",
-                  "no-theme": "Inget tema"
+                  "import-css-file": "Importera en anpassad CSS-fil"
                 }
               }
             }

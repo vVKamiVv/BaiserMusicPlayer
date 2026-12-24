@@ -156,15 +156,7 @@
                 "default": "Standart",
                 "hide": "Gizlət"
               },
-              "remove-upgrade-button": "Yeniləmə düyməsini sil",
-              "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Ləğv et",
-                    "remove": "Sil"
-                  }
-                }
-              }
+              "remove-upgrade-button": "Yeniləmə düyməsini sil"
             }
           }
         }

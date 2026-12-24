@@ -165,18 +165,9 @@
               },
               "remove-upgrade-button": "اپ گریڈ بٹن ہٹائیں",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "منسوخ کریں",
-                    "remove": "ہٹائیں"
-                  },
-                  "remove-theme": "کیا آپ واقعی کسٹم تھیم کو ہٹانا چاہتے ہیں؟",
-                  "remove-theme-message": "یہ کسٹم تھیم کو ہٹا دے گا"
-                },
                 "label": "تھیم",
                 "submenu": {
-                  "import-css-file": "کسٹم CSS فائل درآمد کریں",
-                  "no-theme": "کوئی تھیم نہیں"
+                  "import-css-file": "کسٹم CSS فائل درآمد کریں"
                 }
               }
             }

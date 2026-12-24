@@ -158,18 +158,9 @@
               },
               "remove-upgrade-button": "Upgrade බොත්තම ඉවත් කරන්න",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "අවලංගු කරන්න",
-                    "remove": "ඉවත් කරන්න"
-                  },
-                  "remove-theme": "ඔබට විශ්වාසද ඔබගේ custom theme එක ඉවත් කිරීමට අවශ්‍ය බව?",
-                  "remove-theme-message": "මෙය custom theme එක ඉවත් කරයි"
-                },
                 "label": "Theme",
                 "submenu": {
-                  "import-css-file": "Custom CSS ගොනුව import කරන්න",
-                  "no-theme": "Theme එකක් නැහැ"
+                  "import-css-file": "Custom CSS ගොනුව import කරන්න"
                 }
               }
             }

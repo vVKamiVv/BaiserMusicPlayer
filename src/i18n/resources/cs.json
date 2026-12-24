@@ -166,18 +166,9 @@
               },
               "remove-upgrade-button": "Odebrat upgrade tlačítko",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "zrušit",
-                    "remove": "Odstranit"
-                  },
-                  "remove-theme": "Jste si jisti že chcete odstranit tento vlastní motiv?",
-                  "remove-theme-message": "Tohle odstraní vlastní motiv"
-                },
                 "label": "Motiv",
                 "submenu": {
-                  "import-css-file": "Vložit vlastní CSS soubor",
-                  "no-theme": "Žádný motiv"
+                  "import-css-file": "Vložit vlastní CSS soubor"
                 }
               }
             }

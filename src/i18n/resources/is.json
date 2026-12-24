@@ -158,18 +158,9 @@
               },
               "remove-upgrade-button": "Fjarlægja uppgræðartakkan",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Hætta við",
-                    "remove": "Fjarlægja"
-                  },
-                  "remove-theme": "Ertu viss um að þú viljir fjarlægja þetta sérsniðna þema?",
-                  "remove-theme-message": "Þetta mun fjarlægja sérsniðna þema"
-                },
                 "label": "Þema",
                 "submenu": {
-                  "import-css-file": "Flytja inn sérsniðna CSS skrá",
-                  "no-theme": "Engin þema"
+                  "import-css-file": "Flytja inn sérsniðna CSS skrá"
                 }
               }
             }
