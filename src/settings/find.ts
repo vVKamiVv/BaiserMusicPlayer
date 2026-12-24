@@ -113,6 +113,12 @@ export const setupFind = (win: BrowserWindow) => {
   // YouTube Music ignores Ctrl and would open the full screen with F
   page.on('before-input-event', (event, input) => {
     if (!isFindShortcut(input, is.macOS())) return;
+    // It would cover the small video
+    const pip = config.plugins.getOptions<{
+      enabled?: boolean;
+      isInPiP?: boolean;
+    }>('picture-in-picture');
+    if (pip?.enabled && pip.isInPiP) return;
     event.preventDefault();
     openFind();
   });

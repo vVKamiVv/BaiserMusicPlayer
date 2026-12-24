@@ -43,7 +43,10 @@ const getChoices = async (win: BrowserWindow): Promise<Choice[]> => {
       set(on) {
         config.set('options.tray', on);
         // Without the icon, a hidden window could not be opened
-        if (!on) config.set('options.appVisible', true);
+        if (!on) {
+          config.set('options.appVisible', true);
+          if (!win.isVisible()) win.show();
+        }
         setUpTray(app, win);
       },
     },

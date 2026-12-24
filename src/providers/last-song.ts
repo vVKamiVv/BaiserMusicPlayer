@@ -6,6 +6,7 @@ import { app, ipcMain } from 'electron';
 import * as config from '@/config';
 import { LoggerPrefix } from '@/utils';
 
+import { commandFromLink } from './protocol-link';
 import { isPosition, type LastSong, type Position } from './resume-song';
 
 const SAVE_EVERY_MS = 10_000;
@@ -40,15 +41,26 @@ export const setupLastSong = () => {
     }
   };
 
-  ipcMain.handle('peard:get-last-song', (): LastSong | null => {
+  ipcMain.handle('peard:get-last-song', ({ sender }): LastSong | null => {
     if (hasPlayed || !config.get('options.resumeOnStart')) return null;
     const videoId = URL.parse(config.get('url'))?.searchParams.get('v');
-    if (!videoId) return null;
+    // To start casting, the home page is opened instead
+    if (
+      !videoId ||
+      URL.parse(sender.getURL())?.searchParams.get('v') !== videoId
+    ) {
+      return null;
+    }
+    // A link that BMP was opened with comes first
+    const [link] = commandFromLink(process.argv) ?? [];
+    const isMoved = ['seekTo', 'goForward', 'goBack'].includes(link ?? '');
     return {
       videoId,
       seconds:
-        continuesSong() && position?.videoId === videoId ? position.seconds : 0,
-      paused: !!config.get('options.startPaused'),
+        continuesSong() && !isMoved && position?.videoId === videoId
+          ? position.seconds
+          : 0,
+      paused: !link && !!config.get('options.startPaused'),
     };
   });
 
