@@ -1,0 +1,270 @@
+.now-playing {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+}
+
+.now-playing-view {
+  /* The title bar of the in-app menu below it would move the window */
+  -webkit-app-region: no-drag;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  gap: 4vw;
+  width: 100%;
+  height: 100%;
+  padding: 0 6vw;
+  overflow: hidden;
+  background: var(--bmp-background, #0f0f0f);
+  color: var(--bmp-text, #fff);
+  user-select: none;
+}
+
+.now-playing-view.with-lyrics {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.now-playing-view.idle,
+.now-playing-view.idle * {
+  cursor: none;
+}
+
+/* Faint enough for text on any cover, in the colours of any theme */
+.now-playing-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+  filter: blur(60px);
+  transform: scale(1.3);
+}
+
+.now-playing-song {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  text-align: center;
+}
+
+.now-playing-cover {
+  flex: none;
+  max-width: 100%;
+  max-height: 55vh;
+  border-radius: var(--bmp-radius, 8px);
+}
+
+.now-playing-cover.empty {
+  display: grid;
+  place-items: center;
+  height: 55vh;
+  aspect-ratio: 1;
+  background: var(--bmp-panel, #212121);
+  font-size: 96px;
+}
+
+.now-playing-song h1,
+.now-playing-song p {
+  display: -webkit-box;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+}
+
+.now-playing-song h1 {
+  margin-top: 3vh;
+  font-size: clamp(18px, 3.6vh, 40px);
+  font-weight: 700;
+  line-height: 1.25;
+  -webkit-line-clamp: 2;
+}
+
+.now-playing-song p {
+  margin-top: 4px;
+  font-size: clamp(14px, 2.2vh, 24px);
+  line-height: 1.4;
+  opacity: 0.8;
+  -webkit-line-clamp: 1;
+}
+
+.now-playing-controls {
+  width: min(100%, 640px);
+  margin-top: 2vh;
+}
+
+.now-playing-controls,
+.now-playing-close {
+  transition: opacity 0.3s;
+}
+
+.idle .now-playing-controls,
+.idle .now-playing-close {
+  opacity: 0;
+}
+
+.now-playing-controls input {
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(
+      to right,
+      var(--bmp-accent, #f03) var(--played),
+      color-mix(in srgb, currentColor 25%, transparent) 0
+    )
+    center / 100% 4px no-repeat;
+  color: inherit;
+  cursor: pointer;
+}
+
+.now-playing-controls input::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  appearance: none;
+  border-radius: var(--bmp-radius, 50%);
+  background: currentColor;
+}
+
+.now-playing-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.now-playing-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.now-playing-view button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.now-playing-buttons button,
+.now-playing-view .now-playing-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: var(--bmp-radius, 50%);
+  font-size: 32px;
+}
+
+.now-playing-buttons button:hover,
+.now-playing-view .now-playing-close:hover {
+  background: var(--bmp-hover, rgba(255, 255, 255, 0.1));
+}
+
+.now-playing-buttons button.play,
+.now-playing-buttons button.play:hover {
+  width: 60px;
+  height: 60px;
+  background: var(--bmp-gold, var(--bmp-text, #fff));
+  color: var(--bmp-background, #0f0f0f);
+}
+
+.now-playing-view .now-playing-close {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline-end: 16px;
+}
+
+/* The icons have a size of their own */
+.now-playing-cover.empty > *,
+.now-playing-buttons button > *,
+.now-playing-close > * {
+  font-size: inherit;
+}
+
+.now-playing-view :focus-visible {
+  outline: 2px solid var(--bmp-text, #fff);
+  outline-offset: 2px;
+}
+
+.now-playing-controls input:focus-visible {
+  outline-offset: -2px;
+}
+
+.now-playing-lyrics {
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, #000 20% 80%, transparent);
+}
+
+/* So that the first and the last line can be in the middle too */
+.now-playing-lyrics > div {
+  padding-block: 50vh;
+}
+
+.now-playing-lyrics button {
+  display: block;
+  width: 100%;
+  padding: 1.2vh 16px;
+  font-size: clamp(18px, 3.4vh, 44px);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: start;
+  overflow-wrap: anywhere;
+  opacity: 0.55;
+  transition: opacity 0.3s;
+}
+
+.now-playing-lyrics button:hover {
+  opacity: 0.85;
+}
+
+.now-playing-lyrics button[aria-current='true'] {
+  opacity: 1;
+}
+
+.now-playing-lyrics button:focus-visible {
+  outline-offset: -4px;
+}
+
+.now-playing-lyrics small {
+  display: block;
+  font-size: 0.65em;
+  font-weight: 400;
+}
+
+@media (max-width: 800px), (max-aspect-ratio: 1) {
+  .now-playing-view.with-lyrics {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    gap: 0;
+    padding-block-start: 4vh;
+  }
+
+  .with-lyrics .now-playing-cover {
+    max-height: 25vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .now-playing-view * {
+    transition: none !important;
+  }
+}
