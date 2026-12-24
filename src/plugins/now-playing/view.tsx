@@ -68,6 +68,7 @@ const NowPlaying = (props: {
   // Where the progress bar is dragged to. The song only goes there at the end.
   const [dragged, setDragged] = createSignal<number>();
   const position = () => dragged() ?? player.time;
+  let playButton: HTMLButtonElement | undefined;
   const endDrag = () => {
     const seconds = dragged();
     if (seconds === undefined) return;
@@ -113,6 +114,10 @@ const NowPlaying = (props: {
       class="now-playing-view"
       classList={{ 'idle': idle(), 'with-lyrics': hasLyrics() }}
       on:keydown={wake}
+      on:mousedown={(event: MouseEvent) => {
+        // The focus stays, so the space bar still pauses after a click elsewhere
+        if (!(event.target instanceof HTMLInputElement)) event.preventDefault();
+      }}
       onPointerDown={wake}
       onPointerMove={({ movementX, movementY }) => {
         // Also comes when something moves under a mouse that lies still
@@ -158,8 +163,12 @@ const NowPlaying = (props: {
             onInput={({ currentTarget }) =>
               setDragged(currentTarget.valueAsNumber)
             }
-            // `change` doesn't come when it ends where it began
-            onPointerUp={endDrag}
+            onPointerUp={() => {
+              // `change` doesn't come when it ends where it began
+              endDrag();
+              // For the space bar
+              playButton?.focus();
+            }}
             step="any"
             style={{
               '--played': `${player.duration ? (position() / player.duration) * 100 : 0}%`,
@@ -189,6 +198,7 @@ const NowPlaying = (props: {
                 if (player.playing) props.api.pauseVideo();
                 else props.api.playVideo();
               }}
+              ref={(element) => (playButton = element)}
               type="button"
             >
               <Show
