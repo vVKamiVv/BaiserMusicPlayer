@@ -2,7 +2,8 @@
 
 BaiserMusicPlayer is built on [Pear Desktop](https://github.com/pear-devs/pear-desktop) 3.12.1 by
 [th-ch](https://github.com/th-ch) and its contributors, under the [MIT license](license). The app itself, most plugins
-and all translations are their work.
+and all translations are their work. BMP is mostly made for its author's own use, and most of the credit goes to them and
+to the people below.
 
 These changes were proposed to Pear Desktop and ported from there. Some were changed on the way.
 
@@ -42,3 +43,8 @@ These changes were proposed to Pear Desktop and ported from there. Some were cha
 The Chromecast plugin also uses code from [Venipa/ytmdesktop2](https://github.com/Venipa/ytmdesktop2), see
 [THIRD_PARTY_CAST.md](THIRD_PARTY_CAST.md). The Skip AI Music plugin uses the artist list of
 [Zoundhub](https://zoundhub.com).
+
+The app also contains many open source packages. Their licenses are in the `licenses` folder of an installed BMP, and
+their source code is on [npm](https://www.npmjs.com) under the same names. The Downloader converts songs with FFmpeg, in
+the build [@ffmpeg.wasm/core-mt](https://www.npmjs.com/package/@ffmpeg.wasm/core-mt). BMP doesn't contain it, and
+downloads it from there when it is first needed.

@@ -5,9 +5,9 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 [Semantic Versioning](https://semver.org/). Older changes are in
 [Pear Desktop's changelog](https://github.com/pear-devs/pear-desktop/blob/master/changelog.md).
 
-## Unreleased
+## v0.1.0 — 2026-12-24
 
-The first version, 0.1.0, based on Pear Desktop 3.12.1. BMP keeps its own settings, so both can be installed at the same
+The first version, based on Pear Desktop 3.12.1. BMP keeps its own settings, so both can be installed at the same
 time. New plugins are switched off at first.
 
 ### Added
@@ -34,6 +34,7 @@ time. New plugins are switched off at first.
 
 - **Themes:** switch each one on or off without a restart. An import adds to your themes instead of replacing them.
 - **Ad Blocker:** has its name back and is off at first. Turn it on under Plugins > Ad Blocker.
+- **Downloader:** gets FFmpeg, which converts the songs, with your first download (about 25 MB, once).
 - **Portable version:** keeps its data in a folder next to it. That folder holds your sign-in, so don't share it.
 
 ### Fixed

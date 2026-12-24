@@ -11,6 +11,9 @@ downloads and ad blocking. It is based on [Pear Desktop](https://github.com/pear
 settings, so both can be installed at the same time.
 
 > [!NOTE]
+> **Mostly made for my own use.** Most of the credit goes to the original creators of Pear Desktop, and to the people whose
+> pull requests to it are built in here. [CREDITS.md](CREDITS.md) names them.
+>
 > **Early stage.** BMP is Pear Desktop 3.12.1 with many fixes and new plugins, such as a mini player, equal volume for all
 > songs and a sleep timer. The [changelog](CHANGELOG.md) lists them.
 
