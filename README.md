@@ -1,79 +1,112 @@
-<div align="center">
+<p align="center">
+  <img src="docs/readme/hero.svg" alt="BaiserMusicPlayer: YouTube Music on your desktop, with plugins and themes. Based on Pear Desktop." width="100%">
+</p>
 
-<img src="assets/generated/icons/png/256x256.png" width="128" alt="" />
+<p align="center">
+  <a href="https://github.com/vVKamiVv/BaiserMusicPlayer/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/vVKamiVv/BaiserMusicPlayer?label=release&style=flat-square&color=e5c07b&labelColor=0b0e1a"></a>
+  <img alt="System: Windows 10 and 11" src="https://img.shields.io/badge/system-Windows_10_and_11-d92b6b?style=flat-square&labelColor=0b0e1a">
+  <a href="https://github.com/pear-devs/pear-desktop"><img alt="Based on: Pear Desktop" src="https://img.shields.io/badge/based_on-Pear_Desktop-e5c07b?style=flat-square&labelColor=0b0e1a"></a>
+  <a href="license"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-d92b6b?style=flat-square&labelColor=0b0e1a"></a>
+</p>
 
-# BaiserMusicPlayer
+<h1 align="center">BaiserMusicPlayer</h1>
 
-</div>
+<p align="center"><b>A desktop player for YouTube Music with lyrics, an equalizer, downloads, ad blocking and a mini player.</b></p>
 
-BaiserMusicPlayer (BMP) is a desktop player for YouTube Music with built-in plugins, such as lyrics, an equalizer,
-downloads and ad blocking. It is based on [Pear Desktop](https://github.com/pear-devs/pear-desktop) and keeps its own
-settings, so both can be installed at the same time.
+<p align="center">
+  <a href="https://github.com/vVKamiVv/BaiserMusicPlayer/releases/latest"><b>Download</b></a> ·
+  <a href="CHANGELOG.md"><b>Changelog</b></a> ·
+  <a href="docs/plugins.md"><b>Write a plugin</b></a> ·
+  <a href="https://github.com/vVKamiVv/BaiserMusicPlayer/issues/new/choose"><b>Report a problem</b></a>
+</p>
+
+BaiserMusicPlayer (BMP) opens YouTube Music in a window of its own and adds plugins to it. It is based on
+[Pear Desktop](https://github.com/pear-devs/pear-desktop) 3.12.1 and keeps its own settings, so both can be installed at
+the same time.
 
 > [!NOTE]
-> **Mostly made for my own use.** Most of the credit goes to the original creators of Pear Desktop, and to the people whose
-> pull requests to it are built in here. [CREDITS.md](CREDITS.md) names them.
+> **Mostly made for my own use.** Most of the credit goes to the original creators of Pear Desktop, and to the people
+> whose pull requests to it are built in here. [CREDITS.md](CREDITS.md) names them.
 >
-> **Early stage.** BMP is Pear Desktop 3.12.1 with many fixes and new plugins, such as a mini player, equal volume for all
-> songs and a sleep timer. The [changelog](CHANGELOG.md) lists them.
+> BMP is at an early stage. It is not affiliated with Google or YouTube, see the [disclaimer](#disclaimer).
 
-> [!IMPORTANT]
-> ⚠️ Disclaimer
->
-> **No Affiliation**
->
-> This project, and its contributors, are not affiliated with, authorized by, endorsed by, or in any way officially connected with Google LLC, YouTube, or any of their subsidiaries or affiliates. **This is an independent, non-profit and unofficial project.**
->
-> **Trademarks**
->
-> The names "Google" and "YouTube Music", as well as related names, marks, emblems, and images, are registered trademarks of their respective owners. Any use of these trademarks is for identification and reference purposes only and does not imply any association with the trademark holder. We have no intention of infringing upon these trademarks or causing harm to the trademark holders.
->
-> **Limitation of Liability**
->
-> This application (extension) is provided "AS IS", and you use it at your own risk. In no event shall the developers or contributors be liable for any claim, damages, or other liability, including any legal consequences, arising from, out of, or in connection with the software or the use or other dealings in the software. The responsibility for any and all outcomes of using this software rests entirely with the user.
+## What it does
 
-## Content
+Almost all of this comes from [plugins](#plugins). Switch on the ones you want in the [settings](#settings).
 
-- [Download](#download)
-- [Settings](#settings)
-- [Lyrics](#lyrics)
-- [Ad blocking](#ad-blocking)
-- [Themes](#themes)
-- [Dev](#dev)
-- [Build your own plugins](#build-your-own-plugins)
-  - [Creating a plugin](#creating-a-plugin)
-  - [Common use cases](#common-use-cases)
-- [Build](#build)
-- [Production Preview](#production-preview)
-- [Tests](#tests)
-- [Credits](#credits)
-- [License](#license)
-- [FAQ](#faq)
+- **Shows the lyrics in time.** Lines light up as they are sung, also for many nightcore, sped up and slowed songs. See
+  [Lyrics](#lyrics).
+- **Stays out of the way.** The mini player is a small window on top of the others, with the controls and the lyrics.
+- **Evens out the sound.** Every song plays about equally loud, and there is an equalizer and a crossfade.
+- **Skips what you don't want.** Ads, silences, parts without music, disliked songs, artists you block and artists known
+  for AI-made music.
+- **Downloads songs and playlists,** as MP3 or in the original format.
+- **Tells other apps what plays.** Discord, Last.fm, ListenBrainz, OBS and more.
+- **Changes its look.** Choose the dark theme Baiser Nocturne, or import your own. See [Themes](#themes).
+- **Puts everything in one place.** The settings window has a switch for every plugin, and a search.
 
-## Download
+## Plugins
 
-Get the newest version from the [releases page](https://github.com/vVKamiVv/BaiserMusicPlayer/releases/latest), for
-Windows 10 and 11, x64:
+Every plugin can be switched on or off by itself. Most are off at first. The ones in bold are new in BMP and not in Pear
+Desktop 3.12.1.
 
-- `BaiserMusicPlayer-Setup-…-x64.exe` is the installer. This version can update itself.
-- `BaiserMusicPlayer-Portable-…-x64.exe` needs no installation and keeps its data in a folder next to it. That folder holds
-  your sign-in, so don't share it.
+| Page in the settings | Plugins |
+|---|---|
+| Playback | Ad Blocker, **Artist Blocklist**, Crossfade, Disable Autoplay, Playback Speed, **Prefer Song**, **Remember Shuffle and Repeat**, **Skip AI Music**, Skip Disliked Songs, Skip Silences, **Sleep Timer**, SponsorBlock |
+| Sound | **Always Show Volume Slider**, Audio Compressor, Custom Output Device, Equalizer, Exponential Volume, **Normalize Volume**, Precise Volume |
+| Lyrics and video | Captions Selector, Synced Lyrics, Video Quality Changer, Video Toggle, Visualizer |
+| Look | Album Color Theme, Ambient Mode, Blur Navigation Bar, Clock, In-App Menu, Navigation, Transparent Player, Unobtrusive Player |
+| Windows and controls | **Mini Player**, Notifications, Picture-in-picture, Shortcuts, Taskbar Media Control, TouchBar (macOS) |
+| Downloads and playlists | Album Actions, Downloader |
+| Connections | Amuse, API Server, Auth Proxy Adapter, Discord Rich Presence, **Google Cast**, Lumia Stream, Music Together, Scrobbler (Last.fm and ListenBrainz), Tuna OBS |
+| Other | **Dismiss Multidevice Popup**, Performance improvement |
 
-The files are not signed, so Windows may show a blue warning. "More info" and then "Run anyway" starts them.
+**Google Cast** is an early version and has not been tried with a real device yet.
 
-For macOS and Linux, [build it](#build) yourself. BMP has not been tried there.
+## Get it
+
+You need 64-bit Windows 10 or 11 on an x64 PC. Open the
+[latest release](https://github.com/vVKamiVv/BaiserMusicPlayer/releases/latest) and take one of these files under
+**Assets**:
+
+| File | What it is |
+|---|---|
+| `BaiserMusicPlayer-Setup-…-x64.exe` | The installer. It needs no admin rights, and this version can update itself. |
+| `BaiserMusicPlayer-Portable-…-x64.exe` | Runs without installing. It keeps its data in the folder `BaiserMusicPlayer Data` next to it. That folder holds your sign-in, so don't share it. |
+
+For macOS and Linux, [build it yourself](docs/building.md). BMP has not been tried there.
+
+### If Windows shows a warning
+
+The files are not signed, so Windows may show a blue window on the first start. Click **More info**, then **Run anyway**.
+
+To check first that your file is the one from the release page, open a Command Prompt in the folder with the download and
+type this, with the name of your file:
+
+```
+certutil -hashfile BaiserMusicPlayer-Setup-0.1.0-x64.exe SHA256
+```
+
+Compare the result with the line for that file in `SHA256SUMS.txt`, which is under **Assets** too. If they differ, delete
+the file and download it again.
+
+### Updating
+
+BMP looks for a new version when it starts, and tells you when there is one. The installed version can then download and
+install it. The portable version opens the download page instead. To stop this, switch off **Auto Update** in the Options
+menu.
 
 ## Settings
 
-Ctrl+, opens the settings window. It has a switch for every plugin, their options, and a search.
+**Ctrl+,** opens the settings window. It has a switch for every plugin, their options, and a search.
 
 The quick menu holds only the settings you pick: press the pin next to a setting to add it or take it out. Open the quick
-menu with Ctrl+. or the button in the top bar.
+menu with **Ctrl+.** or the button in the top bar.
 
 ## Lyrics
 
 The **Synced Lyrics** plugin shows the lines of a song as they are sung. It is off at first. Turn it on in the settings
-under Lyrics and video.
+under **Lyrics and video**.
 
 It also works for nightcore, sped up and slowed songs: BMP looks up the original song and estimates the timing. If it
 can't tell the timing, it shows only the text. Two buttons above the lyrics help when something is wrong:
@@ -84,23 +117,34 @@ can't tell the timing, it shows only the text. Two buttons above the lyrics help
 
 BMP remembers both for each video. Choosing another language for the lyrics clears them.
 
-## Ad blocking
-
-The **Ad Blocker** plugin is off at first. Turn it on in the settings under Playback.
-
 ## Themes
 
-Themes change the look of the app. Switch each one on or off under Options > Visual Tweaks > Theme. BMP comes with
+Themes change the look of the app. Switch each one on or off under **Options > Visual Tweaks > Theme**. BMP comes with
 **Baiser Nocturne**, a dark one with gold and magenta. You can import your own CSS files there too: they change the main
-window, not the settings, the quick menu or the mini player. If two themes change the same thing, the one you switched
-on last wins.
+window, not the settings, the quick menu or the mini player. If two themes change the same thing, the one you switched on
+last wins.
 
-BMP keeps a copy of every imported theme. "Open the themes folder" shows them, to edit or delete them. An edited theme
+BMP keeps a copy of every imported theme. **Open the themes folder** shows them, to edit or delete them. An edited theme
 applies when you switch it off and on again.
 
-Some themes to start with: https://github.com/kerichdev/themes-for-ytmdesktop-player.
+Some themes to start with: [themes-for-ytmdesktop-player](https://github.com/kerichdev/themes-for-ytmdesktop-player).
 
-## Dev
+## Questions
+
+**How do I block ads?** Turn on the **Ad Blocker** plugin in the settings under **Playback**. It is off at first.
+
+**Where did the menu go?** The option **Hide Menu** hides it. Press <kbd>Alt</kbd> to show it, or <kbd>`</kbd> (backtick)
+with the In-App Menu plugin.
+
+**Can I keep Pear Desktop?** Yes. BMP has its own settings, and both can be installed at the same time.
+
+**Something doesn't work. What now?** [Report it](https://github.com/vVKamiVv/BaiserMusicPlayer/issues/new/choose) here,
+not to Pear Desktop.
+
+## For developers
+
+You need [Git](https://git-scm.com), [Node.js](https://nodejs.org) 22 or newer and [pnpm](https://pnpm.io/installation) 12
+or newer.
 
 ```bash
 git clone https://github.com/vVKamiVv/BaiserMusicPlayer
@@ -109,185 +153,53 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Instead of installing pnpm on your system, you can also use [devcontainers](https://containers.dev/). You can use devcontainers either as a development environment in VS Code, or as a way to easily build the project without installing dependencies on your host system.
+- [docs/building.md](docs/building.md): build the app for Windows, macOS and Linux, and run the tests.
+- [docs/plugins.md](docs/plugins.md): write your own plugin.
 
-Note that this has it's own limitations (for example, GUI doesn't work on, at least some, Linux hosts).
+<details>
+<summary><b>Where things are</b></summary>
 
-## Build your own plugins
+| Place | What it holds |
+|---|---|
+| `src/index.ts`, `src/menu.ts`, `src/tray.ts` | The app's window, menu and tray icon |
+| `src/renderer.ts`, `src/preload.ts` | The parts that run in the YouTube Music page |
+| `src/plugins/` | The plugins, one folder each |
+| `src/settings/` | The settings window and the quick menu |
+| `src/themes/` | Baiser Nocturne, and the import of other themes |
+| `src/config/` | The saved settings and their defaults |
+| `src/providers/` | Code that several plugins share, such as the song that plays and its controls |
+| `src/page-access.ts` | What the YouTube Music page may ask of the app |
+| `src/i18n/resources/` | The translations |
+| `tests/` | The tests. Some plugins also have their own next to their code |
 
-Using plugins, you can:
-
-- manipulate the app - the `BrowserWindow` from electron is passed to the plugin handler
-- change the front by manipulating the HTML/CSS
-
-### Creating a plugin
-
-Create a folder in `src/plugins/YOUR-PLUGIN-NAME`, and add that name to a page of the settings window in
-`src/settings/groups.ts`:
-
-- `index.ts`: the main file of the plugin
-```typescript
-import style from './style.css?inline'; // import style as inline
-
-import { createPlugin } from '@/utils';
-
-export default createPlugin({
-  name: 'Plugin Label',
-  restartNeeded: true, // if value is true, ytmusic show restart dialog
-  config: {
-    enabled: false,
-  }, // your custom config
-  stylesheets: [style], // your custom style,
-  menu: async ({ getConfig, setConfig }) => {
-    // All *Config methods are wrapped Promise<T>
-    const config = await getConfig();
-    return [
-      {
-        label: 'menu',
-        submenu: [1, 2, 3].map((value) => ({
-          label: `value ${value}`,
-          type: 'radio',
-          checked: config.value === value,
-          click() {
-            setConfig({ value });
-          },
-        })),
-      },
-    ];
-  },
-  backend: {
-    start({ window, ipc }) {
-      window.maximize();
-
-      // you can communicate with renderer plugin
-      ipc.handle('some-event', () => {
-        return 'hello';
-      });
-    },
-    // it fired when config changed
-    onConfigChange(newConfig) { /* ... */ },
-    // it fired when plugin disabled
-    stop(context) { /* ... */ },
-  },
-  renderer: {
-    async start(context) {
-      console.log(await context.ipc.invoke('some-event'));
-    },
-    // Only renderer available hook
-    onPlayerApiReady(api, context) {
-      // set plugin config easily
-      context.setConfig({ myConfig: api.getVolume() });
-    },
-    onConfigChange(newConfig) { /* ... */ },
-    stop(_context) { /* ... */ },
-  },
-  preload: {
-    async start({ getConfig }) {
-      const config = await getConfig();
-    },
-    onConfigChange(newConfig) {},
-    stop(_context) {},
-  },
-});
-```
-
-### Common use cases
-
-- injecting custom CSS: create a `style.css` file in the same folder then:
-
-```typescript
-// index.ts
-import style from './style.css?inline'; // import style as inline
-
-import { createPlugin } from '@/utils';
-
-export default createPlugin({
-  name: 'Plugin Label',
-  restartNeeded: true, // if value is true, BMP will show a restart dialog
-  config: {
-    enabled: false,
-  }, // your custom config
-  stylesheets: [style], // your custom style
-  renderer() {} // define renderer hook
-});
-```
-
-- If you want to change the HTML:
-
-```typescript
-import { createPlugin } from '@/utils';
-
-export default createPlugin({
-  name: 'Plugin Label',
-  restartNeeded: true, // if value is true, ytmusic will show the restart dialog
-  config: {
-    enabled: false,
-  }, // your custom config
-  renderer() {
-    console.log('hello from renderer');
-  } // define renderer hook
-});
-```
-
-- communicating between the front and back: can be done using the ipcMain module from electron. See `index.ts` file and
-  example in `sponsorblock` plugin. The YouTube page can only send the commands listed in `src/page-access.ts`, so add the
-  name of yours there. A plugin that calls `setConfig` in its `renderer` part goes on the list in the same file.
-
-## Build
-
-1. Clone the repo
-2. Follow [this guide](https://pnpm.io/installation) to install `pnpm`
-3. Run `pnpm install --frozen-lockfile` to install dependencies
-4. Run the command for your system. The result is in the `pack` folder.
-
-- `pnpm dist:win` - Windows
-- `pnpm dist:linux` - Linux (amd64)
-- `pnpm dist:linux:deb-arm64` - Linux (arm64 for Debian)
-- `pnpm dist:linux:rpm-arm64` - Linux (arm64 for Fedora)
-- `pnpm dist:mac` - macOS (amd64)
-- `pnpm dist:mac:arm64` - macOS (arm64)
-
-Builds the app for macOS, Linux, and Windows,
-using [electron-builder](https://github.com/electron-userland/electron-builder).
-
-### Building in devcontainer
-
-1. Clone the repo;
-2. Open the folder in VS Code;
-3. Reopen in container when prompted;
-4. Run `pnpm build` as above (choosing the desired target);
-5. Collect the built files from the `dist` folder.
-
-Since devcontainer uses a mount for the workspace, the built files will be available on the host system as well.
-
-## Production Preview
-
-```bash
-pnpm start
-```
-
-## Tests
-
-```bash
-pnpm test       # everything, needs the internet
-pnpm test:unit  # without starting the app
-```
-
-Uses [Playwright](https://playwright.dev/) to test the app. One test plays a song on the live site, muted, and checks that
-each player control works. Build the app first (`pnpm build`), and close BMP before running the tests.
+</details>
 
 ## Credits
 
-BMP is built on the work of th-ch and the [Pear Desktop](https://github.com/pear-devs/pear-desktop) contributors, including
-all translations. [CREDITS.md](CREDITS.md) lists whose changes were ported.
+- **[Pear Desktop](https://github.com/pear-devs/pear-desktop)** by th-ch and its contributors: the app itself, most
+  plugins and all translations.
+- **The authors of pull requests** to Pear Desktop that were ported to BMP.
+- **[Venipa/ytmdesktop2](https://github.com/Venipa/ytmdesktop2)**: code for Google Cast, see
+  [THIRD_PARTY_CAST.md](THIRD_PARTY_CAST.md).
+- **[Zoundhub](https://zoundhub.com)**: the artist list of Skip AI Music.
+
+The full list, with names, is in [CREDITS.md](CREDITS.md).
 
 ## License
 
-MIT, see [license](license).
+BMP is under the [MIT license](license), like Pear Desktop. The open source packages in it keep their own licenses, which
+are in the `licenses` folder of an installed BMP.
 
-## FAQ
+## Disclaimer
 
-### Why apps menu isn't showing up?
+**No Affiliation**
 
-If `Hide Menu` option is on - you can show the menu with the <kbd>alt</kbd> key (or <kbd>\`</kbd> [backtick] if using
-the in-app-menu plugin)
+This project, and its contributors, are not affiliated with, authorized by, endorsed by, or in any way officially connected with Google LLC, YouTube, or any of their subsidiaries or affiliates. **This is an independent, non-profit and unofficial project.**
+
+**Trademarks**
+
+The names "Google" and "YouTube Music", as well as related names, marks, emblems, and images, are registered trademarks of their respective owners. Any use of these trademarks is for identification and reference purposes only and does not imply any association with the trademark holder. We have no intention of infringing upon these trademarks or causing harm to the trademark holders.
+
+**Limitation of Liability**
+
+This application (extension) is provided "AS IS", and you use it at your own risk. In no event shall the developers or contributors be liable for any claim, damages, or other liability, including any legal consequences, arising from, out of, or in connection with the software or the use or other dealings in the software. The responsibility for any and all outcomes of using this software rests entirely with the user.
