@@ -1,0 +1,195 @@
+/*
+ * What every theme from the theme editor consists of. The editor writes the
+ * --theme names above it. As in baiser-nocturne.css, only names that YouTube
+ * Music writes out.
+ */
+
+html {
+  --theme-line: color-mix(in srgb, var(--theme-text) 18%, transparent);
+  --theme-hover: color-mix(in srgb, var(--theme-text) 10%, transparent);
+  /* Buttons that are pills or circles stay so, except with (nearly) square corners */
+  --theme-round: calc(var(--theme-radius) * 5);
+
+  /* BMP's own windows, menus and panels. Album Color Theme mixes the colour of
+     the cover into some of YouTube Music's names below, so what should change
+     with it takes its colour from one of those */
+  --bmp-background: var(--theme-background);
+  --bmp-panel: var(--yt-sys-color-baseline--raised-background);
+  --bmp-hover: var(--theme-hover);
+  --bmp-line: var(--theme-line);
+  --bmp-text: var(--theme-text);
+  --bmp-quiet: var(--theme-quiet);
+  --bmp-accent: var(--theme-accent);
+  /* Of the focus, among others, which must stay visible with any accent */
+  --bmp-gold: var(--theme-text);
+  --bmp-radius: var(--theme-radius);
+
+  /* YouTube Music's own names */
+  --ytmusic-background: var(--theme-background) !important;
+  --ytmusic-general-background-a: var(
+    --yt-sys-color-baseline--raised-background
+  ) !important;
+  --ytmusic-general-background-c: var(--theme-background) !important;
+  --ytmusic-nav-bar: var(--theme-background) !important;
+  --ytmusic-player-page-background: var(
+    --ytmusic-general-background-c
+  ) !important;
+  --ytmusic-detail-header: var(--theme-background) !important;
+  --ytmusic-tabs-stuck-background: var(--ytmusic-background) !important;
+  --ytmusic-color-black1: var(--theme-surface) !important;
+  --ytmusic-color-black2: var(--theme-surface) !important;
+  --ytmusic-color-black3: var(--theme-background) !important;
+  --ytmusic-color-black4: var(--theme-background) !important;
+  --ytmusic-brand-background-solid: var(--theme-surface) !important;
+  --ytmusic-search-background: var(--theme-surface) !important;
+  --ytmusic-player-bar-background: var(--theme-surface) !important;
+  --ytmusic-menu-popup-background: var(--theme-surface) !important;
+  --ytmusic-dropdown-background: var(
+    --yt-sys-color-baseline--raised-background
+  ) !important;
+  --ytmusic-dialog-background-color: var(--theme-surface) !important;
+  --ytmusic-footer-background: var(--theme-surface) !important;
+  --ytmusic-multiselect-form-footer-background: var(--theme-surface) !important;
+  --paper-dialog-background-color: var(--theme-surface) !important;
+  --paper-listbox-background-color: var(--theme-surface) !important;
+  --paper-toast-background-color: var(--theme-surface) !important;
+  --yt-sys-color-baseline--base-background: var(--theme-background) !important;
+  --yt-sys-color-baseline--raised-background: var(--theme-surface) !important;
+  --yt-sys-color-baseline--menu-background: var(--theme-surface) !important;
+
+  --ytmusic-text-primary: var(--theme-text) !important;
+  --ytmusic-text-secondary: var(--theme-quiet) !important;
+  --ytmusic-text-primary-inverse: var(--theme-background) !important;
+  --ytmusic-inverted-background: var(--theme-text) !important;
+  --ytmusic-icon-inactive: var(--theme-quiet) !important;
+  --ytmusic-player-page-tab-text-color: var(--theme-quiet) !important;
+  --ytmusic-av-toggle-inactive-text-color: var(--theme-quiet) !important;
+  --ytmusic-search-box-text-secondary: var(--theme-quiet) !important;
+  --ytmusic-search-suggestion-text-secondary: var(--theme-quiet) !important;
+  --ytmusic-search-suggestion-icon-color: var(--theme-quiet) !important;
+  --yt-sys-color-baseline--text-primary: var(--theme-text) !important;
+
+  --ytmusic-divider: var(--theme-line) !important;
+  --ytmusic-guide-divider: var(--theme-line) !important;
+  --ytmusic-search-border: var(--theme-line) !important;
+  --ytmusic-guide-hover: var(--theme-hover) !important;
+  --ytmusic-menu-renderer-button-hover-background: var(
+    --theme-hover
+  ) !important;
+
+  --ytmusic-focus-active: var(--theme-accent) !important;
+  --ytmusic-themed-blue: var(--theme-accent) !important;
+  --ytmusic-color-lightblue: var(--theme-accent) !important;
+  --ytmusic-search-suggestion-focus-active: var(--theme-accent) !important;
+  --paper-input-container-focus-color: var(--theme-accent) !important;
+  --paper-checkbox-checked-color: var(--theme-accent) !important;
+  --paper-checkbox-checkmark-color: var(--theme-on-accent) !important;
+  --paper-radio-button-checked-color: var(--theme-accent) !important;
+  --paper-toggle-button-checked-button-color: var(--theme-accent) !important;
+  --paper-toggle-button-checked-bar-color: var(--theme-accent) !important;
+  --ytmusic-playback-progress-color: var(--theme-accent) !important;
+  --ytmusic-color-youtubered: var(--theme-accent) !important;
+  --ytmusic-static-brand-red: var(--theme-accent) !important;
+  --yt-sys-color-baseline--static-brand-red: var(--theme-accent) !important;
+  --yt-sys-color-baseline--static-magenta: var(--theme-accent) !important;
+  --paper-progress-active-color-1: var(--theme-accent) !important;
+  --paper-progress-active-color-2: var(--theme-accent) !important;
+  --paper-slider-active-color: var(--theme-accent) !important;
+  --paper-slider-knob-color: var(--theme-accent) !important;
+}
+
+/* ---------- Backgrounds ---------- */
+body {
+  background: var(--ytmusic-background, var(--theme-background)) !important;
+}
+/* The shade over the artwork at the top of a page */
+.background-gradient.ytmusic-browse-response {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--ytmusic-background) 60%, transparent),
+    var(--ytmusic-background)
+  ) !important;
+}
+::selection {
+  background: var(--theme-accent);
+  color: var(--theme-on-accent);
+}
+:focus-visible {
+  outline-color: var(--theme-text) !important;
+}
+
+/* ---------- Corners ---------- */
+/* The picture of an artist is a circle */
+ytmusic-thumbnail-renderer:not([thumbnail-crop='MUSIC_THUMBNAIL_CROP_CIRCLE']),
+ytmusic-thumbnail-renderer:not([thumbnail-crop='MUSIC_THUMBNAIL_CROP_CIRCLE'])
+  img,
+.image.ytmusic-player-bar,
+.search-box.ytmusic-search-box,
+tp-yt-paper-item.ytmusic-guide-entry-renderer,
+tp-yt-paper-item.ytmusic-guide-entry-renderer::before,
+ytmusic-menu-popup-renderer,
+ytmusic-multi-page-menu-renderer,
+tp-yt-paper-dialog,
+tp-yt-paper-toast,
+ytmusic-chip-cloud-chip-renderer a,
+.card-container.ytmusic-card-shelf-renderer,
+button.ytmusic-navigation-button-renderer,
+ytmusic-modal-with-title-and-button-renderer {
+  border-radius: var(--theme-radius) !important;
+}
+.av-toggle.ytmusic-av-toggle,
+.av-toggle.ytmusic-av-toggle button,
+.ytSpecButtonShapeNextHost,
+.ytSpecTouchFeedbackShapeStroke,
+.ytSpecTouchFeedbackShapeFill,
+button.ytmusic-sort-filter-button-renderer,
+.play-pause-button-wrapper.ytmusic-player-controls,
+.sign-in-link.ytmusic-nav-bar {
+  border-radius: var(--theme-round) !important;
+}
+
+/* ---------- Colours that have no name ---------- */
+ytmusic-chip-cloud-chip-renderer a {
+  background: var(--yt-sys-color-baseline--raised-background) !important;
+}
+ytmusic-chip-cloud-chip-renderer a:hover {
+  background: var(--theme-hover) !important;
+}
+ytmusic-chip-cloud-chip-renderer a[aria-selected='true'],
+.ytSpecButtonShapeNextFilled:not(.ytSpecButtonShapeNextDisabled),
+.ytmusicPlayerControlsPlayPauseButton button,
+.play-pause-button-wrapper.ytmusic-player-controls,
+.sign-in-link.ytmusic-nav-bar {
+  background: var(--theme-accent) !important;
+  color: var(--theme-on-accent) !important;
+}
+ytmusic-chip-cloud-chip-renderer a[aria-selected='true'] .text {
+  color: var(--theme-on-accent) !important;
+}
+.ytSpecButtonShapeNextMono:is(
+    .ytSpecButtonShapeNextText,
+    .ytSpecButtonShapeNextTonal,
+    .ytSpecButtonShapeNextOutline
+  ):not(.ytSpecButtonShapeNextDisabled) {
+  color: var(--theme-text) !important;
+}
+.ytSpecButtonShapeNextMono.ytSpecButtonShapeNextTonal {
+  background: var(--theme-hover) !important;
+}
+.av-toggle.ytmusic-av-toggle {
+  background: var(--yt-sys-color-baseline--raised-background) !important;
+}
+.av-toggle.ytmusic-av-toggle button {
+  background: transparent !important;
+}
+.av-toggle.ytmusic-av-toggle button[aria-pressed='true'] {
+  background: var(--theme-accent) !important;
+  color: var(--theme-on-accent) !important;
+}
+/* Not over the colour of Album Color Theme */
+body:not(.seekbar-theme) #progress-bar.ytmusic-player-bar #primaryProgress,
+body:not(.seekbar-theme) ytmusic-player-controls #primaryProgress {
+  background: var(--theme-accent) !important;
+}
+#selectionBar {
+  border-bottom-color: var(--theme-accent) !important;
+}

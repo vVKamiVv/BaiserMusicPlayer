@@ -183,6 +183,8 @@
               "theme": {
                 "label": "Theme",
                 "submenu": {
+                  "create": "Create theme…",
+                  "edit": "Edit {{theme}}…",
                   "import-css-file": "Import custom CSS file",
                   "missing": "{{theme}} (file is missing)",
                   "open-folder": "Open the themes folder"
@@ -248,6 +250,41 @@
       "restart-tag": "needs a restart",
       "search": "Search",
       "title": "Settings"
+    },
+    "theme-editor": {
+      "accent": "Accent",
+      "background": "Background",
+      "bad-name": "A theme can't have this name. Some characters, such as : and ?, are not possible.",
+      "blur": "Blur",
+      "cancel": "Cancel",
+      "choose-picture": "Choose a picture…",
+      "colors": "Colors",
+      "dim": "Dim",
+      "font": "Font",
+      "font-default": "As in YouTube Music",
+      "font-invalid": "Only letters, numbers, spaces, dots and hyphens are possible.",
+      "font-name": "Name of the font",
+      "font-other": "Another one on this PC…",
+      "light": "YouTube Music is made for dark backgrounds. On this one, some icons and the window buttons are hard to see.",
+      "name": "Name",
+      "name-taken": "There already is a theme with this name.",
+      "picture": "Background picture",
+      "picture-failed": "This picture can't be used. Try another one.",
+      "preset-dark": "Dark",
+      "preset-nocturne": "Baiser Nocturne",
+      "quiet": "Quieter text",
+      "quiet-unreadable": "The quieter text is hard to read on the background or the surfaces.",
+      "radius": "Round corners",
+      "remove-picture": "Remove the picture",
+      "rename-hint": "Another name renames the theme.",
+      "save": "Save",
+      "shape": "Shape and font",
+      "start-from": "Start from",
+      "surface": "Surfaces",
+      "text": "Text",
+      "text-unreadable": "The text is hard to read on the background or the surfaces.",
+      "title-create": "Create theme",
+      "title-edit": "Edit {{theme}}"
     }
   },
   "plugins": {
