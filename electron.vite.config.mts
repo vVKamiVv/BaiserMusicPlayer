@@ -92,20 +92,24 @@ export default defineConfig(({ mode }) => {
       }),
     ],
     build: {
-      lib: {
-        entry: 'src/preload.ts',
-        formats: ['cjs'],
-      },
       outDir: 'dist/preload',
       commonjsOptions: {
         ignoreDynamicRequires: true,
       },
       rolldownOptions: {
         external: mainAndPreloadExcludes,
-        input: './src/preload.ts',
-        // A sandboxed preload script can't load other files
-        output: { codeSplitting: false },
+        input: {
+          preload: './src/preload.ts',
+          settings: './src/settings/preload.ts',
+        },
+        output: {
+          format: 'cjs',
+          entryFileNames: '[name].cjs',
+          // A sandboxed preload script can't load other files
+          codeSplitting: false,
+        },
       },
+      isolatedEntries: true,
       minify: !isDev,
       cssMinify: !isDev,
       sourcemap: isDev ? 'inline' : undefined,

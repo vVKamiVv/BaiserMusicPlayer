@@ -39,6 +39,7 @@ const commandsAfterClick = new Set([
   'download-song',
   'mini-player:open',
   'peard:menu-event',
+  'peard:quick-menu',
 ]);
 
 /** State of the player, and answers to questions of the app */

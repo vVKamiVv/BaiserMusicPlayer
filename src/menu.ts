@@ -20,6 +20,11 @@ import { getAllMenuTemplate, loadAllMenuPlugins } from './loader/menu';
 import { restart } from './providers/app-controls';
 import { startingPages } from './providers/extracted-data';
 import promptOptions from './providers/prompt-options';
+import {
+  openQuickMenu,
+  openSettings,
+  updateSettings,
+} from './settings/window';
 
 import packageJson from '../package.json';
 
@@ -36,6 +41,7 @@ const pluginEnabledMenu = async (
   hasSubmenu = false,
   refreshMenu?: () => void,
 ): Promise<Electron.MenuItemConstructorOptions> => ({
+  id: `plugin:${plugin}`,
   label: label || plugin,
   sublabel: isNew ? t('main.menu.plugins.new') : undefined,
   toolTip: description,
@@ -96,6 +102,7 @@ export const mainMenuTemplate = async (
       return [
         id,
         {
+          id: `plugin:${id}`,
           label: pluginLabel,
           sublabel: isNew ? t('main.menu.plugins.new') : undefined,
           toolTip: pluginDescription,
@@ -153,8 +160,22 @@ export const mainMenuTemplate = async (
       submenu: pluginMenus,
     },
     {
+      id: 'options',
       label: t('main.menu.options.label'),
       submenu: [
+        {
+          id: 'settings',
+          label: t('main.menu.options.submenu.settings'),
+          accelerator: 'CmdOrCtrl+,',
+          click: () => openSettings(),
+        },
+        {
+          id: 'quick-menu',
+          label: t('main.settings.quick-menu.title'),
+          accelerator: 'CmdOrCtrl+.',
+          click: () => openQuickMenu(),
+        },
+        { type: 'separator' },
         {
           label: t('main.menu.options.submenu.auto-update'),
           type: 'checkbox',
@@ -186,7 +207,7 @@ export const mainMenuTemplate = async (
             subMenuArray.unshift({
               label: t('main.menu.options.submenu.starting-page.unset'),
               type: 'radio',
-              checked: config.get('options.startingPage') === '',
+              checked: !config.get('options.startingPage'),
               click() {
                 config.set('options.startingPage', '');
               },
@@ -305,6 +326,7 @@ export const mainMenuTemplate = async (
                         label: t(
                           'main.menu.options.submenu.visual-tweaks.submenu.theme.submenu.no-theme',
                         ),
+                        enabled: false,
                       },
                     ]
                   : []),
@@ -368,7 +390,7 @@ export const mainMenuTemplate = async (
         {
           label: t('main.menu.options.submenu.single-instance-lock'),
           type: 'checkbox',
-          checked: true,
+          checked: app.hasSingleInstanceLock(),
           click(item: MenuItem) {
             if (!item.checked && app.hasSingleInstanceLock()) {
               app.releaseSingleInstanceLock();
@@ -493,7 +515,7 @@ export const mainMenuTemplate = async (
               .map(
                 (lang): Electron.MenuItemConstructorOptions => ({
                   label: `${languageLabels[lang].name} (${languageLabels[lang].localName})`,
-                  type: 'checkbox',
+                  type: 'radio',
                   checked: (config.get('options.language') ?? 'en') === lang,
                   click() {
                     config.setMenuOption('options.language', lang);
@@ -720,6 +742,7 @@ export const setApplicationMenu = async (win: Electron.BrowserWindow) => {
 
   const menu = Menu.buildFromTemplate(menuTemplate);
   Menu.setApplicationMenu(menu);
+  updateSettings();
 };
 
 async function setProxy(item: Electron.MenuItem, win: BrowserWindow) {

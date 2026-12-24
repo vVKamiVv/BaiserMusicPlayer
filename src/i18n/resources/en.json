@@ -197,7 +197,8 @@
                 }
               }
             }
-          }
+          },
+          "settings": "Settings…"
         }
       },
       "plugins": {
@@ -230,6 +231,31 @@
         "default": "{{applicationName}}",
         "with-song-info": "{{applicationName}}: {{artist}} - {{title}}"
       }
+    },
+    "settings": {
+      "general": "General",
+      "groups": {
+        "connections": "Connections",
+        "controls": "Windows and controls",
+        "library": "Downloads and playlists",
+        "look": "Look",
+        "other": "Other",
+        "playback": "Playback",
+        "sound": "Sound",
+        "video": "Lyrics and video"
+      },
+      "nothing-found": "Nothing found.",
+      "quick-menu": {
+        "edit": "Edit",
+        "empty": "Nothing is pinned yet. Press the pin next to a setting to add it here.",
+        "hint": "These settings are in the quick menu. It opens with {{shortcut}} or the button at the top right. Press the pin next to any setting to add it or take it out.",
+        "pin": "Pin to the quick menu",
+        "title": "Quick menu"
+      },
+      "restart": "Restart {{applicationName}} to finish changing: {{plugins}}",
+      "restart-tag": "needs a restart",
+      "search": "Search",
+      "title": "Settings"
     }
   },
   "plugins": {

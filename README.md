@@ -32,6 +32,7 @@ settings, so both can be installed at the same time.
 ## Content
 
 - [Download](#download)
+- [Settings](#settings)
 - [Ad blocking](#ad-blocking)
 - [Themes](#themes)
 - [Dev](#dev)
@@ -58,9 +59,16 @@ The files are not signed, so Windows may show a blue warning. "More info" and th
 
 For macOS and Linux, [build it](#build) yourself. BMP has not been tried there.
 
+## Settings
+
+Ctrl+, opens the settings window. It has a switch for every plugin, their options, and a search.
+
+The quick menu holds only the settings you pick: press the pin next to a setting to add it or take it out. Open the quick
+menu with Ctrl+. or the button in the top bar.
+
 ## Ad blocking
 
-The **Ad Blocker** plugin is off at first. Turn it on under Plugins > Ad Blocker.
+The **Ad Blocker** plugin is off at first. Turn it on in the settings under Playback.
 
 ## Themes
 
@@ -90,7 +98,8 @@ Using plugins, you can:
 
 ### Creating a plugin
 
-Create a folder in `src/plugins/YOUR-PLUGIN-NAME`:
+Create a folder in `src/plugins/YOUR-PLUGIN-NAME`, and add that name to a page of the settings window in
+`src/settings/groups.ts`:
 
 - `index.ts`: the main file of the plugin
 ```typescript

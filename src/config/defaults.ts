@@ -1,3 +1,5 @@
+import type { Pin } from '@/settings/rows';
+
 export interface WindowSizeConfig {
   width: number;
   height: number;
@@ -35,6 +37,7 @@ export interface DefaultConfig {
     overrideUserAgent: boolean;
     usePodcastParticipantAsArtist: boolean;
     themes: string[];
+    quickMenu: Pin[];
     customWindowTitle?: string;
   };
   'plugins': Record<string, unknown>;
@@ -72,6 +75,12 @@ export const defaultConfig: DefaultConfig = {
     overrideUserAgent: false,
     usePodcastParticipantAsArtist: false,
     themes: [],
+    quickMenu: [
+      'playback-speed',
+      'sleep-timer',
+      'normalize-volume',
+      'mini-player',
+    ].map((plugin) => ({ plugin, path: [], names: [] })),
   },
   'plugins': {},
 };

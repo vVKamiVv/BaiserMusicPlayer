@@ -11,6 +11,7 @@ import * as config from './config';
 import { restart } from './providers/app-controls';
 import { getSongControls } from './providers/song-controls';
 import { registerCallback, SongInfoEvent } from './providers/song-info';
+import { openQuickMenu, openSettings } from './settings/window';
 
 import type { MenuTemplate } from './menu';
 
@@ -131,6 +132,15 @@ export const setUpTray = (app: Electron.App, win: Electron.BrowserWindow) => {
         } else win.show();
         app.dock?.show();
       },
+    },
+    {
+      label: t('main.settings.quick-menu.title'),
+      click: () =>
+        openQuickMenu({ ...screen.getCursorScreenPoint(), upwards: true }),
+    },
+    {
+      label: t('main.menu.options.submenu.settings'),
+      click: () => openSettings(),
     },
     { type: 'separator' },
     {

@@ -33,6 +33,7 @@ import {
 import { keepQueueLoading, type NextQueuePart } from './providers/queue-loader';
 import { setupSongAudio } from './providers/song-audio';
 import { setupSongInfo } from './providers/song-info-front';
+import { addQuickMenuButton } from './settings/quick-button';
 
 import type { MusicPlayer } from '@/types/music-player';
 import type { MusicPlayerAppElement } from '@/types/music-player-app-element';
@@ -140,6 +141,8 @@ async function onApiLoaded() {
       };
     }
   }
+
+  addQuickMenuButton();
 
   // Workaround for #2459
   document

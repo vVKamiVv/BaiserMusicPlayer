@@ -12,6 +12,8 @@ time. New plugins are switched off at first.
 
 ### Added
 
+- **Settings window:** all plugins and options in one place, with search. Open it with Ctrl+, or in the Options menu.
+- **Quick menu:** a small menu with the settings you pin. Open it with Ctrl+. or the button in the top bar.
 - **Mini Player:** a small window that stays on top, with controls and lyrics.
 - **Normalize Volume:** plays every song about equally loud.
 - **Sleep Timer:** pauses after some minutes or at the end of the song.
@@ -40,10 +42,12 @@ time. New plugins are switched off at first.
 - **Downloader:** downloads no longer fail at random, and the button is in the right menus.
 - **Ad Blocker:** "With blocklists" blocks ads again.
 - **Crossfade, output device, speed slider and picture-in-picture:** work again.
+- **Equalizer:** a preset can be switched off again.
 - **Plugins:** can be switched off and on again without a restart.
 
 ### Security
 
 - YouTube's page can no longer read files on your PC through the app.
+- YouTube's page can no longer load itself into BMP's other windows.
 - **API server:** only open to your own PC unless you change that.
 - Electron 45.8.2, and updates for packages with known security holes.

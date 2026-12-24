@@ -61,6 +61,7 @@ import {
   setupProtocolHandler,
 } from '@/providers/protocol-handler';
 import { setupSongInfo } from '@/providers/song-info';
+import { isSettingsFocused, setupSettings } from '@/settings/window';
 import { setUpTray } from '@/tray';
 import { LoggerPrefix } from '@/utils';
 
@@ -299,7 +300,8 @@ const initHook = async (win: BrowserWindow) => {
             forceUnloadMainPlugin(id, win);
           }
 
-          if (allPluginStubs[id]?.restartNeeded) {
+          // The settings window has a button for that instead
+          if (allPluginStubs[id]?.restartNeeded && !isSettingsFocused()) {
             showNeedToRestartDialog(id);
           }
         }
@@ -844,6 +846,7 @@ app.whenReady().then(async () => {
   mainWindow = await createMainWindow();
   await setApplicationMenu(mainWindow);
   await refreshMenu(mainWindow);
+  await setupSettings(mainWindow, () => refreshMenu(mainWindow!));
   setUpTray(app, mainWindow);
 
   setupProtocolHandler(mainWindow);
