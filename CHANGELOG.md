@@ -62,6 +62,11 @@ What changed for people who use BaiserMusicPlayer, grouped as in
   behind.
 - **Album Actions:** shows "Like all" when songs aren't liked yet, and "Unlike all" when they are. It was the other way
   round.
+- **Album Actions:** on an album opened from an artist's page, the buttons change the album's songs. They changed the
+  artist's top songs instead.
+- **Album Actions:** in a long list, the buttons change every song, including those that weren't loaded yet.
+- **Album Actions:** the buttons follow when you like a song yourself, and a double click no longer undoes the first
+  click.
 - **Downloader:** different versions of a song, such as a live one, no longer overwrite or skip each other.
 - **Downloader:** a connection error while a long playlist loads is shown, and a full disk leaves no damaged file.
 - **Notifications:** songs with "&" or "<" in their name show their interactive notification, and skipping quickly

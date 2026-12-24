@@ -3,8 +3,8 @@ import { render } from 'solid-js/web';
 
 import { t } from '@/i18n';
 import { createPlugin } from '@/utils';
-import { waitForElement } from '@/utils/wait-for-element';
 
+import style from './style.css?inline';
 import { AllButton } from './templates/all-button';
 
 /** `songs`: the buttons of the songs that it changes */
@@ -43,18 +43,47 @@ const buttons = [
   },
 ] as const;
 
+/** In a list that has more songs than the ones on the page */
+const MORE_SONGS = '#continuations > *, ytmusic-continuation-item-renderer';
+
+const LIST_QUIET_MS = 500;
+
+/** An album or a playlist. Hidden pages, such as an artist's, stay outside */
+const PAGE = 'ytmusic-two-column-browse-results-renderer';
+
+const getList = () => {
+  const page = document.querySelector(PAGE);
+  return (
+    page?.querySelector('ytmusic-playlist-shelf-renderer') ??
+    page?.querySelector(':nth-last-child(1 of ytmusic-shelf-renderer)')
+  );
+};
+
+/** Every page that is opened brings its own */
+const getHeader = () =>
+  document.querySelector<HTMLElement & { data?: unknown }>(
+    `${PAGE} ytmusic-responsive-header-renderer`,
+  )?.data;
+
+type LikeButton = HTMLElement & { data?: { target?: { videoId?: string } } };
+
+const [shares, setShares] = createSignal<Record<string, number>>({});
+
 export default createPlugin<
   unknown,
   unknown,
   {
     observer?: MutationObserver;
     loadObserver?: MutationObserver;
+    loadTimer?: ReturnType<typeof setTimeout>;
     changeObserver?: MutationObserver;
+    menu?: HTMLElement;
+    dispose?: () => void;
     running: boolean;
     waiting: boolean;
     onPageChange(): void;
-    loadFullList: (event: MouseEvent) => void;
-    applyToList(id: string, loader: HTMLElement): void;
+    changeAll: (event: MouseEvent) => void;
+    stopLoading(): void;
     start(): void;
     stop(): void;
   }
@@ -66,11 +95,43 @@ export default createPlugin<
   config: {
     enabled: false,
   },
+  stylesheets: [style],
   renderer: {
     running: false,
     waiting: false,
     start() {
       this.running = true;
+
+      const buttonContainer = document.createElement('div');
+      buttonContainer.style.display = 'flex';
+      buttonContainer.style.flexDirection = 'row';
+      this.dispose = render(
+        () => (
+          <For each={buttons}>
+            {(button) => {
+              // Not known until the whole list is there
+              const share = () => shares()[button.id] ?? 50;
+              return (
+                <Show when={share() > 0}>
+                  <AllButton
+                    {...button}
+                    onClick={this.changeAll}
+                    share={share()}
+                  />
+                </Show>
+              );
+            }}
+          </For>
+        ),
+        buttonContainer,
+      );
+
+      this.menu = document.createElement('div');
+      this.menu.id = 'ytmd-album-action-buttons';
+      this.menu.className =
+        'action-buttons style-scope ytmusic-responsive-header-renderer';
+      this.menu.append(buttonContainer);
+
       // Waits for pagechange
       this.onPageChange();
       this.observer = new MutationObserver(() => {
@@ -83,140 +144,102 @@ export default createPlugin<
       });
     },
     async onPageChange() {
-      if (this.waiting) {
-        return;
-      } else {
-        this.waiting = true;
-      }
-      const continuations = await waitForElement<HTMLElement>('#continuations');
+      if (this.waiting) return;
+      this.waiting = true;
+      // The page changes many times while it loads
+      await new Promise((resolve) => setTimeout(resolve, 100));
       this.waiting = false;
       if (!this.running) return;
 
-      const [shares, setShares] = createSignal<Record<string, number>>({});
+      const list = getList();
+      if (!list) return;
 
-      const buttonContainer = document.createElement('div');
-      buttonContainer.style.display = 'flex';
-      buttonContainer.style.flexDirection = 'row';
-
-      render(
-        () => (
-          <For each={buttons}>
-            {(button) => {
-              // Not known until the whole list is there
-              const share = () => shares()[button.id] ?? 50;
-              return (
-                <Show when={share() > 0}>
-                  <AllButton
-                    {...button}
-                    onClick={this.loadFullList}
-                    share={share()}
-                  />
-                </Show>
-              );
-            }}
-          </For>
-        ),
-        buttonContainer,
-      );
-
-      //Finds the playlist
-      const playlist =
-        document.querySelector('ytmusic-playlist-shelf-renderer') ??
-        document.querySelector(':nth-last-child(1 of ytmusic-shelf-renderer)');
-
-      if (!playlist) {
-        return;
-      }
-
-      // Adds an observer for every button, so it gets updated when one is clicked
+      // Updates the buttons when a song is liked or disliked
       this.changeObserver?.disconnect();
-
-      this.changeObserver = new MutationObserver(() => {
-        this.stop();
-        this.start();
+      this.changeObserver = new MutationObserver(() => this.onPageChange());
+      this.changeObserver.observe(list, {
+        subtree: true,
+        attributeFilter: ['like-status'],
       });
-      const allButtons = playlist.querySelectorAll(
-        'yt-button-shape.ytmusic-like-button-renderer',
-      );
-      for (const btn of allButtons) {
-        this.changeObserver.observe(btn, {
-          attributes: true,
-          childList: false,
-          subtree: false,
-        });
-      }
-      //Determine if button is needed and colors the percentage
-      const listsLength = playlist.querySelectorAll(
+
+      const songCount = list.querySelectorAll(
         '#button-shape-dislike > button',
       ).length;
-      if (continuations.children.length == 0 && listsLength > 0) {
-        setShares(
-          Object.fromEntries(
-            buttons.map(({ id, songs }) => [
-              id,
-              (playlist.querySelectorAll(songs).length / listsLength) * 100,
-            ]),
-          ),
-        );
-      }
-      const menuParent =
-        document.querySelector('#action-buttons')?.parentElement;
-      if (menuParent && !document.querySelector('.like-menu')) {
-        const menu = document.createElement('div');
-        menu.id = 'ytmd-album-action-buttons';
-        menu.className =
-          'action-buttons style-scope ytmusic-responsive-header-renderer';
+      setShares(
+        songCount > 0 && !list.querySelector(MORE_SONGS)
+          ? Object.fromEntries(
+              buttons.map(({ id, songs }) => [
+                id,
+                (list.querySelectorAll(songs).length / songCount) * 100,
+              ]),
+            )
+          : {},
+      );
 
-        menuParent.insertBefore(
-          menu,
-          menuParent.children[menuParent.children.length - 1],
-        );
-        menu.appendChild(buttonContainer);
+      const parent = document.querySelector(
+        `${PAGE} #action-buttons`,
+      )?.parentElement;
+      if (parent && this.menu!.parentElement !== parent) {
+        parent.insertBefore(this.menu!, parent.lastElementChild);
       }
     },
-    loadFullList(event: MouseEvent) {
-      if (event.target instanceof Element) {
-        event.stopPropagation();
-        const button = event.target.closest('button') as HTMLElement;
-        if (!button?.id) return;
-        const id = button.id;
-        const loader = document.getElementById('continuations')!;
-        this.loadObserver = new MutationObserver(() => {
-          this.applyToList(id, loader);
-        });
-        this.applyToList(id, loader);
-        this.loadObserver.observe(loader, {
-          attributes: true,
-          childList: true,
-          subtree: true,
-        });
-        loader?.style.setProperty('top', '0');
-        loader?.style.setProperty('left', '50%');
-        loader?.style.setProperty('position', 'absolute');
-      }
-    },
-    applyToList(id: string, loader: HTMLElement) {
-      if (loader.children.length != 0) return;
-      this.loadObserver?.disconnect();
-      const playlist =
-        document.querySelector('ytmusic-playlist-shelf-renderer') ??
-        document.querySelector(':nth-last-child(1 of ytmusic-shelf-renderer)');
+    changeAll(event: MouseEvent) {
+      event.stopPropagation();
+      // After the first click, the opposite button can be in the same place
+      if (event.detail > 1) return;
+
+      const id = (event.target as Element).closest('button')?.id;
       const songs = buttons.find((button) => button.id === id)?.songs;
-      if (songs) {
-        playlist
-          ?.querySelectorAll<HTMLElement>(songs)
-          .forEach((button) => button.click());
+      const list = getList();
+      if (!songs || !list) return;
+
+      const header = getHeader();
+      const changeSongs = () => {
+        this.stopLoading();
+        // The next page can use the same list
+        if (getHeader() !== header) return;
+
+        // Pressing a song that is in the list twice would undo it
+        const done = new Set<string>();
+        for (const button of list.querySelectorAll<HTMLElement>(songs)) {
+          const videoId = button.closest<LikeButton>(
+            'ytmusic-like-button-renderer',
+          )?.data?.target?.videoId;
+          if (videoId && done.has(videoId)) continue;
+          if (videoId) done.add(videoId);
+          button.click();
+        }
+      };
+      // The last songs get their like buttons a moment after they appear, so
+      // this waits until the list no longer changes
+      const changeWhenLoaded = () => {
+        clearTimeout(this.loadTimer);
+        if (getHeader() !== header) this.stopLoading();
+        else if (!list.querySelector(MORE_SONGS)) {
+          this.loadTimer = setTimeout(changeSongs, LIST_QUIET_MS);
+        }
+      };
+
+      this.stopLoading();
+      list.classList.add('ytmd-load-all');
+      this.loadObserver = new MutationObserver(changeWhenLoaded);
+      this.loadObserver.observe(list, { childList: true, subtree: true });
+      changeWhenLoaded();
+    },
+    stopLoading() {
+      clearTimeout(this.loadTimer);
+      this.loadObserver?.disconnect();
+      for (const list of document.querySelectorAll('.ytmd-load-all')) {
+        list.classList.remove('ytmd-load-all');
       }
     },
     stop() {
       this.running = false;
       this.observer?.disconnect();
       this.changeObserver?.disconnect();
-      for (const menu of document.querySelectorAll(
-        '#ytmd-album-action-buttons',
-      )) {
-        menu.remove();
-      }
+      this.stopLoading();
+      this.dispose?.();
+      this.menu?.remove();
     },
   },
 });

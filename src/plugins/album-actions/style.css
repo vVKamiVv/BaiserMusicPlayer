@@ -1,0 +1,7 @@
+/* YouTube Music loads more songs as soon as this is on the screen */
+.ytmd-load-all #continuations,
+.ytmd-load-all ytmusic-continuation-item-renderer {
+  position: fixed;
+  top: 0;
+  left: 50%;
+}
