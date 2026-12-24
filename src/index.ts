@@ -45,7 +45,11 @@ import {
   loadAllMainPlugins,
 } from '@/loader/main';
 import { refreshMenu, setApplicationMenu } from '@/menu';
-import { pageOptions, pluginsSavingFromPage } from '@/page-access';
+import {
+  opensInBrowser,
+  pageOptions,
+  pluginsSavingFromPage,
+} from '@/page-access';
 import { defaultAuthProxyConfig } from '@/plugins/auth-proxy-adapter/config';
 import {
   shouldAutoCast,
@@ -421,6 +425,11 @@ async function createMainWindow() {
   };
 
   const win = new BrowserWindow(electronWindowSettings);
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (!opensInBrowser(url)) return { action: 'allow' };
+    shell.openExternal(url).catch(console.error);
+    return { action: 'deny' };
+  });
 
   await initHook(win);
   initTheme(win);

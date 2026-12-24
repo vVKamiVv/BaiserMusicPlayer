@@ -73,3 +73,16 @@ export const pluginsSavingFromPage = new Set([
   'remember-playback',
   'video-toggle',
 ]);
+
+/**
+ * Whether a link that wants a new window belongs in the normal browser. A
+ * window of BMP would let that website use these commands too.
+ */
+export const opensInBrowser = (link: string) => {
+  const url = URL.parse(link);
+  return (
+    !!url &&
+    /^https?:$/.test(url.protocol) &&
+    !/(^|\.)(youtube|google)\.com$/.test(url.hostname)
+  );
+};

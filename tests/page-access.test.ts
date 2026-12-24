@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { globSync } from 'glob';
 
-import { isPageCommand } from '../src/page-access';
+import { isPageCommand, opensInBrowser } from '../src/page-access';
 import { DownloaderIPC } from '../src/plugins/downloader/types';
 
 test('refuses commands that are not on the list', () => {
@@ -47,4 +47,24 @@ test('allows every command that our own page code uses', () => {
   expect(used.size).toBeGreaterThan(40);
   expect([...used].filter((name) => !isPageCommand(name, true))).toEqual([]);
   expect(isPageCommand('peard:search-results:12', false)).toBe(true);
+});
+
+test('opens other websites in the normal browser', () => {
+  for (const link of [
+    'https://genius.com/some-song',
+    'http://example.com/?a=https://www.youtube.com',
+    'https://youtube.com.example.com/',
+    'https://notyoutube.com/',
+  ]) {
+    expect(opensInBrowser(link), link).toBe(true);
+  }
+  for (const link of [
+    'https://music.youtube.com/watch?v=x',
+    'https://accounts.google.com/',
+    'about:blank',
+    'file:///C:/Windows/notepad.exe',
+    'custom-app://start',
+  ]) {
+    expect(opensInBrowser(link), link).toBe(false);
+  }
 });
