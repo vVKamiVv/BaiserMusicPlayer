@@ -3,6 +3,7 @@ import { Innertube } from '\u0079\u006f\u0075\u0074\u0075\u0062\u0065i.js';
 
 import { t } from '@/i18n';
 import { getSongFactor } from '@/plugins/normalize-volume/normalize';
+import { willRepeatPart } from '@/plugins/repeat-part/part';
 import { getSleepAfter } from '@/plugins/sleep-timer/timer';
 import { getNetFetchAsFetch } from '@/plugins/utils/main';
 import { setupYoutubeiEvaluator } from '@/plugins/utils/main/youtubei';
@@ -458,7 +459,8 @@ export default createPlugin<
           time < length - 0.5 &&
           currentVideoID !== lastVideoID &&
           getRepeatMode() !== 'ONE' &&
-          getSleepAfter() !== 'song'
+          getSleepAfter() !== 'song' &&
+          !willRepeatPart(time)
         ) {
           handOver();
         }
