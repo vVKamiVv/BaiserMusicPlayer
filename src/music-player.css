@@ -106,6 +106,30 @@ ytmusic-menu-popup-renderer > tp-yt-paper-listbox {
   height: var(--iron-icon-height, 18px);
 }
 
+/* Its scrollbar is white in a small window */
+.content.ytmusic-player-page {
+  color-scheme: dark;
+}
+
+/* Our buttons in the top bar and their tooltips. mdui.css, with the colours for
+   them, never reaches YouTube Music's page */
+#right-content mdui-button-icon {
+  border-radius: var(--bmp-radius, 50%);
+}
+#right-content mdui-button-icon:hover {
+  background-color: var(--bmp-hover, rgba(255, 255, 255, 0.1));
+}
+mdui-tooltip::part(popup) {
+  padding: 2px 8px;
+  border: 1px solid var(--bmp-line, transparent);
+  border-radius: var(--bmp-radius, 4px);
+  background-color: var(--bmp-panel, #282828);
+}
+mdui-tooltip::part(content) {
+  color: var(--bmp-text, #f1f1f1);
+  font-size: 12px;
+}
+
 /* Hidden hover/tap overlays: will-change makes long lists slow to layerize */
 .ytSpecTouchFeedbackShapeStroke,
 .ytSpecTouchFeedbackShapeFill,

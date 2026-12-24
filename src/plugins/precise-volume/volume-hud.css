@@ -5,7 +5,10 @@
   pointer-events: none;
   padding: 10px;
 
-  text-shadow: rgba(0, 0, 0, 0.5) 0px 0px 12px;
+  /* The tight one for a white cover */
+  text-shadow:
+    0 0 3px rgba(0, 0, 0, 0.8),
+    0 0 12px rgba(0, 0, 0, 0.7);
 }
 
 ytmusic-player[player-ui-state='MINIPLAYER'] #volumeHud {

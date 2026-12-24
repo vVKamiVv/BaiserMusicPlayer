@@ -12,6 +12,8 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 - **Baiser Nocturne:** also colours the settings, the quick menu, the mini player, the menus in the title bar, the
   downloads and the Sleep Timer.
 - **Settings:** thinner scrollbars.
+- **Video Toggle:** shows more clearly whether the song or the video is on.
+- **Precise Volume:** the number is easier to read on a bright cover.
 
 ### Fixed
 
@@ -20,6 +22,9 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 - **Song menu:** the Blocklist and Sleep Timer entries line up with the others.
 - **Mini Player:** its button in the top bar has the right size, and the drag mark no longer sits on the cover.
 - **Clock:** no longer covers the search box. It is hidden where there is no room for it.
+- **Top bar:** the names of BMP's buttons have a background and no longer hide under the title bar, and a button lights
+  up under the mouse.
+- **Player page:** no white scrollbar in a small window any more.
 - **Mini Player:** no empty frame when there is no cover.
 - **Baiser Nocturne:** the menu at the top right, messages, the link to share, some headings and the big play button in a
   small window now fit the theme.

@@ -25,6 +25,7 @@ export default createPlugin({
           <>
             <mdui-tooltip
               content={t('plugins.navigation.templates.back.title')}
+              placement="bottom"
             >
               <mdui-button-icon
                 onClick={() => history.back()}
@@ -44,6 +45,7 @@ export default createPlugin({
             </mdui-tooltip>
             <mdui-tooltip
               content={t('plugins.navigation.templates.forward.title')}
+              placement="bottom"
             >
               <mdui-button-icon
                 onClick={() => history.forward()}

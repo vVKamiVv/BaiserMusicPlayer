@@ -9,7 +9,10 @@ export const addQuickMenuButton = () => {
   const container = document.createElement('div');
   render(
     () => (
-      <mdui-tooltip content={t('main.settings.quick-menu.title')}>
+      <mdui-tooltip
+        content={t('main.settings.quick-menu.title')}
+        placement="bottom"
+      >
         <mdui-button-icon
           aria-label={t('main.settings.quick-menu.title')}
           id="bmp-quick-menu"

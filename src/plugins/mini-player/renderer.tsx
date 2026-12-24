@@ -16,7 +16,10 @@ export const renderer = createRenderer({
   start(ctx: RendererContext<MiniPlayerPluginConfig>) {
     this.dispose = render(
       () => (
-        <mdui-tooltip content={t('plugins.mini-player.templates.open.title')}>
+        <mdui-tooltip
+          content={t('plugins.mini-player.templates.open.title')}
+          placement="bottom"
+        >
           <mdui-button-icon
             aria-label={t('plugins.mini-player.templates.open.title')}
             onClick={() => ctx.ipc.send('mini-player:open')}
