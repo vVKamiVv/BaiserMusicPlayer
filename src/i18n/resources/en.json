@@ -1022,6 +1022,17 @@
       "description": "Automatically skip silences sections in songs",
       "name": "Skip Silences"
     },
+    "sleep-timer": {
+      "description": "Pauses the music after a while or at the end of a song. Set it in the menu (⋮) of the playing song",
+      "name": "Sleep Timer",
+      "templates": {
+        "end-of-song": "End of song",
+        "label": "Sleep timer",
+        "left": "{{minutes}} min left",
+        "minutes": "{{minutes}} min",
+        "off": "Off"
+      }
+    },
     "sponsorblock": {
       "description": "Automatically Skips non-music parts like intro/outro or parts of music videos where the song isn't playing",
       "name": "SponsorBlock"

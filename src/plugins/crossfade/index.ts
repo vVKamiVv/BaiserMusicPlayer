@@ -3,6 +3,7 @@ import { Innertube } from '\u0079\u006f\u0075\u0074\u0075\u0062\u0065i.js';
 
 import { t } from '@/i18n';
 import { getSongFactor } from '@/plugins/normalize-volume/normalize';
+import { getSleepAfter } from '@/plugins/sleep-timer/timer';
 import { getNetFetchAsFetch } from '@/plugins/utils/main';
 import { setupYoutubeiEvaluator } from '@/plugins/utils/main/youtubei';
 import { getRepeatMode } from '@/providers/player-ui';
@@ -444,7 +445,8 @@ export default createPlugin<
         if (gain === 0 && !videoFader && !video.paused) fadeInVideo();
 
         const before = this.config?.secondsBeforeEnd ?? 0;
-        if (!isReadyToCrossfade()) return;
+        // Seeking and the Sleep Timer can pause the song close to its end
+        if (video.paused || !isReadyToCrossfade()) return;
         // Length from the same song's stream: `getDuration()` is sometimes
         // short right after a natural transition
         const length = transitionAudio!.duration;
@@ -454,7 +456,8 @@ export default createPlugin<
           time >= length - before &&
           time < length - 0.5 &&
           currentVideoID !== lastVideoID &&
-          getRepeatMode() !== 'ONE'
+          getRepeatMode() !== 'ONE' &&
+          getSleepAfter() !== 'song'
         ) {
           handOver();
         }
