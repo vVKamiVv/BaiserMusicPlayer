@@ -94,6 +94,7 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 - **Play/Pause:** plays the last song again when the queue has ended.
 - **Tray:** a click on the icon does what you chose under Notifications, also right after a start. "Open/Close on tray
   click" there is off at first now, so a click opens and closes the window unless you switch it on.
+- **Updates:** the portable version tells you about new versions. The portable 0.1.0 never did, so replace it by hand.
 - **Hide Menu:** the message at the start says how to show the menu again, and names the right key.
 - **Song titles:** the title of the next song no longer waits for the cover of a song you skipped.
 - **Plugins:** switching a plugin off and on again no longer starts it twice when it needs a restart.
