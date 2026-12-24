@@ -228,6 +228,11 @@ export const setupThemes = (
   const read = (file: string) => {
     const css = builtIn.get(file);
     if (css) return css;
+    if (!isYouTube) {
+      // Only what the editor made of it: a file can have other CSS after that
+      const values = getValues(file);
+      return values ? makeCss(values, '').join('\n') : '';
+    }
     try {
       return fs.readFileSync(locate(file), 'utf-8');
     } catch {

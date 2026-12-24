@@ -51,7 +51,7 @@
         "detail": "Við biðjumst velvirðingar á óþægindunum! vinsamlegast veldu hvað á að gera:"
       },
       "hide-menu-enabled": {
-        "detail": "Valmyndin er falin, notaðu 'Breytingarlykil' til að sýna hana (eða 'Útfararlykil' ef þú notar valmynd í forriti)",
+        "detail": "Valmyndin er falin, notaðu 'Breytingarlykil' til að sýna hana (eða '`' ef þú notar valmynd í forriti)",
         "message": "Fela Valmynd er virkjuð",
         "title": "Fela Valmynd Virkjuð"
       },

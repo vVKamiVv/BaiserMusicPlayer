@@ -51,7 +51,7 @@
         "detail": "Chúng tôi xin lỗi về sự bất tiện này! hãy chọn việc cần làm:"
       },
       "hide-menu-enabled": {
-        "detail": "Menu đã ẩn, ấn phím 'Alt' để hiện menu (hoặc ấn phím 'Esc' nếu bạn đang bật In-app Menu)",
+        "detail": "Menu đã ẩn, ấn phím 'Alt' để hiện menu (hoặc ấn phím '`' nếu bạn đang bật In-app Menu)",
         "message": "Ẩn Menu đã được bật",
         "title": "Ẩn Menu đã được bật"
       },

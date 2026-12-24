@@ -51,7 +51,7 @@
         "detail": "Velg blandt følgende:"
       },
       "hide-menu-enabled": {
-        "detail": "Menyen er skjult, bruk 'Alt' for å vise den (eller 'Escape' for å bruke menyen i programmet)",
+        "detail": "Menyen er skjult, bruk 'Alt' for å vise den (eller '`' for å bruke menyen i programmet)",
         "message": "Meny skjult",
         "title": "Meny vist"
       },

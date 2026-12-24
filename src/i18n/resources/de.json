@@ -51,7 +51,7 @@
         "detail": "Wir entschuldigen uns für die Unannehmlichkeiten! Bitte entscheide, was du tun möchtest:"
       },
       "hide-menu-enabled": {
-        "detail": "Das Menü ist versteckt, nutze 'Alt', um es zu aufzurufen (oder 'Escape' beim Verwenden des In-App-Menüs)",
+        "detail": "Das Menü ist versteckt, nutze 'Alt', um es zu aufzurufen (oder '`' beim Verwenden des In-App-Menüs)",
         "message": "Menü verstecken ist aktiviert",
         "title": "Menü verstecken aktiviert"
       },

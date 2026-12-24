@@ -51,7 +51,7 @@
         "detail": "Izvinjavamo se zbog zabune! molimo vas da odaberete sta zelite uciniti"
       },
       "hide-menu-enabled": {
-        "detail": "Meni je sakriven, koristite 'Alt' da ga prikazete (ili 'ESC' ako koristite meni u aplikaciji)",
+        "detail": "Meni je sakriven, koristite 'Alt' da ga prikazete (ili '`' ako koristite meni u aplikaciji)",
         "message": "Sakrivanje menija je uključeno",
         "title": "Meni sakriven"
       },

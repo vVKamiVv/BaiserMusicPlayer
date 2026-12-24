@@ -51,7 +51,7 @@
         "detail": "Desculpa o inconveniente! Por favor escolle que facer:"
       },
       "hide-menu-enabled": {
-        "detail": "O menú está agochado, use 'Alt' para mostralo (ou 'Escape' se usa o menú dentro da app)",
+        "detail": "O menú está agochado, use 'Alt' para mostralo (ou '`' se usa o menú dentro da app)",
         "message": "Esconder Menú está deshabilitado",
         "title": "Esconder Menú Habilitado"
       },

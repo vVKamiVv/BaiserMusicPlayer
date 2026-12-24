@@ -51,7 +51,7 @@
         "detail": "Elnézést a kellemetlenségért! Válaszdd ki mi történjen:"
       },
       "hide-menu-enabled": {
-        "detail": "A menü el van rejtve, a megjelenítéshez használd az 'Alt' billentyűt (vagy az 'Escape' billentyűt, ha az alkalmazáson belüli menüt használod)",
+        "detail": "A menü el van rejtve, a megjelenítéshez használd az 'Alt' billentyűt (vagy az '`' billentyűt, ha az alkalmazáson belüli menüt használod)",
         "message": "A menü elrejtése engedélyezve",
         "title": "Menü elrejtése engedélyezve"
       },

@@ -51,7 +51,7 @@
         "detail": "Ci dispiace per l'inconveniente! Scegli cosa fare:"
       },
       "hide-menu-enabled": {
-        "detail": "Il menu è nascosto, utilizza 'Alt' per visualizzarlo (o 'Escape' se si utilizza il Menu In-App)\"",
+        "detail": "Il menu è nascosto, utilizza 'Alt' per visualizzarlo (o '`' se si utilizza il Menu In-App)\"",
         "message": "'Nascondi menu' è attivo",
         "title": "'Nascondi menu' attivo"
       },

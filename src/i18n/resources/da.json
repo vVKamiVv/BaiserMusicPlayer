@@ -51,7 +51,7 @@
         "detail": "Vi undskylder for ubelejligheden! Vælg næste handling:"
       },
       "hide-menu-enabled": {
-        "detail": "Menuen er gemt, brug 'Alt' knappen for at vise den igen (eller 'Escape' hvis In-App menuen bruges)",
+        "detail": "Menuen er gemt, brug 'Alt' knappen for at vise den igen (eller '`' hvis In-App menuen bruges)",
         "message": "Skjul menuen er aktiveret",
         "title": "Skjult menu aktiveret"
       },

@@ -51,7 +51,7 @@
         "detail": "Na vjen keq për shqetësimin! Ju lutemi zgjidhni çfarë të bëhet:"
       },
       "hide-menu-enabled": {
-        "detail": "Menuja është e fshehur, përdorni 'Alt' për ta shfaqur (ose 'Escape' nëse përdorni Menunë brenda aplikacionit)",
+        "detail": "Menuja është e fshehur, përdorni 'Alt' për ta shfaqur (ose '`' nëse përdorni Menunë brenda aplikacionit)",
         "message": "Fshehja e menusë është aktivizuar",
         "title": "Fshih Menunë Aktivizuar"
       },

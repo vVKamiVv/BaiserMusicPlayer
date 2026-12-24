@@ -51,7 +51,7 @@
         "detail": "Narahatçılıq üçün üzr istəyirik! Nə etməli olduğumuzu seçin:"
       },
       "hide-menu-enabled": {
-        "detail": "Menu gizlədildi, yenidən göstərmək üçün 'Alt' istifadə edin (Proqramiçi menu üçün 'Esc')",
+        "detail": "Menu gizlədildi, yenidən göstərmək üçün 'Alt' istifadə edin (Proqramiçi menu üçün '`')",
         "message": "Gizlət menusu aktivləşdirildi",
         "title": "Gizlət menusu aktivləşdirildi"
       },

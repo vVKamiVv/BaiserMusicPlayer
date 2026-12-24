@@ -51,7 +51,7 @@
         "detail": "Kami mohon maaf atas ketidaknyamanan ini. silakan pilih apa yang harus dilakukan:"
       },
       "hide-menu-enabled": {
-        "detail": "Menu tersembunyi, gunakan 'Alt' untuk menampilkannya (atau 'Escape' jika menggunakan Menu Dalam Aplikasi)",
+        "detail": "Menu tersembunyi, gunakan 'Alt' untuk menampilkannya (atau '`' jika menggunakan Menu Dalam Aplikasi)",
         "message": "Sembunyikan Menu diaktifkan",
         "title": "Sembunyikan Menu Diaktifkan"
       },

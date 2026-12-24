@@ -51,7 +51,7 @@
         "detail": "Nous sommes désolés du dérangement ! veuillez choisir quoi faire :"
       },
       "hide-menu-enabled": {
-        "detail": "Le menu est masqué, utilisez 'Alt' pour l'afficher (ou 'Échap' si vous utilisez le menu de l'application)",
+        "detail": "Le menu est masqué, utilisez 'Alt' pour l'afficher (ou '`' si vous utilisez le menu de l'application)",
         "message": "Le masquage du menu est activé",
         "title": "Masquer le menu activé"
       },

@@ -51,7 +51,7 @@
         "detail": "Vabandame ebamugavuste pärast! Palun vali kuidas jätkata:"
       },
       "hide-menu-enabled": {
-        "detail": "Menüü on peidetud ja „Alt“ klahviga saad ta nähtavaks (rakenduse-siseses menüüs „Esc“ klahviga)",
+        "detail": "Menüü on peidetud ja „Alt“ klahviga saad ta nähtavaks (rakenduse-siseses menüüs „`“ klahviga)",
         "message": "Menüü peitmine on sisselülitatud",
         "title": "Menüü peitmine on sisselülitatud"
       },

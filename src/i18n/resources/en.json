@@ -53,7 +53,7 @@
         "title": "BaiserMusicPlayer has crashed"
       },
       "hide-menu-enabled": {
-        "detail": "Menu is hidden, use 'Alt' to show it (or 'Escape' if using In-App Menu)",
+        "detail": "Menu is hidden, use 'Alt' to show it (or '`' if using In-App Menu)",
         "message": "Hide Menu is enabled",
         "title": "Hide Menu Enabled"
       },

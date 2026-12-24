@@ -51,7 +51,7 @@
         "detail": "Opravičujemo se za nevšečnost! Prosim odločite se kaj narediti:"
       },
       "hide-menu-enabled": {
-        "detail": "Meni je skrit, pritisni 'Alt' za odpiranje (ali 'Escape' če uporabljaš In-App Meni)",
+        "detail": "Meni je skrit, pritisni 'Alt' za odpiranje (ali '`' če uporabljaš In-App Meni)",
         "message": "Skriti meni je prižgan",
         "title": "Skrij meni vklopljen"
       },

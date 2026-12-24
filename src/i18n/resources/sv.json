@@ -51,7 +51,7 @@
         "detail": "Vi beklagar besväret! Välj vad du vill göra:"
       },
       "hide-menu-enabled": {
-        "detail": "Menyn är dold. Tryck på Alt för att visa den (eller Esc om du använder Meny i appen)",
+        "detail": "Menyn är dold. Tryck på Alt för att visa den (eller ` om du använder Meny i appen)",
         "message": "Menyn är dold",
         "title": "Menyn är dold"
       },

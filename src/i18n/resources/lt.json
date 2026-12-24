@@ -51,7 +51,7 @@
         "detail": "Mes apgailestaujame dėl nepatogumų! Prašome pasirinkti ką daryti:"
       },
       "hide-menu-enabled": {
-        "detail": "Meniu yra paslėpta, naudokite 'Alt', kad ją parodyti (arba 'Escape' jei naudojama programos meniu)",
+        "detail": "Meniu yra paslėpta, naudokite 'Alt', kad ją parodyti (arba '`' jei naudojama programos meniu)",
         "message": "„Paslėpti Meniu“ yra įjungta",
         "title": "Įjungta „Paslėpti Meniu“"
       },

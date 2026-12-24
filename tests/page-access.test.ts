@@ -55,6 +55,8 @@ test('opens other websites in the normal browser', () => {
     'http://example.com/?a=https://www.youtube.com',
     'https://youtube.com.example.com/',
     'https://notyoutube.com/',
+    'https://www.youtube.com/redirect?q=https%3A%2F%2Fexample.com',
+    'https://www.google.com/url?q=https://example.com',
   ]) {
     expect(opensInBrowser(link), link).toBe(true);
   }

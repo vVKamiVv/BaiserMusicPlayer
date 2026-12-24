@@ -51,7 +51,7 @@
         "detail": "Przepraszamy za niedogodność! Proszę wybierz co zrobić:"
       },
       "hide-menu-enabled": {
-        "detail": "Menu jest ukryte, użyj przycisku [Alt] aby je pokazać (lub [Escape], jeśli używasz menu w aplikacji)",
+        "detail": "Menu jest ukryte, użyj przycisku [Alt] aby je pokazać (lub [`], jeśli używasz menu w aplikacji)",
         "message": "Ukrywanie menu jest włączone",
         "title": "Ukrywanie Menu Włączone"
       },

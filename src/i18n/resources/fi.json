@@ -51,7 +51,7 @@
         "detail": "Pahoittelemme häiriötä! ole hyvä ja valitse mitä teet:"
       },
       "hide-menu-enabled": {
-        "detail": "Valikko on piilotettu, avaa valikko uudestaan painamalla \"Alt\" näppäintä tai \"Escape\" näppäintä",
+        "detail": "Valikko on piilotettu, avaa valikko uudestaan painamalla \"Alt\" näppäintä tai \"`\" näppäintä",
         "message": "Valikon piilotus on nyt päällä",
         "title": "Piilota valikko päällä"
       },

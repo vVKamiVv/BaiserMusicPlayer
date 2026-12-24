@@ -51,7 +51,7 @@
         "detail": "Omlouváme se za způsobené nepříjemnosti! prosím vyberte, co dělat:"
       },
       "hide-menu-enabled": {
-        "detail": "Menu je skryté, stiskněte 'Alt' k jeho zobrazení (nebo 'ESC', pokud používáte vestavěné menu)",
+        "detail": "Menu je skryté, stiskněte 'Alt' k jeho zobrazení (nebo '`', pokud používáte vestavěné menu)",
         "message": "Skrýt menu je povoleno",
         "title": "Skrýt menu Povolené"
       },

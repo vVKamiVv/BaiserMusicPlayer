@@ -41,7 +41,7 @@
         "detail": "Ons is jammer vir die ongerief! kies asseblief wat om te doen:"
       },
       "hide-menu-enabled": {
-        "detail": "Kieslys is versteek, gebruik 'Alt' om dit te wys (of 'Escape' as die In-Toep Kieslys gebruik word)",
+        "detail": "Kieslys is versteek, gebruik 'Alt' om dit te wys (of '`' as die In-Toep Kieslys gebruik word)",
         "message": "Wegsteek Kieslys is aangesit",
         "title": "Wegsteek Kieslys Aangesit"
       },

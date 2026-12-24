@@ -51,7 +51,7 @@
         "detail": "Sentimos las molestias. Por favor, elija qué hacer:"
       },
       "hide-menu-enabled": {
-        "detail": "El menú está oculto, utiliza \"Alt\" para mostrarlo (o \"Escape\" si utilizas el menú integrado en la aplicación)",
+        "detail": "El menú está oculto, utiliza \"Alt\" para mostrarlo (o \"`\" si utilizas el menú integrado en la aplicación)",
         "message": "El \"Menú Oculto\" está habilitado",
         "title": "\"Menú oculto\" habilitado"
       },

@@ -51,7 +51,7 @@
         "detail": "Ikinalulungkot namin ang abala! piliin kung ano ang gagawin:"
       },
       "hide-menu-enabled": {
-        "detail": "Nakatago ang menu, gamitin ang 'Alt' para makita ito (o 'Escape' kung gagamitin ang In-App na Menu)",
+        "detail": "Nakatago ang menu, gamitin ang 'Alt' para makita ito (o '`' kung gagamitin ang In-App na Menu)",
         "message": "Ang Pagtatago ng Menu ay napagana na",
         "title": "Napagana ang Pagtatago ng Menu"
       },

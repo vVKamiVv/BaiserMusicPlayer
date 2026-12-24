@@ -51,7 +51,7 @@
         "detail": "Atvainojamies par neērtībām! Lūdzu izvēlaties ko darīt:"
       },
       "hide-menu-enabled": {
-        "detail": "Izvēlne ir noslēpta, izmantojiet 'Alt' lai to parādītu (vai 'Escape' ja izmanto lietotnes iekšējo izvēlni)",
+        "detail": "Izvēlne ir noslēpta, izmantojiet 'Alt' lai to parādītu (vai '`' ja izmanto lietotnes iekšējo izvēlni)",
         "message": "Izvēlnes noslēpšana ir ieslēgta",
         "title": "Izvēlnes noslēpšana ieslēgta"
       },

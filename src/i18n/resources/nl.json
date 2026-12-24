@@ -51,7 +51,7 @@
         "detail": "Het programma reageert niet! Kies wat u wilt doen:"
       },
       "hide-menu-enabled": {
-        "detail": "Menu is verborgen, gebruik 'Alt' om het weer te geven (of 'Escape' als u de In-App Menu gebruikt)",
+        "detail": "Menu is verborgen, gebruik 'Alt' om het weer te geven (of '`' als u de In-App Menu gebruikt)",
         "message": "Menu verbergen is ingeschakeld",
         "title": "Menu verbergen ingeschakeld"
       },

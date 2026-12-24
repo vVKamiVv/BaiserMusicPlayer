@@ -51,7 +51,7 @@
         "detail": "Ospravedlňujeme sa za nepríjemnosti! prosím vyberte, čo robiť:"
       },
       "hide-menu-enabled": {
-        "detail": "Menu je skryté, stlačte \"Alt\" na zobrazenie (alebo \"Escape\" keď používate Aplikačné menu)",
+        "detail": "Menu je skryté, stlačte \"Alt\" na zobrazenie (alebo \"`\" keď používate Aplikačné menu)",
         "message": "Skryté menu je zapnuté",
         "title": "Skryté menu zapnuté"
       },

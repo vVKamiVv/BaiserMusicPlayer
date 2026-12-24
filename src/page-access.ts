@@ -83,6 +83,8 @@ export const opensInBrowser = (link: string) => {
   return (
     !!url &&
     /^https?:$/.test(url.protocol) &&
-    !/(^|\.)(youtube|google)\.com$/.test(url.hostname)
+    (!/(^|\.)(youtube|google)\.com$/.test(url.hostname) ||
+      // They wrap links to other websites in these
+      /^\/(redirect|url)$/.test(url.pathname))
   );
 };

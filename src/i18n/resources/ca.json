@@ -51,7 +51,7 @@
         "detail": "Ho sentim per les molèsties! si us plau, tria què fer:"
       },
       "hide-menu-enabled": {
-        "detail": "El menú es troba amagat, premi «Alt» per mostrar-lo (o «Escapament» si utilitza el menú integrat In-App)",
+        "detail": "El menú es troba amagat, premi «Alt» per mostrar-lo (o «`» si utilitza el menú integrat In-App)",
         "message": "S'ha habilitat l'amagament del menú",
         "title": "Amagament del menú habilitat"
       },

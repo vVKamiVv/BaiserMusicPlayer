@@ -51,7 +51,7 @@
         "detail": "Ispričavamo se zbog neugodnosti! izaberite sljedeću radnju:"
       },
       "hide-menu-enabled": {
-        "detail": "Izbornik je sakriven, pritisnite 'Alt' da bi se prikazao (ili 'Escape' ako koristite unutar aplikacijski izbornik)",
+        "detail": "Izbornik je sakriven, pritisnite 'Alt' da bi se prikazao (ili '`' ako koristite unutar aplikacijski izbornik)",
         "message": "Sakrij Izbornik je uključen",
         "title": "Sakrij Izbornik Ukljućen"
       },

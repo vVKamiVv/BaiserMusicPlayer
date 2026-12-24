@@ -425,11 +425,15 @@ async function createMainWindow() {
   };
 
   const win = new BrowserWindow(electronWindowSettings);
-  win.webContents.setWindowOpenHandler(({ url }) => {
-    if (!opensInBrowser(url)) return { action: 'allow' };
-    shell.openExternal(url).catch(console.error);
-    return { action: 'deny' };
-  });
+  const keepLinksOut = ({ webContents }: BrowserWindow) => {
+    webContents.setWindowOpenHandler(({ url }) => {
+      if (!opensInBrowser(url)) return { action: 'allow' };
+      shell.openExternal(url).catch(console.error);
+      return { action: 'deny' };
+    });
+    webContents.on('did-create-window', keepLinksOut);
+  };
+  keepLinksOut(win);
 
   await initHook(win);
   initTheme(win);

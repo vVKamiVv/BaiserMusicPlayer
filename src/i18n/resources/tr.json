@@ -51,7 +51,7 @@
         "detail": "Rahatsızlık için özür dileriz! Lütfen ne yapacağınızı seçin:"
       },
       "hide-menu-enabled": {
-        "detail": "Menü gizli, göstermek için 'Alt' tuşunu kullanın (veya Uygulama İçi Menüyü kullanıyorsanız 'Escape' tuşunu kullanın)",
+        "detail": "Menü gizli, göstermek için 'Alt' tuşunu kullanın (veya Uygulama İçi Menüyü kullanıyorsanız '`' tuşunu kullanın)",
         "message": "Menüyü gizle etkinleştirildi",
         "title": "Menüyü gizle etkinleştirildi"
       },

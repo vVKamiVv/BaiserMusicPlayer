@@ -31,7 +31,7 @@ export const defaultConfig: NotificationsPluginConfig = {
   interactive: true,
   toastStyle: 1,
   refreshOnPlayPause: false,
-  trayControls: true,
+  trayControls: false,
   hideButtonText: false,
 };
 
