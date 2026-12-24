@@ -1,18 +1,26 @@
-export interface DislikeButtonProps {
-  onClick?: (e: MouseEvent) => void;
-  maskSize: string;
+export interface AllButtonProps {
+  id: string;
+  label: string;
+  type: 'like' | 'dislike';
+  /** Whether the thumb is filled, as on a song that has this already */
+  filled: boolean;
+  path: string;
+  /** How many percent of the songs the button would change */
+  share: number;
+  onClick: (e: MouseEvent) => void;
 }
 
-export const DislikeButton = (props: DislikeButtonProps) => (
+/** A thumb for the whole album */
+export const AllButton = (props: AllButtonProps) => (
   <div class="style-scope">
     <button
-      aria-label="Dislike all"
+      aria-label={props.label}
       aria-pressed="false"
       class="like-menu ytSpecButtonShapeNextHost ytSpecButtonShapeNextText ytSpecButtonShapeNextMono ytSpecButtonShapeNextSizeM ytSpecButtonShapeNextIconButton"
-      data-filled="false"
-      data-type="dislike"
-      id="alldislike"
-      onClick={(e) => props.onClick?.(e)}
+      data-filled={props.filled}
+      data-type={props.type}
+      id={props.id}
+      onClick={(e) => props.onClick(e)}
     >
       <div
         aria-hidden="true"
@@ -28,7 +36,7 @@ export const DislikeButton = (props: DislikeButtonProps) => (
             'color': 'white',
             'mask': 'linear-gradient(grey, grey)',
             '-webkit-mask': 'linear-gradient(grey, grey)',
-            '-webkit-mask-size': props.maskSize,
+            '-webkit-mask-size': `100% ${props.share}%`,
             '-webkit-mask-repeat': 'no-repeat',
             'z-index': 1,
             'position': 'absolute',
@@ -47,20 +55,12 @@ export const DislikeButton = (props: DislikeButtonProps) => (
               viewBox="0 0 24 24"
             >
               <g class="style-scope yt-icon">
-                <path
-                  class="style-scope yt-icon"
-                  d="M18,4h3v10h-3V4z M5.23,14h4.23l-1.52,4.94C7.62,19.97,8.46,21,9.62,21c0.58,0,1.14-0.24,1.52-0.65L17,14V4H6.57 C5.5,4,4.59,4.67,4.38,5.61l-1.34,6C2.77,12.85,3.82,14,5.23,14z"
-                />
+                <path class="style-scope yt-icon" d={props.path} />
               </g>
             </svg>
           </div>
         </div>
-        <div
-          style={{
-            width: '24px',
-            height: '24px',
-          }}
-        >
+        <div style={{ 'width': '24px', 'height': '24px' }}>
           <svg
             class="style-scope yt-icon"
             preserveAspectRatio="xMidYMid meet"
@@ -73,19 +73,12 @@ export const DislikeButton = (props: DislikeButtonProps) => (
             viewBox="0 0 24 24"
           >
             <g class="style-scope yt-icon">
-              <path
-                class="style-scope yt-icon"
-                d="M18,4h3v10h-3V4z M5.23,14h4.23l-1.52,4.94C7.62,19.97,8.46,21,9.62,21c0.58,0,1.14-0.24,1.52-0.65L17,14V4H6.57 C5.5,4,4.59,4.67,4.38,5.61l-1.34,6C2.77,12.85,3.82,14,5.23,14z"
-              />
+              <path class="style-scope yt-icon" d={props.path} />
             </g>
           </svg>
         </div>
       </div>
-      <yt-touch-feedback-shape
-        style={{
-          'border-radius': 'inherit',
-        }}
-      >
+      <yt-touch-feedback-shape style={{ 'border-radius': 'inherit' }}>
         <div
           aria-hidden="true"
           class="ytSpecTouchFeedbackShapeHost ytSpecTouchFeedbackShapeTouchResponse"

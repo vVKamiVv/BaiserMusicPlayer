@@ -9,8 +9,8 @@ import { overrideListener } from './override';
 import {
   onConfigChange,
   onPlayerApiReady,
-  removeNewSliderListener,
   restoreVolumeScript,
+  stop,
 } from './renderer';
 import hudStyle from './volume-hud.css?inline';
 
@@ -67,14 +67,9 @@ export default createPlugin({
       changedOptions: Partial<PreciseVolumePluginConfig>,
       options: PreciseVolumePluginConfig,
     ) {
-      for (const option in changedOptions) {
-        // HACK: Weird TypeScript error
-        (options as Record<string, unknown>)[option] = (
-          changedOptions as Record<string, unknown>
-        )[option];
-      }
-
-      setConfig(options);
+      Object.assign(options, changedOptions);
+      // Not all options: the volume may have changed since this menu was made
+      setConfig(changedOptions);
     }
 
     // Helper function for globalShortcuts prompt
@@ -283,9 +278,7 @@ export default createPlugin({
     start() {
       overrideListener();
     },
-    stop() {
-      removeNewSliderListener();
-    },
+    stop,
     onPlayerApiReady,
     onConfigChange,
   },

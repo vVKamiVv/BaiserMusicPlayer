@@ -1,4 +1,5 @@
 import { t } from '@/i18n';
+import { getSongAudio } from '@/providers/song-audio';
 import { createPlugin } from '@/utils';
 
 import {
@@ -17,7 +18,31 @@ export type EqualizerPluginConfig = {
   presets: { [preset in Preset]: boolean };
 };
 
-let appliedFilters: BiquadFilterNode[] = [];
+/** Sends the song through the filters one after the other, or past them */
+const setFilters = (config?: EqualizerPluginConfig) => {
+  const songAudio = getSongAudio();
+  if (!songAudio) return;
+
+  const filters = config
+    ? config.filters.concat(
+        defaultPresets
+          .filter((preset) => config.presets[preset])
+          .map((preset) => presetConfigs[preset]),
+      )
+    : [];
+
+  const { audioContext, player, mediaSource } = songAudio;
+  player.disconnect();
+  filters
+    .reduce<AudioNode>(
+      (last, { type, frequency, Q, gain }) =>
+        last.connect(
+          new BiquadFilterNode(audioContext, { type, frequency, Q, gain }),
+        ),
+      player,
+    )
+    .connect(mediaSource);
+};
 
 export default createPlugin({
   name: () => t('plugins.equalizer.name'),
@@ -51,36 +76,12 @@ export default createPlugin({
     ];
   },
   renderer: {
-    async start({ getConfig }) {
-      const config = await getConfig();
-
-      document.addEventListener(
-        'peard:audio-can-play',
-        ({ detail: { audioSource, audioContext } }) => {
-          const filtersToApply = config.filters.concat(
-            defaultPresets
-              .filter((preset) => config.presets[preset])
-              .map((preset) => presetConfigs[preset]),
-          );
-          filtersToApply.forEach((filter) => {
-            const biquadFilter = audioContext.createBiquadFilter();
-            biquadFilter.type = filter.type;
-            biquadFilter.frequency.value = filter.frequency; // filter frequency in Hz
-            biquadFilter.Q.value = filter.Q;
-            biquadFilter.gain.value = filter.gain; // filter gain in dB
-
-            audioSource.connect(biquadFilter);
-            biquadFilter.connect(audioContext.destination);
-
-            appliedFilters.push(biquadFilter);
-          });
-        },
-        { once: true, passive: true },
-      );
+    async onPlayerApiReady(_, { getConfig }) {
+      setFilters(await getConfig());
     },
+    onConfigChange: setFilters,
     stop() {
-      appliedFilters.forEach((filter) => filter.disconnect());
-      appliedFilters = [];
+      setFilters();
     },
   },
 });

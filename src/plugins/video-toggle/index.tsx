@@ -176,9 +176,13 @@ export default createPlugin({
           <Show when={showButton()}>
             <VideoSwitchButton
               onChange={(e) => {
-                const target = e.target as HTMLInputElement;
+                const { checked } = e.target as HTMLInputElement;
 
-                setVideoState(target.checked);
+                if (this.config) this.config.hideVideo = !checked;
+                window.mainConfig.plugins.setOptions('video-toggle', {
+                  hideVideo: !checked,
+                });
+                setVideoState(checked);
               }}
               onClick={(e) => e.stopPropagation()}
               songButtonText={t('plugins.video-toggle.templates.button-song')}
@@ -199,15 +203,10 @@ export default createPlugin({
       };
 
       const setVideoState = (showVideo: boolean) => {
-        if (this.config) {
-          this.config.hideVideo = !showVideo;
-        }
-        window.mainConfig.plugins.setOptions('video-toggle', this.config);
-
         const checkbox = document.querySelector<HTMLInputElement>(
           '.video-switch-button-checkbox',
         ); // custom mode
-        if (checkbox) checkbox.checked = !this.config?.hideVideo;
+        if (checkbox) checkbox.checked = showVideo;
 
         if (player) {
           player.style.margin = showVideo ? '' : 'auto 0px';
@@ -260,6 +259,11 @@ export default createPlugin({
           ) {
             setVideoState(true);
           } else {
+            const checkbox = document.querySelector<HTMLInputElement>(
+              '.video-switch-button-checkbox',
+            );
+            // The button is new after a song without a video
+            if (checkbox) checkbox.checked = !this.config?.hideVideo;
             moveVolumeHud(!this.config?.hideVideo);
           }
         }

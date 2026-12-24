@@ -70,7 +70,7 @@ export default createPlugin<
     ): Promise<Omit<CrossfadePluginConfig, 'enabled'> | undefined> => {
       const res = await prompt(
         {
-          title: t('plugins.crossfade.prompt.options'),
+          title: t('plugins.crossfade.prompt.options.title'),
           type: 'multiInput',
           multiInputOptions: [
             {

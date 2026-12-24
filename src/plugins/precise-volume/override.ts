@@ -30,6 +30,10 @@ function overrideAddEventListener() {
 }
 
 export const overrideListener = () => {
+  // Still in place if the plugin was switched on after `load`. Doing it again
+  // would make the function call itself.
+  if ((Element.prototype as CustomElementPrototype)._addEventListener) return;
+
   overrideAddEventListener();
   // Restore original function after finished loading to avoid keeping Element.prototype altered
   window.addEventListener(

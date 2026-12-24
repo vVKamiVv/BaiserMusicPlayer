@@ -37,6 +37,7 @@ export default createPlugin({
     unregister: null as (() => void) | null,
     update: null as (() => void) | null,
     interval: null as NodeJS.Timeout | null,
+    observer: null as MutationObserver | null,
     lastMediaType: null as 'video' | 'image' | null,
     lastVideoSource: null as string | null,
     lastImageSource: null as string | null,
@@ -162,15 +163,12 @@ export default createPlugin({
           blurCanvas.style.setProperty('--height', `${this.size}%`);
           blurCanvas.style.setProperty('--blur', `${this.blur}px`);
           blurCanvas.style.setProperty('--opacity', `${this.opacity}`);
+          onSync(); // nothing else draws while the video is paused
         };
         this.update();
 
         /* hooking */
         let canvasInterval: NodeJS.Timeout | null = null;
-        canvasInterval = setInterval(
-          onSync,
-          Math.max(1, Math.ceil(1000 / this.buffer)),
-        );
 
         const onPause = () => {
           if (canvasInterval) clearInterval(canvasInterval);
@@ -183,8 +181,17 @@ export default createPlugin({
             Math.max(1, Math.ceil(1000 / this.buffer)),
           );
         };
-        songVideo.addEventListener('pause', onPause);
-        songVideo.addEventListener('play', onPlay);
+        if (!video.paused) onPlay();
+        video.addEventListener('pause', onPause);
+        video.addEventListener('play', onPlay);
+        // A new song or place. While paused this is the only picture drawn, so
+        // it isn't blended with the one before.
+        const onJump = () => {
+          if (video.paused) hasDrawnOnce = false;
+          onSync();
+        };
+        video.addEventListener('seeked', onJump);
+        video.addEventListener('loadeddata', onJump);
 
         /* injecting */
         videoWrapper.prepend(blurCanvas);
@@ -193,8 +200,10 @@ export default createPlugin({
         return () => {
           if (canvasInterval) clearInterval(canvasInterval);
 
-          songVideo.removeEventListener('pause', onPause);
-          songVideo.removeEventListener('play', onPlay);
+          video.removeEventListener('pause', onPause);
+          video.removeEventListener('play', onPlay);
+          video.removeEventListener('seeked', onJump);
+          video.removeEventListener('loadeddata', onJump);
 
           if (blurCanvas.isConnected) blurCanvas.remove();
         };
@@ -241,7 +250,7 @@ export default createPlugin({
       };
 
       /* needed for switching between different views (e.g. miniplayer) */
-      const observer = new MutationObserver((mutationsList) => {
+      this.observer = new MutationObserver((mutationsList) => {
         for (const mutation of mutationsList) {
           if (mutation.type === 'attributes') {
             injectBlurElement(true);
@@ -251,7 +260,7 @@ export default createPlugin({
       });
 
       if (playerPage) {
-        observer.observe(playerPage, { attributes: true });
+        this.observer.observe(playerPage, { attributes: true });
 
         /* fallback ticker for when the observer isn't triggered */
         this.interval = setInterval(injectBlurElement, 1000);
@@ -269,9 +278,14 @@ export default createPlugin({
       this.update?.();
     },
     stop() {
+      this.observer?.disconnect();
+      if (this.interval) clearInterval(this.interval);
       this.update = null;
       this.unregister?.();
-      if (this.interval) clearInterval(this.interval);
+      this.unregister = null;
+      // Otherwise it would wait for the next song when it is switched on again
+      this.lastVideoSource = null;
+      this.lastImageSource = null;
     },
   },
 });

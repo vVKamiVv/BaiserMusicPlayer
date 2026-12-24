@@ -40,3 +40,14 @@ test('a stopped fade leaves the volume alone', async () => {
 
   expect(control.volume).toBe(stoppedAt);
 });
+
+test('a fade of 0 ms jumps to its end', () => {
+  const control = { volume: 0 };
+  let isDone = false;
+  new VolumeFader(control, { fadeDuration: 0 }).fadeTo(1, () => {
+    isDone = true;
+  });
+
+  expect(control.volume).toBe(1);
+  expect(isDone).toBe(true);
+});

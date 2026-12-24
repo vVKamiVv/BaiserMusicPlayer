@@ -55,13 +55,11 @@ export const restoreVolumeScript = (volume: number) => `(() => {
   document.addEventListener('play', finish, true);
 })(); 0`;
 
-let onNewSliderChange: ((event: Event) => void) | undefined;
+let running = new AbortController();
 
-/** Remove the new UI's slider listener (plugin disabled or re-initialized) */
-export const removeNewSliderListener = () => {
-  if (!onNewSliderChange) return;
-  document.removeEventListener('change', onNewSliderChange, true);
-  onNewSliderChange = undefined;
+export const stop = () => {
+  running.abort();
+  $('#volumeHud')?.remove();
 };
 
 export const onPlayerApiReady = async (
@@ -70,6 +68,8 @@ export const onPlayerApiReady = async (
 ) => {
   options = await context.getConfig();
   api = playerApi;
+  running = new AbortController();
+  const { signal } = running;
 
   // Without this function it would rewrite config 20 time when volume change by 20
   const writeOptions = debounce(() => {
@@ -112,8 +112,10 @@ export const onPlayerApiReady = async (
         const videoMode = () =>
           api.getPlayerResponse()?.videoDetails?.musicVideoType !==
           'MUSIC_VIDEO_TYPE_ATV';
-        $('video')?.addEventListener('peard:src-changed', () =>
-          moveVolumeHud(videoMode()),
+        $('video')?.addEventListener(
+          'peard:src-changed',
+          () => moveVolumeHud(videoMode()),
+          { signal },
         );
       }
     }
@@ -157,11 +159,15 @@ export const onPlayerApiReady = async (
     const panel = $<HTMLElement>('#main-panel');
     if (!panel) return;
 
-    panel.addEventListener('wheel', (event) => {
-      event.preventDefault();
-      // Event.deltaY < 0 means wheel-up
-      changeVolume(event.deltaY < 0);
-    });
+    panel.addEventListener(
+      'wheel',
+      (event) => {
+        event.preventDefault();
+        // Event.deltaY < 0 means wheel-up
+        changeVolume(event.deltaY < 0);
+      },
+      { signal },
+    );
   }
 
   function saveVolume(volume: number) {
@@ -187,17 +193,20 @@ export const onPlayerApiReady = async (
         // Event.deltaY < 0 means wheel-up
         changeVolume(event.deltaY < 0);
       },
-      { capture: true, passive: false },
+      { capture: true, passive: false, signal },
     );
 
     // Keep track of mouse position for showVolumeSlider()
-    playerbar.addEventListener('mouseenter', () => {
-      playerbar.classList.add('on-hover');
-    });
-
-    playerbar.addEventListener('mouseleave', () => {
-      playerbar.classList.remove('on-hover');
-    });
+    playerbar.addEventListener(
+      'mouseenter',
+      () => playerbar.classList.add('on-hover'),
+      { signal },
+    );
+    playerbar.addEventListener(
+      'mouseleave',
+      () => playerbar.classList.remove('on-hover'),
+      { signal },
+    );
 
     setupSliderObserver();
     setupNewSliderListener();
@@ -205,9 +214,7 @@ export const onPlayerApiReady = async (
 
   /** Save volume when the newer UI's native range slider is manually changed */
   function setupNewSliderListener() {
-    // Re-enabling the plugin calls onPlayerApiReady again; don't stack listeners
-    removeNewSliderListener();
-    onNewSliderChange = (event) => {
+    const onNewSliderChange = (event: Event) => {
       const target = event.target as HTMLElement | null;
       if (!target?.matches(newSliderSelector)) return;
 
@@ -217,7 +224,10 @@ export const onPlayerApiReady = async (
     };
     // The slider is re-rendered inside a hover popup, so listen on the document.
     // Capture phase, in case YTM stops propagation on the slider itself
-    document.addEventListener('change', onNewSliderChange, true);
+    document.addEventListener('change', onNewSliderChange, {
+      capture: true,
+      signal,
+    });
   }
 
   /** Save volume + Update the volume tooltip when volume-slider is manually changed */
@@ -245,9 +255,13 @@ export const onPlayerApiReady = async (
     // cached value from recent programmatic steps so the next wheel or key
     // step starts from the position the user picked, however small the move.
     for (const selector of ['#volume-slider', '#expand-volume-slider']) {
-      $(selector)?.addEventListener('change', () => {
-        recentVolume = undefined;
-      });
+      $(selector)?.addEventListener(
+        'change',
+        () => {
+          recentVolume = undefined;
+        },
+        { signal },
+      );
     }
 
     const slider = $('#volume-slider');
@@ -258,6 +272,7 @@ export const onPlayerApiReady = async (
       attributeFilter: ['value'],
       attributeOldValue: true,
     });
+    signal.addEventListener('abort', () => sliderObserver.disconnect());
   }
 
   /**
@@ -385,8 +400,11 @@ export const onPlayerApiReady = async (
   }
 
   function setupLocalArrowShortcuts() {
-    if (options.arrowsShortcut) {
-      window.addEventListener('keydown', (event) => {
+    if (!options.arrowsShortcut) return;
+
+    window.addEventListener(
+      'keydown',
+      (event) => {
         if (
           $<HTMLElement & { opened: boolean }>('ytmusic-search-box')?.opened
         ) {
@@ -406,8 +424,9 @@ export const onPlayerApiReady = async (
             break;
           }
         }
-      });
-    }
+      },
+      { signal },
+    );
   }
 
   context.ipc.on('changeVolume', (toIncrease: boolean) =>

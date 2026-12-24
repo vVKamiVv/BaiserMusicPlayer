@@ -1,5 +1,7 @@
 export interface SongAudio {
   audioContext: AudioContext;
+  /** The player itself. Only the Equalizer sits between it and `mediaSource`. */
+  player: AudioNode;
   /** What the player plays */
   mediaSource: AudioNode;
   /** What plugins get to hear and change */
@@ -18,10 +20,11 @@ export const setupSongAudio = (
   audioContext: AudioContext,
   video: HTMLVideoElement,
 ): SongAudio => {
-  const mediaSource = audioContext.createMediaElementSource(video);
+  const player = audioContext.createMediaElementSource(video);
+  const mediaSource = audioContext.createGain();
   const audioSource = audioContext.createGain();
-  mediaSource.connect(audioSource);
+  player.connect(mediaSource).connect(audioSource);
 
-  songAudio = { audioContext, mediaSource, audioSource };
+  songAudio = { audioContext, player, mediaSource, audioSource };
   return songAudio;
 };
