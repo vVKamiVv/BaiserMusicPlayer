@@ -43,6 +43,15 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Quit",
+          "relaunch": "Relaunch"
+        },
+        "detail": "We are sorry for the inconvenience! please choose what to do:",
+        "message": "The player has crashed",
+        "title": "BaiserMusicPlayer has crashed"
+      },
       "hide-menu-enabled": {
         "detail": "Menu is hidden, use 'Alt' to show it (or 'Escape' if using In-App Menu)",
         "message": "Hide Menu is enabled",
@@ -56,15 +65,6 @@
         "detail": "\"{{pluginName}}\" plugin requires a restart to take effect",
         "message": "\"{{pluginName}}\" needs to restart",
         "title": "Restart Required"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Quit",
-          "relaunch": "Relaunch"
-        },
-        "detail": "We are sorry for the inconvenience! please choose what to do:",
-        "message": "The player has crashed",
-        "title": "BaiserMusicPlayer has crashed"
       },
       "update-available": {
         "buttons": {
@@ -251,10 +251,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "If an ad play it mutes the audio and sets playback speed to 16x",
-      "name": "Ad Speedup"
-    },
     "album-actions": {
       "description": "Adds Undislike, Dislike, Like, and Unlike buttons to apply this to all songs in a playlist or album",
       "name": "Album Actions"
@@ -394,8 +390,6 @@
     "auth-proxy-adapter": {
       "description": "Support for the use of authentication proxy services",
       "menu": {
-        "disable": "Disable Proxy Adapter",
-        "enable": "Enable Proxy Adapter",
         "hostname": {
           "label": "Hostname"
         },
@@ -431,10 +425,6 @@
     "blur-nav-bar": {
       "description": "Makes navigation bar transparent and blurry",
       "name": "Blur Navigation Bar"
-    },
-    "bypass-age-restrictions": {
-      "description": "Bypass Music Player's age verification",
-      "name": "Bypass Age Restrictions"
     },
     "captions-selector": {
       "description": "Caption selector for {{applicationName}} audio tracks",
@@ -495,10 +485,6 @@
           "24-hour-format": "24-Hour Format"
         }
       }
-    },
-    "compact-sidebar": {
-      "description": "Always set the sidebar in compact mode",
-      "name": "Compact Sidebar"
     },
     "crossfade": {
       "description": "Crossfade between songs",
@@ -600,14 +586,6 @@
             },
             "message": "This playlist folder already exists",
             "title": "Folder already exists"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} songs)",
-            "message": "Downloading Playlist {{playlistTitle}}",
-            "title": "Download started"
           }
         },
         "feedback": {
@@ -619,7 +597,6 @@
           "downloading": "Downloading…",
           "downloading-counter": "Downloading {{current}}/{{total}}…",
           "downloading-playlist": "Downloading playlist \"{{playlistTitle}}\" - {{playlistSize}} songs ({{playlistId}})",
-          "error-while-downloading": "Error downloading \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "The folder {{playlistFolder}} already exists",
           "getting-playlist-info": "Getting playlist info…",
           "loading": "Loading…",
@@ -674,7 +651,6 @@
       },
       "name": "Downloader",
       "renderer": {
-        "can-not-update-progress": "Cannot update progress",
         "panel": {
           "actions": {
             "cancel": "Cancel download",
@@ -733,16 +709,6 @@
     "lumiastream": {
       "description": "Adds Lumia Stream support",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Adds lyrics support for most songs",
-      "menu": {
-        "romanized-lyrics": "Romanized Lyrics"
-      },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "Fetched lyrics for Genius"
-      }
     },
     "mini-player": {
       "description": "Compact always-on-top window with playback controls. Shows the lyrics too if the Synced Lyrics plugin is on",
@@ -829,7 +795,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Failed to add song",
         "closed": "Music Together closed",
         "disconnected": "Music Together disconnected",
         "host-failed": "Failed to host Music Together",
@@ -838,7 +803,6 @@
         "join-failed": "Failed to join Music Together",
         "joined": "Joined Music Together",
         "permission-changed": "Music Together permission changed to \"{{permission}}\"",
-        "remove-song-failed": "Failed to remove song",
         "user-connected": "{{name}} joined Music Together",
         "user-disconnected": "{{name}} left Music Together"
       }
@@ -854,10 +818,6 @@
           "title": "Go to next page"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Remove Google login buttons and links from the interface",
-      "name": "No Google Login"
     },
     "normalize-volume": {
       "description": "Plays every song about equally loud: quiet songs get louder and loud songs quieter",
@@ -1077,8 +1037,7 @@
     "synced-lyrics": {
       "description": "Provides synced lyrics to songs, using providers like LRClib.",
       "errors": {
-        "fetch": "⚠️\tAn error occurred while fetching the lyrics.\n\tPlease try again later.",
-        "not-found": "⚠️ No lyrics found for this song."
+        "fetch": "⚠️\tAn error occurred while fetching the lyrics.\n\tPlease try again later."
       },
       "menu": {
         "preferred-provider": {
@@ -1174,13 +1133,7 @@
       },
       "name": "Synced Lyrics",
       "refetch-btn": {
-        "fetching": "Fetching...",
         "normal": "Refetch lyrics"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - The lyrics may be out of sync due to a duration mismatch.",
-        "inexact": "⚠️ - The lyrics for this song may not be exact",
-        "instrumental": "⚠️ - This is an instrumental song"
       }
     },
     "taskbar-mediacontrol": {

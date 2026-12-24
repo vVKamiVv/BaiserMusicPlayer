@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Marxar",
+          "relaunch": "Rellançar"
+        },
+        "detail": "Ho sentim per les molèsties! si us plau, tria què fer:"
+      },
       "hide-menu-enabled": {
         "detail": "El menú es troba amagat, premi «Alt» per mostrar-lo (o «Escapament» si utilitza el menú integrat In-App)",
         "message": "S'ha habilitat l'amagament del menú",
@@ -56,13 +63,6 @@
         "detail": "L'extensió «{{pluginName}}» requereix reiniciar l'aplicació per fer tenir efecte",
         "message": "\"{{pluginName}}\" necessita reiniciar-se",
         "title": "Es requereix reiniciar"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Marxar",
-          "relaunch": "Rellançar"
-        },
-        "detail": "Ho sentim per les molèsties! si us plau, tria què fer:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Si es reprodueix un anunci, silencia l'àudio i el reprodueix a la velocitat 16x",
-      "name": "Accelera els anuncis"
-    },
     "album-actions": {
       "description": "Afegeix botons de «no m'agrada / retirar el no m'agrada» i «m'agrada / retirar el m'agrada» per aplicar-ho a totes les cançons en una llista de reproducció o àlbum",
       "name": "Accions a l'àlbum"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "Suport per l'ús de servidors d'autenticació proxy",
       "menu": {
-        "disable": "Desactivar adaptador Proxy",
-        "enable": "Activar adaptador Proxy",
         "hostname": {
           "label": "Hostname"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "Desenfoca i aplica transparència a la barra de navegació",
       "name": "Desenfoca la barra de navegació"
-    },
-    "bypass-age-restrictions": {
-      "description": "Esquiva la verificació d'edat de Music Player",
-      "name": "Esquiva les restriccions d'edat"
     },
     "captions-selector": {
       "description": "Selector de subtítols per les pistes d'àudio de {{applicationName}}",
@@ -425,10 +415,6 @@
         }
       },
       "name": "Rellotge"
-    },
-    "compact-sidebar": {
-      "description": "Sempre mostrar la barra lateral en mode compacte",
-      "name": "Barra lateral compacta"
     },
     "crossfade": {
       "description": "Transició creuada (crossfade) entre cançons",
@@ -522,14 +508,6 @@
             },
             "message": "Caram! Ho sentim, ha fallat la descàrrega…",
             "title": "Error a la descàrrega!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "D'acord"
-            },
-            "detail": "({{playlistSize}} cançons)",
-            "message": "Descarregant llista de reproducció {{playlistTitle}}",
-            "title": "Descàrrega començada"
           }
         },
         "feedback": {
@@ -541,7 +519,6 @@
           "downloading": "Descarregant…",
           "downloading-counter": "Descarregant {{current}}/{{total}}…",
           "downloading-playlist": "Descarregant la llista de reproducció «{{playlistTitle}}» - {{playlistSize}} cançons ({{playlistId}})",
-          "error-while-downloading": "Error al descarregar «{{author}} - {{title}}»: {{error}}",
           "folder-already-exists": "La carpeta {{playlistFolder}} ja existeix",
           "getting-playlist-info": "Obtenint la informació de la llista de reproducció…",
           "loading": "Carregant…",
@@ -567,11 +544,7 @@
             "title": "Configura quan descarregar"
           },
           "submenu": {
-            "advanced": "Avançat",
-            "enabled": "Habilitat",
-            "mode": "Mode de temps",
-            "percent": "Percentatge",
-            "seconds": "Segons"
+            "enabled": "Habilitat"
           }
         },
         "download-playlist": "Descarrega la llista de reproducció",
@@ -579,9 +552,6 @@
         "skip-existing": "Omet els arxius existents"
       },
       "name": "Descàrregues",
-      "renderer": {
-        "can-not-update-progress": "No es pot actualitzar el progrés"
-      },
       "templates": {
         "button": "Descarrega"
       }
@@ -612,16 +582,6 @@
     "lumiastream": {
       "description": "Afegeix suport pel Lumia Stream",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Afegeix suport per la lletra de la majoria de cançons",
-      "menu": {
-        "romanized-lyrics": "Lletra romanitzada"
-      },
-      "name": "Lletres de Genius",
-      "renderer": {
-        "fetched-lyrics": "S'ha buscat la lletra a Genius"
-      }
     },
     "music-together": {
       "description": "Comparteix una llista de reproducció amb els demés. Quan l'amfitrió reprodueix una cançó, la resta també sentiran la mateixa",
@@ -655,7 +615,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Error al afegir la cançó",
         "closed": "Music Together tancat",
         "disconnected": "Music Together desconnectat",
         "host-failed": "No s'ha pogut començar el Music Together",
@@ -664,7 +623,6 @@
         "join-failed": "Error al unir-se al Music Together",
         "joined": "T'has unit al Music Together",
         "permission-changed": "Els permisos de Music Together han canviat a «{{permission}}»",
-        "remove-song-failed": "Error al eliminar la cançó",
         "user-connected": "{{name}} s'ha unit al Music Together",
         "user-disconnected": "{{name}} s'ha desconnectat del Music Together"
       }
@@ -680,10 +638,6 @@
           "title": "Pàgina següent"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Elimina els botons d'inici de sessió de Google de la interfície",
-      "name": "Amaga l'inici de sessió de Google"
     },
     "notifications": {
       "description": "Mostra una notificació quan una cançó es comença a reproduir (les notificacions interactives estan disponibles a Windows)",
@@ -847,8 +801,7 @@
     "synced-lyrics": {
       "description": "Proporciona lletres sincronitzades amb les cançons, a través de proveïdors com LRClib.",
       "errors": {
-        "fetch": "⚠️\tS'ha produït un error en descarregar la lletra.\n\tSi us plau, intenta-ho més tard.",
-        "not-found": "⚠️ No s'ha trobat la lletra per aquesta cançó."
+        "fetch": "⚠️\tS'ha produït un error en descarregar la lletra.\n\tSi us plau, intenta-ho més tard."
       },
       "menu": {
         "convert-chinese-character": {
@@ -922,13 +875,7 @@
       },
       "name": "Lletres sincronitzades",
       "refetch-btn": {
-        "fetching": "Obtenint...",
         "normal": "Tornar a obtenir la lletra"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - La lletra podria no estar ben sincronitzada, la durada no és coincident.",
-        "inexact": "⚠️ - La lletra d'aquesta cançó podria no ser exacta",
-        "instrumental": "⚠️ - Aquesta cançó és instrumental"
       }
     },
     "taskbar-mediacontrol": {

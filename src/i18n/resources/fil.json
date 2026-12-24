@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Umalis",
+          "relaunch": "Muling patakbuhin"
+        },
+        "detail": "Ikinalulungkot namin ang abala! piliin kung ano ang gagawin:"
+      },
       "hide-menu-enabled": {
         "detail": "Nakatago ang menu, gamitin ang 'Alt' para makita ito (o 'Escape' kung gagamitin ang In-App na Menu)",
         "message": "Ang Pagtatago ng Menu ay napagana na",
@@ -56,13 +63,6 @@
         "detail": "Ang plugin na \"{{pluginName}}\" ay kinakailangan ng restart para gumana ito",
         "message": "Kinakailangan ng \"{{pluginName}}\" na mag-restart",
         "title": "Kinakailangan ng Restart"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Umalis",
-          "relaunch": "Muling patakbuhin"
-        },
-        "detail": "Ikinalulungkot namin ang abala! piliin kung ano ang gagawin:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Pag mag-play ng ad, I-mute ang audio at i-set ang bilis ng playback ng 16x",
-      "name": "Pagbilis ng Ad"
-    },
     "album-actions": {
       "description": "Idadagdag ang Undislike, Dislike, Like, at Unlike na button para ilapat ito sa lahat ng kanta sa isang playlist o album",
       "name": "Mga aksyon sa Album"
@@ -341,8 +337,6 @@
     "auth-proxy-adapter": {
       "description": "Suporta para sa paggamit ng authentication proxy services",
       "menu": {
-        "disable": "Huwag paganahin ang Proxy Adapter",
-        "enable": "Paganahin ang Proxy Adapter",
         "port": {
           "label": "Port"
         }
@@ -362,10 +356,6 @@
     "blur-nav-bar": {
       "description": "Gawing transparent at malabo ang bar ng nabigasyon",
       "name": "Palabuin ang Bar ng Nabigasyon"
-    },
-    "bypass-age-restrictions": {
-      "description": "I-bypass ang pag-verify ng edad ng Music Player",
-      "name": "I-bypass ang Restriksyon sa Edad"
     },
     "captions-selector": {
       "description": "Tagapili ng caption para sa mga audio track ng {{applicationName}}",
@@ -421,10 +411,6 @@
         }
       },
       "name": "Orasan"
-    },
-    "compact-sidebar": {
-      "description": "Laging i-set ang sidebar sa compact mode",
-      "name": "Pinaliit na Sidebar"
     },
     "crossfade": {
       "description": "I-crossfade kada kanta",
@@ -511,14 +497,6 @@
             },
             "message": "Kainis! Paumanhin, nabigo ang pag-download…",
             "title": "Nagkaroon ng error sa pag-download!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} na mga kanta)",
-            "message": "Dina-download ang Playlist na {{playlistTitle}}",
-            "title": "Nasimulan na ang pag-download"
           }
         },
         "feedback": {
@@ -530,7 +508,6 @@
           "downloading": "Dina-download…",
           "downloading-counter": "Dina-download {{current}}/{{total}}…",
           "downloading-playlist": "Dina-download ang playlist \"{{playlistTitle}}\" - {{playlistSize}} na mga kanta ({{playlistId}})",
-          "error-while-downloading": "Error sa pag-download \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Ang folder na {{playlistFolder}} ay umiiral na",
           "getting-playlist-info": "Kinukuha ang impo ng playlist…",
           "loading": "Naglo-load…",
@@ -556,10 +533,7 @@
             "title": "I-configure kung kailan magda-download"
           },
           "submenu": {
-            "enabled": "Napagana na",
-            "mode": "Sukatan ng oras",
-            "percent": "Porsyento",
-            "seconds": "Segundo"
+            "enabled": "Napagana na"
           }
         },
         "download-playlist": "Dina-download ang playlist",
@@ -567,9 +541,6 @@
         "skip-existing": "Laktawan ang mga kasalukuyang file"
       },
       "name": "Taga-download",
-      "renderer": {
-        "can-not-update-progress": "Hindi ma-update ang progress"
-      },
       "templates": {
         "button": "I-download"
       }
@@ -600,16 +571,6 @@
     "lumiastream": {
       "description": "Nabibigay suporta sa Lumia Stream",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Nagdaragdag ng suporta sa lyrics para sa karamihan ng kanta",
-      "menu": {
-        "romanized-lyrics": "Romanized na mga Lyrics"
-      },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "Kinuha ang lyrics para sa Genius"
-      }
     },
     "music-together": {
       "description": "Magbahagi ng playlist sa iba. Kapag nagpatugtog ang host ng isang kanta, maririnig ng lahat ang parehong kanta",
@@ -643,7 +604,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Nabigong magdagdag ng kanta",
         "closed": "Nakasara ang Music Together",
         "disconnected": "Nakadiskonekta ang Music Together",
         "host-failed": "Nabigong mag-host ng Music Together",
@@ -652,7 +612,6 @@
         "join-failed": "Nabigong sumali sa Music Together",
         "joined": "Nakasali sa Music Together",
         "permission-changed": "Ang permiso ng Music Together ay nabago sa \"{{permission}}\"",
-        "remove-song-failed": "Nabigong natanggal ang kanta",
         "user-connected": "{{name}} ay sumali sa Music Together",
         "user-disconnected": "{{name}} ay umalis sa Music Together"
       }
@@ -668,10 +627,6 @@
           "title": "Pumunta sa susunod na page"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Tanggalin ang mga Google login na button at mga link mula sa interface",
-      "name": "Walang Google na Login"
     },
     "notifications": {
       "description": "Magpakita ng notification kapag nagsimulang tumugtog ang kanta (magagamit ang mga interactive na notification sa Windows)",
@@ -827,8 +782,7 @@
     "synced-lyrics": {
       "description": "Nagbibigay ng naka-sync na lyrics sa mga kanta, gamit ang mga provider tulad ng LRClib.",
       "errors": {
-        "fetch": "⚠️\t Nagkaroon ng error habang kinukuha ang lyrics.\n\t Subukang muli mamaya.",
-        "not-found": "⚠️ Walang nakitang lyrics para sa kantang ito."
+        "fetch": "⚠️\t Nagkaroon ng error habang kinukuha ang lyrics.\n\t Subukang muli mamaya."
       },
       "menu": {
         "convert-chinese-character": {
@@ -902,13 +856,7 @@
       },
       "name": "Pag-sync ng Lyrics",
       "refetch-btn": {
-        "fetching": "Nag-fe-fetch...",
         "normal": "I-fetch muli ang lyrics"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Maaaring hindi naka-sync ang lyrics dahil sa hindi pagkakatugma ng duration.",
-        "inexact": "⚠️ - Maaaring hindi eksakto ang lyrics para sa kantang ito",
-        "instrumental": "⚠️ - Ito ay isang instrumental na kanta"
       }
     },
     "taskbar-mediacontrol": {

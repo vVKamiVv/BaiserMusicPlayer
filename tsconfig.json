@@ -22,10 +22,5 @@
     }
   },
   "exclude": ["./dist"],
-  "include": [
-    "electron.vite.config.mts",
-    "playwright.config.ts",
-    "./src/**/*",
-    "*.config.*js"
-  ]
+  "include": ["electron.vite.config.mts", "./src/**/*"]
 }

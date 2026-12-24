@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Napusti",
+          "relaunch": "Ponovo otvori"
+        },
+        "detail": "Izvinjavamo se zbog zabune! molimo vas da odaberete sta zelite uciniti"
+      },
       "hide-menu-enabled": {
         "detail": "Meni je sakriven, koristite 'Alt' da ga prikazete (ili 'ESC' ako koristite meni u aplikaciji)",
         "message": "Sakrivanje menija je uključeno",
@@ -56,13 +63,6 @@
         "detail": "\"{{pluginName}}\" dodatak zahtjeva ponovno pokretanje kako bi se uključio",
         "message": "\"{{pluginName}}\" potrebno je resetovat",
         "title": "Restart je potreban"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Napusti",
-          "relaunch": "Ponovo otvori"
-        },
-        "detail": "Izvinjavamo se zbog zabune! molimo vas da odaberete sta zelite uciniti"
       },
       "update-available": {
         "buttons": {
@@ -256,14 +256,6 @@
             },
             "message": "Ufff! Izvinite, preuzimanje nije uspelo…",
             "title": "Greška u preuzimanju!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{Playlist Size}} pjesme)",
-            "message": "Preuzimanje Plejliste {{playlist Title}}",
-            "title": "Preuzimanje počelo"
           }
         },
         "feedback": {

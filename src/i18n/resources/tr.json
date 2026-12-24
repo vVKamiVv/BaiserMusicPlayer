@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Çıkış",
+          "relaunch": "Tekrar Başlat"
+        },
+        "detail": "Rahatsızlık için özür dileriz! Lütfen ne yapacağınızı seçin:"
+      },
       "hide-menu-enabled": {
         "detail": "Menü gizli, göstermek için 'Alt' tuşunu kullanın (veya Uygulama İçi Menüyü kullanıyorsanız 'Escape' tuşunu kullanın)",
         "message": "Menüyü gizle etkinleştirildi",
@@ -56,13 +63,6 @@
         "detail": "\"{{pluginName}}\" eklentisinin çalışması için uygulamanın yeniden başlatılması gerekiyor",
         "message": "\"{{pluginName}}\" eklentisi için uygulamanın yeniden başlatılması gerekiyor",
         "title": "Uygulamanın yeniden başlatılması gerekiyor"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Çıkış",
-          "relaunch": "Tekrar Başlat"
-        },
-        "detail": "Rahatsızlık için özür dileriz! Lütfen ne yapacağınızı seçin:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Bir reklam oynatılırsa sesi kapatır ve oynatma hızını 16x olarak ayarlar",
-      "name": "Reklam Hızlandırma"
-    },
     "album-actions": {
       "description": "Çalma listesindeki veya albümdeki tüm şarkılara Beğendim ve Beğenmedim düğmeleri ekler",
       "name": "Albüm Eylemleri"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "Kimlik doğrulama proxy hizmetlerinin kullanımına destek",
       "menu": {
-        "disable": "Proxy Bağdaştırıcısını Devre Dışı Bırak",
-        "enable": "Proxy Bağdaştırıcısını Etkinleştir",
         "hostname": {
           "label": "Ana makine adı"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "Gezinme çubuğunu şeffaf ve bulanık yapar",
       "name": "Navigasyon barını bulanıklaştır"
-    },
-    "bypass-age-restrictions": {
-      "description": "Music Player yaş doğrulamasını atla",
-      "name": "Yaş doğrulamasını atla"
     },
     "captions-selector": {
       "description": "{{applicationName}} için altyazı seçici",
@@ -425,10 +415,6 @@
         }
       },
       "name": "Saat"
-    },
-    "compact-sidebar": {
-      "description": "Her zaman kompakt kenar çubugu",
-      "name": "Kompakt Kenar Çubuğu"
     },
     "crossfade": {
       "description": "Şarkılar arasında Çapraz Geçiş",
@@ -522,14 +508,6 @@
             },
             "message": "Argh! Özür dilerim, indirme başarısız oldu…",
             "title": "İndirme sırasında bir hata meydana geldi!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "Tamam"
-            },
-            "detail": "({{playlistSize}} şarkı)",
-            "message": "Oynatma listesini indir : {{playlistTitle}}",
-            "title": "İndirme Başladı"
           }
         },
         "feedback": {
@@ -541,7 +519,6 @@
           "downloading": "İndiriliyor…",
           "downloading-counter": "İndiriliyor {{current}}/{{total}}…",
           "downloading-playlist": "\"{{playlistTitle}}\" şarkı listesi indiriliyor - {{playlistSize}} şarkı ({{playlistId}})",
-          "error-while-downloading": "\"{{author}} - {{title}}\" indirilirken hata oluştu: {{error}}",
           "folder-already-exists": "{{playlistFolder}} klasörü zaten mevcut",
           "getting-playlist-info": "Oynatma listesi bilgisi alınıyor…",
           "loading": "Yükleniyor…",
@@ -567,11 +544,7 @@
             "title": "Ne zaman indirileceğini ayarla"
           },
           "submenu": {
-            "advanced": "Gelişmiş",
-            "enabled": "Etkinleştirildi",
-            "mode": "Zaman türü",
-            "percent": "Yüzde",
-            "seconds": "Saniye"
+            "enabled": "Etkinleştirildi"
           }
         },
         "download-playlist": "Oynatma listesini indir",
@@ -579,9 +552,6 @@
         "skip-existing": "Mevcut dosyaları atla"
       },
       "name": "İndirici",
-      "renderer": {
-        "can-not-update-progress": "İlerleme güncellenemiyor"
-      },
       "templates": {
         "button": "İndir"
       }
@@ -612,16 +582,6 @@
     "lumiastream": {
       "description": "Lumia Stream desteği ekler",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Çoğu şarkı için şarkı sözü desteği ekler",
-      "menu": {
-        "romanized-lyrics": "Romanlaştırılmış Şarkı Sözleri"
-      },
-      "name": "Genius Şarkı Sözleri",
-      "renderer": {
-        "fetched-lyrics": "Şarkı sözleri genius tarafından alındı"
-      }
     },
     "music-together": {
       "description": "Oynatma listesini başkalarıyla paylaşın. Sunucu sahibi bir şarkı çaldığında, diğer herkes aynı şarkıyı duyacak",
@@ -655,7 +615,6 @@
       },
       "name": "Birlikte Müzik [Beta]",
       "toast": {
-        "add-song-failed": "Şarkı eklenirken bir hata meydana geldi",
         "closed": "Birlikte Müzik kapatıldı",
         "disconnected": "Birlikte Müzik bağlantı kesildi",
         "host-failed": "Birlikte Müzik sunucusu kurulamadı",
@@ -664,7 +623,6 @@
         "join-failed": "Birlikte Müziğe katılırken bir hata meydana geldi",
         "joined": "Birlikte Müziğe Katıldı",
         "permission-changed": "Birlikte Müzik yetkisi \"{{permission}}\" olarak değiştirildi",
-        "remove-song-failed": "Şarkı kaldırılırken bir hata meydana geldi",
         "user-connected": "{{name}} Birlikte Müziğe Katıldı",
         "user-disconnected": "{{name}} Birlikte Müzik'ten ayrıldı"
       }
@@ -680,10 +638,6 @@
           "title": "Sonraki sayfaya geç"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Google giriş düğmelerini ve bağlantılarını arayüzden kaldır",
-      "name": "Google Girişini Kaldır"
     },
     "notifications": {
       "description": "Bir şarkı çalmaya başladığında bir bildirim görüntüler (etkileşimli bildirimler Windows'ta mevcuttur)",
@@ -847,8 +801,7 @@
     "synced-lyrics": {
       "description": "LRClib gibi sağlayıcıları kullanarak şarkılara senkronize şarkı sözleri sağlar.",
       "errors": {
-        "fetch": "⚠️ \tŞarkı sözleri alınırken bir hata oluştu.\n\tLütfen daha sonra tekrar deneyin.",
-        "not-found": "⚠️ Bu şarkı için şarkı sözleri bulunamadı."
+        "fetch": "⚠️ \tŞarkı sözleri alınırken bir hata oluştu.\n\tLütfen daha sonra tekrar deneyin."
       },
       "menu": {
         "convert-chinese-character": {
@@ -922,13 +875,7 @@
       },
       "name": "Senkronize Şarkı Sözleri",
       "refetch-btn": {
-        "fetching": "Getiriliyor...",
         "normal": "Refetch şarkı sözleri"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Süre uyuşmazlığı nedeniyle şarkı sözleri senkronize olmayabilir.",
-        "inexact": "⚠️ - Bu şarkının sözleri tam olmayabilir",
-        "instrumental": "⚠️ - Bu enstrümantal bir şarkıdır"
       }
     },
     "taskbar-mediacontrol": {

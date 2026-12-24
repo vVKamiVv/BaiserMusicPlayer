@@ -2,7 +2,6 @@ import '@total-typescript/ts-reset';
 
 import type * as config from './config';
 import type { pageOptions } from './page-access';
-import type { t } from '@/i18n';
 import type { VideoDataChanged } from '@/types/video-data-changed';
 import type is from '@/utils/is-in-window';
 import type { ipcRenderer as electronIpcRenderer } from 'electron';
@@ -25,7 +24,10 @@ declare global {
 
   interface Window {
     trustedTypes?: typeof trustedTypes;
-    ipcRenderer: Omit<typeof electronIpcRenderer, 'sendSync' | 'sendToHost'>;
+    ipcRenderer: Pick<
+      typeof electronIpcRenderer,
+      'on' | 'send' | 'invoke' | 'removeAllListeners'
+    >;
     mainConfig: {
       get: <Key extends PageConfigKey>(
         key: Key,
@@ -36,18 +38,13 @@ declare global {
       >;
     };
     electronIs: typeof is;
-    ELECTRON_RENDERER_URL: string | undefined;
     /**
      * Internal variable (Last interaction time)
      */
     _lact: number;
-    navigation: Navigation;
     download: () => void;
     togglePictureInPicture: () => void;
     reload: () => void;
-    i18n: {
-      t: typeof t;
-    };
   }
 }
 

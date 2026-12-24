@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Thoát",
+          "relaunch": "Khởi chạy lại"
+        },
+        "detail": "Chúng tôi xin lỗi về sự bất tiện này! hãy chọn việc cần làm:"
+      },
       "hide-menu-enabled": {
         "detail": "Menu đã ẩn, ấn phím 'Alt' để hiện menu (hoặc ấn phím 'Esc' nếu bạn đang bật In-app Menu)",
         "message": "Ẩn Menu đã được bật",
@@ -56,13 +63,6 @@
         "detail": "Phần mở rộng \"{{pluginName}}\" yêu cầu khởi động lại ứng dụng để áp dụng",
         "message": "\"{{pluginName}}\" cần khởi động lại",
         "title": "Yêu cầu khởi động lại"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Thoát",
-          "relaunch": "Khởi chạy lại"
-        },
-        "detail": "Chúng tôi xin lỗi về sự bất tiện này! hãy chọn việc cần làm:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Nếu một quảng cáo được phát thì sẽ bị tắt tiếng và tăng tốc độ phát lên 16x",
-      "name": "Tăng tốc quảng cáo"
-    },
     "album-actions": {
       "description": "Thêm nút Hủy không thích, Không thích, Thích và Hủy thích để áp dụng cho tất cả bài hát trong danh sách phát hoặc album",
       "name": "Tác vụ với album"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "Ủng hộ cho mục đích duy trì dịch vụ xác minh proxy",
       "menu": {
-        "disable": "Vô hiệu bộ chuyển đổi Proxy",
-        "enable": "Kích hoạt bộ chuyển đổi Proxy",
         "hostname": {
           "label": "Tên máy chủ"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "Làm thanh điều hướng mờ và trong suốt",
       "name": "Làm mờ thanh điều hướng"
-    },
-    "bypass-age-restrictions": {
-      "description": "Bỏ qua xác minh độ tuổi của Music Player",
-      "name": "Bỏ qua hạn chế độ tuổi"
     },
     "captions-selector": {
       "description": "Bộ lựa chọn phụ đề cho các bài hát trên {{applicationName}}",
@@ -425,10 +415,6 @@
         }
       },
       "name": "Đồng hồ"
-    },
-    "compact-sidebar": {
-      "description": "Luôn đặt thanh bên ở chế độ thu gọn",
-      "name": "Thanh bên thu gọn"
     },
     "crossfade": {
       "description": "Chuyển tiếp giữa các bài hát",
@@ -522,14 +508,6 @@
             },
             "message": "Argh! Xin lỗi, tải xuống thất bại…",
             "title": "Lỗi khi tải xuống!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "Đồng ý"
-            },
-            "detail": "({{playlistSize}} bài hát)",
-            "message": "Đang tải danh sách phát {{playlistTitle}}",
-            "title": "Đã bắt đầu tải xuống"
           }
         },
         "feedback": {
@@ -541,7 +519,6 @@
           "downloading": "Đang tải…",
           "downloading-counter": "Đang tải {{current}}/{{total}}…",
           "downloading-playlist": "Đang tải danh sách phát \"{{playlistTitle}}\" - {{playlistSize}} bài hát ({{playlistId}})",
-          "error-while-downloading": "Lỗi tải xuống \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Thư mục {{playlistFolder}} đã tồn tại",
           "getting-playlist-info": "Đang lấy thông tin danh sách phát…",
           "loading": "Đang tải…",
@@ -567,11 +544,7 @@
             "title": "Định cấu hình thời điểm tải xuống"
           },
           "submenu": {
-            "advanced": "Nâng cao",
-            "enabled": "Đã kích hoạt",
-            "mode": "Chế độ thời gian",
-            "percent": "Phần trăm",
-            "seconds": "Giây"
+            "enabled": "Đã kích hoạt"
           }
         },
         "download-playlist": "Tải danh sách phát",
@@ -579,9 +552,6 @@
         "skip-existing": "Bỏ qua các tập tin đã có"
       },
       "name": "Trình tải xuống",
-      "renderer": {
-        "can-not-update-progress": "Không thể cập nhật tiến độ"
-      },
       "templates": {
         "button": "Tải xuống"
       }
@@ -612,16 +582,6 @@
     "lumiastream": {
       "description": "Thêm hỗ trợ Lumia Stream",
       "name": "Lumia Stream [Thử nghiệm]"
-    },
-    "lyrics-genius": {
-      "description": "Thêm hỗ trợ lời bài hát cho hầu hết các bài hát",
-      "menu": {
-        "romanized-lyrics": "Chuyển lời bài hát sang chữ Latin"
-      },
-      "name": "Lời bài hát từ Genius",
-      "renderer": {
-        "fetched-lyrics": "Lời bài hát được tìm nạp cho Genius"
-      }
     },
     "music-together": {
       "description": "Chia sẻ danh sách phát với người khác. Khi máy chủ phát một bài hát, những người khác cũng sẽ nghe bài hát đó",
@@ -655,7 +615,6 @@
       },
       "name": "Music Together [Thử nghiệm]",
       "toast": {
-        "add-song-failed": "Thêm bài hát thất bại",
         "closed": "Đã đóng Music Together",
         "disconnected": "Đã ngắt kết nối Music Together",
         "host-failed": "Không thể tổ chức Music Together",
@@ -664,7 +623,6 @@
         "join-failed": "Không thể tham gia Music Together",
         "joined": "Đã tham gia Music Together",
         "permission-changed": "Quyền của Music Together đã thay đổi thành \"{{permission}}\"",
-        "remove-song-failed": "Không thể xoá bài hát",
         "user-connected": "{{name}} đã tham gia Music Together",
         "user-disconnected": "{{name}} đã rời khỏi Music Together"
       }
@@ -680,10 +638,6 @@
           "title": "Đi đến trang tiếp theo"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Xóa các nút và liên kết đăng nhập Google khỏi giao diện",
-      "name": "Không đăng nhập Google"
     },
     "notifications": {
       "description": "Hiển thị thông báo khi bài hát bắt đầu phát (thông báo tương tác có sẵn trên Windows)",
@@ -847,8 +801,7 @@
     "synced-lyrics": {
       "description": "Cung cấp lời được đồng bộ với bài hát, sử dụng các nhà cung cấp như LRClib.",
       "errors": {
-        "fetch": "⚠️\t\tĐã xảy ra lỗi khi tìm lời bài hát.\n\tVui lòng thử lại sau.",
-        "not-found": "⚠️ Không tìm thấy lời cho bài hát này."
+        "fetch": "⚠️\t\tĐã xảy ra lỗi khi tìm lời bài hát.\n\tVui lòng thử lại sau."
       },
       "menu": {
         "convert-chinese-character": {
@@ -922,13 +875,7 @@
       },
       "name": "Lời bài hát được đồng bộ hoá",
       "refetch-btn": {
-        "fetching": "Đang tìm nạp...",
         "normal": "Tải lại lời bài hát"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Lời bài hát có thể không đồng bộ do thời lượng không khớp.",
-        "inexact": "⚠️ - Lời bài hát này có thể không chính xác",
-        "instrumental": "⚠️ - Đây là một bài hát không lời"
       }
     },
     "taskbar-mediacontrol": {

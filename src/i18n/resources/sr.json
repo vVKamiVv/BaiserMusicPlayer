@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Izađi",
+          "relaunch": "Pokreni ponovo"
+        },
+        "detail": "Izvinjavamo se zbog neprijatnosti! Molimo odaberite sledeći korak:"
+      },
       "hide-menu-enabled": {
         "detail": "Meni je sakriven, pritisnite 'Alt' da biste ga prikazali (ili 'Escape' ako koristite meni u aplikaciji)",
         "message": "Opcija sakrivanja menija je omogućena",
@@ -56,13 +63,6 @@
         "detail": "Ekstenzija \"{{pluginName}}\" zahteva ponovno pokretanje aplikacije da bi se učitala",
         "message": "\"{{pluginName}}\" zahteva ponovno pokretanje",
         "title": "Ponovno pokretanje je neophodno"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Izađi",
-          "relaunch": "Pokreni ponovo"
-        },
-        "detail": "Izvinjavamo se zbog neprijatnosti! Molimo odaberite sledeći korak:"
       },
       "update-available": {
         "buttons": {
@@ -202,10 +202,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Ukoliko dođe do prikaza reklame, zvuk se prigušuje i podešava se brzina na 16x",
-      "name": "Ubrzanje reklama"
-    },
     "album-actions": {
       "description": "Dodaje mogućnost primene opcija 'Sviđa mi se, ne sviđa mi se' kao i opciju njihovog poništenja na nivou plejliste ili albuma",
       "name": "Akcije albuma"
@@ -341,8 +337,6 @@
     "auth-proxy-adapter": {
       "description": "Podrška za upotrebu proxy servisa za autentifikaciju",
       "menu": {
-        "disable": "Onemogući Proxy adapter",
-        "enable": "Omogući Proxy adapter",
         "hostname": {
           "label": "Ime host-a"
         },
@@ -365,10 +359,6 @@
     "blur-nav-bar": {
       "description": "Čini navigacioni meni prozirnim i zamućenim",
       "name": "Zamuti navigacioni meni"
-    },
-    "bypass-age-restrictions": {
-      "description": "Preskoči starosnu verifikaciju za Music Player",
-      "name": "Preskoči starosna ograničenja"
     },
     "captions-selector": {
       "description": "Odabir prevoda za numere/audio trake na {{applicationName}}",
@@ -413,10 +403,6 @@
         "auto-cast-on-startup": "Automatski emituj na poslednji uređaj pri pokretanju"
       },
       "name": "Google Cast"
-    },
-    "compact-sidebar": {
-      "description": "Uvek koristi kompaktni meni sa strane",
-      "name": "Kompaktni meni sa strane"
     },
     "crossfade": {
       "description": "Ublaženi prelaz između numera",
@@ -510,14 +496,6 @@
             },
             "message": "Greška! Izvinjavamo se, preuzimanje nije uspelo…",
             "title": "Greška pri preuzimanju!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "U redu"
-            },
-            "detail": "({{playlistSize}} numera)",
-            "message": "Preuzimanje plejliste {{playlistTitle}}",
-            "title": "Preuzimanje je započeto"
           }
         },
         "feedback": {
@@ -529,7 +507,6 @@
           "downloading": "Preuzimanje…",
           "downloading-counter": "Preuzimanje {{current}}/{{total}}…",
           "downloading-playlist": "Preuzimanje plejliste \"{{playlistTitle}}\" - {{playlistSize}} numera ({{playlistId}})",
-          "error-while-downloading": "Greška pri preuzimanju \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Direktorijum {{playlistFolder}} već postoji",
           "getting-playlist-info": "Preuzimanje informacija o plejlisti…",
           "loading": "Učitavanje…",
@@ -555,11 +532,7 @@
             "title": "Podesite kad da se vrši preuzimanje"
           },
           "submenu": {
-            "advanced": "Napredno",
-            "enabled": "Omogućeno",
-            "mode": "Vremenski režim",
-            "percent": "Procenat(a)",
-            "seconds": "Sekundi"
+            "enabled": "Omogućeno"
           }
         },
         "download-playlist": "Preuzmi plejlistu",
@@ -567,9 +540,6 @@
         "skip-existing": "Preskoči postojeće datoteke"
       },
       "name": "Servis za preuzimanje",
-      "renderer": {
-        "can-not-update-progress": "Nemoguće ažuriranje trenutnog napretka"
-      },
       "templates": {
         "button": "Preuzimanje"
       }
@@ -600,16 +570,6 @@
     "lumiastream": {
       "description": "Dodaje podršku za Lumia Stream",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Dodaje podršku za tekstove za većinu pesama",
-      "menu": {
-        "romanized-lyrics": "Romanizovani tekstovi"
-      },
-      "name": "Genius tekstovi",
-      "renderer": {
-        "fetched-lyrics": "Dobavljen tekst pesme sa Genius-a"
-      }
     },
     "music-together": {
       "description": "Podeli plejlistu sa drugima. Kada domaćin (host) pusti pesmu, svi ostali će čuti istu pesmu",
@@ -643,7 +603,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Dodavanje pesme nije uspelo",
         "closed": "'Music Together' je zatvorena",
         "disconnected": "Veza sa 'Music Together' je prekinuta",
         "host-failed": "Pokretanje 'Music Together' kao domaćin (host) nije uspelo",
@@ -652,7 +611,6 @@
         "join-failed": "Povezivanje na 'Music Together' neuspešno",
         "joined": "Povezan na 'Music Together'",
         "permission-changed": "Dozvola 'Music Together' promenjena na \"{{permission}}\"",
-        "remove-song-failed": "Uklanjanje pesme nije uspelo",
         "user-connected": "{{name}} se pridružio na 'Music Together'",
         "user-disconnected": "{{name}} je napustio 'Music Together'"
       }
@@ -668,10 +626,6 @@
           "title": "Idi na sledeću stranicu"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Ukloni Google dugmad i linkove za prijavu sa interfejsa",
-      "name": "Bez Google prijave"
     },
     "notifications": {
       "description": "Prikaži obaveštenje kada numera krene sa reprodukcijom (interaktivna obaveštenja su dostupna na Windows-u)",
@@ -835,8 +789,7 @@
     "synced-lyrics": {
       "description": "Obezbeđuje sinhronizovane lirike pesama, korišćenjem dobavljača poput LRClib.",
       "errors": {
-        "fetch": "⚠️\tDošlo je do greške prilikom dobavljanja stihova pesme.\n\tMolimo vas da pokušate ponovo kasnije.",
-        "not-found": "⚠️ Tekst za ovu pesmu nije pronađen."
+        "fetch": "⚠️\tDošlo je do greške prilikom dobavljanja stihova pesme.\n\tMolimo vas da pokušate ponovo kasnije."
       },
       "menu": {
         "default-text-string": {
@@ -892,13 +845,7 @@
       },
       "name": "Sinhronizovani tekstovi pesama",
       "refetch-btn": {
-        "fetching": "Dobavljanje...",
         "normal": "Ponovo dobavi tekst pesme"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Tekst pesme možda nije usklađen zbog neuklapanja u dužini trajanja.",
-        "inexact": "⚠️ - Tekst za ovu pesmu možda nije tačan",
-        "instrumental": "⚠️ - Ovo je instrumentalna pesma"
       }
     },
     "taskbar-mediacontrol": {

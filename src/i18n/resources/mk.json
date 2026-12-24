@@ -29,16 +29,16 @@
       }
     },
     "dialog": {
-      "need-to-restart": {
-        "buttons": {
-          "later": "Подоцна",
-          "restart-now": "Рестартирај Сега"
-        }
-      },
       "crashed": {
         "buttons": {
           "quit": "Откажи",
           "relaunch": "Рестартиран"
+        }
+      },
+      "need-to-restart": {
+        "buttons": {
+          "later": "Подоцна",
+          "restart-now": "Рестартирај Сега"
         }
       },
       "update-available": {

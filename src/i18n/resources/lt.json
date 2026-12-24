@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Baigti",
+          "relaunch": "Perleisti"
+        },
+        "detail": "Mes apgailestaujame dėl nepatogumų! Prašome pasirinkti ką daryti:"
+      },
       "hide-menu-enabled": {
         "detail": "Meniu yra paslėpta, naudokite 'Alt', kad ją parodyti (arba 'Escape' jei naudojama programos meniu)",
         "message": "„Paslėpti Meniu“ yra įjungta",
@@ -56,13 +63,6 @@
         "detail": "„{{pluginName}}“ įskiepis reikalauja perkrovimą, kad veiktų",
         "message": "„{{pluginName}}“ reikia perkrovimo",
         "title": "Reikiamas perkrovimas"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Baigti",
-          "relaunch": "Perleisti"
-        },
-        "detail": "Mes apgailestaujame dėl nepatogumų! Prašome pasirinkti ką daryti:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Jeigu gros reklama, įrašo garsas bus išjungtas ir pagreitintas 16x",
-      "name": "Reklamos Pagreitinimas"
-    },
     "album-actions": {
       "description": "Prideda mygtukus pažymėti „Nepatinka“, „Patinka“, „Atžymėti Nepatinka“ bei „Atžymėti Patinka“ visas dainas grojaraštyje arba albume",
       "name": "Albumo Veiksmai"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "autentifikavimo „proxy“ paslaugų naudojimo palaikymas",
       "menu": {
-        "disable": "Išjungti „Proxy“ adapterį",
-        "enable": "Įjungti „Proxy“ adapterį",
         "hostname": {
           "label": "Sistemos pavadinimas"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "Padaro navigacijos lentą permatomą ir susiliejusią",
       "name": "Sulieti Navigacijos Lentą"
-    },
-    "bypass-age-restrictions": {
-      "description": "Apeiti muzikos grotuvo amžiaus patikrinimą",
-      "name": "Apeiti Amžiaus Apribojimus"
     },
     "captions-selector": {
       "description": "„{{applicationName}}“ Garso takelių antraščių parinkiklis",
@@ -425,10 +415,6 @@
         }
       },
       "name": "Laikrodis"
-    },
-    "compact-sidebar": {
-      "description": "Visada nustatyti šoninę juostą kompaktiniame rėžime",
-      "name": "Kompaktinė šoninė juosta"
     },
     "crossfade": {
       "description": "Perliejimas tarp dainų",
@@ -522,14 +508,6 @@
             },
             "message": "Aaa! Apgailestaujame, nepavyko atsisiųsti…",
             "title": "Klaida atsisiunčiant!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "Gerai"
-            },
-            "detail": "({{playlistSize}} dainų)",
-            "message": "Atsisiunčiama {{playlistTitle}} grojaraštį",
-            "title": "Prasidėjo atsisiuntimas"
           }
         },
         "feedback": {
@@ -541,7 +519,6 @@
           "downloading": "Atsisiunčiama…",
           "downloading-counter": "Atsisiunčiama {{current}}/{{total}}…",
           "downloading-playlist": "Atsisiunčiamas grojaraštis „{{playlistTitle}}“ - {{playlistSize}} dainų {{playlistId}}",
-          "error-while-downloading": "Klaida atsisiunčiant „{{author}} - {{title}}“: {{error}}",
           "folder-already-exists": "Aplankas {{playlistFolder}} jau egzistuoja",
           "getting-playlist-info": "Gaunama grojaraščio informacija…",
           "loading": "Kraunama…",
@@ -567,11 +544,7 @@
             "title": "Nustatyti kada atsisiųsti"
           },
           "submenu": {
-            "advanced": "Išplėsti Nustatymai",
-            "enabled": "Įjungtas",
-            "mode": "Laiko rėžimas",
-            "percent": "Procentai",
-            "seconds": "Sekundės"
+            "enabled": "Įjungtas"
           }
         },
         "download-playlist": "Atsisiųsti grojaraštį",
@@ -579,9 +552,6 @@
         "skip-existing": "Praleisti egzistuojančius failus"
       },
       "name": "Atsiuntėjas",
-      "renderer": {
-        "can-not-update-progress": "Nepavyko atnaujinti eigos"
-      },
       "templates": {
         "button": "Atsisiųsti"
       }
@@ -612,16 +582,6 @@
     "lumiastream": {
       "description": "Prideda „Lumia Stream“ palaikymą",
       "name": "„Lumia Stream“ [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Daugumai dainų prideda jų dainų žodžius",
-      "menu": {
-        "romanized-lyrics": "Romanizuoti dainų tekstai"
-      },
-      "name": "„Lyrics Genius“ dainų žodžiai",
-      "renderer": {
-        "fetched-lyrics": "Gauti žodžiai iš „Genius“"
-      }
     },
     "music-together": {
       "description": "Pasidalinti grojaraščiu su kitais. Kai vedėjas paleis dainą, visi kiti girdės tą pačią dainą",
@@ -655,7 +615,6 @@
       },
       "name": "„Muzika Kartu“ [Beta]",
       "toast": {
-        "add-song-failed": "Nepavyko pridėti dainos",
         "closed": "„Muzika Kartu“ uždaryta",
         "disconnected": "„Muzika Kartu“ atsijungė",
         "host-failed": "Nepavyko surengti „Muzika Kartu“",
@@ -664,7 +623,6 @@
         "join-failed": "Nepavyko prisijungti prie „Muzika Kartu“",
         "joined": "Prisijungta prie „Muzika Kartu“",
         "permission-changed": "„Muzika Kartu“ leidimas pakeistas į „{{permission}}“",
-        "remove-song-failed": "Nepavyko pašalinti dainos",
         "user-connected": "{{name}} prisijungė prie „Muzika Kartu“",
         "user-disconnected": "{{name}} išėjo iš „Muzika Kartu“"
       }
@@ -680,10 +638,6 @@
           "title": "Eiti į kitą puslapį"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Pašalinti „Google“ prisijungimo mygtukus ir nuorodas iš sąsajos",
-      "name": "Be „Google“ Prisijungimo"
     },
     "notifications": {
       "description": "Rodyti pranešimą, kai pradeda groti daina (interaktyvūs pranešimai pasiekiami sistemoje „Windows“)",
@@ -847,8 +801,7 @@
     "synced-lyrics": {
       "description": "Teikia sinchronizuotus dainų žodžius, naudojantis tiekėjais kaip „LRClib“.",
       "errors": {
-        "fetch": "⚠️\t\tĮvyko klaida gaunant dainos žodžius.\n\tPabandykite dar karta vėliau.",
-        "not-found": "⚠️ Šiai dainai nerasti dainos tekstai."
+        "fetch": "⚠️\t\tĮvyko klaida gaunant dainos žodžius.\n\tPabandykite dar karta vėliau."
       },
       "menu": {
         "convert-chinese-character": {
@@ -922,13 +875,7 @@
       },
       "name": "„Synced Lyrics“",
       "refetch-btn": {
-        "fetching": "Gaunama...",
         "normal": "Atgauti dainos žodžius"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Dainos žodžiai gali būti nesinchronizuoti dėl trukmės nesutikimo.",
-        "inexact": "⚠️ - Dainos žodžiai gali šiek tiek skirtis",
-        "instrumental": "⚠️ – Tai instrumentinė daina"
       }
     },
     "taskbar-mediacontrol": {

@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Verlassen",
+          "relaunch": "Neustarten"
+        },
+        "detail": "Wir entschuldigen uns für die Unannehmlichkeiten! Bitte entscheide, was du tun möchtest:"
+      },
       "hide-menu-enabled": {
         "detail": "Das Menü ist versteckt, nutze 'Alt', um es zu aufzurufen (oder 'Escape' beim Verwenden des In-App-Menüs)",
         "message": "Menü verstecken ist aktiviert",
@@ -56,13 +63,6 @@
         "detail": "\"{{pluginName}}\"-Erweiterung erfordert einen Neustart, um in Kraft zu treten",
         "message": "\"{{pluginName}}\" muss neugestartet werden",
         "title": "Neustart erforderlich"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Verlassen",
-          "relaunch": "Neustarten"
-        },
-        "detail": "Wir entschuldigen uns für die Unannehmlichkeiten! Bitte entscheide, was du tun möchtest:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Wenn eine Werbung spielt, stummt es das Audio und setzt die Wiedergabegeschwindigkeit auf 16x",
-      "name": "Werbungsbeschleunigung"
-    },
     "album-actions": {
       "description": "Fügt Undislike, Dislike, Like und Unlike-Knöpfe hinzu, welche sich auf alle Lieder in einer Playlist oder Album auswirken",
       "name": "Album-Aktionen"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "Unterstützung für Proxy-Authentifizierungsdienste",
       "menu": {
-        "disable": "Proxy-Adapter deaktivieren",
-        "enable": "Proxy-Adapter aktivieren",
         "hostname": {
           "label": "Hostname"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "Macht Navigationsleiste durchsichtig und unscharf",
       "name": "Verschwommene Navigationsleiste"
-    },
-    "bypass-age-restrictions": {
-      "description": "Music Player Altersbestätigung umgehen",
-      "name": "Altersbeschränkungen umgehen"
     },
     "captions-selector": {
       "description": "Untertitelwähler für {{applicationName}}-Audio-Lieder",
@@ -425,10 +415,6 @@
         }
       },
       "name": "Uhr"
-    },
-    "compact-sidebar": {
-      "description": "Seitenleiste immer in den kompakten Modus setzen",
-      "name": "Kompakte Seitenleiste"
     },
     "crossfade": {
       "description": "Übergang zwischen Liedern",
@@ -530,14 +516,6 @@
             },
             "message": "Dieser Playlist-Ordner existiert bereits",
             "title": "Ordner existiert bereits"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} Lieder)",
-            "message": "Lade Playlist {{playlistTitle}} herunter",
-            "title": "Download begonnen"
           }
         },
         "feedback": {
@@ -549,7 +527,6 @@
           "downloading": "Lade herunter…",
           "downloading-counter": "Lade herunter {{current}}/{{total}}…",
           "downloading-playlist": "Lade Playlist \"{{playlistTitle}}\" herunter - {{playlistSize}} Lieder ({{playlistId}})",
-          "error-while-downloading": "Fehler beim Herunterladen \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Der Ordner {{playlistFolder}} existiert bereits",
           "getting-playlist-info": "Hole Playlist-Informationen…",
           "loading": "Lade…",
@@ -604,7 +581,6 @@
       },
       "name": "Downloader",
       "renderer": {
-        "can-not-update-progress": "Fortschritt kann nicht aktualisiert werden",
         "panel": {
           "actions": {
             "cancel": "Download abbrechen",
@@ -664,16 +640,6 @@
       "description": "Fügt Unterstützung für Lumia Stream hinzu",
       "name": "Lumia Stream [Beta]"
     },
-    "lyrics-genius": {
-      "description": "Für Songtextunterstützung für die meisten Lieder hinzu",
-      "menu": {
-        "romanized-lyrics": "Romanisierte Songtexte"
-      },
-      "name": "Songtexte von Genius",
-      "renderer": {
-        "fetched-lyrics": "Liedtexte für Genius abgerufen"
-      }
-    },
     "music-together": {
       "description": "Teile eine Wiedergabeliste mit anderen. Wenn der Host ein Lied abspielt, hören alle anderen das gleiche Lied",
       "dialog": {
@@ -706,7 +672,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Song hinzufügen gescheitert",
         "closed": "Music Together geschlossen",
         "disconnected": "Verbindung zu Music Together getrennt",
         "host-failed": "Hosten von Music Together gescheitert",
@@ -715,7 +680,6 @@
         "join-failed": "Beitreten zu Music Together gescheitert",
         "joined": "Music Together beigetreten",
         "permission-changed": "Music Together-Berechtigung zu \"{{permission}}\" geändert",
-        "remove-song-failed": "Entfernen des Liedes gescheitert",
         "user-connected": "{{name}} ist Music Together beigetreten",
         "user-disconnected": "{{name}} hat Music Together verlassen"
       }
@@ -731,10 +695,6 @@
           "title": "Zur nächsten Seite gehen"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Googles Anmelden-Knöpfe und -Links von der Oberfläche entfernen",
-      "name": "Keine Google-Anmeldung"
     },
     "notifications": {
       "description": "Zeige eine Benachrichtigung, wenn ein Lied beginnt zu spielen (interaktive Benachrichtigungen sind unter Windows verfügbar)",
@@ -898,8 +858,7 @@
     "synced-lyrics": {
       "description": "Bietet synchronisierte Liedtexte zu Songs, verwendet Anbieter wie LRClib.",
       "errors": {
-        "fetch": "⚠️ \tBeim Abrufen des Liedtexts ist ein Fehler aufgetreten.\n\tBitte versuchen Sie es später erneut.",
-        "not-found": "⚠️ Kein Text für diesen Song gefunden."
+        "fetch": "⚠️ \tBeim Abrufen des Liedtexts ist ein Fehler aufgetreten.\n\tBitte versuchen Sie es später erneut."
       },
       "menu": {
         "convert-chinese-character": {
@@ -973,13 +932,7 @@
       },
       "name": "Synchronisierte Texte",
       "refetch-btn": {
-        "fetching": "Laden...",
         "normal": "Songtext neu laden"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Der Songtext ist möglicherweise nicht synchron, weil die Dauer nicht übereinstimmt.",
-        "inexact": "⚠️ - Es ist möglich, dass der Songtext für diesen Song nicht übereinstimmt.",
-        "instrumental": "⚠️ - Das ist ein instrumentales Lied"
       }
     },
     "taskbar-mediacontrol": {

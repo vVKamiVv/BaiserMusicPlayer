@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "ອອກ",
+          "relaunch": "ເປີດໃໝ່"
+        },
+        "detail": "ຂໍອະໄພໃນຄວາມບໍ່ສະດວກ! ກະລຸນາເລືອກສິ່ງທີ່ທ່ານຕ້ອງການເຮັດ:"
+      },
       "hide-menu-enabled": {
         "detail": "ເມນູຖືກເຊື່ອງໄວ້, ໃຊ້ 'Alt' ເພື່ອສະແດງ (ຫຼື 'Escape' ຖ້າໃຊ້ In-App Menu)",
         "message": "ເປີດໃຊ້ງານການເຊື່ອງເມນູແລ້ວ",
@@ -56,13 +63,6 @@
         "detail": "ປລັກອິນ \"{{pluginName}}\" ຕ້ອງໄດ້ເລີ່ມລະບົບໃໝ່ເພື່ອໃຫ້ມີຜົນ",
         "message": "\"{{pluginName}}\" ຕ້ອງໄດ້ເລີ່ມລະບົບໃໝ່",
         "title": "ຈຳເປັນຕ້ອງເລີ່ມລະບົບໃໝ່"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "ອອກ",
-          "relaunch": "ເປີດໃໝ່"
-        },
-        "detail": "ຂໍອະໄພໃນຄວາມບໍ່ສະດວກ! ກະລຸນາເລືອກສິ່ງທີ່ທ່ານຕ້ອງການເຮັດ:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "ຖ້າຫາກມີໂຄສະນາຫຼິ້ນ ມັນຈະປິດສຽງ ແລະ ຕັ້ງຄ່າຄວາມໄວໃນການຫຼິ້ນເປັນ 16 ເທົ່າ",
-      "name": "ເລັ່ງໂຄສະນາ"
-    },
     "album-actions": {
       "description": "ເພີ່ມປຸ່ມ ຍົກເລີກການບໍ່ຖືກໃຈ, ບໍ່ຖືກໃຈ, ຖືກໃຈ ແລະ ຍົກເລີກການຖືກໃຈ ເພື່ອໃຊ້ກັບທຸກເພງໃນເພລຍ໌ລິດສ໌ ຫຼື ອັລບັ້ມ",
       "name": "ການຈັດການອັລບັ້ມ"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "ຮອງຮັບການໃຊ້ບໍລິການພຣັອກຊີສຳລັບການຢືນຢັນຕົວຕົນ",
       "menu": {
-        "disable": "ປິດໃຊ້ງານຕົວປັບພຣັອກຊີ",
-        "enable": "ເປີດໃຊ້ງານຕົວປັບພຣັອກຊີ",
         "hostname": {
           "label": "Hostname"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "ເຮັດໃຫ້ແຖບນຳທາງໂປ່ງໃສ ແລະ ມົວ",
       "name": "ແຖບນຳທາງແບບມົວ"
-    },
-    "bypass-age-restrictions": {
-      "description": "ຂ້າມການຢືນຢັນອາຍຸຂອງເຄື່ອງຫຼິ້ນເພງ",
-      "name": "ຂ້າມການຈຳກັດອາຍຸ"
     },
     "captions-selector": {
       "description": "ຕົວເລືອກຄຳບັນຍາຍສຳລັບແທຣັກສຽງຂອງ {{applicationName}}",
@@ -425,10 +415,6 @@
         }
       },
       "name": "ໂມງ"
-    },
-    "compact-sidebar": {
-      "description": "ຕັ້ງແຖບຂ້າງໃຫ້ເປັນໂໝດກະທັດຮັດສະເໝີ",
-      "name": "ແຖບຂ້າງແບບກະທັດຮັດ"
     },
     "crossfade": {
       "description": "ຫຼິ້ນສຽງເຊື່ອມຕໍ່ລະຫວ່າງເພງ",
@@ -522,14 +508,6 @@
             },
             "message": "ໂອ້! ຂໍອະໄພ, ການດາວໂຫລດຫຼົ້ມເຫຼວ…",
             "title": "ເກີດຂໍ້ຜິດພາດໃນການດາວໂຫລດ!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "ຕົກລົງ"
-            },
-            "detail": "({{playlistSize}} ເພງ)",
-            "message": "ກຳລັງດາວໂຫລດເພລຍ໌ລິດສ໌ {{playlistTitle}}",
-            "title": "ເລີ່ມການດາວໂຫລດແລ້ວ"
           }
         },
         "feedback": {
@@ -541,7 +519,6 @@
           "downloading": "ກຳລັງດາວໂຫລດ…",
           "downloading-counter": "ກຳລັງດາວໂຫລດ {{current}}/{{total}}…",
           "downloading-playlist": "ກຳລັງດາວໂຫລດເພລຍ໌ລິດສ໌ \"{{playlistTitle}}\" - {{playlistSize}} ເພງ ({{playlistId}})",
-          "error-while-downloading": "ເກີດຂໍ້ຜິດພາດໃນການດາວໂຫລດ \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "ໂຟນເດີ {{playlistFolder}} ມີຢູ່ແລ້ວ",
           "getting-playlist-info": "ກຳລັງດຶງຂໍ້ມູນເພລຍ໌ລິດສ໌…",
           "loading": "ກຳລັງໂຫລດ…",
@@ -567,11 +544,7 @@
             "title": "ຕັ້ງຄ່າວ່າຈະດາວໂຫລດຕອນໃດ"
           },
           "submenu": {
-            "advanced": "ຂັ້ນສູງ",
-            "enabled": "ເປີດໃຊ້ງານ",
-            "mode": "ໂໝດເວລາ",
-            "percent": "ເປີເຊັນ",
-            "seconds": "ວິນາທີ"
+            "enabled": "ເປີດໃຊ້ງານ"
           }
         },
         "download-playlist": "ດາວໂຫລດເພລຍ໌ລິດສ໌",
@@ -579,9 +552,6 @@
         "skip-existing": "ຂ້າມໄຟລ໌ທີ່ມີຢູ່ແລ້ວ"
       },
       "name": "ຕົວດາວໂຫລດ",
-      "renderer": {
-        "can-not-update-progress": "ບໍ່ສາມາດອັບເດດຄວາມຄືບໜ້າໄດ້"
-      },
       "templates": {
         "button": "ດາວໂຫລດ"
       }
@@ -612,16 +582,6 @@
     "lumiastream": {
       "description": "ເພີ່ມການຮອງຮັບ Lumia Stream",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "ເພີ່ມການຮອງຮັບເນື້ອເພງສຳລັບເພງສ່ວນໃຫຍ່",
-      "menu": {
-        "romanized-lyrics": "ເນື້ອເພງແບບໂຣມັນໄນຊ໌ (Romanized)"
-      },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "ດຶງເນື້ອເພງຈາກ Genius ແລ້ວ"
-      }
     },
     "music-together": {
       "description": "ແບ່ງປັນເພລຍ໌ລິດສ໌ກັບຜູ້ອື່ນ. ເມື່ອເຈົ້າຂອງຫ້ອງຫຼິ້ນເພງ, ທຸກຄົນຈະໄດ້ຍິນເພງດຽວກັນ",
@@ -655,7 +615,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "ເພີ່ມເພງບໍ່ສຳເລັດ",
         "closed": "ປິດ Music Together ແລ້ວ",
         "disconnected": "ຕັດການເຊື່ອມຕໍ່ Music Together ແລ້ວ",
         "host-failed": "ບໍ່ສາມາດສ້າງຫ້ອງ Music Together ໄດ້",
@@ -664,7 +623,6 @@
         "join-failed": "ເຂົ້າຮ່ວມ Music Together ບໍ່ສຳເລັດ",
         "joined": "ເຂົ້າຮ່ວມ Music Together ແລ້ວ",
         "permission-changed": "ປ່ຽນສິດ Music Together ເປັນ \"{{permission}}\" ແລ້ວ",
-        "remove-song-failed": "ເອົາເພງອອກບໍ່ສຳເລັດ",
         "user-connected": "{{name}} ເຂົ້າຮ່ວມ Music Together ແລ້ວ",
         "user-disconnected": "{{name}} ອອກຈາກ Music Together ແລ້ວ"
       }
@@ -680,10 +638,6 @@
           "title": "ໄປໜ້າຕໍ່ໄປ"
         }
       }
-    },
-    "no-google-login": {
-      "description": "ເອົາປຸ່ມ ແລະ ລິ້ງການເຂົ້າສູ່ລະບົບ Google ອອກຈາກໜ້າຕ່າງແອັບ",
-      "name": "ບໍ່ມີການເຂົ້າສູ່ລະບົບ Google"
     },
     "notifications": {
       "description": "ສະແດງການແຈ້ງເຕືອນເມື່ອເພງເລີ່ມຫຼິ້ນ (ການແຈ້ງເຕືອນແບບໂຕ້ຕອບມີໃຫ້ໃຊ້ໃນ Windows)",
@@ -847,8 +801,7 @@
     "synced-lyrics": {
       "description": "ໃຫ້ບໍລິການເນື້ອເພງທີ່ກົງກັບສຽງ ໂດຍໃຊ້ຜູ້ໃຫ້ບໍລິການເຊັ່ນ LRClib.",
       "errors": {
-        "fetch": "⚠️\tເກີດຂໍ້ຜິດພາດຂຶ້ນໃນຂະນະທີ່ດຶງເນື້ອເພງ.\n\tກະລຸນາລອງໃໝ່ໃນພາຍຫຼັງ.",
-        "not-found": "⚠️ ບໍ່ພົບເນື້ອເພງສຳລັບເພງນີ້."
+        "fetch": "⚠️\tເກີດຂໍ້ຜິດພາດຂຶ້ນໃນຂະນະທີ່ດຶງເນື້ອເພງ.\n\tກະລຸນາລອງໃໝ່ໃນພາຍຫຼັງ."
       },
       "menu": {
         "convert-chinese-character": {
@@ -922,13 +875,7 @@
       },
       "name": "ເນື້ອເພງທີ່ກົງກັບສຽງ",
       "refetch-btn": {
-        "fetching": "ກຳລັງດຶງຂໍ້ມູນ...",
         "normal": "ດຶງເນື້ອເພງຄືນໃໝ່"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - ເນື້ອເພງອາດຈະບໍ່ກົງກັນເນື່ອງຈາກໄລຍະເວລາບໍ່ກົງກັນ.",
-        "inexact": "⚠️ - ເນື້ອເພງສຳລັບເພງນີ້ອາດຈະບໍ່ຊັດເຈນ",
-        "instrumental": "⚠️ - ນີ້ແມ່ນເພງບັນເລງ"
       }
     },
     "taskbar-mediacontrol": {

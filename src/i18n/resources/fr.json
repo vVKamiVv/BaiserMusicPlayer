@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Quitter",
+          "relaunch": "Relancer"
+        },
+        "detail": "Nous sommes désolés du dérangement ! veuillez choisir quoi faire :"
+      },
       "hide-menu-enabled": {
         "detail": "Le menu est masqué, utilisez 'Alt' pour l'afficher (ou 'Échap' si vous utilisez le menu de l'application)",
         "message": "Le masquage du menu est activé",
@@ -56,13 +63,6 @@
         "detail": "\"{{pluginName}}\" plugin nécessite un redémarrage pour qu'il soit pris en compte",
         "message": "\"{{pluginName}}\" a besoin d'un redémarrage",
         "title": "Redémarrage requis"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Quitter",
-          "relaunch": "Relancer"
-        },
-        "detail": "Nous sommes désolés du dérangement ! veuillez choisir quoi faire :"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Si une publicité apparaît, le son est coupé et la vitesse de lecture est réglée sur 16x",
-      "name": "Accélérer les publicités"
-    },
     "album-actions": {
       "description": "Ajoute les boutons Dislike, Undislike, Like, et Unlike à appliquer sur toutes les chansons dans un playlist ou un album.",
       "name": "Actions d'Album"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "Prise en charge de l'utilisation des services de proxy d'authentification",
       "menu": {
-        "disable": "Désactiver l'Adaptateur Proxy",
-        "enable": "Activer l'Adaptateur Proxy",
         "hostname": {
           "label": "Nom d'hôte"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "Rend la barre de navigation transparente et floue",
       "name": "Barre de navigation floue"
-    },
-    "bypass-age-restrictions": {
-      "description": "Contourner la vérification de l'âge de Music Player",
-      "name": "Contourner les restrictions d’âge"
     },
     "captions-selector": {
       "description": "Sélecteur de sous-titres pour les pistes audio {{applicationName}}",
@@ -425,10 +415,6 @@
         }
       },
       "name": "Horloge"
-    },
-    "compact-sidebar": {
-      "description": "Toujours définir la barre latérale en mode compact",
-      "name": "Barre latérale compacte"
     },
     "crossfade": {
       "description": "Fondu enchaîné entre les chansons",
@@ -522,14 +508,6 @@
             },
             "message": "Argh ! Désolé, le téléchargement a échoué…",
             "title": "Erreur de téléchargement !"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "Ok"
-            },
-            "detail": "({{playlistSize}} chansons)",
-            "message": "Téléchargement de la playlist {{playlistTitle}}",
-            "title": "Téléchargement commencé"
           }
         },
         "feedback": {
@@ -541,7 +519,6 @@
           "downloading": "Télécharge…",
           "downloading-counter": "Télécharge {{current}}/{{total}}…",
           "downloading-playlist": "Téléchargement de la playlist \"{{playlistTitle}}\" - {{playlistSize}} chansons ({{playlistId}})",
-          "error-while-downloading": "Erreur lors du téléchargement de \"{{author}} - {{title}}\" : {{error}}",
           "folder-already-exists": "Le dossier {{playlistFolder}} existe déjà",
           "getting-playlist-info": "Obtention des données de la playlist…",
           "loading": "Chargement…",
@@ -567,11 +544,7 @@
             "title": "Configurer quand télécharger"
           },
           "submenu": {
-            "advanced": "Avancé",
-            "enabled": "Activé",
-            "mode": "Unité de temps",
-            "percent": "Pourcent",
-            "seconds": "Secondes"
+            "enabled": "Activé"
           }
         },
         "download-playlist": "Télécharger la playlist",
@@ -579,9 +552,6 @@
         "skip-existing": "Passer les fichiers existants"
       },
       "name": "Téléchargeur",
-      "renderer": {
-        "can-not-update-progress": "Impossible de mettre à jour la progression"
-      },
       "templates": {
         "button": "Télécharger"
       }
@@ -612,16 +582,6 @@
     "lumiastream": {
       "description": "Ajoute la prise en charge de Lumia Stream",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Ajoute la prise en charge des paroles pour la plupart des chansons",
-      "menu": {
-        "romanized-lyrics": "Paroles romanisées"
-      },
-      "name": "Paroles Genius",
-      "renderer": {
-        "fetched-lyrics": "Paroles récupérées pour Genius"
-      }
     },
     "music-together": {
       "description": "Partage une playlist avec d'autres personnes. Quand l'hôte joue un son, tout les participants entendront le même son",
@@ -655,7 +615,6 @@
       },
       "name": "Music Together [BETA]",
       "toast": {
-        "add-song-failed": "Echec d'ajout de musique",
         "closed": "Music Together fermé",
         "disconnected": "Music Together déconnecté",
         "host-failed": "Echec de l'hébergement du Music Together",
@@ -664,7 +623,6 @@
         "join-failed": "Echec en rejoignant le Music Together",
         "joined": "Music Together rejoint",
         "permission-changed": "Permission du Music Together changé à \"{{permission}}\"",
-        "remove-song-failed": "Echec du retrait de la piste",
         "user-connected": "{{name}} à rejoint le Music Together",
         "user-disconnected": "{{name}} à quitté le Music Together"
       }
@@ -680,10 +638,6 @@
           "title": "Aller à la page suivante"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Supprimer les boutons et liens de connexion Google de l'interface",
-      "name": "Pas de connexion Google"
     },
     "notifications": {
       "description": "Afficher une notification quand une chanson commence à jouer (les notifications interactives sont disponibles sur Windows)",
@@ -847,8 +801,7 @@
     "synced-lyrics": {
       "description": "Ajoute des paroles synchronisées aux chansons, grâce à LRClib par exemple.",
       "errors": {
-        "fetch": "⚠️\tUne erreur s'est produite en allant chercher les paroles.\n\tMerci de réessayer plus tard.",
-        "not-found": "⚠️ Aucune paroles trouvées pour ce titre."
+        "fetch": "⚠️\tUne erreur s'est produite en allant chercher les paroles.\n\tMerci de réessayer plus tard."
       },
       "menu": {
         "convert-chinese-character": {
@@ -922,13 +875,7 @@
       },
       "name": "Paroles Synchronisées",
       "refetch-btn": {
-        "fetching": "Chargement...",
         "normal": "Rafraîchir les paroles"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Les paroles peuvent ne pas être synchronisées à cause d'une différence de durée.",
-        "inexact": "⚠️ - Les paroles de cette chanson peuvent ne pas être exactes",
-        "instrumental": "⚠️ - C'est un titre instrumental"
       }
     },
     "taskbar-mediacontrol": {

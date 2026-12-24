@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Avslutt",
+          "relaunch": "Start igjen"
+        },
+        "detail": "Velg blandt følgende:"
+      },
       "hide-menu-enabled": {
         "detail": "Menyen er skjult, bruk 'Alt' for å vise den (eller 'Escape' for å bruke menyen i programmet)",
         "message": "Meny skjult",
@@ -56,13 +63,6 @@
         "detail": "{{pluginName}}-programtillegget krever programomstart før bruk.",
         "message": "{{pluginName}}-programtillegget krever programomstart.",
         "title": "Programomstart kreves"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Avslutt",
-          "relaunch": "Start igjen"
-        },
-        "detail": "Velg blandt følgende:"
       },
       "update-available": {
         "buttons": {
@@ -245,10 +245,6 @@
       "description": "Gjør navigeringsbjelken gjennomsiktig og tilslørt",
       "name": "Tilslør navigasjonsfelt"
     },
-    "bypass-age-restrictions": {
-      "description": "Omgå Music Player sin aldersgrenser",
-      "name": "Omgå aldersgrense"
-    },
     "captions-selector": {
       "description": "Undertekstverktøy for lydspor i {{applicationName}}",
       "menu": {
@@ -287,10 +283,6 @@
         "auto-cast-on-startup": "Automatisk cast til den siste enheten ved oppstart"
       },
       "name": "Google Cast"
-    },
-    "compact-sidebar": {
-      "description": "Alltid sett sidefeltet i kompakt modus",
-      "name": "Kompakt sidefelt"
     },
     "crossfade": {
       "description": "Overgang mellom spor",
@@ -363,14 +355,6 @@
             },
             "message": "Nedlasting mislyktes …",
             "title": "Feil i nedlastning."
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} spor)",
-            "message": "Laster ned {{playlistTitle}}-spillelisten …",
-            "title": "Nedlasting startet"
           }
         },
         "feedback": {
@@ -382,7 +366,6 @@
           "downloading": "Laster ned …",
           "downloading-counter": "Laster ned {{current}}/{{total}} …",
           "downloading-playlist": "Laster ned {{playlistTitle}}-spillelisten — {{playlistSize}} spor ({{playlistId}})",
-          "error-while-downloading": "Kunne ikke laste ned «{{author}} — {{title}}»: {{error}}",
           "folder-already-exists": "{{playlistFolder}}-mappen finnes allerede",
           "getting-playlist-info": "Henter spillelisteinfo …",
           "loading": "Laster inn …",
@@ -405,9 +388,6 @@
         "skip-existing": "Hopp over eksisterende filer"
       },
       "name": "Nedlaster",
-      "renderer": {
-        "can-not-update-progress": "Kan ikke oppdatere framdrift"
-      },
       "templates": {
         "button": "Last ned"
       }
@@ -427,23 +407,9 @@
       "description": "Legger til Lumia Stream-støtte",
       "name": "Lumia Stream [Beta]"
     },
-    "lyrics-genius": {
-      "description": "Gir sangtekststøtte for de fleste spor",
-      "menu": {
-        "romanized-lyrics": "Romaniserte sangtekster"
-      },
-      "name": "Sangtekster fra Genius",
-      "renderer": {
-        "fetched-lyrics": "Henter sangtekster for Genius"
-      }
-    },
     "navigation": {
       "description": "Direkte integrering av neste/tilbake-navigasjonspilene i grensesnittet, som din favorittnettleser",
       "name": "Navigasjon"
-    },
-    "no-google-login": {
-      "description": "Fjern Google-innloggingsknapper og lenker fra grensesnittet",
-      "name": "Ingen Google-innlogging"
     },
     "notifications": {
       "description": "Vis en merknad når et spor starter avspilling (interaktive merknader er tilgjengelig på Windows)",

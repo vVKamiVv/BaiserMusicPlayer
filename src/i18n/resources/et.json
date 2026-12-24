@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Välju",
+          "relaunch": "Käivita uuesti"
+        },
+        "detail": "Vabandame ebamugavuste pärast! Palun vali kuidas jätkata:"
+      },
       "hide-menu-enabled": {
         "detail": "Menüü on peidetud ja „Alt“ klahviga saad ta nähtavaks (rakenduse-siseses menüüs „Esc“ klahviga)",
         "message": "Menüü peitmine on sisselülitatud",
@@ -56,13 +63,6 @@
         "detail": "„{{pluginName}}“ lisamooduli sisselülitamine eeldab rakenduse taaskäivitamist",
         "message": "„{{pluginName}}“ lisamoodul eeldab rakenduse taaskäivitamist",
         "title": "Palun käivita rakendus uuesti"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Välju",
-          "relaunch": "Käivita uuesti"
-        },
-        "detail": "Vabandame ebamugavuste pärast! Palun vali kuidas jätkata:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Reklaami esitamisel summutatakse heli ja keritakse edasi 16-kordse kiirusega",
-      "name": "Reklaamikiirendaja"
-    },
     "album-actions": {
       "description": "Lisab Tühista mittemeeldimine, Ebameeldiv, Meeldib ja Ei meeldi nupud selle rakendamiseks kõikidele loenditele või albumitele",
       "name": "Albumi toimingud"
@@ -335,8 +331,6 @@
     },
     "auth-proxy-adapter": {
       "menu": {
-        "disable": "Lülita proksi adapter välja",
-        "enable": "Lülita proksi adapter sisse",
         "hostname": {
           "label": "Hostinimi"
         },
@@ -358,10 +352,6 @@
     "blur-nav-bar": {
       "description": "Muudab navigatsiooniriba läbipaistavaks ja hägusaks",
       "name": "Hägus navigatsiooniriba"
-    },
-    "bypass-age-restrictions": {
-      "description": "Eira pleieri vanusepiiranguid",
-      "name": "Eira vanusepiiranguid"
     },
     "captions-selector": {
       "menu": {
@@ -416,10 +406,6 @@
         }
       },
       "name": "Kell"
-    },
-    "compact-sidebar": {
-      "description": "Külgriba on alati kompaktne",
-      "name": "Kompaktne külgriba"
     },
     "crossfade": {
       "description": "Sujuv üleminek lugude vahel",
@@ -496,14 +482,6 @@
             },
             "message": "Oih! Vabandut, allalaadimine ebaõnnestus…",
             "title": "Viga allalaadimisel!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} lugu)",
-            "message": "Esitusloendi allalaadimine {{playlistTitle}}",
-            "title": "Alustati allalaadimist"
           }
         },
         "feedback": {
@@ -534,10 +512,7 @@
             "title": "Seadista, millal alla laadida"
           },
           "submenu": {
-            "advanced": "Edasijõudnutele",
-            "enabled": "Sisse lülitatud",
-            "percent": "Protsent",
-            "seconds": "Sekundit"
+            "enabled": "Sisse lülitatud"
           }
         },
         "download-playlist": "Laadi esitusloend alla",
@@ -545,9 +520,6 @@
         "skip-existing": "Jäta olemasolevad failid vahele"
       },
       "name": "Allalaadija",
-      "renderer": {
-        "can-not-update-progress": "Edenemise uuendamine ebaõnnestus"
-      },
       "templates": {
         "button": "Laadi alla"
       }
@@ -562,16 +534,6 @@
     },
     "in-app-menu": {
       "name": "Rakendusesisene menüü"
-    },
-    "lyrics-genius": {
-      "description": "Lisa enamustele lugudele laulusõnad",
-      "menu": {
-        "romanized-lyrics": "Latiniseeritud laulusõnad"
-      },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "Leidsime Geeniuse jaoks ühed laulusõnad"
-      }
     },
     "music-together": {
       "dialog": {
@@ -595,10 +557,8 @@
       },
       "name": "Muusika üheskoos [beeta]",
       "toast": {
-        "add-song-failed": "Loo lisamine ebaõnnestus",
         "closed": "Muusika üheskoos on suletud",
-        "disconnected": "Muusika üheskoos on lahti ühendatud",
-        "remove-song-failed": "Loo eemaldamine ebaõnnestus"
+        "disconnected": "Muusika üheskoos on lahti ühendatud"
       }
     },
     "navigation": {
@@ -611,10 +571,6 @@
           "title": "Mine järgmisele lehele"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Eemalda kasutajaliidesest Google'i sisselogimisnupud",
-      "name": "Elu ilma Google'i sisselogimiseta"
     },
     "notifications": {
       "menu": {
@@ -747,9 +703,6 @@
       "name": "Sponsorite blokeerimine"
     },
     "synced-lyrics": {
-      "errors": {
-        "not-found": "⚠️ Selle loo jaoks laulusõnu ei leitud."
-      },
       "menu": {
         "convert-chinese-character": {
           "submenu": {
@@ -794,7 +747,6 @@
       },
       "name": "Sünkroonitud laulusõnad",
       "refetch-btn": {
-        "fetching": "Tõmbamine...",
         "normal": "Sõmba laulusõnad uuesti"
       }
     },

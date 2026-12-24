@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "退出",
+          "relaunch": "重启"
+        },
+        "detail": "对产生的不便我们表示抱歉！请选择接下来要做什么："
+      },
       "hide-menu-enabled": {
         "detail": "菜单已隐藏，按下 Alt 键来显示（若使用应用内菜单则按 Esc 键）",
         "message": "隐藏菜单已被启用",
@@ -56,13 +63,6 @@
         "detail": "“{{pluginName}}” 插件需要重启程序后生效",
         "message": "“{{pluginName}}” 需要重启",
         "title": "需要重启"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "退出",
-          "relaunch": "重启"
-        },
-        "detail": "对产生的不便我们表示抱歉！请选择接下来要做什么："
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "使用静音以及 16 倍速播放跳过广告片段",
-      "name": "广告加速跳过"
-    },
     "album-actions": {
       "description": "添加作用于播放列表或专辑中所有歌曲的全局“点赞/取消点赞”与“喜欢/取消喜欢”按钮",
       "name": "专辑操作"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "支持使用需要身份验证的代理",
       "menu": {
-        "disable": "禁用代理适配",
-        "enable": "启用代理适配",
         "hostname": {
           "label": "主机名"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "让导航栏透明及模糊",
       "name": "模糊导航栏"
-    },
-    "bypass-age-restrictions": {
-      "description": "绕过 Music Player 年龄验证",
-      "name": "绕过年龄验证"
     },
     "captions-selector": {
       "description": "{{applicationName}} 音轨字幕选择器",
@@ -425,10 +415,6 @@
         }
       },
       "name": "时钟"
-    },
-    "compact-sidebar": {
-      "description": "始终将侧边栏设为紧凑模式",
-      "name": "紧凑式侧边栏"
     },
     "crossfade": {
       "description": "在歌曲间启用交叉淡化效果",
@@ -522,14 +508,6 @@
             },
             "message": "啊！抱歉，下载失败…",
             "title": "下载时发生错误！"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "好的"
-            },
-            "detail": "({{playlistSize}} 首歌曲)",
-            "message": "正在下载播放列表 {{playlistTitle}}",
-            "title": "下载已开始"
           }
         },
         "feedback": {
@@ -541,7 +519,6 @@
           "downloading": "下载中…",
           "downloading-counter": "当前正下载 {{current}}/{{total}}…",
           "downloading-playlist": "当前正在下载播放列表 \"{{playlistTitle}}\" - 共有 {{playlistSize}} 首歌曲 ({{playlistId}})",
-          "error-while-downloading": "下载 \"{{author}} - {{title}}\" 时出错： {{error}}",
           "folder-already-exists": "文件夹 {{playlistFolder}} 已存在",
           "getting-playlist-info": "正在获取播放列表信息…",
           "loading": "加载中…",
@@ -567,11 +544,7 @@
             "title": "配置在何时开始下载"
           },
           "submenu": {
-            "advanced": "高级",
-            "enabled": "已启用",
-            "mode": "激活时机",
-            "percent": "按播放百分比",
-            "seconds": "按播放秒数"
+            "enabled": "已启用"
           }
         },
         "download-playlist": "下载播放列表",
@@ -579,9 +552,6 @@
         "skip-existing": "跳过已存在的文件"
       },
       "name": "下载器",
-      "renderer": {
-        "can-not-update-progress": "无法更新进度"
-      },
       "templates": {
         "button": "下载"
       }
@@ -612,16 +582,6 @@
     "lumiastream": {
       "description": "添加 Lumia Stream 支持",
       "name": "Lumia Stream [测试]"
-    },
-    "lyrics-genius": {
-      "description": "为大多数歌曲添加歌词支持",
-      "menu": {
-        "romanized-lyrics": "罗马化歌词"
-      },
-      "name": "Genius 歌词",
-      "renderer": {
-        "fetched-lyrics": "已从 Genius 获取歌词"
-      }
     },
     "music-together": {
       "description": "与他人共享播放列表。当发起人播放歌曲时，其他人也会听到相同歌曲",
@@ -655,7 +615,6 @@
       },
       "name": "一起听 [测试]",
       "toast": {
-        "add-song-failed": "添加歌曲失败",
         "closed": "一起听已关闭",
         "disconnected": "一起听已断开连接",
         "host-failed": "发起一起听失败",
@@ -664,7 +623,6 @@
         "join-failed": "加入一起听失败",
         "joined": "已加入一起听",
         "permission-changed": "一起听权限已改为 \"{{permission}}\"",
-        "remove-song-failed": "移除歌曲失败",
         "user-connected": "{{name}} 加入了一起听",
         "user-disconnected": "{{name}} 离开了一起听"
       }
@@ -680,10 +638,6 @@
           "title": "转到下一页"
         }
       }
-    },
-    "no-google-login": {
-      "description": "从界面内移除 Google 登录按钮和链接",
-      "name": "无 Google 登录"
     },
     "notifications": {
       "description": "歌曲开始时显示通知（交互式通知仅适用于 Windows）",
@@ -847,8 +801,7 @@
     "synced-lyrics": {
       "description": "透过 LRClib 等服务提供滚动歌词显示。",
       "errors": {
-        "fetch": "⚠️ 获取歌词时发生错误。\n 请稍后再试。",
-        "not-found": "⚠️ 未找到此歌曲的歌词。"
+        "fetch": "⚠️ 获取歌词时发生错误。\n 请稍后再试。"
       },
       "menu": {
         "convert-chinese-character": {
@@ -922,13 +875,7 @@
       },
       "name": "滚动歌词",
       "refetch-btn": {
-        "fetching": "正在获取…",
         "normal": "重新获取歌词"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - 由于持续时间不对应，滚动歌词可能不同步。",
-        "inexact": "⚠️ - 此曲目的歌词可能不准确",
-        "instrumental": "⚠️ - 此曲目为纯音乐"
       }
     },
     "taskbar-mediacontrol": {

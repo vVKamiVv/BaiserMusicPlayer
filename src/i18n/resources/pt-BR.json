@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Fechar",
+          "relaunch": "Reiniciar"
+        },
+        "detail": "Lamentamos o inconveniente! Por favor, escolha o que fazer:"
+      },
       "hide-menu-enabled": {
         "detail": "O menu está oculto, use 'Alt' para mostrá-lo (ou 'Esc' ao usar o menu dentro do aplicativo)",
         "message": "Ocultar Menu está ativado",
@@ -56,13 +63,6 @@
         "detail": "O plugin \"{{pluginName}}\" requer uma reinicialização para entrar em vigor",
         "message": "\"{{pluginName}}\" precisa reiniciar",
         "title": "Necessário reiniciar"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Fechar",
-          "relaunch": "Reiniciar"
-        },
-        "detail": "Lamentamos o inconveniente! Por favor, escolha o que fazer:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Se um anúncio for reproduzido, ele silencia o áudio e define a velocidade de reprodução para 16x",
-      "name": "Acelerador de Anúncios"
-    },
     "album-actions": {
       "description": "Adiciona botões Remover Não curtir, Não curtir, Curtir e Remover Curtir para aplicar em todas as músicas em uma lista ou álbum",
       "name": "Ações do álbum"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "Suporte para o uso de serviços de proxy de autenticação",
       "menu": {
-        "disable": "Desativar adaptador proxy",
-        "enable": "Ativar adaptador proxy",
         "hostname": {
           "label": "Nome do host"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "Torna a barra de navegação transparente e desfocada",
       "name": "Desfocar barra de navegação"
-    },
-    "bypass-age-restrictions": {
-      "description": "Pular a verificação de idade do Music Player",
-      "name": "Ignorar restrições de idade"
     },
     "captions-selector": {
       "description": "Seletor de legendas para faixas de áudio do {{applicationName}}",
@@ -425,10 +415,6 @@
         }
       },
       "name": "Relógio"
-    },
-    "compact-sidebar": {
-      "description": "Sempre definir a barra lateral no modo compacto",
-      "name": "Barra lateral compacta"
     },
     "crossfade": {
       "description": "Crossfade entre músicas",
@@ -522,14 +508,6 @@
             },
             "message": "Ah! Desculpe, o download falhou…",
             "title": "Erro no download!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} músicas)",
-            "message": "Baixando lista de reprodução {{playlistTitle}}",
-            "title": "Download iniciado"
           }
         },
         "feedback": {
@@ -541,7 +519,6 @@
           "downloading": "Baixando…",
           "downloading-counter": "Baixando {{current}}/{{total}}…",
           "downloading-playlist": "Baixando lista de reprodução \"{{playlistTitle}}\" - {{playlistSize}} músicas ({{playlistId}})",
-          "error-while-downloading": "Erro ao baixar \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "A pasta {{playlistFolder}} já existe",
           "getting-playlist-info": "Obtendo informações da playlist…",
           "loading": "Carregando…",
@@ -567,11 +544,7 @@
             "title": "Configurar quando baixar"
           },
           "submenu": {
-            "advanced": "Avançado",
-            "enabled": "Ativado",
-            "mode": "Modo de tempo",
-            "percent": "Porcento",
-            "seconds": "Segundos"
+            "enabled": "Ativado"
           }
         },
         "download-playlist": "Baixar playlist",
@@ -579,9 +552,6 @@
         "skip-existing": "Pular arquivos existentes"
       },
       "name": "Downloader",
-      "renderer": {
-        "can-not-update-progress": "Não é possível atualizar o progresso"
-      },
       "templates": {
         "button": "Baixar"
       }
@@ -612,16 +582,6 @@
     "lumiastream": {
       "description": "Adiciona suporte ao Lumia Stream",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Adiciona suporte a letras para a maioria das músicas",
-      "menu": {
-        "romanized-lyrics": "Letras Romanizadas"
-      },
-      "name": "Letras Genius",
-      "renderer": {
-        "fetched-lyrics": "Letras buscadas por Genius"
-      }
     },
     "music-together": {
       "description": "Compartilhe uma playlist com outras pessoas. Quando o anfitrião toca uma música, todos os outros ouvirão",
@@ -655,7 +615,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Falha ao adicionar música",
         "closed": "Music Together fechado",
         "disconnected": "Music Together desconectado",
         "host-failed": "Falha ao hospedar o Music Together",
@@ -664,7 +623,6 @@
         "join-failed": "Falha ao ingressar no Music Together",
         "joined": "Entrou no Music Together",
         "permission-changed": "A permissão do Music Together foi alterada para \"{{permission}}\"",
-        "remove-song-failed": "Falha ao remover música",
         "user-connected": "{{name}} juntou-se ao Music Together",
         "user-disconnected": "{{name}} saiu do Music Together"
       }
@@ -680,10 +638,6 @@
           "title": "Ir para a próxima página"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Remova os botões e links de login do Google da interface",
-      "name": "Sem login do Google"
     },
     "notifications": {
       "description": "Exibir uma notificação quando uma música começar a tocar (notificações interativas estão disponíveis no Windows)",
@@ -861,8 +815,7 @@
     "synced-lyrics": {
       "description": "Fornece letras sincronizadas para músicas, usando provedores como LRClib.",
       "errors": {
-        "fetch": "⚠️\tOcorreu um erro ao buscar a letra.\n\tTente novamente mais tarde.",
-        "not-found": "⚠️ Nenhuma letra encontrada para esta música."
+        "fetch": "⚠️\tOcorreu um erro ao buscar a letra.\n\tTente novamente mais tarde."
       },
       "menu": {
         "convert-chinese-character": {
@@ -936,13 +889,7 @@
       },
       "name": "Letras sincronizadas",
       "refetch-btn": {
-        "fetching": "Buscando...",
         "normal": "Buscar letras novamente"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - A letra pode estar dessincronizada devido a uma incompatibilidade de duração.",
-        "inexact": "⚠️ - A letra desta música pode não ser exata",
-        "instrumental": "⚠️ - Esta é uma música instrumental"
       }
     },
     "taskbar-mediacontrol": {

@@ -8,12 +8,12 @@ import { DownloaderIPC } from '../src/plugins/downloader/types';
 
 test('refuses commands that are not on the list', () => {
   for (const channel of [
-    'peard:restart',
+    'peard:reload',
     'peard:get-page-config',
     'get-renderer-script',
-    'peard:get-path',
+    'settings:restart',
     'xpeard:volume-changed',
-    'peard:volume-changed\npeard:restart',
+    'peard:volume-changed\npeard:reload',
     // Would pass as text the first time and turn into something else later
     { toString: () => 'peard:volume-changed' },
   ]) {

@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Afslut",
+          "relaunch": "Genåben"
+        },
+        "detail": "Vi undskylder for ubelejligheden! Vælg næste handling:"
+      },
       "hide-menu-enabled": {
         "detail": "Menuen er gemt, brug 'Alt' knappen for at vise den igen (eller 'Escape' hvis In-App menuen bruges)",
         "message": "Skjul menuen er aktiveret",
@@ -56,13 +63,6 @@
         "detail": "\"{{pluginName}}\" plugin kræver en genstart for at have en effekt",
         "message": "\"{{pluginName}}\" skal genstarte",
         "title": "Genstart krævet"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Afslut",
-          "relaunch": "Genåben"
-        },
-        "detail": "Vi undskylder for ubelejligheden! Vælg næste handling:"
       },
       "update-available": {
         "buttons": {
@@ -200,10 +200,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Hvis en reklame afspilles, slår den lyden fra og sætter hastigheden til 16x",
-      "name": "Spol igennem reklamen"
-    },
     "album-color-theme": {
       "menu": {
         "color-mix-ratio": {

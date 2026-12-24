@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Avsluta",
+          "relaunch": "Starta om"
+        },
+        "detail": "Vi beklagar besväret! Välj vad du vill göra:"
+      },
       "hide-menu-enabled": {
         "detail": "Menyn är dold. Tryck på Alt för att visa den (eller Esc om du använder Meny i appen)",
         "message": "Menyn är dold",
@@ -56,13 +63,6 @@
         "detail": "Tillägget \"{{pluginName}}\" kräver en omstart för att börja gälla",
         "message": "Tillägget \"{{pluginName}}\" kräver att appen startas om",
         "title": "Omstart krävs"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Avsluta",
-          "relaunch": "Starta om"
-        },
-        "detail": "Vi beklagar besväret! Välj vad du vill göra:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Om en annons spelas, tystas ljudet och uppspelningshastigheten sätts till 16×",
-      "name": "Snabba upp annonser"
-    },
     "album-actions": {
       "description": "Lägger till knappar för Ta bort ogilla-markering, Ogilla, Gilla och Ta bort gilla-markering för alla låtar i en spellista eller ett album",
       "name": "Albumåtgärder"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "Stöd för autentiseringsproxytjänster",
       "menu": {
-        "disable": "Inaktivera proxyadapter",
-        "enable": "Aktivera proxyadapter",
         "hostname": {
           "label": "Värdnamn"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "Gör navigeringsfältet genomskinligt och oskarpt",
       "name": "Oskarpt navigeringsfält"
-    },
-    "bypass-age-restrictions": {
-      "description": "Kringgå musikspelarens åldersverifiering",
-      "name": "Kringgå åldersbegränsningar"
     },
     "captions-selector": {
       "description": "Välj undertexter för ljudspår i {{applicationName}}",
@@ -425,10 +415,6 @@
         }
       },
       "name": "Klocka"
-    },
-    "compact-sidebar": {
-      "description": "Visa alltid sidofältet i kompakt läge",
-      "name": "Kompakt sidofält"
     },
     "crossfade": {
       "description": "Övertona mellan låtar",
@@ -522,14 +508,6 @@
             },
             "message": "Hoppsan! Nedladdningen misslyckades…",
             "title": "Fel vid nedladdning!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} låtar)",
-            "message": "Laddar ned spellistan {{playlistTitle}}",
-            "title": "Nedladdning påbörjad"
           }
         },
         "feedback": {
@@ -541,7 +519,6 @@
           "downloading": "Laddar ned…",
           "downloading-counter": "Laddar ned {{current}}/{{total}}…",
           "downloading-playlist": "Laddar ned spellistan \"{{playlistTitle}}\" – {{playlistSize}} låtar ({{playlistId}})",
-          "error-while-downloading": "Fel vid nedladdning av \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Mappen {{playlistFolder}} finns redan",
           "getting-playlist-info": "Hämtar information om spellistan…",
           "loading": "Laddar…",
@@ -567,11 +544,7 @@
             "title": "Ställ in när nedladdning ska ske"
           },
           "submenu": {
-            "advanced": "Avancerat",
-            "enabled": "Aktiverad",
-            "mode": "Tidsläge",
-            "percent": "Procent",
-            "seconds": "Sekunder"
+            "enabled": "Aktiverad"
           }
         },
         "download-playlist": "Ladda ned spellista",
@@ -579,9 +552,6 @@
         "skip-existing": "Hoppa över befintliga filer"
       },
       "name": "Nedladdning",
-      "renderer": {
-        "can-not-update-progress": "Kan inte uppdatera förlopp"
-      },
       "templates": {
         "button": "Ladda ned"
       }
@@ -612,16 +582,6 @@
     "lumiastream": {
       "description": "Lägger till stöd för Lumia Stream",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Lägger till stöd för låttexter till de flesta låtar",
-      "menu": {
-        "romanized-lyrics": "Translittererade låttexter"
-      },
-      "name": "Låttexter från Genius",
-      "renderer": {
-        "fetched-lyrics": "Hämtade låttexter från Genius"
-      }
     },
     "music-together": {
       "description": "Dela en spellista med andra. När värden spelar en låt hör alla andra samma låt",
@@ -655,7 +615,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Det gick inte att lägga till låten",
         "closed": "Music Together stängdes",
         "disconnected": "Anslutningen till Music Together bröts",
         "host-failed": "Det gick inte att starta Music Together som värd",
@@ -664,7 +623,6 @@
         "join-failed": "Det gick inte att gå med i Music Together",
         "joined": "Gick med i Music Together",
         "permission-changed": "Behörigheten för Music Together ändrades till \"{{permission}}\"",
-        "remove-song-failed": "Det gick inte att ta bort låten",
         "user-connected": "{{name}} gick med i Music Together",
         "user-disconnected": "{{name}} lämnade Music Together"
       }
@@ -680,10 +638,6 @@
           "title": "Gå till nästa sida"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Ta bort Google-inloggningsknappar och länkar från gränssnittet",
-      "name": "Ingen Google-inloggning"
     },
     "notifications": {
       "description": "Visa en notis när en låt börjar spelas (interaktiva notiser finns på Windows)",
@@ -847,8 +801,7 @@
     "synced-lyrics": {
       "description": "Visar synkroniserade låttexter med hjälp av tjänster som LRClib.",
       "errors": {
-        "fetch": "⚠️\tEtt fel uppstod när låttexterna skulle hämtas.\n\tFörsök igen senare.",
-        "not-found": "⚠️ Inga låttexter hittades för den här låten."
+        "fetch": "⚠️\tEtt fel uppstod när låttexterna skulle hämtas.\n\tFörsök igen senare."
       },
       "menu": {
         "convert-chinese-character": {
@@ -922,13 +875,7 @@
       },
       "name": "Synkroniserade låttexter",
       "refetch-btn": {
-        "fetching": "Hämtar...",
         "normal": "Hämta låttexter igen"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ – Låttexterna kan vara osynkroniserade på grund av en skillnad i spårlängd.",
-        "inexact": "⚠️ – Låttexterna för den här låten kanske inte stämmer exakt",
-        "instrumental": "⚠️ – Det här är en instrumentallåt"
       }
     },
     "taskbar-mediacontrol": {

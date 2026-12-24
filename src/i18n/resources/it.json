@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Arresta",
+          "relaunch": "Riavvia"
+        },
+        "detail": "Ci dispiace per l'inconveniente! Scegli cosa fare:"
+      },
       "hide-menu-enabled": {
         "detail": "Il menu è nascosto, utilizza 'Alt' per visualizzarlo (o 'Escape' se si utilizza il Menu In-App)\"",
         "message": "'Nascondi menu' è attivo",
@@ -56,13 +63,6 @@
         "detail": "Riavviare per attivare il plugin\"{{pluginName}}\"",
         "message": "\"{{pluginName}}\" deve essere riavviato",
         "title": "Riavvio richiesto"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Arresta",
-          "relaunch": "Riavvia"
-        },
-        "detail": "Ci dispiace per l'inconveniente! Scegli cosa fare:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Se viene riprodotto un annuncio, l'audio viene disattivato e viene impostata la velocità di riproduzione su 16x",
-      "name": "Accelerazione ad"
-    },
     "album-actions": {
       "description": "Aggiunge i pulsanti Undislike, Dislike, Like e Unlike a tutti i brani di una playlist o di un album",
       "name": "Azioni album"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "Supporto per l'utilizzo di servizi proxy di autenticazione",
       "menu": {
-        "disable": "Disattiva adattatore proxy",
-        "enable": "Attiva adattatore proxy",
         "hostname": {
           "label": "Nome host"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "Rende la barra di navigazione trasparente e sfuocata",
       "name": "Barra di navigazione trasparente"
-    },
-    "bypass-age-restrictions": {
-      "description": "Bypassa la verifica dell'età di Music Player",
-      "name": "Aggira i limiti d'età"
     },
     "captions-selector": {
       "description": "Selettore sottotitolo per le tracce audio di {{applicationName}}",
@@ -425,10 +415,6 @@
         }
       },
       "name": "Orologio"
-    },
-    "compact-sidebar": {
-      "description": "Imposta sempre la barra laterale in modalità compatta",
-      "name": "Barra laterale compatta"
     },
     "crossfade": {
       "description": "Crossfade tra i brani",
@@ -522,14 +508,6 @@
             },
             "message": "Mi dispiace, download fallito…",
             "title": "Errore nel download!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} canzoni)",
-            "message": "Scarica Playlist {{playlistTitle}}",
-            "title": "Download iniziato"
           }
         },
         "feedback": {
@@ -541,7 +519,6 @@
           "downloading": "Sto scaricando…",
           "downloading-counter": "Sto scaricando {{current}}/{{total}}…",
           "downloading-playlist": "Sto scaricando la playlist \"{{playlistTitle}}\" - {{playlistSize}} brani({{playlistId}})",
-          "error-while-downloading": "Errore di download \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "La cartella {{playlistFolder}} è già esistente",
           "getting-playlist-info": "Sto ottenendo le info sulla playlist…",
           "loading": "Caricamento…",
@@ -567,11 +544,7 @@
             "title": "Configura quando scaricare"
           },
           "submenu": {
-            "advanced": "Avanzato",
-            "enabled": "Abilitato",
-            "mode": "Modalità tempo",
-            "percent": "Percentuale",
-            "seconds": "Secondi"
+            "enabled": "Abilitato"
           }
         },
         "download-playlist": "Scarica la playlist",
@@ -579,9 +552,6 @@
         "skip-existing": "Salta i file esistenti"
       },
       "name": "Downloader",
-      "renderer": {
-        "can-not-update-progress": "Impossibile aggiornare l'avanzamento"
-      },
       "templates": {
         "button": "Scarica"
       }
@@ -612,16 +582,6 @@
     "lumiastream": {
       "description": "Aggiungi supporto per Lumia Stream",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Aggiunge il supporto dei testi per la maggior parte delle canzoni",
-      "menu": {
-        "romanized-lyrics": "Alfabeto latino per i brani con testo in caratteri orientali"
-      },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "Testi recuperati per Genius"
-      }
     },
     "music-together": {
       "description": "Condividi una playlist con altri. Quando l'Host riproduce un brano, tutti gli altri ascolteranno lo stesso brano",
@@ -655,7 +615,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Impossibile aggiungere il brano",
         "closed": "Music Together chiuso",
         "disconnected": "Music Together disconnesso",
         "host-failed": "Impossibile ospitare Music Together",
@@ -664,7 +623,6 @@
         "join-failed": "Impossibile unirsi a Music Together",
         "joined": "Unito a Music Together",
         "permission-changed": "L'autorizzazione di Music Together è cambiata in {{permission}}",
-        "remove-song-failed": "Impossibile rimuovere il brano",
         "user-connected": "{{name}} si è unito a Music Together",
         "user-disconnected": "{{name}} ha lasciato Music Together"
       }
@@ -680,10 +638,6 @@
           "title": "Vai alla pagina successiva"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Rimuovi i pulsanti di accesso e i link di Google dall'interfaccia",
-      "name": "Nessun login di Google"
     },
     "notifications": {
       "description": "Mostra una notifica quando viene riprodotto un brano (le notifiche interattive sono disponibili su Windows)",
@@ -847,8 +801,7 @@
     "synced-lyrics": {
       "description": "Fornisce testi sincronizzati alle canzoni, utilizzando provider come LRClib.",
       "errors": {
-        "fetch": "⚠️ \tSi è verificato un errore nel recuperare il testo.\n\tPer favore riprova più tardi.",
-        "not-found": "⚠️ Nessun testo trovato per questa canzone."
+        "fetch": "⚠️ \tSi è verificato un errore nel recuperare il testo.\n\tPer favore riprova più tardi."
       },
       "menu": {
         "convert-chinese-character": {
@@ -922,13 +875,7 @@
       },
       "name": "Testi sincronizzati",
       "refetch-btn": {
-        "fetching": "Caricamento...",
         "normal": "Recupera i testi"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - I testi potrebbero non essere sincronizzati a causa di una mancata corrispondenza della durata.",
-        "inexact": "⚠️ - Il testo di questa canzone potrebbe essere inesatto",
-        "instrumental": "⚠️ - Questo è un brano strumentale"
       }
     },
     "taskbar-mediacontrol": {

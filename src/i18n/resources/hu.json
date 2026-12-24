@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Kilépés",
+          "relaunch": "Újraindítás"
+        },
+        "detail": "Elnézést a kellemetlenségért! Válaszdd ki mi történjen:"
+      },
       "hide-menu-enabled": {
         "detail": "A menü el van rejtve, a megjelenítéshez használd az 'Alt' billentyűt (vagy az 'Escape' billentyűt, ha az alkalmazáson belüli menüt használod)",
         "message": "A menü elrejtése engedélyezve",
@@ -56,13 +63,6 @@
         "detail": "A \"{{pluginName}}\" bővítmény bekapcsolása az alkalmazás újraindítását igényli",
         "message": "\"{{pluginName}}\" nevű bővítményt újra kell indítani",
         "title": "Újraindítás szükséges"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Kilépés",
-          "relaunch": "Újraindítás"
-        },
-        "detail": "Elnézést a kellemetlenségért! Válaszdd ki mi történjen:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Ha egy hirdetés elindul, elnémítja a hangot, és a lejátszási sebességet 16x-ra állítja",
-      "name": "Hirdetésgyorsítás"
-    },
     "album-actions": {
       "description": "Hozzáadja a Tetszik, Nem tetszik és ezek visszavonására szolgáló gombokat, hogy ezeket az összes dalra alkalmazhasd egy lejátszási listán vagy albumban",
       "name": "Album műveletek"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "Hitelesítési proxy szolgáltatások használatának támogatása",
       "menu": {
-        "disable": "Proxy adapder kikapcsolása",
-        "enable": "Proxy adapter bekapcsolása",
         "hostname": {
           "label": "Gazdanév"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "Átlátszóvá és elmosódottá teszi a navigációs sávot",
       "name": "Navigációs sáv elmosása"
-    },
-    "bypass-age-restrictions": {
-      "description": "A Music Player korellenőrzését kihagyja, ezáltal nem kel meg erősíteni a zene meghallgatása elött. (Automatikusan megerősítve lesz.)",
-      "name": "Korellenőrzés kihagyása"
     },
     "captions-selector": {
       "description": "Felirat választó a {{applicationName}} zenékhez",
@@ -425,10 +415,6 @@
         }
       },
       "name": "Óra"
-    },
-    "compact-sidebar": {
-      "description": "Mindig becsukva tartja a bal oldali savót, ahol a Kezdőlap. Felfedezés, Könyvtár és egyebek láthatók. (Amit bármikor ki lehet nyitni)",
-      "name": "Kompakt oldalsáv"
     },
     "crossfade": {
       "description": "Áttünést biztosít a dalok között, ami folytonossá teszi a zenehallgatást anélkül, hogy érezhető lenne a váltás",
@@ -522,14 +508,6 @@
             },
             "message": "Hoppá! Elnézést, a letöltés sikertelen volt…",
             "title": "A letöltés során hiba történt!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "Rendben"
-            },
-            "detail": "({{playlistSize}} dal)",
-            "message": "A(z) {{playlistTitle}} lejátszási lista letöltése",
-            "title": "A letöltés elindult"
           }
         },
         "feedback": {
@@ -541,7 +519,6 @@
           "downloading": "Letöltés folyamatban…",
           "downloading-counter": "Letöltés: {{current}}/{{total}}…",
           "downloading-playlist": "Letöltés a lejátszási listáról \"{{playlistTitle}}\" - {{playlistSize}} dal ({{playlistId}})",
-          "error-while-downloading": "Hiba a \"{{author}} - {{title}}\" letöltésekor: {{error}}",
           "folder-already-exists": "A {{playlistFolder}} nevű mappa már létezik",
           "getting-playlist-info": "Lejátszási lista információinak lekérése…",
           "loading": "Betöltés…",
@@ -567,11 +544,7 @@
             "title": "Letöltés idejének beállítása"
           },
           "submenu": {
-            "advanced": "Speciális",
-            "enabled": "Engedélyezve",
-            "mode": "Időmód",
-            "percent": "Százalék",
-            "seconds": "Másodpercek"
+            "enabled": "Engedélyezve"
           }
         },
         "download-playlist": "Lejátszási lista letöltése",
@@ -579,9 +552,6 @@
         "skip-existing": "Meglévő fájlok kihagyása"
       },
       "name": "Letöltő",
-      "renderer": {
-        "can-not-update-progress": "A haladást nem lehet frissíteni"
-      },
       "templates": {
         "button": "Letöltés"
       }
@@ -612,16 +582,6 @@
     "lumiastream": {
       "description": "Lumia Stream támogatás hozzáadása",
       "name": "Lumia Stream [Béta]"
-    },
-    "lyrics-genius": {
-      "description": "Dalszöveg támogatást ad a legtöbb dalhoz",
-      "menu": {
-        "romanized-lyrics": "Latin betűs dalszövegek"
-      },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "Dalszövegek lekérése a Genius-ról"
-      }
     },
     "music-together": {
       "description": "Lehetővé teszi a lejátszási listák megosztását másokkal. Amikor a házigazda lejátszik egy dalt, mindenki más is ugyanazt a dalt fogja hallani",
@@ -655,7 +615,6 @@
       },
       "name": "Zene együtt [Béta]",
       "toast": {
-        "add-song-failed": "Sikertelen volt a dal hozzáadása",
         "closed": "Zene együtt bezárva",
         "disconnected": "Kapcsolat megszakadt a Music Together-el",
         "host-failed": "Sikertelen volt a Zene együtt indítása",
@@ -664,7 +623,6 @@
         "join-failed": "Nem sikerült csatlakozni a Music Together-hez",
         "joined": "Csatlakozott a Music Together-hez",
         "permission-changed": "Music Together engedély megváltoztatva \"{{permission}}\" -re",
-        "remove-song-failed": "A dal eltávolítása sikertelen",
         "user-connected": "{{name}} csatlakozott a Music Together-hez",
         "user-disconnected": "{{name}} elhagyta a Music Together-t"
       }
@@ -680,10 +638,6 @@
           "title": "Következő oldal"
         }
       }
-    },
-    "no-google-login": {
-      "description": "A Bejelentkezés gomb eltávolítása az interfészről (Jobb fentről eltünik a bejelentkezés gomb.)",
-      "name": "Nincs Google bejelentkezés"
     },
     "notifications": {
       "description": "Értesítés megjelenítése, amikor egy dal elindul (interaktív értesítések elérhetők Windows-on)",
@@ -847,8 +801,7 @@
     "synced-lyrics": {
       "description": "Szinkronizált dalszövegeket biztosít dalokhoz, LRClib-hez hasonló szolgáltatókat használva.",
       "errors": {
-        "fetch": "⚠️\tHiba történt a dalszöveg lekérése közben.\n\tKérjük, próbálja meg később újra.",
-        "not-found": "⚠️ - Ehhez a dalhoz nem található dalszöveg."
+        "fetch": "⚠️\tHiba történt a dalszöveg lekérése közben.\n\tKérjük, próbálja meg később újra."
       },
       "menu": {
         "convert-chinese-character": {
@@ -922,13 +875,7 @@
       },
       "name": "Szinkronizált dalszövegek",
       "refetch-btn": {
-        "fetching": "Lekérés folyamatban...",
         "normal": "Dalszöveg újra lekérése"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - A dalszövegek időzítése eltérhet a zene hossza miatt.",
-        "inexact": "⚠️ - Ennek a zenének a dalszövege pontatlan lehet",
-        "instrumental": "⚠️ - Ez egy hangszerekkel játszott zene"
       }
     },
     "taskbar-mediacontrol": {

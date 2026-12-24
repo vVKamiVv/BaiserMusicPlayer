@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Ukončiť",
+          "relaunch": "Spustiť znova"
+        },
+        "detail": "Ospravedlňujeme sa za nepríjemnosti! prosím vyberte, čo robiť:"
+      },
       "hide-menu-enabled": {
         "detail": "Menu je skryté, stlačte \"Alt\" na zobrazenie (alebo \"Escape\" keď používate Aplikačné menu)",
         "message": "Skryté menu je zapnuté",
@@ -56,13 +63,6 @@
         "detail": "\"{{pluginName}}\" plugin potrebuje reštart aby sa spustil",
         "message": "\"{{pluginName}}\" sa potrebuje reštartovať",
         "title": "Reštart potrebný"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Ukončiť",
-          "relaunch": "Spustiť znova"
-        },
-        "detail": "Ospravedlňujeme sa za nepríjemnosti! prosím vyberte, čo robiť:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Ak sa spustí reklama, stlmí sa zvuk a nastaví sa rýchlosť prehrávania na 16x",
-      "name": "Zrýchľovač reklám"
-    },
     "album-actions": {
       "description": "Pridáva Undislike, Dislike, Like, a Unlike tlačítka k aplikovaniu tohto ku všetkým pesničkám v zozname pesničiek alebo albume",
       "name": "Možnosti albumu"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "Podpora používania autentifikačných proxy služieb",
       "menu": {
-        "disable": "Vypnúť Proxy Adaptér",
-        "enable": "Zapnúť Proxy Adaptér",
         "hostname": {
           "label": "Hostname"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "Navigačnú lištu nastaví ako priehľadnú a rozmazanú",
       "name": "Rozmazať navigačnú lištu"
-    },
-    "bypass-age-restrictions": {
-      "description": "Obísť overenie veku v hudobnom prehrávači",
-      "name": "Obísť vekové obmedzenia"
     },
     "captions-selector": {
       "description": "Selektor titulkov pre zvukové stopy {{applicationName}}",
@@ -425,10 +415,6 @@
         }
       },
       "name": "Hodiny"
-    },
-    "compact-sidebar": {
-      "description": "Vždy nastaviť bočný panel do kompaktného režimu",
-      "name": "Kompaktný bočný panel"
     },
     "crossfade": {
       "description": "Prelínanie medzi skladbami",
@@ -522,14 +508,6 @@
             },
             "message": "Ach! Ospravedlňujeme sa, sťahovanie sa nepodarilo…",
             "title": "Chyba pri sťahovaní!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} skladieb)",
-            "message": "Sťahovanie zoznamu {{playlistTitle}}",
-            "title": "Sťahovanie začalo"
           }
         },
         "feedback": {
@@ -541,7 +519,6 @@
           "downloading": "Sťahujem…",
           "downloading-counter": "Sťahujem {{current}}/{{total}}…",
           "downloading-playlist": "Sťahujem zoznam „{{playlistTitle}}“ - {{playlistSize}} skladieb ({{playlistId}})",
-          "error-while-downloading": "Chyba pri sťahovaní „{{author}} - {{title}}“: {{error}}",
           "folder-already-exists": "Priečinok {{playlistFolder}} už existuje",
           "getting-playlist-info": "Získavanie informácií o zozname…",
           "loading": "Načítavam…",
@@ -567,11 +544,7 @@
             "title": "Nastavte, kedy sa má stiahnuť"
           },
           "submenu": {
-            "advanced": "Rozšírené",
-            "enabled": "Povolené",
-            "mode": "Časový režim",
-            "percent": "Percent",
-            "seconds": "Sekundy"
+            "enabled": "Povolené"
           }
         },
         "download-playlist": "Stiahnuť zoznam",
@@ -579,9 +552,6 @@
         "skip-existing": "Preskočiť už existujúce súbory"
       },
       "name": "Sťahovač",
-      "renderer": {
-        "can-not-update-progress": "Nie je možné aktualizovať priebeh"
-      },
       "templates": {
         "button": "Stiahnuť"
       }
@@ -612,16 +582,6 @@
     "lumiastream": {
       "description": "Pridáva Lumia Stream podporu",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Pridáva podporu textov pre väčšinu piesní",
-      "menu": {
-        "romanized-lyrics": "Romanizované texty piesní"
-      },
-      "name": "Texty Genius",
-      "renderer": {
-        "fetched-lyrics": "Načítané texty piesní pre Genius"
-      }
     },
     "music-together": {
       "description": "Zdieľajte zoznam s ostatnými. Keď hostiteľ prehrá skladbu, všetci ostatní budú počuť tú istú skladbu",
@@ -655,7 +615,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Nepodarilo sa pridať skladbu",
         "closed": "Music Together ukončené",
         "disconnected": "Music Together odpojené",
         "host-failed": "Nepodarilo sa hosťovať Music Together",
@@ -664,7 +623,6 @@
         "join-failed": "Nepodarilo sa pripojiť k Music Together",
         "joined": "Pripojený k Music Together",
         "permission-changed": "Povolenie Music Together zmenené na „{{permission}}“",
-        "remove-song-failed": "Nepodarilo sa odstrániť skladbu",
         "user-connected": "{{name}} sa pripojil k Music Together",
         "user-disconnected": "{{name}} opustil Music Together"
       }
@@ -680,10 +638,6 @@
           "title": "Prejsť na nasledujúcu stránku"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Odstrániť tlačidlá a odkazy na prihlásenie do služby Google z rozhrania",
-      "name": "Žiadne prihlásenie do Google"
     },
     "notifications": {
       "description": "Zobraziť upozornenie pri spustení prehrávania skladby (interaktívne upozornenia sú k dispozícii v systéme Windows)",
@@ -847,8 +801,7 @@
     "synced-lyrics": {
       "description": "Poskytuje synchronizované texty k skladbám, pričom používa poskytovateľov ako LRClib.",
       "errors": {
-        "fetch": "⚠️\tPri získavaní textu sa vyskytla chyba.\n Skúste znova neskôr.",
-        "not-found": "⚠️Pre túto skladbu nebol nájdený žiadny text."
+        "fetch": "⚠️\tPri získavaní textu sa vyskytla chyba.\n Skúste znova neskôr."
       },
       "menu": {
         "convert-chinese-character": {
@@ -922,13 +875,7 @@
       },
       "name": "Synchronizované texty",
       "refetch-btn": {
-        "fetching": "Sťahujem...",
         "normal": "Znova Stiahnuť texty"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Texty môžu byť nesynchronizované kvôli dĺžkovému nesúladu.",
-        "inexact": "⚠️ - Texty pre túto pieseň nemusia byť presné",
-        "instrumental": "⚠️ - Toto je inštrumentálna pieseň"
       }
     },
     "taskbar-mediacontrol": {

@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Ukončit",
+          "relaunch": "Spustit znovu"
+        },
+        "detail": "Omlouváme se za způsobené nepříjemnosti! prosím vyberte, co dělat:"
+      },
       "hide-menu-enabled": {
         "detail": "Menu je skryté, stiskněte 'Alt' k jeho zobrazení (nebo 'ESC', pokud používáte vestavěné menu)",
         "message": "Skrýt menu je povoleno",
@@ -56,13 +63,6 @@
         "detail": "\"{{pluginName}}\" plugin vyžaduje restart, aby se projevil",
         "message": "\"{{pluginName}}\" potřebuje restartovat",
         "title": "Restart vyžadován"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Ukončit",
-          "relaunch": "Spustit znovu"
-        },
-        "detail": "Omlouváme se za způsobené nepříjemnosti! prosím vyberte, co dělat:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Pokud se přehraje reklama tak ztlumí zvuk a nastaví rychlost přehrávání na 16x",
-      "name": "Zrychlovač Reklam"
-    },
     "album-actions": {
       "description": "Přidává Undislike, Dislike, Like, a Unlike tlačítka k aplikování tohoto ke všem písničkám v seznamu písniček nebo albumu",
       "name": "Možnosti Alba"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "Podpora pro použití ověřovacích proxy služeb",
       "menu": {
-        "disable": "Vypnout Proxy Adaptér",
-        "enable": "Zapnout Proxy Adaptér",
         "hostname": {
           "label": "Hostname"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "Udělá navigační panel průhledný a rozmazaný",
       "name": "Rozmazaný navigační panel"
-    },
-    "bypass-age-restrictions": {
-      "description": "Obejít ověření věku na Music Player",
-      "name": "Obejít věková omezení"
     },
     "captions-selector": {
       "description": "Titulkový selector pro zvukové stopy v {{applicationName}}",
@@ -425,10 +415,6 @@
         }
       },
       "name": "Hodiny"
-    },
-    "compact-sidebar": {
-      "description": "Vždy nastavit postranní panel do kompaktního režimu",
-      "name": "Kompaktní postranní panel"
     },
     "crossfade": {
       "description": "Prolínání mezi písničkami",
@@ -522,14 +508,6 @@
             },
             "message": "Argh! Omlouvám se, stáhnutí selhalo…",
             "title": "Chyba ve stáhování!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} písničky)",
-            "message": "Stahování seznamu písniček {{playlistTitle}}",
-            "title": "Stahování začalo"
           }
         },
         "feedback": {
@@ -541,7 +519,6 @@
           "downloading": "Stahování…",
           "downloading-counter": "Stahování {{current}}/{{total}}…",
           "downloading-playlist": "Stahování seznamu písniček \"{{playlistTitle}}\" - {{playlistSize}} písničky ({{playlistId}})",
-          "error-while-downloading": "Chyba při stahování \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Složka {{playlistFolder}} již existuje",
           "getting-playlist-info": "Získávání informací o seznamu písniček…",
           "loading": "Načítání…",
@@ -567,11 +544,7 @@
             "title": "Nastavit kdy stahovat"
           },
           "submenu": {
-            "advanced": "Pokoročile",
-            "enabled": "Povoleno",
-            "mode": "Časový režim",
-            "percent": "Procent",
-            "seconds": "Sekundy"
+            "enabled": "Povoleno"
           }
         },
         "download-playlist": "Stáhnout seznam písniček",
@@ -579,9 +552,6 @@
         "skip-existing": "Přeskočit existující soubory"
       },
       "name": "Stahovač",
-      "renderer": {
-        "can-not-update-progress": "Progress nemůže být aktualizován"
-      },
       "templates": {
         "button": "Stáhnout"
       }
@@ -612,16 +582,6 @@
     "lumiastream": {
       "description": "Přidává Lumia Stream podporu",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Přidává lyrics podporu pro většinu písniček",
-      "menu": {
-        "romanized-lyrics": "Romanizované Lyrics"
-      },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "Fetched lyrics pro Genius"
-      }
     },
     "music-together": {
       "description": "Sdílejte playlist s ostatními. Když hostitel přehrává skladbu, uslyší jí i všichni ostatní",
@@ -655,7 +615,6 @@
       },
       "name": "Hudba Spolu [Beta]",
       "toast": {
-        "add-song-failed": "Selhalo přidání písničky",
         "closed": "Hudba Spolu zavřena",
         "disconnected": "Hudba Spolu odpojena",
         "host-failed": "Selhalo hostování Hudby Spolu",
@@ -664,7 +623,6 @@
         "join-failed": "Selhalo připojení k Hudba Spolu",
         "joined": "Připojil/a jste se k Hudbě Spolu",
         "permission-changed": "Oprávnění Hudby Spolu se změnilo na \"{{permission}}\"",
-        "remove-song-failed": "Selhalo odstranění písničky",
         "user-connected": "{{name}} se připojil/a k Hudbě Spolu",
         "user-disconnected": "{{name}} odpustil/a Hudba Spolu"
       }
@@ -680,10 +638,6 @@
           "title": "Přejít na další stránku"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Odstranit tlačítka Google přihlášení a odkazy z rozhraní",
-      "name": "Žádné Google přihlášení"
     },
     "notifications": {
       "description": "Zobrazit oznámení, když písnička začne hrát (interaktivní notifikace jsou dostupné na Windows)",
@@ -847,8 +801,7 @@
     "synced-lyrics": {
       "description": "Poskytuje synchronizaci textů do písní, pomocí poskytovatelů, jako je LRClib.",
       "errors": {
-        "fetch": "⚠️ Při hledání textu došlo k chybě.\n \tProsím zkuste to znovu později.",
-        "not-found": "⚠️ Pro tuto skladbu nebyl nalezen žádný text."
+        "fetch": "⚠️ Při hledání textu došlo k chybě.\n \tProsím zkuste to znovu později."
       },
       "menu": {
         "convert-chinese-character": {
@@ -922,13 +875,7 @@
       },
       "name": "Synchronizované texty",
       "refetch-btn": {
-        "fetching": "Získávání...",
         "normal": "Znovu načíst texty"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Text nemusí být synchronizován kvůli neshodě v délce trvání.",
-        "inexact": "⚠️ - Text pro tuto skladbu nemusí být přesný",
-        "instrumental": "⚠️ - Tato skladba je instrumentální"
       }
     },
     "taskbar-mediacontrol": {

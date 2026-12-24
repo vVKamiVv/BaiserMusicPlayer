@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "離開",
+          "relaunch": "重啟應用程式"
+        },
+        "detail": "造成不便我們深表歉意！請選擇動作:"
+      },
       "hide-menu-enabled": {
         "detail": "選單列已隱藏，使用 Alt 鍵來重新顯示（或是使用 Esc 鍵）",
         "message": "隱藏選單列已經啟用",
@@ -56,13 +63,6 @@
         "detail": "外掛 \"{{pluginName}}\" 需重啟應用後才會生效",
         "message": "\"{{pluginName}}\" 需要重啟應用",
         "title": "需要重新啟動應用程式"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "離開",
-          "relaunch": "重啟應用程式"
-        },
-        "detail": "造成不便我們深表歉意！請選擇動作:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "使用 16 倍速播放及靜音來跳過廣告片段",
-      "name": "加速略過"
-    },
     "album-actions": {
       "description": "新增支援對整個播放清單或專輯\"喜歡／不喜歡\"\"取消喜歡／取消不喜歡\"的按鈕",
       "name": "進階專輯操作"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "支援使用 Proxy 驗證服務",
       "menu": {
-        "disable": "中斷 Proxy 連線",
-        "enable": "啟用 Proxy 連線",
         "hostname": {
           "label": "主機名稱"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "使導覽列透明及模糊",
       "name": "模糊導覽列"
-    },
-    "bypass-age-restrictions": {
-      "description": "繞過年齡驗證",
-      "name": "繞過年齡驗證"
     },
     "captions-selector": {
       "description": "{{applicationName}} 音軌字幕選項",
@@ -425,10 +415,6 @@
         }
       },
       "name": "時鐘"
-    },
-    "compact-sidebar": {
-      "description": "永遠讓側邊欄保持收合狀態",
-      "name": "收合側邊欄"
     },
     "crossfade": {
       "description": "在歌曲之間使用交叉淡化",
@@ -522,14 +508,6 @@
             },
             "message": "啊！抱歉，下載失敗了…",
             "title": "下載出現錯誤！"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "完成"
-            },
-            "detail": "({{playlistSize}} 首歌曲)",
-            "message": "正在下載播放清單 {{playlistTitle}}",
-            "title": "開始下載"
           }
         },
         "feedback": {
@@ -541,7 +519,6 @@
           "downloading": "下載中…",
           "downloading-counter": "正在下載第 {{current}}/{{total}}…",
           "downloading-playlist": "正在下載播放清單 \"{{playlistTitle}}\" - 共 {{playlistSize}} 首歌 ({{playlistId}})",
-          "error-while-downloading": "無法下載 \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "資料夾 {{playlistFolder}} 已經存在",
           "getting-playlist-info": "正在取得播放清單資訊…",
           "loading": "載入中…",
@@ -567,11 +544,7 @@
             "title": "智慧下載進階設定"
           },
           "submenu": {
-            "advanced": "進階",
-            "enabled": "啟用",
-            "mode": "判斷方式",
-            "percent": "百分比",
-            "seconds": "秒數"
+            "enabled": "啟用"
           }
         },
         "download-playlist": "下載播放清單",
@@ -579,9 +552,6 @@
         "skip-existing": "跳過已存在的檔案"
       },
       "name": "歌曲下載",
-      "renderer": {
-        "can-not-update-progress": "無法更新進度"
-      },
       "templates": {
         "button": "下載"
       }
@@ -612,16 +582,6 @@
     "lumiastream": {
       "description": "新增對 Lumia Stream 的支援",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "為更多歌曲新增字幕支援",
-      "menu": {
-        "romanized-lyrics": "羅馬拼音字幕"
-      },
-      "name": "第三方字幕",
-      "renderer": {
-        "fetched-lyrics": "為 Genius 取得字幕"
-      }
     },
     "music-together": {
       "description": "與他人共享播放清單。當主持人播放歌曲時，其他成員也會同步收聽",
@@ -655,7 +615,6 @@
       },
       "name": "共享音樂 [Beta]",
       "toast": {
-        "add-song-failed": "歌曲加入失敗",
         "closed": "關閉共享音樂",
         "disconnected": "共享音樂已斷開連線",
         "host-failed": "發起共享音樂失敗",
@@ -664,7 +623,6 @@
         "join-failed": "加入共享音樂失敗",
         "joined": "已加入共享音樂",
         "permission-changed": "共享音樂播放權限已切換至 \"{{permission}}\"",
-        "remove-song-failed": "歌曲移除失敗",
         "user-connected": "{{name}} 已加入共享音樂",
         "user-disconnected": "{{name}} 離開了共享音樂"
       }
@@ -680,10 +638,6 @@
           "title": "前往下一頁"
         }
       }
-    },
-    "no-google-login": {
-      "description": "移除 Google 登入按鈕及連結",
-      "name": "停用 Google 登入"
     },
     "notifications": {
       "description": "在歌曲播放時傳送一個系統通知 (可互動通知僅限 Windows)",
@@ -847,8 +801,7 @@
     "synced-lyrics": {
       "description": "使用 LRClib 等管道提供歌詞同步顯示。",
       "errors": {
-        "fetch": "⚠️\t擷取歌詞時發生錯誤\n請稍後再試。",
-        "not-found": "⚠️未找到該首歌曲的歌詞。"
+        "fetch": "⚠️\t擷取歌詞時發生錯誤\n請稍後再試。"
       },
       "menu": {
         "convert-chinese-character": {
@@ -922,13 +875,7 @@
       },
       "name": "歌詞同步",
       "refetch-btn": {
-        "fetching": "擷取中...",
         "normal": "重新擷取歌詞"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️歌詞可能會出現不同步的情況。",
-        "inexact": "⚠️該歌曲的歌詞可能並不精確",
-        "instrumental": "⚠️該首歌曲為純音樂"
       }
     },
     "taskbar-mediacontrol": {

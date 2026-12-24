@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "יציאה",
+          "relaunch": "פתיחה מחדש"
+        },
+        "detail": "אנו מצטערים על אי הנוחות! נא לבחור מה לעשות:"
+      },
       "hide-menu-enabled": {
         "detail": "התפריט מוחבא, השתמש \"Alt\" על להציג אותו (או \"Esacpe\" אם משתמשים בתפריט בתוך האפליקציה)",
         "message": "הסתרת התפריט מופעלת",
@@ -56,13 +63,6 @@
         "detail": "יש לפתוח את היישום מחדש לצורך החלת השינויים בתוסף „{{pluginName}}”",
         "message": "\"{{pluginName}}\" דורש אתחול",
         "title": "נדרשת פתיחה מחדש"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "יציאה",
-          "relaunch": "פתיחה מחדש"
-        },
-        "detail": "אנו מצטערים על אי הנוחות! נא לבחור מה לעשות:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "במקרה של פרסומת, הסאונד מושתק ומהירות הוידאו מוכפלת ב-16",
-      "name": "הגבר מהירות פרסומת"
-    },
     "album-actions": {
       "description": "מוסיף לחצני ביטול אהבתי, דיסלייק, 'אהבתי' ו'לא אהבתי' כדי להחיל זאת על כל השירים ברשימת השמעה או אלבום",
       "name": "פעולות אלבום"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "תמיכה בשימוש בשירותי מתווך לאימות",
       "menu": {
-        "disable": "השבתת מתאם מתווך",
-        "enable": "הפעלת מתאם מתווך",
         "hostname": {
           "label": "שם מארח"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "הפוך את סרגל הניווט לשקוף ומטושטש",
       "name": "טשטש את סרגל הניווט"
-    },
-    "bypass-age-restrictions": {
-      "description": "מעקף אימות הגיל של נגן המוזיקה",
-      "name": "עקוף את ההחמרות של הגיל"
     },
     "captions-selector": {
       "description": "בורר כתוביות עבור רצועות אודיו של {{applicationName}}",
@@ -425,10 +415,6 @@
         }
       },
       "name": "שעון"
-    },
-    "compact-sidebar": {
-      "description": "הגדר תמיד את סרגל הצד למצב קומפקטי",
-      "name": "סרגל צד קומפקטי"
     },
     "crossfade": {
       "description": "עמעם בין השירים",
@@ -521,14 +507,6 @@
             },
             "message": "אה ! מתנצלים, הורדה נכשלה",
             "title": "שגיאה בהורדה!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "אוקיי"
-            },
-            "detail": "({{playlistSize}} שירים)",
-            "message": "מוריד רשימת השמעה {{playlistTitle}}",
-            "title": "הורדה התחילה"
           }
         },
         "feedback": {
@@ -540,7 +518,6 @@
           "downloading": "מוריד…",
           "downloading-counter": "מוריד {{current}}/{{total}}…",
           "downloading-playlist": "מוריד רשימת השמעה \"{{playlistTitle}}\" - {{playlistSize}} שירים {{playlistId}}",
-          "error-while-downloading": "שגיאה בהורדת \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "התיקייה {{playlistFolder}} כבר קיימת",
           "getting-playlist-info": "מקבל מידע על רשימת ההשמעה…",
           "loading": "בטְעִינָה…",
@@ -566,11 +543,7 @@
             "title": "הגדר מתי להוריד"
           },
           "submenu": {
-            "advanced": "מִתקַדֵם",
-            "enabled": "מופעל",
-            "mode": "מצב זמן",
-            "percent": "אָחוּז",
-            "seconds": "שניות"
+            "enabled": "מופעל"
           }
         },
         "download-playlist": "הורד רשימת ההשמעה",
@@ -578,9 +551,6 @@
         "skip-existing": "דלג על קבצים קיימים"
       },
       "name": "מוריד",
-      "renderer": {
-        "can-not-update-progress": "לא ניתן לעדכן התקדמות"
-      },
       "templates": {
         "button": "הורד"
       }
@@ -611,15 +581,6 @@
     "lumiastream": {
       "description": "מוסיף תמיכת Lumia Stream",
       "name": "Lumia Stream [בטא]"
-    },
-    "lyrics-genius": {
-      "description": "מוסיף תמיכת כתוביות לרוב השירים",
-      "menu": {
-        "romanized-lyrics": "מילות שיר בתעתוק לטיני"
-      },
-      "renderer": {
-        "fetched-lyrics": "נאספו כתוביות לGenius"
-      }
     },
     "music-together": {
       "description": "שתף רשימת השמעה עם אחרים. כאשר המארח מנגן שיר, כל השאר ישמעו את אותו שיר",
@@ -652,7 +613,6 @@
       },
       "name": "Music Together [בטא]",
       "toast": {
-        "add-song-failed": "נכשל בהוספת השיר",
         "closed": "Music Together נסגר",
         "disconnected": "Music Together נותק",
         "host-failed": "נכשל באירוח Music Together",
@@ -661,7 +621,6 @@
         "join-failed": "נכשלה ההצטרפות לMusic Together",
         "joined": "הצטרפת לMusic Together",
         "permission-changed": "הרשאות לMusic Together השתנו ל-\"{{permission}}\"",
-        "remove-song-failed": "נכשל בהסרת השיר",
         "user-connected": "{{name}} הצטרף/ה ל-Music Together",
         "user-disconnected": "{{name}} עזב/ה את Music Together"
       }

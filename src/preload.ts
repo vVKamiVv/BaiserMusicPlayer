@@ -83,16 +83,8 @@ contextBridge.exposeInMainWorld('ipcRenderer', {
     channel: string,
     listener: (event: IpcRendererEvent, ...args: unknown[]) => void,
   ) => ipcRenderer.on(channel, listener),
-  off: (channel: string, listener: (...args: unknown[]) => void) =>
-    ipcRenderer.off(channel, listener),
-  once: (
-    channel: string,
-    listener: (event: IpcRendererEvent, ...args: unknown[]) => void,
-  ) => ipcRenderer.once(channel, listener),
   send: (channel: string, ...args: unknown[]) =>
     ipcRenderer.send(checked(channel), ...args),
-  removeListener: (channel: string, listener: (...args: unknown[]) => void) =>
-    ipcRenderer.removeListener(channel, listener),
   removeAllListeners: (channel: string) =>
     ipcRenderer.removeAllListeners(channel),
   invoke: async (channel: string, ...args: unknown[]): Promise<unknown> =>
@@ -100,10 +92,6 @@ contextBridge.exposeInMainWorld('ipcRenderer', {
 });
 contextBridge.exposeInMainWorld('reload', () =>
   ipcRenderer.send('peard:reload'),
-);
-contextBridge.exposeInMainWorld(
-  'ELECTRON_RENDERER_URL',
-  process.env.ELECTRON_RENDERER_URL,
 );
 
 if (

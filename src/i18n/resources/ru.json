@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Выйти",
+          "relaunch": "Перезапустить"
+        },
+        "detail": "Извините за причиненные неудобства! Пожалуйста, выберите, что делать:"
+      },
       "hide-menu-enabled": {
         "detail": "Меню скрыто, используйте 'Alt' чтобы показать его ('Escape' если используете внутреннее меню приложения)",
         "message": "Скрытие меню включено",
@@ -56,13 +63,6 @@
         "detail": "Для вступления изменений в силу плагину \"{{pluginName}}\" требуется перезапуск",
         "message": "Требуется перезапуск плагина \"{{pluginName}}\"",
         "title": "Нужен перезапуск"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Выйти",
-          "relaunch": "Перезапустить"
-        },
-        "detail": "Извините за причиненные неудобства! Пожалуйста, выберите, что делать:"
       },
       "update-available": {
         "buttons": {
@@ -205,10 +205,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Если воспроизводится реклама, аудио заглушается и скорость воспроизведения устанавливается на 16х",
-      "name": "Ускоренная перемотка"
-    },
     "album-actions": {
       "description": "Добавляет кнопки Undislike, Dislike и Unlike, чтобы применять их на все композиции в плейлисте или альбоме",
       "name": "Действия с альбомом"
@@ -344,8 +340,6 @@
     "auth-proxy-adapter": {
       "description": "Поддержка использования сервисов аутентификационного прокси",
       "menu": {
-        "disable": "Отключить адаптер прокси",
-        "enable": "Включить адаптер прокси",
         "hostname": {
           "label": "Имя хоста"
         },
@@ -368,10 +362,6 @@
     "blur-nav-bar": {
       "description": "Делает панель навигации прозрачной и размытой",
       "name": "Размытие панели навигации"
-    },
-    "bypass-age-restrictions": {
-      "description": "Обход проверки возраста на Music Player",
-      "name": "Обход возрастных ограничений"
     },
     "captions-selector": {
       "description": "Выбор субтитров для аудиотреков в {{applicationName}}",
@@ -427,10 +417,6 @@
         }
       },
       "name": "Часы"
-    },
-    "compact-sidebar": {
-      "description": "Боковая панель всегда в компактном режиме",
-      "name": "Компактная боковая панель"
     },
     "crossfade": {
       "description": "Плавный переход между песнями",
@@ -524,14 +510,6 @@
             },
             "message": "Ой-ой! Прошу простить, загрузка дала сбой…",
             "title": "Error in download!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} песен)",
-            "message": "Скачиваем плейлист {{playlistTitle}}",
-            "title": "Загрузка началась"
           }
         },
         "feedback": {
@@ -543,7 +521,6 @@
           "downloading": "Скачиваем…",
           "downloading-counter": "Скачиваем {{current}}/{{total}}…",
           "downloading-playlist": "Скачиваем плейлист \"{{playlistTitle}}\" - {{playlistSize}} песен {{playlistId}}",
-          "error-while-downloading": "Ошибка при скачивании \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Папка {{playlistFolder}} уже существует",
           "getting-playlist-info": "Получаем информацию о плейлисте…",
           "loading": "Загрузка…",
@@ -569,11 +546,7 @@
             "title": "Условия скачивания"
           },
           "submenu": {
-            "advanced": "Расширенные настройки",
-            "enabled": "Включено",
-            "mode": "Режим по времени",
-            "percent": "Процент",
-            "seconds": "Секунды"
+            "enabled": "Включено"
           }
         },
         "download-playlist": "Скачать плейлист",
@@ -581,9 +554,6 @@
         "skip-existing": "Пропускать уже существующие файлы"
       },
       "name": "Загрузчик",
-      "renderer": {
-        "can-not-update-progress": "Невозможно обновить прогресс"
-      },
       "templates": {
         "button": "Скачать"
       }
@@ -614,16 +584,6 @@
     "lumiastream": {
       "description": "Добавляет поддержку Lumia Stream",
       "name": "Lumia Stream [бета]"
-    },
-    "lyrics-genius": {
-      "description": "Добавляет поддержку текстов для большинства композиций",
-      "menu": {
-        "romanized-lyrics": "Романизированный текст (any -> en)"
-      },
-      "name": "Тексты песен от Genius",
-      "renderer": {
-        "fetched-lyrics": "Текст от Genius был получен"
-      }
     },
     "music-together": {
       "description": "Поделитесь плейлистом с другими. Когда хост играет песню, все остальные слышат ту же песню",
@@ -657,7 +617,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Не удалось добавить песню",
         "closed": "Music Together закрыт",
         "disconnected": "Music Together отключен",
         "host-failed": "Не удалось запустить Music Together",
@@ -666,7 +625,6 @@
         "join-failed": "Не удалось присоединиться к Music Together",
         "joined": "Присоединился к Music Together",
         "permission-changed": "Разрешения Music Together изменены на \"{{permission}}\"",
-        "remove-song-failed": "Не удалось удалить песню",
         "user-connected": "{{name}} присоединился к Music Together",
         "user-disconnected": "{{name}} отключился от Music Together"
       }
@@ -682,10 +640,6 @@
           "title": "Следующая страница"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Убрать из интерфейса кнопки и ссылки для входа через Google",
-      "name": "Без входа в систему Google"
     },
     "notifications": {
       "description": "Показывать уведомления о начале воспроизведения песни (интерактивные уведомления доступны в Windows)",
@@ -849,8 +803,7 @@
     "synced-lyrics": {
       "description": "Предоставляет синхронизированные слова для песен из таких источников, как LRClib.",
       "errors": {
-        "fetch": "⚠️\tПроизошла ошибка во время получения слов.\n\tПовторите попытку позже.",
-        "not-found": "⚠️ Для этой песни не найдено слов."
+        "fetch": "⚠️\tПроизошла ошибка во время получения слов.\n\tПовторите попытку позже."
       },
       "menu": {
         "convert-chinese-character": {
@@ -924,13 +877,7 @@
       },
       "name": "Синхронизированные тексты песен",
       "refetch-btn": {
-        "fetching": "Сбор данных...",
         "normal": "Обновить слова"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Слова могут быть неточно синхронизированы из-за несовпадения длины трека.",
-        "inexact": "⚠️ - Слова для этой песни могут быть неточными",
-        "instrumental": "⚠️ - Это инструментальная музыка"
       }
     },
     "taskbar-mediacontrol": {

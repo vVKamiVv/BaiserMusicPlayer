@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "خروج",
+          "relaunch": "راه‌اندازی مجدد"
+        },
+        "detail": "از بابت این مشکل متأسفیم! لطفاً انتخاب کنید که چه کاری انجام دهید:"
+      },
       "hide-menu-enabled": {
         "detail": "منو مخفی است، از 'Alt' برای نمایش آن استفاده کنید (یا 'Escape' اگر از منوی داخل برنامه استفاده می‌کنید)",
         "message": "پنهان‌سازی منو فعال است",
@@ -56,13 +63,6 @@
         "detail": "افزونه \"{{pluginName}}\" برای اعمال تغییرات نیاز به راه‌اندازی مجدد دارد",
         "message": "\"{{pluginName}}\" نیاز به راه‌اندازی مجدد دارد",
         "title": "نیاز به راه‌اندازی مجدد"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "خروج",
-          "relaunch": "راه‌اندازی مجدد"
-        },
-        "detail": "از بابت این مشکل متأسفیم! لطفاً انتخاب کنید که چه کاری انجام دهید:"
       },
       "update-available": {
         "buttons": {
@@ -202,10 +202,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "اگر تبلیغ پخش شود، صدا را بی‌صدا کرده و سرعت پخش را به 16 برابر افزایش می‌دهد",
-      "name": "سرعت‌دهی به تبلیغ"
-    },
     "album-actions": {
       "description": "اضافه کردن دکمه‌های عدم پسندیدن، پسندیدن و لغو پسندیدن برای اعمال این تغییرات به تمامی آهنگ‌های یک فهرست پخش یا آلبوم",
       "name": "عملیات آلبوم"
@@ -340,8 +336,6 @@
     "auth-proxy-adapter": {
       "description": "پشتیبانی برای استفاده از سرویس‌های پروکسی احراز هویت",
       "menu": {
-        "disable": "غیرفعال کردن آداپتور پروکسی",
-        "enable": "فعال کردن آداپتور پروکسی",
         "hostname": {
           "label": "نام میزبان"
         },
@@ -364,10 +358,6 @@
     "blur-nav-bar": {
       "description": "شفاف و محو کردن نوار کنترل",
       "name": "محو کردن نوار کنترل"
-    },
-    "bypass-age-restrictions": {
-      "description": "دور زدن تأیید سن مىوزىک پلىر",
-      "name": "دور زدن محدودیت‌های سنی"
     },
     "captions-selector": {
       "description": "انتخاب زیرنویس برای آهنگ‌های پىر دسکتاپ",
@@ -412,10 +402,6 @@
         "auto-cast-on-startup": "ارسال خودکار به آخرین دستگاه هنگام راه‌اندازی"
       },
       "name": "Google Cast"
-    },
-    "compact-sidebar": {
-      "description": "همیشه نوار کناری را در حالت فشرده تنظیم کن",
-      "name": "نوار کناری فشرده"
     },
     "crossfade": {
       "description": "تداخل بین آهنگ‌ها",
@@ -509,14 +495,6 @@
             },
             "message": "اوه! متاسفیم، دانلود شکست خورد…",
             "title": "خطا در دانلود!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "تأیید"
-            },
-            "detail": "({{playlistSize}} آهنگ)",
-            "message": "دانلود فهرست پخش {{playlistTitle}}",
-            "title": "دانلود شروع شد"
           }
         },
         "feedback": {
@@ -528,7 +506,6 @@
           "downloading": "در حال دانلود…",
           "downloading-counter": "در حال دانلود {{current}}/{{total}}…",
           "downloading-playlist": "در حال دانلود فهرست پخش \"{{playlistTitle}}\" - {{playlistSize}} آهنگ ({{playlistId}})",
-          "error-while-downloading": "خطا در دانلود \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "پوشه {{playlistFolder}} از قبل وجود دارد",
           "getting-playlist-info": "در حال دریافت اطلاعات فهرست پخش…",
           "loading": "در حال بارگذاری…",
@@ -554,11 +531,7 @@
             "title": "پیکربندی زمان دانلود"
           },
           "submenu": {
-            "advanced": "پیشرفته",
-            "enabled": "فعال",
-            "mode": "حالت زمان",
-            "percent": "درصد",
-            "seconds": "ثانیه"
+            "enabled": "فعال"
           }
         },
         "download-playlist": "دانلود فهرست پخش",
@@ -566,9 +539,6 @@
         "skip-existing": "رد کردن فایل‌های موجود"
       },
       "name": "دانلودر",
-      "renderer": {
-        "can-not-update-progress": "امکان به‌روزرسانی پیشرفت نیست"
-      },
       "templates": {
         "button": "دانلود"
       }
@@ -599,16 +569,6 @@
     "lumiastream": {
       "description": "Lumia Stream افزودن پشتیبانی از",
       "name": "Lumia Stream [بتا]"
-    },
-    "lyrics-genius": {
-      "description": "افزودن متن ترانه پشتیبان برای اکثر ترانه ها",
-      "menu": {
-        "romanized-lyrics": "الفبای لاتین برای آهنگ‌هایی با الفبای شرقی (فینگلیش)"
-      },
-      "name": "Genius متن آهنگ",
-      "renderer": {
-        "fetched-lyrics": "بازیابی شد Genius متن ترانه توسط"
-      }
     },
     "music-together": {
       "description": "اشتراک‌گذاری فهرست پخش با دیگران. وقتی میزبان آهنگی را پخش می‌کند، همه بقیه همان آهنگ را می‌شنوند",
@@ -642,7 +602,6 @@
       },
       "name": "Music Together [بتا]",
       "toast": {
-        "add-song-failed": "افزودن آهنگ با شکست مواجه شد",
         "closed": "بسته شد Music Together",
         "disconnected": "Music Together قطع اتصال",
         "host-failed": "با شکست مواجه شد Music Together میزبانی",
@@ -651,7 +610,6 @@
         "join-failed": "با شکست مواجه شد Music Together پیوستن به",
         "joined": "پیوست Music Together به",
         "permission-changed": "مجوز Music Together به \"{{permission}}\" تغییر یافت",
-        "remove-song-failed": "حذف آهنگ با شکست مواجه شد",
         "user-connected": "{{name}} به Music Together پیوست",
         "user-disconnected": "{{name}} Music Together را ترک کرد"
       }
@@ -667,10 +625,6 @@
           "title": "برو به صفحه بعد"
         }
       }
-    },
-    "no-google-login": {
-      "description": "حذف دکمه‌ها و لینک‌های ورود به گوگل از رابط کاربری",
-      "name": "بدون ورود به گوگل"
     },
     "notifications": {
       "description": "نمایش اعلان هنگامی که آهنگی شروع به پخش می‌کند (اعلان‌های تعاملی در ویندوز در دسترس هستند)",
@@ -834,8 +788,7 @@
     "synced-lyrics": {
       "description": "ارائه متن ترانه‌ها به صورت هماهنگ با آهنگ‌ها، با استفاده از ارائه‌دهندگانی مانند LRClib.",
       "errors": {
-        "fetch": "⚠️هنگام بارگیری متن ترانه خطایی رخ داده است.\n\tلطفاً بعداً دوباره تلاش کنید.",
-        "not-found": "⚠️ متنی برای این ترانه پیدا نشد."
+        "fetch": "⚠️هنگام بارگیری متن ترانه خطایی رخ داده است.\n\tلطفاً بعداً دوباره تلاش کنید."
       },
       "menu": {
         "default-text-string": {
@@ -891,13 +844,7 @@
       },
       "name": "متن ترانه هماهنگ شد",
       "refetch-btn": {
-        "fetching": "در حال بارگذاری...",
         "normal": "دریافت مجدد متن ترانه"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - ممکن است متن ترانه به دلیل عدم تطابق زمان با مشکل هماهنگی مواجه شود.",
-        "inexact": "⚠️ - ممکن است متن ترانه برای این آهنگ دقیق نباشد",
-        "instrumental": "⚠️ - این آهنگ بی کلام است"
       }
     },
     "taskbar-mediacontrol": {

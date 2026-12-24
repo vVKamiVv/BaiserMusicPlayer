@@ -33,6 +33,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Bedank",
+          "relaunch": "Herbegin"
+        },
+        "detail": "Ons is jammer vir die ongerief! kies asseblief wat om te doen:"
+      },
       "hide-menu-enabled": {
         "detail": "Kieslys is versteek, gebruik 'Alt' om dit te wys (of 'Escape' as die In-Toep Kieslys gebruik word)",
         "message": "Wegsteek Kieslys is aangesit",
@@ -46,13 +53,6 @@
         "detail": "{{pluginName}} Inprop benodig n herbegin om n uitwerking te he",
         "message": "{{pluginName}} moet herbegin",
         "title": "Herbegin is vereis"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Bedank",
-          "relaunch": "Herbegin"
-        },
-        "detail": "Ons is jammer vir die ongerief! kies asseblief wat om te doen:"
       },
       "update-available": {
         "buttons": {

@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Dil",
+          "relaunch": "Rinis"
+        },
+        "detail": "Na vjen keq për shqetësimin! Ju lutemi zgjidhni çfarë të bëhet:"
+      },
       "hide-menu-enabled": {
         "detail": "Menuja është e fshehur, përdorni 'Alt' për ta shfaqur (ose 'Escape' nëse përdorni Menunë brenda aplikacionit)",
         "message": "Fshehja e menusë është aktivizuar",
@@ -56,13 +63,6 @@
         "detail": "\"{{pluginName}}\" kërkon një restart që të hyjë në fuqi",
         "message": "\"{{pluginName}}\" kerkon restart",
         "title": "Kërkohet Rinisja"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Dil",
-          "relaunch": "Rinis"
-        },
-        "detail": "Na vjen keq për shqetësimin! Ju lutemi zgjidhni çfarë të bëhet:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Nëse luan një reklamë, e hesht zërin dhe e vendos shpejtësinë e luajtjes në 16x",
-      "name": "Përshpejtimi i reklamave"
-    },
     "album-actions": {
       "description": "Shton butonat \"Nuk më pëlqen\", \"Nuk e pëlqej\", \"Pëlqej\" dhe \"E pëlqej\" për t'i zbatuar këto në të gjitha këngët në një playlist ose album",
       "name": "Veprimet e albumit"

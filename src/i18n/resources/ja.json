@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "閉じる",
+          "relaunch": "再起動"
+        },
+        "detail": "ご不便をおかけして申し訳ございません! 何をするか選んでください:"
+      },
       "hide-menu-enabled": {
         "detail": "メニューは非表示です。'Alt'で表示します。(アプリ内メニューには'Escape'を使用します)",
         "message": "メニューの非表示が有効です",
@@ -56,13 +63,6 @@
         "detail": "プラグイン ”{{pluginName}}” を有効にするには再起動が必要です",
         "message": "”{{pluginName}}”は再起動が必要です",
         "title": "再起動が必要"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "閉じる",
-          "relaunch": "再起動"
-        },
-        "detail": "ご不便をおかけして申し訳ございません! 何をするか選んでください:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "広告が再生されると、自動的にミュートされ、再生速度が16倍に設定されます",
-      "name": "広告のスピードを上げる"
-    },
     "album-actions": {
       "description": "「Undislike（嫌いではない）」「Dislike（嫌い）」「Like（好き）」「Unlike（好きではない）」ボタンを追加し、プレイリストやアルバム内のすべての曲にこれらを適用します",
       "name": "アルバムアクション"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "認証プロキシサービスの利用サポート",
       "menu": {
-        "disable": "プロキシアダプターを無効にする",
-        "enable": "プロキシアダプターを有効にする",
         "hostname": {
           "label": "ホスト名"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "ナビゲーションバーを透明かつぼやけにします",
       "name": "ナビゲーションバーの曇り効果"
-    },
-    "bypass-age-restrictions": {
-      "description": "音楽プレーヤーの年齢確認をバイパスする",
-      "name": "年齢制限迂回"
     },
     "captions-selector": {
       "description": "{{applicationName}}トラック用字幕選択機",
@@ -425,10 +415,6 @@
         }
       },
       "name": "時計"
-    },
-    "compact-sidebar": {
-      "description": "サイドバーを常にコンパクトモードに設定します",
-      "name": "コンパクトなサイドバー"
     },
     "crossfade": {
       "description": "曲の間にクロスフェード効果を適用します",
@@ -522,14 +508,6 @@
             },
             "message": "ダウンロード失敗！ごめんね…",
             "title": "ダウンロード中にエラーが発生しました！"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "（{{playlistSize}}曲）",
-            "message": "プレイリスト {{playlistTitle}} をダウンロード中",
-            "title": "ダウンロード開始"
           }
         },
         "feedback": {
@@ -541,7 +519,6 @@
           "downloading": "ダウンロード中…",
           "downloading-counter": "ダウンロード中：{{current}}/{{total}}…",
           "downloading-playlist": "プレイリストをダウンロード中：\"{{playlistTitle}}\" -{{playlistSize}}曲（{{playlistId}}）",
-          "error-while-downloading": "\"{{author}}ー{{title}}\"ダウンロード中にエラー発生：{{error}}",
           "folder-already-exists": "フォルダー {{playlistFolder}}が既に存在します",
           "getting-playlist-info": "プレイリスト情報を取得中…",
           "loading": "ロード中…",
@@ -567,11 +544,7 @@
             "title": "保存するタイミング"
           },
           "submenu": {
-            "advanced": "高度な設定",
-            "enabled": "有効",
-            "mode": "時間モード",
-            "percent": "パーセント",
-            "seconds": "秒"
+            "enabled": "有効"
           }
         },
         "download-playlist": "プレイリストをダウンロード",
@@ -579,9 +552,6 @@
         "skip-existing": "存在するファイルをスキップ"
       },
       "name": "ダウンローダー",
-      "renderer": {
-        "can-not-update-progress": "進捗を更新できません"
-      },
       "templates": {
         "button": "ダウンロード"
       }
@@ -612,16 +582,6 @@
     "lumiastream": {
       "description": "Lumia Streamのサポートを追加",
       "name": "Lumia Stream [ベータ]"
-    },
-    "lyrics-genius": {
-      "description": "より広い範囲の曲に歌詞を付けます",
-      "menu": {
-        "romanized-lyrics": "ローマ字歌詞"
-      },
-      "name": "Genius 歌詞",
-      "renderer": {
-        "fetched-lyrics": "Geniusから歌詞取得完了"
-      }
     },
     "music-together": {
       "description": "プレイリストを他の人と共有します。 ホストが曲を再生すると、他の全員にも同じ曲が聞こえます",
@@ -655,7 +615,6 @@
       },
       "name": "Music Together [ベータ]",
       "toast": {
-        "add-song-failed": "曲の追加に失敗しました",
         "closed": "Music Together が閉じられました",
         "disconnected": "Music Together が切断されました",
         "host-failed": "Music Together のホストに失敗しました",
@@ -664,7 +623,6 @@
         "join-failed": "Music Together に参加出来ませんでした",
         "joined": "Music Together に参加しました",
         "permission-changed": "Music Togetherの権限が \"{{permission}}\" に変更されました",
-        "remove-song-failed": "曲の削除に失敗しました",
         "user-connected": "{{name}} がMusic Togetherに参加しました",
         "user-disconnected": "{{name}} がMusic Togetherを退出しました"
       }
@@ -680,10 +638,6 @@
           "title": "次のページに進みます"
         }
       }
-    },
-    "no-google-login": {
-      "description": "インターフェースからGoogleのログインボタンとリンクを削除",
-      "name": "No Google Login"
     },
     "notifications": {
       "description": "曲の再生開始時に通知を表示する(Windowsではインタラクティブ通知が利用可能)",
@@ -847,8 +801,7 @@
     "synced-lyrics": {
       "description": "LRClibのようなプロバイダを使って、楽曲に同期した歌詞を使用する。",
       "errors": {
-        "fetch": "⚠️ \t歌詞の取得中にエラーが発生しました。\n\t後でもう一度お試しください。",
-        "not-found": "⚠️ この曲の歌詞は見つかりませんでした。"
+        "fetch": "⚠️ \t歌詞の取得中にエラーが発生しました。\n\t後でもう一度お試しください。"
       },
       "menu": {
         "convert-chinese-character": {
@@ -922,13 +875,7 @@
       },
       "name": "歌詞を同期",
       "refetch-btn": {
-        "fetching": "取得中...",
         "normal": "歌詞を再取得"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - タイミングが合わないため、歌詞が同期されていない可能性があります。",
-        "inexact": "⚠️ - この曲の歌詞は正確ではないかもしれません",
-        "instrumental": "⚠️ - これは演奏のみの曲です"
       }
     },
     "taskbar-mediacontrol": {

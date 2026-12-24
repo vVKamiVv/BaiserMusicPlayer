@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Прекратяване",
+          "relaunch": "Повторно стартиране"
+        },
+        "detail": "Съжаляваме за неудобството! Моля, изберете какво да направите:"
+      },
       "hide-menu-enabled": {
         "detail": "Менюто е скрито. Използвайте \"Alt\", за да го покажете, или \"Escape\", ако използвате менюто в приложението",
         "message": "\"Скриване на менюто\" е активирано",
@@ -56,13 +63,6 @@
         "detail": "\"{{pluginName}}\" плъгинът изисква рестартиране, за да влезе в сила",
         "message": "\"{{pluginName}}\" трябва да рестартира",
         "title": "Изисква се рестартиране"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Прекратяване",
-          "relaunch": "Повторно стартиране"
-        },
-        "detail": "Съжаляваме за неудобството! Моля, изберете какво да направите:"
       },
       "update-available": {
         "buttons": {
@@ -202,10 +202,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Ако се пусне реклама, заглушава аудиото и задава скорост на възпроизвеждане 16x",
-      "name": "Ускоряване на рекламите"
-    },
     "album-actions": {
       "description": "Добавя бутони „Не харесвам“, „Харесвам“, „Харесано“ и „Премахване на харесване“, за да приложите това към всички песни в плейлист или албум",
       "name": "Действия за албум"
@@ -324,8 +320,6 @@
     "auth-proxy-adapter": {
       "description": "Поддръжка за използване на услуги за удостоверяване чрез прокси",
       "menu": {
-        "disable": "Деактивирай адаптера за удостоверяване чрез прокси",
-        "enable": "Активирай адаптера за удостоверяване чрез прокси",
         "hostname": {
           "label": "Име на хост"
         },
@@ -348,10 +342,6 @@
     "blur-nav-bar": {
       "description": "Прави навигационната лента прозрачна и размазана",
       "name": "Размазанa навигационна лента"
-    },
-    "bypass-age-restrictions": {
-      "description": "Избягване на възрастова верификация на Music Player",
-      "name": "Избягване на възрастови ограничения"
     },
     "captions-selector": {
       "description": "Избор на надписи за аудио тракове в {{applicationName}}",
@@ -396,10 +386,6 @@
         "auto-cast-on-startup": "Автоматично предаване към последното устройство при стартиране"
       },
       "name": "Google Cast"
-    },
-    "compact-sidebar": {
-      "description": "Винаги настройвай страничната лента в компактен режим",
-      "name": "Компактна странична лента"
     },
     "crossfade": {
       "description": "Плавно преминаване през песните",
@@ -493,14 +479,6 @@
             },
             "message": "Ох! Извинявайте, изтеглянето не успя…",
             "title": "Грешка при изтегляне!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "ОК"
-            },
-            "detail": "({{playlistSize}} песни)",
-            "message": "Изтегляне на плейлист {{playlistTitle}}",
-            "title": "Изтеглянето започна"
           }
         },
         "feedback": {
@@ -512,7 +490,6 @@
           "downloading": "Изтегляне…",
           "downloading-counter": "Изтегляне {{current}}/{{total}}…",
           "downloading-playlist": "Изтегляне на плейлист \"{{playlistTitle}}\" - {{playlistSize}} песни ({{playlistId}})",
-          "error-while-downloading": "Грешка при изтегляне на \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Папката {{playlistFolder}} вече съществува",
           "getting-playlist-info": "Получаване на информация за плейлист…",
           "loading": "Зареждане…",
@@ -538,11 +515,7 @@
             "title": "Конфигурирайте кога да изтеглите"
           },
           "submenu": {
-            "advanced": "Разширени настройки",
-            "enabled": "Активирано",
-            "mode": "Режим на време",
-            "percent": "Процент",
-            "seconds": "Секунди"
+            "enabled": "Активирано"
           }
         },
         "download-playlist": "Изтегляне на плейлист",
@@ -550,9 +523,6 @@
         "skip-existing": "Пропусни съществуващите файлове"
       },
       "name": "Изтегляч",
-      "renderer": {
-        "can-not-update-progress": "Не може да се актуализира напредъкът"
-      },
       "templates": {
         "button": "Изтегляне"
       }
@@ -583,16 +553,6 @@
     "lumiastream": {
       "description": "Добавя поддръжка за Lumia Stream",
       "name": "Lumia Stream [Бета]"
-    },
-    "lyrics-genius": {
-      "description": "Добавя поддръжка за текстове за повечето песни",
-      "menu": {
-        "romanized-lyrics": "Романизирани текстове"
-      },
-      "name": "Текстове от Genius",
-      "renderer": {
-        "fetched-lyrics": "Изтеглени текстове от Genius"
-      }
     },
     "music-together": {
       "description": "Сподели плейлист с други. Когато хостът пусне песен, всички останали ще чуят същата песен",
@@ -626,7 +586,6 @@
       },
       "name": "Music Together [Бета]",
       "toast": {
-        "add-song-failed": "Неуспешно добавяне на песен",
         "closed": "Music Together е затворена",
         "disconnected": "Music Together е прекъсната",
         "host-failed": "Неуспешно хостване на Music Together",
@@ -635,7 +594,6 @@
         "join-failed": "Неуспешно присъединяване към Music Together",
         "joined": "Присъединен към Music Together",
         "permission-changed": "Разрешението за Music Together е променено на \"{{permission}}\"",
-        "remove-song-failed": "Неуспешно премахване на песен",
         "user-connected": "{{name}} се присъедини към Music Together",
         "user-disconnected": "{{name}} напусна Music Together"
       }
@@ -651,10 +609,6 @@
           "title": "Следваща страница"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Премахни бутоните за вход с Google и връзките от интерфейса",
-      "name": "Няма вход с Google"
     },
     "notifications": {
       "description": "Показване на известие при стартиране на песен (интерактивни известия са налични за Windows)",
@@ -818,8 +772,7 @@
     "synced-lyrics": {
       "description": "Предоставя синхронизирани текстове на песни, използвайки доставчици като LRClib.",
       "errors": {
-        "fetch": "⚠️\tВъзникна грешка при извличане на текста.\n\tМоля, опитайте по-късно.",
-        "not-found": "⚠️ За тази песен не са намерени текстове."
+        "fetch": "⚠️\tВъзникна грешка при извличане на текста.\n\tМоля, опитайте по-късно."
       },
       "menu": {
         "default-text-string": {
@@ -875,13 +828,7 @@
       },
       "name": "Синхронизирани текстове",
       "refetch-btn": {
-        "fetching": "Извличане...",
         "normal": "Повторно извличане на текстовете"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Текстовете може да не са синхронизирани поради несъответствие в продължителността.",
-        "inexact": "⚠️ - Текстовете за тази песен може да не са точни",
-        "instrumental": "⚠️ - Това е инструментална песен"
       }
     },
     "taskbar-mediacontrol": {

@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Tərk et",
+          "relaunch": "Yenidən işə sal"
+        },
+        "detail": "Narahatçılıq üçün üzr istəyirik! Nə etməli olduğumuzu seçin:"
+      },
       "hide-menu-enabled": {
         "detail": "Menu gizlədildi, yenidən göstərmək üçün 'Alt' istifadə edin (Proqramiçi menu üçün 'Esc')",
         "message": "Gizlət menusu aktivləşdirildi",
@@ -56,13 +63,6 @@
         "detail": "\"{{pluginName}}\" plaginin işləməsi üçün proqramı yenidən başladın",
         "message": "\"{{pluginName}}\" üçün proqram yenidən başlamalıdır",
         "title": "Yenidən başlatmaq tələb edilir"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Tərk et",
-          "relaunch": "Yenidən işə sal"
-        },
-        "detail": "Narahatçılıq üçün üzr istəyirik! Nə etməli olduğumuzu seçin:"
       },
       "update-available": {
         "buttons": {
@@ -177,10 +177,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Reklam çıxarsa səssizə al və oynanış sürətini 16 dəfə artır",
-      "name": "Reklam Oynanış Sürətini Artırmaq"
-    },
     "album-actions": {
       "description": "Bəyənməməni geri alma, Bəyənməmə, Bəyənmə və Bəyənməni geri alma düymələrini bütün mahnı və albumlara tətbiq etməyi əlavə et",
       "name": "Albom Düymələri"

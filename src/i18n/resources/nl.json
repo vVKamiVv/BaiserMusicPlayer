@@ -43,6 +43,13 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Stoppen",
+          "relaunch": "Opnieuw starten"
+        },
+        "detail": "Het programma reageert niet! Kies wat u wilt doen:"
+      },
       "hide-menu-enabled": {
         "detail": "Menu is verborgen, gebruik 'Alt' om het weer te geven (of 'Escape' als u de In-App Menu gebruikt)",
         "message": "Menu verbergen is ingeschakeld",
@@ -56,13 +63,6 @@
         "detail": "\"{{pluginName}}\" plugin vereist een herstart om van kracht te worden",
         "message": "\"{{pluginName}}\" moet opnieuw worden opgestart",
         "title": "Herstart Vereist"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Stoppen",
-          "relaunch": "Opnieuw starten"
-        },
-        "detail": "Het programma reageert niet! Kies wat u wilt doen:"
       },
       "update-available": {
         "buttons": {
@@ -203,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Bij het afspelen van een advertentie wordt het geluid gedempt en wordt de afspeelsnelheid wordt verhoogd naar 16x",
-      "name": "Advertenties versnellen"
-    },
     "album-actions": {
       "description": "Voegt niet-Niet Leuk, Niet Leuk, Leuk, niet-Leuk knoppen toe om dit toe te passen op alle nummers in een afspeellijst of album",
       "name": "Albumacties"
@@ -342,8 +338,6 @@
     "auth-proxy-adapter": {
       "description": "Ondersteuning voor het gebruik van authenticatie proxy diensten",
       "menu": {
-        "disable": "Proxy adapter uitschakelen",
-        "enable": "Proxy adapter inschakelen",
         "hostname": {
           "label": "Hostnaam"
         },
@@ -366,10 +360,6 @@
     "blur-nav-bar": {
       "description": "Maakt de navigatiebalk transparant en wazig",
       "name": "Vervagen Navigatiebalk"
-    },
-    "bypass-age-restrictions": {
-      "description": "Omzeil de leeftijdsverificatie van Music Player",
-      "name": "Leeftijdsbeperkingen Omzeilen"
     },
     "captions-selector": {
       "description": "Ondertitelkeuze voor {{applicationName}}-audiotracks",
@@ -425,10 +415,6 @@
         }
       },
       "name": "Klok"
-    },
-    "compact-sidebar": {
-      "description": "Stel de zijbalk altijd in op compacte modus",
-      "name": "Compacte Zijbalk"
     },
     "crossfade": {
       "description": "Vervagen tussen nummers",
@@ -522,14 +508,6 @@
             },
             "message": "Excuses, de download is mislukt…",
             "title": "Er is een fout opgetreden tijdens het downloaden!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "Oké"
-            },
-            "detail": "({{playlistSize}} nummers)",
-            "message": "Afspeellijst \"{{playlistTitle}}\" aan het downloaden",
-            "title": "Download is gestart"
           }
         },
         "feedback": {
@@ -541,7 +519,6 @@
           "downloading": "Aan het downloaden…",
           "downloading-counter": "{{current}}/{{total}} aan het downloaden…",
           "downloading-playlist": "Afspeellijst \"{{playlistTitle}}\" {{playlistId}} aan het downloaden ({{playlistSize}} nummers)",
-          "error-while-downloading": "Er is een fout opgetreden tijdens het downloaden van \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "De map \"{{playlistFolder}}\" bestaat al",
           "getting-playlist-info": "Afspeellijst informatie ophalen…",
           "loading": "Laden…",
@@ -567,11 +544,7 @@
             "title": "Configureren wanneer te downloaden"
           },
           "submenu": {
-            "advanced": "Geavanceerd",
-            "enabled": "Ingeschakeld",
-            "mode": "Tijd-modus",
-            "percent": "Procent",
-            "seconds": "Seconden"
+            "enabled": "Ingeschakeld"
           }
         },
         "download-playlist": "Afspeellijst downloaden",
@@ -579,9 +552,6 @@
         "skip-existing": "Bestaande bestanden overslaan"
       },
       "name": "Downloader",
-      "renderer": {
-        "can-not-update-progress": "Kan de voortgang niet bijwerken"
-      },
       "templates": {
         "button": "Download"
       }
@@ -612,16 +582,6 @@
     "lumiastream": {
       "description": "Voegt ondersteuning voor Lumia Stream toe",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Voegt songtekstondersteuning toe voor de meeste nummers",
-      "menu": {
-        "romanized-lyrics": "Geromaniseerde Teksten"
-      },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "Teksten opgehaald voor Genius"
-      }
     },
     "music-together": {
       "description": "Deel een afspeellijst met anderen. Wanneer de host een nummer afspeelt, hoort iedereen hetzelfde nummer",
@@ -655,7 +615,6 @@
       },
       "name": "Music Samen [Beta]",
       "toast": {
-        "add-song-failed": "Toevoegen van nummer mislukt",
         "closed": "Music Samen gesloten",
         "disconnected": "Music Samen verbroken",
         "host-failed": "Hosten van Music Samen mislukt",
@@ -664,7 +623,6 @@
         "join-failed": "Aansluiten bij Music Samen mislukt",
         "joined": "Music Samen toegetreden",
         "permission-changed": "Music Samen machtiging gewijzigd naar \"{{permission}}\"",
-        "remove-song-failed": "Verwijderen van nummer mislukt",
         "user-connected": "{{name}} heeft Music Samen toegetreden",
         "user-disconnected": "{{name}} heeft Music Samen verlaten"
       }
@@ -680,10 +638,6 @@
           "title": "Ga naar de volgende pagina"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Verwijder Google aanmeldknoppen en -links uit de interface",
-      "name": "Geen Google Aanmelding"
     },
     "notifications": {
       "description": "Toont een melding wanneer een nummer begint te spelen (interactieve meldingen zijn beschikbaar op Windows)",
@@ -847,8 +801,7 @@
     "synced-lyrics": {
       "description": "Biedt gesynchroniseerde songteksten voor nummers, met behulp van providers zoals LRClib.",
       "errors": {
-        "fetch": "⚠️\tEr is een fout opgetreden bij het ophalen van de songtekst.\n\tProbeer het later opnieuw.",
-        "not-found": "⚠️ Er is geen songtekst gevonden voor dit nummer."
+        "fetch": "⚠️\tEr is een fout opgetreden bij het ophalen van de songtekst.\n\tProbeer het later opnieuw."
       },
       "menu": {
         "convert-chinese-character": {
@@ -922,13 +875,7 @@
       },
       "name": "Gesynchroniseerde songteksten",
       "refetch-btn": {
-        "fetching": "Ophalen...",
         "normal": "Songteksten opnieuw ophalen"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - De songteksten zijn mogelijk niet synchroon vanwege een niet-overeenkomende duur.",
-        "inexact": "⚠️ - De songtekst van dit nummer is mogelijk niet exact",
-        "instrumental": "⚠️ - Dit is een instrumentaal nummer"
       }
     },
     "taskbar-mediacontrol": {

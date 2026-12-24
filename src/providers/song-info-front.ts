@@ -1,14 +1,8 @@
-import { LikeType, type GetState } from '@/types/datahost-get-state';
-
 import { singleton } from './decorators';
-import {
-  getLikeStatus,
-  getRepeatMode,
-  getVolume,
-  watchPlayerState,
-} from './player-ui';
+import { getRepeatMode, getVolume, watchPlayerState } from './player-ui';
 
 import type { SongInfo } from './song-info';
+import type { GetState } from '@/types/datahost-get-state';
 import type { MusicPlayer } from '@/types/music-player';
 import type {
   AlbumDetails,
@@ -110,48 +104,6 @@ export const setupRepeatChangedListener = singleton(() => {
   );
 });
 
-const mapLikeStatus = (status: string | null): LikeType =>
-  Object.values(LikeType).includes(status as LikeType)
-    ? (status as LikeType)
-    : LikeType.Indifferent;
-
-const LIKE_STATUS_ATTRIBUTE = 'like-status';
-
-export const setupLikeChangedListener = singleton(() => {
-  const likeDislikeObserver = new MutationObserver((mutations) => {
-    window.ipcRenderer.send(
-      'peard:like-changed',
-      mapLikeStatus(
-        (mutations[0].target as HTMLElement)?.getAttribute?.(
-          LIKE_STATUS_ATTRIBUTE,
-        ),
-      ),
-    );
-  });
-  const likeButtonRenderer = document.querySelector('#like-button-renderer');
-  if (likeButtonRenderer) {
-    likeDislikeObserver.observe(likeButtonRenderer, {
-      attributes: true,
-      attributeFilter: [LIKE_STATUS_ATTRIBUTE],
-    });
-
-    // Emit the initial value as well; as it's persistent between launches.
-    window.ipcRenderer.send(
-      'peard:like-changed',
-      mapLikeStatus(likeButtonRenderer.getAttribute?.(LIKE_STATUS_ATTRIBUTE)),
-    );
-    return;
-  }
-
-  // New player UI: like status lives in the store, keyed by video id.
-  watchPlayerState(
-    document,
-    () => getLikeStatus(),
-    (status) => window.ipcRenderer.send('peard:like-changed', status),
-  );
-  window.ipcRenderer.send('peard:like-changed', getLikeStatus());
-});
-
 export const setupVolumeChangedListener = singleton((api: MusicPlayer) => {
   const sendVolume = () =>
     window.ipcRenderer.send('peard:volume-changed', {
@@ -171,15 +123,12 @@ export const setupShuffleChangedListener = singleton(() => {
   const playerBar = document.querySelector('ytmusic-player-bar');
 
   if (!playerBar) {
-    const supported = watchPlayerState(
+    watchPlayerState(
       document,
       (state) => state.queue.shuffleEnabled,
       (shuffleEnabled) =>
         window.ipcRenderer.send('peard:shuffle-changed', shuffleEnabled),
     );
-    if (!supported) {
-      window.ipcRenderer.send('peard:shuffle-changed-supported', false);
-    }
     return;
   }
 
@@ -264,10 +213,6 @@ const findQueueTitle = (
 export const setupSongInfo = (api: MusicPlayer) => {
   window.ipcRenderer.on('peard:setup-time-changed-listener', () => {
     setupTimeChangedListener();
-  });
-
-  window.ipcRenderer.on('peard:setup-like-changed-listener', () => {
-    setupLikeChangedListener();
   });
 
   window.ipcRenderer.on('peard:setup-repeat-changed-listener', () => {

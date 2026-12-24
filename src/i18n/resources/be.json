@@ -20,6 +20,12 @@
       }
     },
     "dialog": {
+      "crashed": {
+        "buttons": {
+          "quit": "Выйсці",
+          "relaunch": "Перазапусціць"
+        }
+      },
       "need-to-restart": {
         "buttons": {
           "later": "Пазней",
@@ -28,12 +34,6 @@
         "detail": "\"{{pluginName}}\" патрабуе перазапуску, каб змены ўступілі ў сілу",
         "message": "\"{{pluginName}}\" патрабуе перазапуску",
         "title": "Патрабуецца перазапуск"
-      },
-      "crashed": {
-        "buttons": {
-          "quit": "Выйсці",
-          "relaunch": "Перазапусціць"
-        }
       },
       "update-available": {
         "buttons": {
