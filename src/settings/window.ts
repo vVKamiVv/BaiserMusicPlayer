@@ -224,6 +224,27 @@ export const updateSettings = async () => {
 export const isSettingsFocused = () =>
   [settingsWindow, quickWindow].some((win) => win?.isFocused());
 
+export const webPreferencesFor = (page: string): Electron.WebPreferences => ({
+  additionalArguments: [`--page=${page}`],
+  contextIsolation: true,
+  preload: path.join(__dirname, '..', 'preload', 'settings.cjs'),
+  sandbox: true,
+});
+
+export const loadPage = (webContents: Electron.WebContents) => {
+  webContents.on('will-navigate', (event) => event.preventDefault());
+  webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+
+  setupThemes({ webContents }, false);
+
+  // The preload script fills the page. Nothing else may run in it. The fonts are for themes.
+  const html =
+    '<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; font-src https://fonts.gstatic.com"></head><body></body></html>';
+  webContents.loadURL(
+    `data:text/html;charset=utf-8,${encodeURIComponent(html)}`,
+  );
+};
+
 /** A window with our page. Only it can send these messages, YouTube's page can't. */
 export const createWindow = (
   options: Electron.BrowserWindowConstructorOptions,
@@ -234,12 +255,7 @@ export const createWindow = (
     show: false,
     fullscreenable: false,
     ...options,
-    webPreferences: {
-      additionalArguments: [`--page=${page}`],
-      contextIsolation: true,
-      preload: path.join(__dirname, '..', 'preload', 'settings.cjs'),
-      sandbox: true,
-    },
+    webPreferences: webPreferencesFor(page),
   });
   win.removeMenu();
   windows.add(win);
@@ -275,15 +291,7 @@ export const createWindow = (
 
   // An entry can change back by itself, such as after a cancelled question
   win.on('focus', updateSettings);
-  win.webContents.on('will-navigate', (event) => event.preventDefault());
-  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
-
-  setupThemes(win, false);
-
-  // The preload script fills the page. Nothing else may run in it. The fonts are for themes.
-  const html =
-    '<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; font-src https://fonts.gstatic.com"></head><body></body></html>';
-  win.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
+  loadPage(win.webContents);
   return win;
 };
 

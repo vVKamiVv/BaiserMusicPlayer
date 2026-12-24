@@ -93,6 +93,11 @@
         "title": "Update Ready"
       }
     },
+    "find": {
+      "close": "Close",
+      "next": "Next match",
+      "previous": "Previous match"
+    },
     "menu": {
       "about": "About",
       "navigation": {
@@ -204,6 +209,7 @@
       "view": {
         "label": "View",
         "submenu": {
+          "find": "Find in page",
           "force-reload": "Force Reload",
           "reload": "Reload",
           "reset-zoom": "Actual Size",

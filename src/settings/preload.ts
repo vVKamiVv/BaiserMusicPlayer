@@ -4,6 +4,7 @@
 import { ipcRenderer } from 'electron';
 
 import { el, switchBox } from './elements';
+import { showFind } from './find-page';
 import style from './style.css?inline';
 import { showWelcome } from './welcome-page';
 
@@ -392,6 +393,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     .find((argument) => argument.startsWith('--page='))
     ?.slice('--page='.length);
   if (page === 'welcome') return showWelcome();
+  if (page === 'find') return showFind();
   const render =
     page === 'popup' ? createQuickMenu() : createSettings(page as PageId);
 

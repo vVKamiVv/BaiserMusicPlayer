@@ -60,6 +60,7 @@ import {
 } from '@/providers/protocol-handler';
 import { commandFromLink } from '@/providers/protocol-link';
 import { setupSongInfo } from '@/providers/song-info';
+import { setupFind } from '@/settings/find';
 import { openWelcome } from '@/settings/welcome';
 import { isSettingsFocused, setupSettings } from '@/settings/window';
 import { setupThemes } from '@/themes';
@@ -814,6 +815,7 @@ app.whenReady().then(async () => {
   await setApplicationMenu(mainWindow);
   await refreshMenu(mainWindow);
   await setupSettings(mainWindow, () => refreshMenu(mainWindow!));
+  setupFind(mainWindow);
   setUpTray(app, mainWindow);
   if (config.isFirstStart) openWelcome(mainWindow, true);
 

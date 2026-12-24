@@ -21,6 +21,7 @@ import { restart } from './providers/app-controls';
 import { startingPages } from './providers/extracted-data';
 import { continuesSong } from './providers/last-song';
 import promptOptions from './providers/prompt-options';
+import { openFind } from './settings/find';
 import { openWelcome } from './settings/welcome';
 import {
   openQuickMenu,
@@ -651,6 +652,14 @@ export const mainMenuTemplate = async (
         {
           label: t('main.menu.view.submenu.force-reload'),
           role: 'forceReload',
+        },
+        { type: 'separator' },
+        {
+          label: t('main.menu.view.submenu.find'),
+          accelerator: 'CmdOrCtrl+F',
+          // setupFind listens to the keys, so YouTube Music doesn't get them
+          registerAccelerator: false,
+          click: openFind,
         },
         { type: 'separator' },
         {

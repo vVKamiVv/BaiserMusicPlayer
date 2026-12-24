@@ -98,8 +98,10 @@ export const openThemesFolder = async () => {
  * windows of BMP only follow the themes that come with it: the rest are made
  * for YouTube Music's page, and can make another one unreadable.
  */
-export const setupThemes = (win: BrowserWindow, isYouTube = true) => {
-  const { webContents } = win;
+export const setupThemes = (
+  { webContents }: Pick<BrowserWindow, 'webContents'>,
+  isYouTube = true,
+) => {
   const applied = new Map<string, Promise<string | undefined>>();
 
   const read = (file: string) => {
@@ -144,5 +146,5 @@ export const setupThemes = (win: BrowserWindow, isYouTube = true) => {
   const stop = config.watch(() => {
     if (!webContents.isDestroyed() && webContents.getURL()) update();
   });
-  win.on('closed', stop);
+  webContents.once('destroyed', stop);
 };
