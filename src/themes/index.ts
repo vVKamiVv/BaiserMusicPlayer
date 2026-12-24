@@ -22,13 +22,21 @@ const themesFolder = path.join(app.getPath('userData'), 'themes');
  */
 const locate = (file: string) => path.resolve(themesFolder, file);
 
-const getActive = (): string[] => config.get('options.themes') ?? [];
+/** Someone can have edited the config by hand */
+const getActive = (): string[] => {
+  const themes: unknown = config.get('options.themes');
+  return Array.isArray(themes)
+    ? themes.filter((file) => typeof file === 'string')
+    : [];
+};
 
 /** Ours, the files in our folder, and active ones from elsewhere */
 export const listThemes = () => {
   const own = fs.existsSync(themesFolder)
     ? fs
-        .readdirSync(themesFolder)
+        .readdirSync(themesFolder, { withFileTypes: true })
+        .filter((entry) => !entry.isDirectory())
+        .map(({ name }) => name)
         .filter((name) => name.toLowerCase().endsWith('.css'))
     : [];
   const active = getActive();
@@ -58,9 +66,9 @@ const addTheme = (source: string) => {
       return file;
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
-      // The same theme once more
+      // The same theme once more. Windows and macOS find it as blue.css too
       if (fs.readFileSync(source).equals(fs.readFileSync(target))) {
-        return file;
+        return path.basename(fs.realpathSync.native(target));
       }
     }
   }
@@ -71,7 +79,13 @@ export const importThemes = async (win: BrowserWindow) => {
     filters: [{ name: 'CSS Files', extensions: ['css'] }],
     properties: ['openFile', 'multiSelections'],
   });
-  for (const file of filePaths) setTheme(addTheme(file), true);
+  for (const file of filePaths) {
+    try {
+      setTheme(addTheme(file), true);
+    } catch (error) {
+      dialog.showErrorBox(path.basename(file), String(error));
+    }
+  }
 };
 
 export const openThemesFolder = async () => {

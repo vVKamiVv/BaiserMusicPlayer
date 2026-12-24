@@ -43,11 +43,12 @@ test('Themes switch on and off without a restart', async () => {
           .filter(({ type }) => type === 'checkbox')
           .map(({ label, checked }) => `${label}: ${checked}`);
       }, click);
-    const importFile = (file) =>
+    const importFile = (...files) =>
       app
-        .evaluate(({ dialog }, file) => {
-          dialog.showOpenDialog = () => Promise.resolve({ filePaths: [file] });
-        }, file)
+        .evaluate(({ dialog }, filePaths) => {
+          dialog.showOpenDialog = () => Promise.resolve({ filePaths });
+          dialog.showErrorBox = (title) => (globalThis.importError = title);
+        }, files)
         .then(() => themes('Import custom CSS file'));
 
     await expect
@@ -68,9 +69,11 @@ test('Themes switch on and off without a restart', async () => {
     await themes('Baiser Nocturne');
     await expect.poll(background).toBe(plain);
 
-    // An import is added, and applies at once
-    await importFile(source);
+    // An import is added, and applies at once. One that fails says so, and
+    // doesn't stop the others
+    await importFile(path.join(profile, 'Gone.css'), source);
     await expect.poll(shown).toBe('blue');
+    expect(await app.evaluate(() => globalThis.importError)).toBe('Gone.css');
     await expect.poll(() => themes()).toEqual([own, 'Blue: true']);
 
     // Another theme of the same name doesn't replace the first one
