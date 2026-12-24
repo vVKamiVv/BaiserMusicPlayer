@@ -1,7 +1,11 @@
 import { t } from '@/i18n';
 import { createPlugin } from '@/utils';
 
-import { onRendererLoad, onRendererUnload } from './renderer';
+import {
+  onRendererConfigChange,
+  onRendererLoad,
+  onRendererUnload,
+} from './renderer';
 
 export type SkipSilencesPluginConfig = {
   enabled: boolean;
@@ -16,8 +20,23 @@ export default createPlugin({
     enabled: false,
     onlySkipBeginning: false,
   } as SkipSilencesPluginConfig,
+  menu: async ({ getConfig, setConfig }) => {
+    const config = await getConfig();
+
+    return [
+      {
+        label: t('plugins.skip-silences.menu.only-skip-beginning'),
+        type: 'checkbox',
+        checked: config.onlySkipBeginning,
+        click(item) {
+          setConfig({ onlySkipBeginning: item.checked });
+        },
+      },
+    ];
+  },
   renderer: {
     start: onRendererLoad,
     stop: onRendererUnload,
+    onConfigChange: onRendererConfigChange,
   },
 });

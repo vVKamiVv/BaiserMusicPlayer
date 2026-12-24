@@ -71,6 +71,10 @@ export const onRendererLoad = async ({
   });
 };
 
+export const onRendererConfigChange = (newConfig: SkipSilencesPluginConfig) => {
+  config = newConfig;
+};
+
 export const onRendererUnload = () => {
   document.removeEventListener('peard:audio-can-play', audioCanPlayListener);
   stopChecking?.();
