@@ -44,7 +44,7 @@ export const fitTiming = (heard: HeardLine[], rate: number): Timing => {
   return { rate, start: heardAt - time * rate };
 };
 
-const formatTime = (ms: number) => {
+export const formatTime = (ms: number) => {
   const total = Math.max(0, Math.round(ms / 10));
   return [Math.floor(total / 6000), Math.floor(total / 100) % 60, total % 100]
     .map((part) => part.toString().padStart(2, '0'))

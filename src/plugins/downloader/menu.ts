@@ -304,6 +304,14 @@ export const onMenu = async (
       },
     },
     {
+      label: t('plugins.downloader.menu.save-lyrics'),
+      type: 'checkbox',
+      checked: config.saveLyrics,
+      click(item) {
+        setConfig({ saveLyrics: item.checked });
+      },
+    },
+    {
       label: t('plugins.downloader.menu.show-progress'),
       type: 'checkbox',
       checked: config.showProgress ?? true,

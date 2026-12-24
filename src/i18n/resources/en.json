@@ -661,6 +661,7 @@
           "title": "Playlist item limit"
         },
         "presets": "Presets",
+        "save-lyrics": "Save lyrics in the file",
         "show-progress": "Show download progress",
         "skip-existing": "Skip existing files"
       },

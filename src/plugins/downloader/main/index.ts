@@ -42,6 +42,7 @@ import {
 import { LoggerPrefix } from '@/utils';
 
 import { fetchFFmpegCore } from './ffmpeg-core';
+import { findLyrics, getLyricsArgs, getLyricsTags } from './lyrics';
 import {
   attachWindow,
   clearFinishedTasks,
@@ -75,6 +76,7 @@ import {
 } from '../types';
 
 import type { DownloaderPluginConfig } from '../index';
+import type { LyricResult } from '@/plugins/synced-lyrics/types';
 import type { BackendContext } from '@/types/contexts';
 import type { GetPlayerResponse } from '@/types/get-player-response';
 import type {
@@ -84,7 +86,10 @@ import type {
   WebPoSignalOutput,
 } from 'bgutils-js/shared-types';
 
-type CustomSongInfo = SongInfo & { trackId?: string };
+type CustomSongInfo = SongInfo & {
+  trackId?: string;
+  lyrics?: LyricResult | null;
+};
 
 /**
  * A failure that repeating cannot fix, such as an unplayable video. Everything
@@ -818,6 +823,10 @@ async function downloadSongUnsafe(request: SongRequest, taskId: string) {
   }
 
   throwIfCancelled(taskId);
+  // Looked up while the song is downloading
+  const lyrics = config.saveLyrics
+    ? findLyrics({ ...metadata, alternativeTitle: fullTitle }, netFetch)
+    : null;
   const stream = await info.download(downloadOptions);
 
   console.info(
@@ -838,6 +847,7 @@ async function downloadSongUnsafe(request: SongRequest, taskId: string) {
     stream: iterableStream,
     extension: targetFileExtension,
     metadata,
+    lyrics,
     presetFfmpegArgs: presetSetting?.ffmpegArgs ?? [],
     contentLength: format.content_length ?? 0,
     taskId,
@@ -904,6 +914,7 @@ async function iterableStreamToProcessedUint8Array({
   stream,
   extension,
   metadata,
+  lyrics,
   presetFfmpegArgs,
   contentLength,
   taskId,
@@ -912,6 +923,7 @@ async function iterableStreamToProcessedUint8Array({
   stream: AsyncGenerator<Uint8Array, void>;
   extension: string;
   metadata: CustomSongInfo;
+  lyrics: Promise<LyricResult | null> | null;
   presetFfmpegArgs: string[];
   contentLength: number;
   taskId: string;
@@ -927,6 +939,7 @@ async function iterableStreamToProcessedUint8Array({
   const safeVideoName = randomBytes(32).toString('hex');
 
   const chunks = await downloadChunks(stream, contentLength, taskId, feedback);
+  metadata.lyrics = await lyrics;
 
   return await ffmpegMutex.runExclusive(async () => {
     throwIfCancelled(taskId);
@@ -1029,6 +1042,10 @@ async function writeID3(buffer: Buffer, metadata: CustomSongInfo) {
 
   if (metadata.trackId) {
     tags.trackNumber = metadata.trackId;
+  }
+
+  if (metadata.lyrics) {
+    Object.assign(tags, getLyricsTags(metadata.lyrics));
   }
 
   return NodeID3.write(tags, buffer);
@@ -1311,6 +1328,7 @@ function getFFmpegMetadataArgs(metadata: CustomSongInfo) {
     ...(metadata.album ? ['-metadata', `album=${metadata.album}`] : []),
     ...(metadata.url ? ['-metadata', `comment=${metadata.url}`] : []),
     ...(metadata.trackId ? ['-metadata', `track=${metadata.trackId}`] : []),
+    ...(metadata.lyrics ? getLyricsArgs(metadata.lyrics) : []),
   ];
 }
 
