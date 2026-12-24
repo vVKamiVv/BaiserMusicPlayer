@@ -1,0 +1,123 @@
+/* Comes after the style of the settings window */
+body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+form {
+  display: contents;
+}
+
+main {
+  padding: 0 8px 16px 20px;
+}
+
+section ~ section {
+  margin-top: 20px;
+}
+
+h2 {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.row {
+  min-height: 44px;
+  padding: 6px 14px;
+}
+
+.row .text {
+  flex: 1;
+}
+
+small.note {
+  padding: 10px 14px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+}
+
+main button,
+input[type='text'] {
+  padding: 6px 12px;
+  border: 1px solid var(--bmp-line, #4a4a52);
+  border-radius: var(--bmp-radius, 8px);
+  background: var(--background);
+  color: inherit;
+  font: inherit;
+}
+
+main button:hover {
+  background: var(--hover);
+}
+
+input[type='text'] {
+  flex: 0 1 190px;
+  min-width: 0;
+}
+
+input[type='text']:user-invalid {
+  border-color: var(--gold);
+}
+
+input[type='color'] {
+  flex: none;
+  width: 56px;
+  height: 30px;
+  padding: 2px;
+  border: 1px solid var(--bmp-line, #4a4a52);
+  border-radius: var(--bmp-radius, 8px);
+  background: var(--background);
+}
+
+input[type='range'] {
+  flex: 0 1 140px;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+output {
+  flex: none;
+  width: 42px;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.warnings p,
+.error {
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  color: var(--text);
+}
+
+footer {
+  display: block;
+  padding: 8px 6px 10px;
+}
+
+footer small,
+footer .error {
+  margin: 0 14px 6px;
+}
+
+footer .buttons {
+  justify-content: flex-end;
+  padding: 4px 14px;
+}
+
+footer .cancel {
+  border-color: var(--bmp-line, #4a4a52);
+  background: none;
+  color: inherit;
+  font-weight: 400;
+}
+
+footer .cancel:hover {
+  background: var(--hover);
+}

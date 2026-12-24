@@ -41,7 +41,9 @@ import {
 } from '@/providers/song-info';
 import { LoggerPrefix } from '@/utils';
 
+import { getDownloadedSongs, rememberDownloadedSong } from './downloaded-songs';
 import { fetchFFmpegCore } from './ffmpeg-core';
+import { findLyrics, getLyricsArgs, getLyricsTags } from './lyrics';
 import {
   attachWindow,
   clearFinishedTasks,
@@ -59,8 +61,10 @@ import {
 } from './progress';
 import { enqueue, isQueued } from './queue';
 import { findSongFile, saveFile, songUrl } from './song-file';
+import { fillPattern, songFolder, type SongValues } from './song-path';
 import {
   cropMaxWidth,
+  downloadedSongsFile,
   getFolder,
   sendFeedback as sendFeedback_,
 } from './utils';
@@ -74,6 +78,7 @@ import {
 } from '../types';
 
 import type { DownloaderPluginConfig } from '../index';
+import type { LyricResult } from '@/plugins/synced-lyrics/types';
 import type { BackendContext } from '@/types/contexts';
 import type { GetPlayerResponse } from '@/types/get-player-response';
 import type {
@@ -83,7 +88,10 @@ import type {
   WebPoSignalOutput,
 } from 'bgutils-js/shared-types';
 
-type CustomSongInfo = SongInfo & { trackId?: string };
+type CustomSongInfo = SongInfo & {
+  trackId?: string;
+  lyrics?: LyricResult | null;
+};
 
 /**
  * A failure that repeating cannot fix, such as an unplayable video. Everything
@@ -105,7 +113,10 @@ interface SongRequest {
   url?: string;
   /** Target folder; falls back to the configured download folder */
   folder?: string;
+  /** Folder of the playlist, used when there is no pattern for the folders */
+  playlistFolder?: string;
   trackId?: string;
+  playlistId?: string;
   playlistTitle?: string;
   playlistIndex?: number;
   playlistSize?: number;
@@ -413,7 +424,9 @@ const defaultDownloadFolder = () =>
 
 /** Key a request is deduplicated by inside the queue */
 const requestKeyOf = (request: SongRequest) =>
-  `song:${request.id ?? request.url ?? ''}:${request.folder ?? ''}`;
+  `song:${request.id ?? request.url ?? ''}:${
+    request.playlistFolder ?? request.folder ?? ''
+  }`;
 
 /** Placeholder for the panel, until the real title is resolved */
 const taskLabelOf = (request: SongRequest) =>
@@ -470,6 +483,18 @@ const isRetryableError = (error: unknown) =>
   !(error instanceof DownloadCancelledError) &&
   !(error instanceof PermanentDownloadError);
 
+/** Notes a song of a playlist for the "only new songs" option */
+const rememberPlaylistSong = ({ id, playlistId }: SongRequest) => {
+  if (!config.onlyNewSongs || !id || !playlistId) return;
+
+  try {
+    rememberDownloadedSong(downloadedSongsFile(), playlistId, id);
+  } catch (error: unknown) {
+    // The song itself is saved, so this must not count as a failed download
+    console.error('[downloader] could not remember', id, error);
+  }
+};
+
 type DownloadOutcome = 'done' | 'cancelled' | 'error';
 
 /** Runs a download job, handles retries and reports the result to the panel */
@@ -488,6 +513,7 @@ const runSongDownload = async (
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
       try {
         await downloadSongUnsafe(request, taskId);
+        rememberPlaylistSong(request);
         retryRequests.delete(taskId);
         return 'done';
       } catch (error: unknown) {
@@ -737,11 +763,23 @@ async function downloadSongUnsafe(request: SongRequest, taskId: string) {
   metadata.trackId = request.trackId;
   metadata.url = songUrl(id);
 
-  const dir = request.folder || defaultDownloadFolder();
-  // The full title, as the clean one is the same for a song and its live version
-  const name = `${metadata.artist ? `${metadata.artist} - ` : ''}${
-    info.basic_info.title
-  }`;
+  const baseFolder = request.folder || defaultDownloadFolder();
+  const fullTitle = info.basic_info.title ?? '';
+  const values: SongValues = {
+    artist: metadata.artist,
+    album: metadata.album,
+    // The clean title is the same for a song and its live version
+    title: /[([]live[)\]]$/i.test(fullTitle) ? fullTitle : metadata.title,
+    year: getYear(info, id),
+    track: request.trackId?.padStart(2, '0'),
+    playlist: request.playlistTitle,
+  };
+  const dir = config.folderPattern
+    ? songFolder(baseFolder, config.folderPattern, values)
+    : (request.playlistFolder ?? baseFolder);
+  const name =
+    fillPattern(config.fileNamePattern, values) ||
+    `${metadata.artist ? `${metadata.artist} - ` : ''}${fullTitle}`;
   updateTask(taskId, { title: metadata.title, artist: metadata.artist });
 
   let playabilityStatus = info.playability_status;
@@ -791,16 +829,23 @@ async function downloadSongUnsafe(request: SongRequest, taskId: string) {
     name,
     targetFileExtension,
     id,
-    config.skipExisting,
+    // With another name, it can be a song of somebody else
+    config.skipExisting && !config.fileNamePattern,
   );
 
-  if (config.skipExisting && exists) {
+  const skipExisting =
+    config.skipExisting || (config.onlyNewSongs && !!request.playlistId);
+  if (skipExisting && exists) {
     feedback(null);
     finishTask(taskId, 'skipped');
     return;
   }
 
   throwIfCancelled(taskId);
+  // Looked up while the song is downloading
+  const lyrics = config.saveLyrics
+    ? findLyrics({ ...metadata, alternativeTitle: fullTitle }, netFetch)
+    : null;
   const stream = await info.download(downloadOptions);
 
   console.info(
@@ -821,6 +866,7 @@ async function downloadSongUnsafe(request: SongRequest, taskId: string) {
     stream: iterableStream,
     extension: targetFileExtension,
     metadata,
+    lyrics,
     presetFfmpegArgs: presetSetting?.ffmpegArgs ?? [],
     contentLength: format.content_length ?? 0,
     taskId,
@@ -887,6 +933,7 @@ async function iterableStreamToProcessedUint8Array({
   stream,
   extension,
   metadata,
+  lyrics,
   presetFfmpegArgs,
   contentLength,
   taskId,
@@ -895,6 +942,7 @@ async function iterableStreamToProcessedUint8Array({
   stream: AsyncGenerator<Uint8Array, void>;
   extension: string;
   metadata: CustomSongInfo;
+  lyrics: Promise<LyricResult | null> | null;
   presetFfmpegArgs: string[];
   contentLength: number;
   taskId: string;
@@ -910,6 +958,7 @@ async function iterableStreamToProcessedUint8Array({
   const safeVideoName = randomBytes(32).toString('hex');
 
   const chunks = await downloadChunks(stream, contentLength, taskId, feedback);
+  metadata.lyrics = await lyrics;
 
   return await ffmpegMutex.runExclusive(async () => {
     throwIfCancelled(taskId);
@@ -1014,6 +1063,10 @@ async function writeID3(buffer: Buffer, metadata: CustomSongInfo) {
     tags.trackNumber = metadata.trackId;
   }
 
+  if (metadata.lyrics) {
+    Object.assign(tags, getLyricsTags(metadata.lyrics));
+  }
+
   return NodeID3.write(tags, buffer);
 }
 
@@ -1024,6 +1077,8 @@ interface PlaylistItem {
   title: string;
   artist?: string;
   /** 1-based position inside the playlist */
+  position: number;
+  /** 1-based position among the songs to download */
   index: number;
   /** Task of the attempt that failed, dropped once a retry works */
   failedTaskId?: string;
@@ -1118,16 +1173,46 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
       ?.at(2)
       ?.as(YTNodes.MusicResponsiveListItemFlexColumn)?.title?.text ??
     'NO_TITLE';
-  const isAlbum = !normalPlaylistTitle;
+  const isAlbum = !normalPlaylistTitle || playlistId.startsWith('OLAK5uy_');
 
   const selectedItems =
     maxItems && maxItems > 0 ? items.slice(0, maxItems) : items;
 
-  if (selectedItems.length === 1) {
+  if (
+    selectedItems.length === 1 &&
+    !config.folderPattern &&
+    !config.onlyNewSongs
+  ) {
     sendFeedback(
       t('plugins.downloader.backend.feedback.playlist-has-only-one-song'),
     );
     downloadSongFromId(selectedItems.at(0)!.id!);
+    return;
+  }
+
+  const downloaded = config.onlyNewSongs
+    ? getDownloadedSongs(downloadedSongsFile(), playlistId)
+    : new Set<string>();
+  const songs = selectedItems
+    .map((song, index) => ({
+      id: song.id!,
+      title: song.title ?? song.id!,
+      artist: song.author?.name,
+      position: index + 1,
+    }))
+    .filter((song) => !downloaded.has(song.id))
+    .map((song, index): PlaylistItem => ({ ...song, index: index + 1 }));
+
+  if (songs.length === 0 && selectedItems.length > 0) {
+    sendFeedback();
+    dialog.showMessageBox(win, {
+      type: 'info',
+      title: t('plugins.downloader.backend.dialog.nothing-new.title'),
+      message: t('plugins.downloader.backend.dialog.nothing-new.message', {
+        playlistTitle,
+      }),
+      detail: t('plugins.downloader.backend.dialog.nothing-new.detail'),
+    });
     return;
   }
 
@@ -1147,7 +1232,7 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
   const playlistFolder = join(folder, safePlaylistTitle);
 
   if (existsSync(playlistFolder)) {
-    if (!config.skipExisting) {
+    if (!config.skipExisting && !config.folderPattern && !config.onlyNewSongs) {
       const { response } = await dialog.showMessageBox(win, {
         type: 'question',
         buttons: [
@@ -1176,7 +1261,7 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
         return;
       }
     }
-  } else {
+  } else if (!config.folderPattern) {
     mkdirSync(playlistFolder, { recursive: true });
   }
 
@@ -1184,7 +1269,7 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
     console.log(
       t('plugins.downloader.backend.feedback.downloading-playlist', {
         playlistTitle,
-        playlistSize: selectedItems.length,
+        playlistSize: songs.length,
         playlistId,
       }),
     );
@@ -1199,7 +1284,7 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
         artist: item.artist,
         playlistTitle,
         playlistIndex: item.index,
-        playlistSize: selectedItems.length,
+        playlistSize: songs.length,
         retryable: true,
       });
 
@@ -1207,11 +1292,13 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
       const outcome = await runSongDownload(
         {
           id: item.id,
-          folder: playlistFolder,
-          trackId: isAlbum ? String(item.index) : undefined,
+          folder,
+          playlistFolder,
+          trackId: isAlbum ? String(item.position) : undefined,
+          playlistId,
           playlistTitle,
           playlistIndex: item.index,
-          playlistSize: selectedItems.length,
+          playlistSize: songs.length,
         },
         taskId,
       );
@@ -1220,21 +1307,13 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
     };
 
     try {
-      let counter = 1;
-      for (const song of selectedItems) {
+      for (const item of songs) {
         sendFeedback(
           t('plugins.downloader.backend.feedback.downloading-counter', {
-            current: counter,
-            total: selectedItems.length,
+            current: item.index,
+            total: songs.length,
           }),
         );
-
-        const item: PlaylistItem = {
-          id: song.id!,
-          title: song.title ?? song.id!,
-          artist: song.author?.name,
-          index: counter,
-        };
 
         const { outcome, taskId } = await downloadItem(item);
         // The panel only shows the current song, so its cancel button has to
@@ -1243,10 +1322,9 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
         if (outcome === 'error') {
           failed.push({ ...item, failedTaskId: taskId });
         }
-        counter++;
 
         // A short breather keeps a long playlist from hammering the servers
-        if (counter <= selectedItems.length) {
+        if (item.index < songs.length) {
           await sleep(PLAYLIST_ITEM_PAUSE);
         }
       }
@@ -1293,6 +1371,7 @@ function getFFmpegMetadataArgs(metadata: CustomSongInfo) {
     ...(metadata.album ? ['-metadata', `album=${metadata.album}`] : []),
     ...(metadata.url ? ['-metadata', `comment=${metadata.url}`] : []),
     ...(metadata.trackId ? ['-metadata', `track=${metadata.trackId}`] : []),
+    ...(metadata.lyrics ? getLyricsArgs(metadata.lyrics) : []),
   ];
 }
 
@@ -1331,6 +1410,13 @@ const getMetadata = (info: YTMusic.TrackInfo): CustomSongInfo => ({
   songDuration: info.basic_info.duration!,
   mediaType: MediaType.Audio,
 });
+
+/** Year of the album. Music videos and uploads have none. */
+const getYear = (info: YTMusic.TrackInfo, id: string) =>
+  info.page[1]?.contents_memo
+    ?.getType(YTNodes.PlaylistPanelVideo)
+    .find((video) => video.video_id === id)
+    ?.album?.year?.match(/^\d{4}$/)?.[0];
 
 /** Streaming data of a video, over the client that ignores age restrictions */
 const getAndroidTvInfo = async (id: string): Promise<YT.VideoInfo> => {

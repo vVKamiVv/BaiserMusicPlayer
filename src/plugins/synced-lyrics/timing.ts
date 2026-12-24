@@ -44,7 +44,7 @@ export const fitTiming = (heard: HeardLine[], rate: number): Timing => {
   return { rate, start: heardAt - time * rate };
 };
 
-const formatTime = (ms: number) => {
+export const formatTime = (ms: number) => {
   const total = Math.max(0, Math.round(ms / 10));
   return [Math.floor(total / 6000), Math.floor(total / 100) % 60, total % 100]
     .map((part) => part.toString().padStart(2, '0'))
@@ -58,11 +58,17 @@ export const retimeLines = <T extends Omit<LineLyrics, 'status'>>(
 ): T[] => {
   if (from.rate === to.rate && from.start === to.start) return lines;
 
+  const move = (time: number) =>
+    ((time - from.start) / from.rate) * to.rate + to.start;
+
   return lines.map((line) => {
-    const time = (line.timeInMs - from.start) / from.rate;
-    const timeInMs = time * to.rate + to.start;
+    const timeInMs = move(line.timeInMs);
     return {
       ...line,
+      words: line.words?.map((word) => ({
+        ...word,
+        timeInMs: move(word.timeInMs),
+      })),
       time: formatTime(timeInMs),
       timeInMs,
       duration: (line.duration / from.rate) * to.rate,

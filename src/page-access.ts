@@ -3,6 +3,7 @@
 
 const commands = new Set([
   'peard:get-config',
+  'peard:get-last-song',
   'peard:set-config',
   'peard:player-api-loaded',
   'peard:play-or-paused',
@@ -18,6 +19,7 @@ const commands = new Set([
   'downloader:retry',
   'get-menu',
   'get-menu-by-id',
+  'listening-stats:heard',
   'mini-player:time',
   'music-together:prompt',
   'peard:captions-selector',
@@ -71,3 +73,16 @@ export const pluginsSavingFromPage = new Set([
   'remember-playback',
   'video-toggle',
 ]);
+
+/**
+ * Whether a link that wants a new window belongs in the normal browser. A
+ * window of BMP would let that website use these commands too.
+ */
+export const opensInBrowser = (link: string) => {
+  const url = URL.parse(link);
+  return (
+    !!url &&
+    /^https?:$/.test(url.protocol) &&
+    !/(^|\.)(youtube|google)\.com$/.test(url.hostname)
+  );
+};

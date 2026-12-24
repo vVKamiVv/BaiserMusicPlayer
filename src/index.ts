@@ -45,7 +45,11 @@ import {
   loadAllMainPlugins,
 } from '@/loader/main';
 import { refreshMenu, setApplicationMenu } from '@/menu';
-import { pageOptions, pluginsSavingFromPage } from '@/page-access';
+import {
+  opensInBrowser,
+  pageOptions,
+  pluginsSavingFromPage,
+} from '@/page-access';
 import { defaultAuthProxyConfig } from '@/plugins/auth-proxy-adapter/config';
 import {
   shouldAutoCast,
@@ -53,15 +57,18 @@ import {
 } from '@/plugins/chromecast/auto-cast';
 import { restart, setupAppControls } from '@/providers/app-controls';
 import { downloadUpdate } from '@/providers/app-update';
+import { setupLastSong } from '@/providers/last-song';
 import {
   handleProtocol,
   setupProtocolHandler,
 } from '@/providers/protocol-handler';
 import { commandFromLink } from '@/providers/protocol-link';
 import { setupSongInfo } from '@/providers/song-info';
+import { setupFind } from '@/settings/find';
+import { openWelcome } from '@/settings/welcome';
 import { isSettingsFocused, setupSettings } from '@/settings/window';
 import { setupThemes } from '@/themes';
-import { setUpTray } from '@/tray';
+import { hasTray, setUpTray } from '@/tray';
 import { LoggerPrefix } from '@/utils';
 
 import packageJson from '../package.json';
@@ -418,6 +425,11 @@ async function createMainWindow() {
   };
 
   const win = new BrowserWindow(electronWindowSettings);
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (!opensInBrowser(url)) return { action: 'allow' };
+    shell.openExternal(url).catch(console.error);
+    return { action: 'deny' };
+  });
 
   await initHook(win);
   initTheme(win);
@@ -807,11 +819,14 @@ app.whenReady().then(async () => {
     }
   });
 
+  setupLastSong();
   mainWindow = await createMainWindow();
   await setApplicationMenu(mainWindow);
   await refreshMenu(mainWindow);
   await setupSettings(mainWindow, () => refreshMenu(mainWindow!));
+  setupFind(mainWindow);
   setUpTray(app, mainWindow);
+  if (config.isFirstStart) openWelcome(mainWindow, true);
 
   setupProtocolHandler(mainWindow);
 
@@ -950,15 +965,13 @@ app.whenReady().then(async () => {
     forceQuit = true;
   });
 
-  if (is.macOS() || config.get('options.tray')) {
-    mainWindow.on('close', (event) => {
-      // Hide the window instead of quitting (quit is available in tray options)
-      if (!forceQuit) {
-        event.preventDefault();
-        mainWindow!.hide();
-      }
-    });
-  }
+  mainWindow.on('close', (event) => {
+    // Hide the window instead of quitting (quit is available in tray options)
+    if (!forceQuit && (is.macOS() || hasTray())) {
+      event.preventDefault();
+      mainWindow!.hide();
+    }
+  });
 });
 
 function showCrashDialog(

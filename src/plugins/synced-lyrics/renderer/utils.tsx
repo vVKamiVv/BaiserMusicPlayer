@@ -14,6 +14,8 @@ import { waitForElement } from '@/utils/wait-for-element';
 
 import { LyricsRenderer, setIsVisible } from './renderer';
 
+import { KANA_END, KANA_START, parseFurigana } from '../furigana';
+
 export const selectors = {
   head: '#tabsContent > .tab-header:nth-of-type(2)',
   body: {
@@ -184,6 +186,24 @@ export const romanizeJapanese = async (line: string) =>
     mode: 'spaced',
   }) ?? line;
 
+/** Kanji without kana around them could also be Chinese */
+export const hasFurigana = (line: string, isJapaneseSong: boolean) =>
+  Kuroshiro.Util.hasKanji(line) &&
+  (isJapaneseSong || Kuroshiro.Util.hasKana(line));
+
+export const toFurigana = async (line: string) =>
+  parseFurigana(
+    await (
+      await kuroshiro.get()
+    ).convert(line, {
+      to: 'hiragana',
+      mode: 'furigana',
+      delimiter_start: KANA_START,
+      delimiter_end: KANA_END,
+    }),
+    line,
+  );
+
 export const romanizeHangul = (line: string) =>
   esHangulRomanize(hanja.translate(line, 'SUBSTITUTION'));
 
@@ -244,8 +264,8 @@ const handlers: Record<string, (line: string) => Promise<string> | string> = {
   hi: romanizeHindi,
 };
 
-export const romanize = async (line: string) => {
-  const lang = detect(line);
+export const romanize = async (line: string, isJapaneseSong = false) => {
+  const lang = isJapaneseSong && hasChinese([line]) ? 'ja' : detect(line);
 
   const handler = handlers[lang];
   if (handler) {

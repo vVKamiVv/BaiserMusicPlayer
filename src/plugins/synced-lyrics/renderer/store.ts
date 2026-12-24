@@ -5,6 +5,7 @@ import { getSongInfo } from '@/providers/song-info-front';
 
 import { reactiveOwner } from './reactive-root';
 
+import { areJapanese } from '../lyrics-language';
 import {
   type ProviderName,
   providerNames,
@@ -46,6 +47,19 @@ export const currentLyrics = runWithOwner(reactiveOwner, () =>
     const provider = lyricsStore.provider;
     return lyricsStore.lyrics[provider];
   }),
+)!;
+
+export const currentTexts = runWithOwner(reactiveOwner, () =>
+  createMemo(() => {
+    const data = currentLyrics().data;
+    return (
+      data?.lines?.map((line) => line.text) ?? data?.lyrics?.split('\n') ?? []
+    );
+  }),
+)!;
+
+export const isJapaneseSong = runWithOwner(reactiveOwner, () =>
+  createMemo(() => areJapanese(currentTexts())),
 )!;
 
 type VideoId = string;

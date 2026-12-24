@@ -395,6 +395,53 @@ h1 {
   bottom: 0;
 }
 
+/* The window of the first start */
+.welcome {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.welcome main {
+  padding: 0 20px 16px;
+  scrollbar-gutter: auto;
+}
+
+.welcome p {
+  margin: 0 0 16px;
+}
+
+/* The bar of "Find in page" */
+.find {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  border: 1px solid var(--bmp-line, #4a4a52);
+}
+
+.find input {
+  flex: 1;
+  width: 0;
+}
+
+.find output {
+  min-width: 44px;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.find button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+}
+
+.find button:hover {
+  background: var(--hover);
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

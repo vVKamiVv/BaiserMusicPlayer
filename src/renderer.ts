@@ -20,6 +20,7 @@ import {
 import { startingPages } from './providers/extracted-data';
 import {
   getLikeStatus,
+  isAdPlaying,
   isShuffled,
   nextTrack,
   previousTrack,
@@ -30,6 +31,7 @@ import {
   updateLike,
 } from './providers/player-ui';
 import { keepQueueLoading, type NextQueuePart } from './providers/queue-loader';
+import { resumeSong, type LastSong } from './providers/resume-song';
 import { setupSongAudio } from './providers/song-audio';
 import { setupSongInfo } from './providers/song-info-front';
 import { addQuickMenuButton } from './settings/quick-button';
@@ -415,6 +417,20 @@ async function onApiLoaded() {
   // no-CORS mode; re-fetch direct-URL media so its audio isn't left silenced.
   // Songs use an MSE blob src and are skipped.
   if (video.src && !video.src.startsWith('blob:')) video.load();
+
+  window.ipcRenderer
+    .invoke('peard:get-last-song')
+    .then((last) =>
+      resumeSong(
+        api!,
+        video,
+        isAdPlaying,
+        last as LastSong | null,
+        (position, isPaused) =>
+          window.ipcRenderer.send('peard:position-changed', position, isPaused),
+      ),
+    );
+
   // Every song is routed through this context (createMediaElementSource), so
   // its output buffer size decides how much renderer jank playback can absorb.
   // The default 'interactive' hint asks for the smallest buffer the device

@@ -21,7 +21,13 @@ test('BaiserMusicPlayer - With default settings, app is launched and visible', a
     ],
   });
 
-  const window = await app.firstWindow();
+  // The first start also opens the welcome window
+  const getWindow = async (matches) =>
+    app.windows().find(matches) ?? app.waitForEvent('window', matches);
+  const isOwn = (win) => win.url().startsWith('data:');
+  const welcome = await getWindow(isOwn);
+  await expect(welcome.locator('body.welcome')).toBeVisible();
+  const window = await getWindow((win) => !isOwn(win));
 
   const consentForm = await window.$(
     "form[action='https://consent.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com/save']",

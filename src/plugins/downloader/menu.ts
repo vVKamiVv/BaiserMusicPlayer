@@ -1,3 +1,5 @@
+import { rmSync } from 'node:fs';
+
 import prompt from 'custom-electron-prompt';
 import { deepmerge } from 'deepmerge-ts';
 import { dialog } from 'electron';
@@ -7,7 +9,7 @@ import promptOptions from '@/providers/prompt-options';
 
 import { type DownloaderPluginConfig, defaultConfig } from './index';
 import { downloadPlaylist } from './main';
-import { getFolder } from './main/utils';
+import { downloadedSongsFile, getFolder } from './main/utils';
 import { DefaultPresetList } from './types';
 
 import type { MenuTemplate } from '@/menu';
@@ -26,11 +28,58 @@ const toWholeNumber = (
   return Math.min(Math.max(Math.round(parsed), min), max);
 };
 
+/** Choices for the pattern of the folders or file names, and one to type */
+const patternMenu = (
+  key: 'folderPattern' | 'fileNamePattern',
+  texts: string,
+  presets: [pattern: string, label: string][],
+  current: string,
+  { getConfig, setConfig, refresh }: MenuContext<DownloaderPluginConfig>,
+): MenuTemplate => [
+  ...(presets.some(([pattern]) => pattern === current)
+    ? presets
+    : [...presets, [current, current]]
+  ).map(
+    ([pattern, label]) =>
+      ({
+        label,
+        type: 'radio',
+        checked: current === pattern,
+        click() {
+          setConfig({ [key]: pattern });
+        },
+      }) satisfies MenuTemplate[number],
+  ),
+  { type: 'separator' },
+  {
+    label: t('plugins.downloader.menu.own-pattern'),
+    async click() {
+      const pattern = await prompt({
+        title: t(`${texts}.label`),
+        label: t(`${texts}.description`),
+        type: 'input',
+        value: (await getConfig())[key],
+        inputAttrs: { type: 'text', placeholder: t(`${texts}.example`) },
+        ...promptOptions(),
+        width: 540,
+        height: 260,
+        resizable: true,
+      }).catch(console.error);
+
+      if (pattern === null || pattern === undefined) return;
+
+      await setConfig({ [key]: pattern.trim() });
+      // So that the new pattern is among the choices
+      await refresh();
+    },
+  },
+];
+
 /** Builds the plugin's menu entries */
-export const onMenu = async ({
-  getConfig,
-  setConfig,
-}: MenuContext<DownloaderPluginConfig>): Promise<MenuTemplate> => {
+export const onMenu = async (
+  context: MenuContext<DownloaderPluginConfig>,
+): Promise<MenuTemplate> => {
+  const { getConfig, setConfig, window } = context;
   const config = await getConfig();
   const onFinish = deepmerge(
     defaultConfig.downloadOnFinish,
@@ -160,6 +209,37 @@ export const onMenu = async ({
       },
     },
     {
+      label: t('plugins.downloader.menu.folder-pattern.label'),
+      submenu: patternMenu(
+        'folderPattern',
+        'plugins.downloader.menu.folder-pattern',
+        [
+          ['', t('plugins.downloader.menu.folder-pattern.one-folder')],
+          ['{artist}', t('plugins.downloader.menu.folder-pattern.artist')],
+          [
+            '{artist}/{album}',
+            t('plugins.downloader.menu.folder-pattern.artist-and-album'),
+          ],
+        ],
+        config.folderPattern,
+        context,
+      ),
+    },
+    {
+      label: t('plugins.downloader.menu.file-name-pattern.label'),
+      submenu: patternMenu(
+        'fileNamePattern',
+        'plugins.downloader.menu.file-name-pattern',
+        [
+          ['', t('plugins.downloader.menu.file-name-pattern.standard')],
+          ['{artist} - {title}', '{artist} - {title}'],
+          ['{track} {title}', '{track} {title}'],
+        ],
+        config.fileNamePattern,
+        context,
+      ),
+    },
+    {
       label: t('plugins.downloader.menu.presets'),
       submenu: [
         ...Object.keys(DefaultPresetList).map(
@@ -223,6 +303,40 @@ export const onMenu = async ({
       checked: config.skipExisting,
       click(item) {
         setConfig({ skipExisting: item.checked });
+      },
+    },
+    {
+      label: t('plugins.downloader.menu.only-new-songs'),
+      type: 'checkbox',
+      checked: config.onlyNewSongs,
+      click(item) {
+        setConfig({ onlyNewSongs: item.checked });
+      },
+    },
+    {
+      label: t('plugins.downloader.menu.forget-downloaded.label'),
+      async click() {
+        const { response } = await dialog.showMessageBox(window, {
+          type: 'question',
+          buttons: [
+            t('plugins.downloader.menu.forget-downloaded.forget'),
+            t('plugins.downloader.menu.forget-downloaded.cancel'),
+          ],
+          defaultId: 1,
+          cancelId: 1,
+          title: t('plugins.downloader.menu.forget-downloaded.label'),
+          message: t('plugins.downloader.menu.forget-downloaded.message'),
+          detail: t('plugins.downloader.menu.forget-downloaded.detail'),
+        });
+        if (response === 0) rmSync(downloadedSongsFile(), { force: true });
+      },
+    },
+    {
+      label: t('plugins.downloader.menu.save-lyrics'),
+      type: 'checkbox',
+      checked: config.saveLyrics,
+      click(item) {
+        setConfig({ saveLyrics: item.checked });
       },
     },
     {

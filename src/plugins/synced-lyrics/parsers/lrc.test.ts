@@ -106,6 +106,14 @@ test('a positive offset shows every line sooner', () => {
   expect(lines[1].words).toEqual([{ timeInMs: 2000, word: 'Chorus' }]);
 });
 
+test('karaoke with other words than plain latin ones', () => {
+  const { lines } = LRC.parse(
+    "[00:00.00]<00:00.10>I'm <00:00.20>all in<00:00.30>\n[00:02.00]<00:02.00>夢<00:02.50>を",
+  );
+  expect(lines.map((line) => line.text)).toEqual(["I'm all in", '夢を']);
+  expect(lines[0].words.map(({ word }) => word)).toEqual(["I'm", 'all in']);
+});
+
 test('karaoke', () => {
   const lrc = LRC.parse(
     '[00:00.00] <00:00.04> When <00:00.16> the <00:00.82> truth <00:01.29> is <00:01.63> found <00:03.09> to <00:03.37> be <00:05.92> lies',

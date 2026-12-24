@@ -1,15 +1,32 @@
+import { availableLanguages, languageLabels } from 'virtual:i18n';
+
+import * as appConfig from '@/config';
 import { t } from '@/i18n';
 
 import { providerNames } from './providers';
 
-import type { SyncedLyricsPluginConfig } from './types';
+import type {
+  SyncedLyricsPluginConfig,
+  TextAlignment,
+  TextSize,
+  TranslationSource,
+} from './types';
 import type { MenuContext } from '@/types/contexts';
 import type { MenuItemConstructorOptions } from 'electron';
+
+const textSizes: TextSize[] = ['small', 'normal', 'large', 'very-large'];
+const textAlignments: TextAlignment[] = ['left', 'center', 'right'];
+const translationSources: TranslationSource[] = [
+  'genius-then-google',
+  'only-genius',
+];
 
 export const menu = async (
   ctx: MenuContext<SyncedLyricsPluginConfig>,
 ): Promise<MenuItemConstructorOptions[]> => {
   const config = await ctx.getConfig();
+  const translationLanguage =
+    config.translationLanguage ?? appConfig.get('options.language') ?? 'en';
 
   return [
     {
@@ -51,6 +68,15 @@ export const menu = async (
         ctx.setConfig({
           preciseTiming: item.checked,
         });
+      },
+    },
+    {
+      label: t('plugins.synced-lyrics.menu.word-by-word.label'),
+      toolTip: t('plugins.synced-lyrics.menu.word-by-word.tooltip'),
+      type: 'checkbox',
+      checked: config.wordByWord,
+      click(item) {
+        ctx.setConfig({ wordByWord: item.checked });
       },
     },
     {
@@ -121,6 +147,32 @@ export const menu = async (
       ],
     },
     {
+      label: t('plugins.synced-lyrics.menu.text-size.label'),
+      type: 'submenu',
+      submenu: textSizes.map((textSize) => ({
+        label: t(`plugins.synced-lyrics.menu.text-size.submenu.${textSize}`),
+        type: 'radio',
+        checked: config.textSize === textSize,
+        click() {
+          ctx.setConfig({ textSize });
+        },
+      })),
+    },
+    {
+      label: t('plugins.synced-lyrics.menu.text-alignment.label'),
+      type: 'submenu',
+      submenu: textAlignments.map((textAlignment) => ({
+        label: t(
+          `plugins.synced-lyrics.menu.text-alignment.submenu.${textAlignment}`,
+        ),
+        type: 'radio',
+        checked: config.textAlignment === textAlignment,
+        click() {
+          ctx.setConfig({ textAlignment });
+        },
+      })),
+    },
+    {
       label: t('plugins.synced-lyrics.menu.default-text-string.label'),
       toolTip: t('plugins.synced-lyrics.menu.default-text-string.tooltip'),
       type: 'submenu',
@@ -153,6 +205,54 @@ export const menu = async (
           romanization: item.checked,
         });
       },
+    },
+    {
+      label: t('plugins.synced-lyrics.menu.furigana.label'),
+      toolTip: t('plugins.synced-lyrics.menu.furigana.tooltip'),
+      type: 'checkbox',
+      checked: config.furigana,
+      click(item) {
+        ctx.setConfig({ furigana: item.checked });
+      },
+    },
+    {
+      label: t('plugins.synced-lyrics.menu.translation.label'),
+      toolTip: t('plugins.synced-lyrics.menu.translation.tooltip'),
+      type: 'checkbox',
+      checked: config.translation,
+      click(item) {
+        ctx.setConfig({ translation: item.checked });
+      },
+    },
+    {
+      label: t('plugins.synced-lyrics.menu.translation-source.label'),
+      toolTip: t('plugins.synced-lyrics.menu.translation-source.tooltip'),
+      type: 'submenu',
+      submenu: translationSources.map((translationSource) => ({
+        label: t(
+          `plugins.synced-lyrics.menu.translation-source.submenu.${translationSource}`,
+        ),
+        type: 'radio',
+        checked: config.translationSource === translationSource,
+        click() {
+          ctx.setConfig({ translationSource });
+        },
+      })),
+    },
+    {
+      label: t('plugins.synced-lyrics.menu.translation-language.label'),
+      toolTip: t('plugins.synced-lyrics.menu.translation-language.tooltip'),
+      type: 'submenu',
+      submenu: availableLanguages
+        .map((language): MenuItemConstructorOptions => ({
+          label: `${languageLabels[language].name} (${languageLabels[language].localName})`,
+          type: 'radio',
+          checked: translationLanguage === language,
+          click() {
+            ctx.setConfig({ translationLanguage: language });
+          },
+        }))
+        .sort((a, b) => a.label!.localeCompare(b.label!)),
     },
     {
       label: t('plugins.synced-lyrics.menu.convert-chinese-character.label'),

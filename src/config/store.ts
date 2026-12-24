@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
 import { app, dialog } from 'electron';
 
 import { defaultConfig as defaults } from './defaults';
@@ -33,6 +36,11 @@ if (portableExe) {
     process.exit(1);
   }
 }
+
+/** Nobody has used BMP with this data folder yet. Opening the store creates the file. */
+export const isFirstStart = !fs.existsSync(
+  path.join(app.getPath('userData'), 'config.json'),
+);
 
 export const store = new Store<Record<string, unknown>>({
   defaults: {

@@ -12,6 +12,14 @@ export type SyncedLyricsPluginConfig = {
   showLyricsEvenIfInexact: boolean;
   lineEffect: LineEffect;
   romanization: boolean;
+  furigana: boolean;
+  translation: boolean;
+  /** The language of the app if there is none */
+  translationLanguage?: string;
+  translationSource: TranslationSource;
+  wordByWord: boolean;
+  textSize: TextSize;
+  textAlignment: TextAlignment;
   convertChineseCharacter?:
     | 'simplifiedToTraditional'
     | 'traditionalToSimplified'
@@ -20,15 +28,22 @@ export type SyncedLyricsPluginConfig = {
 
 export type LineLyricsStatus = 'previous' | 'current' | 'upcoming';
 
+export type TimedWord = { timeInMs: number; word: string };
+
 export type LineLyrics = {
   time: string;
   timeInMs: number;
   duration: number;
 
   text: string;
+  /** Together they are the text */
+  words?: TimedWord[];
   status: LineLyricsStatus;
 };
 
+export type TranslationSource = 'genius-then-google' | 'only-genius';
+export type TextSize = 'small' | 'normal' | 'large' | 'very-large';
+export type TextAlignment = 'left' | 'center' | 'right';
 export type LineEffect = 'fancy' | 'scale' | 'offset' | 'focus';
 
 export interface LyricResult {

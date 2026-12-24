@@ -1,0 +1,40 @@
+/* Only in a theme with a background picture. With html:root it wins against
+   made.css, also when the editor has just inserted that anew */
+
+/* On the body, the colour could lie over the picture. BMP's own windows don't
+   show it, and the mini player can be see-through */
+html:root:has(ytmusic-app) {
+  background: var(--theme-background) !important;
+}
+html:root:has(ytmusic-app) body {
+  background: transparent !important;
+}
+ytmusic-app-layout::before {
+  content: '';
+  position: fixed;
+  /* A blur makes the edges see-through */
+  inset: calc(var(--theme-blur) * -2);
+  z-index: -1;
+  opacity: calc(100% - var(--theme-dim));
+  filter: blur(var(--theme-blur));
+  pointer-events: none;
+}
+
+/* What would cover it. Pages scroll under the bars */
+html:root {
+  --ytmusic-player-page-background: transparent !important;
+  --ytmusic-nav-bar: color-mix(
+    in srgb,
+    var(--theme-background) 88%,
+    transparent
+  ) !important;
+}
+html:root #guide-wrapper.ytmusic-app {
+  background: var(--ytmusic-nav-bar) !important;
+}
+html:root .immersive-background.ytmusic-browse-response {
+  display: none !important;
+}
+html:root .background-gradient.ytmusic-browse-response {
+  background: none !important;
+}
