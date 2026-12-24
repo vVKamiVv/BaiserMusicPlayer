@@ -24,6 +24,8 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 - **Clock:** no longer covers the search box. It is hidden where there is no room for it.
 - **Top bar:** the names of BMP's buttons have a background and no longer hide under the title bar, and a button lights
   up under the mouse.
+- **Start:** when BMP opens with the last song, the Previous button no longer has a frame around it, and the space bar
+  doesn't press it.
 - **Player page:** no white scrollbar in a small window any more.
 - **Mini Player:** no empty frame when there is no cover.
 - **Baiser Nocturne:** the menu at the top right, messages, the link to share, some headings and the big play button in a

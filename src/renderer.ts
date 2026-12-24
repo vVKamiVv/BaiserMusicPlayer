@@ -637,4 +637,24 @@ const initObserver = async () => {
   });
 };
 
+// YouTube Music puts the focus on the Previous button once when it opens with a
+// song. That draws a frame around it, and the space bar would press it
+const untouched = new AbortController();
+for (const type of ['keydown', 'pointerdown']) {
+  document.addEventListener(type, () => untouched.abort(), {
+    capture: true,
+    once: true,
+  });
+}
+document.addEventListener(
+  'focusin',
+  ({ target }) => {
+    if (target instanceof HTMLElement && target.closest('ytmusic-player-bar')) {
+      target.blur();
+      untouched.abort();
+    }
+  },
+  { signal: untouched.signal },
+);
+
 initObserver().then(preload).then(main);
