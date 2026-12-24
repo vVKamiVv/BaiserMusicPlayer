@@ -2,6 +2,7 @@ import prompt from 'custom-electron-prompt';
 import { Innertube } from '\u0079\u006f\u0075\u0074\u0075\u0062\u0065i.js';
 
 import { t } from '@/i18n';
+import { getSongFactor } from '@/plugins/normalize-volume/normalize';
 import { getNetFetchAsFetch } from '@/plugins/utils/main';
 import { setupYoutubeiEvaluator } from '@/plugins/utils/main/youtubei';
 import { getRepeatMode } from '@/providers/player-ui';
@@ -212,6 +213,8 @@ export default createPlugin<
       // video already plays the next song.
       let transitionAudio: HTMLAudioElement | undefined;
       let transitionVideoID: string | undefined;
+      // It bypasses the Normalize Volume plugin, so its volume has to follow
+      let transitionFactor = 1;
       let currentVideoID: string | undefined;
       // A skip resets the video to 1x before the song change is noticed
       let songSpeed = video.playbackRate;
@@ -282,6 +285,10 @@ export default createPlugin<
         audio.load();
       };
 
+      const setTransitionVolume = (audio: HTMLAudioElement, level: number) => {
+        audio.volume = Math.min(targetVolume * level * transitionFactor, 1);
+      };
+
       const fadeOut = (audio: HTMLAudioElement) => {
         fadingOut.add(audio);
         new VolumeFader(
@@ -318,6 +325,7 @@ export default createPlugin<
           return;
         }
         songSpeed = video.playbackRate;
+        transitionFactor = getSongFactor(api);
         const offset = audio.currentTime - songTime();
         if (Math.abs(offset) > 0.5) {
           audio.currentTime = songTime();
@@ -374,14 +382,14 @@ export default createPlugin<
           if (progress < 1) {
             const angle = (progress * Math.PI) / 2;
             videoGain.volume = startGain * Math.cos(angle);
-            audio.volume = targetVolume * startGain * Math.sin(angle);
+            setTransitionVolume(audio, startGain * Math.sin(angle));
             setTimeout(step, 10);
             return;
           }
           // Exact end values: cos(π/2) isn't 0, and the timeupdate fallback
           // only fades the next song in from a gain of exactly 0
           videoGain.volume = 0;
-          audio.volume = targetVolume * startGain;
+          setTransitionVolume(audio, startGain);
           api.nextVideo();
           // No next song: give the old one back to the video
           handoverTimeout = setTimeout(() => {
@@ -404,7 +412,7 @@ export default createPlugin<
         } else if (previous && isReadyToCrossfade()) {
           // Manual skip: the video has already switched, so hand over at once
           previous.playbackRate = songSpeed;
-          previous.volume = targetVolume * gain;
+          setTransitionVolume(previous, gain);
           videoFader?.stop();
           videoFader = undefined;
           videoGain.volume = 0;

@@ -14,7 +14,7 @@ type PageConfigKey =
 
 declare global {
   interface Compressor {
-    audioSource: MediaElementAudioSourceNode;
+    audioSource: AudioNode;
     audioContext: AudioContext;
   }
 

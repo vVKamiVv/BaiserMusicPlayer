@@ -31,6 +31,7 @@ import {
   updateLike,
 } from './providers/player-ui';
 import { keepQueueLoading, type NextQueuePart } from './providers/queue-loader';
+import { setupSongAudio } from './providers/song-audio';
 import { setupSongInfo } from './providers/song-info-front';
 
 import type { MusicPlayer } from '@/types/music-player';
@@ -418,7 +419,7 @@ async function onApiLoaded() {
   // and dropouts, especially on virtual devices like VB-Audio / VoiceMeeter.
   // Nothing here needs low latency, so ask for a playback-sized buffer.
   const audioContext = new AudioContext({ latencyHint: 'playback' });
-  const audioSource = audioContext.createMediaElementSource(video);
+  const { audioSource } = setupSongAudio(audioContext, video);
   audioSource.connect(audioContext.destination);
 
   for (const [id, plugin] of Object.entries(getAllLoadedRendererPlugins())) {
