@@ -45,6 +45,8 @@ const pageHtml = `<!DOCTYPE html>
     color: #ccc; font-size: 14px; cursor: move; opacity: 0.55; z-index: 10;
     -webkit-app-region: drag; }
   .drag-handle:hover { opacity: 1; }
+  /* Not on top of the cover */
+  body:not(.hide-meta) .drag-handle { display: none; }
   .toolbar a { display: flex; align-items: center; justify-content: center;
     width: 24px; height: 22px; border-radius: 4px; color: #ccc;
     font-size: 11px; text-decoration: none; }

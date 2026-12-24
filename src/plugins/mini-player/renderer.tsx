@@ -18,18 +18,13 @@ export const renderer = createRenderer({
       () => (
         <mdui-tooltip content={t('plugins.mini-player.templates.open.title')}>
           <mdui-button-icon
+            aria-label={t('plugins.mini-player.templates.open.title')}
             onClick={() => ctx.ipc.send('mini-player:open')}
             style={{ width: '40px', height: '40px' }}
           >
             <LitElementWrapper
               elementClass={IconPictureInPictureAlt}
-              props={{
-                style: {
-                  'padding': '5px',
-                  'scale': '1.5',
-                  'font-size': '24px',
-                },
-              }}
+              props={{ style: { 'font-size': '24px' } }}
             />
           </mdui-button-icon>
         </mdui-tooltip>
