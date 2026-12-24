@@ -16,6 +16,36 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 - **Synced Lyrics:** if the lines come too early or too late, press the stopwatch and click a line when you hear it,
   then another one later in the song. BMP remembers that too.
 - **Skip Silences:** you can choose to skip only the silence at the start of a song.
+- **Synced Lyrics:** can show a translation under each line, in a language you choose. Translations made by people on
+  Genius come first, and Google fills in the missing lines, or you can use only Genius. It is off at first, because
+  Genius gets the name of the song and Google gets the lyrics.
+- **Synced Lyrics:** can show furigana, the small kana above the kanji in Japanese lyrics.
+- **Synced Lyrics:** the words of a line light up as they are sung, for songs whose lyrics have times for the words.
+- **Synced Lyrics:** four text sizes, and lyrics on the left, in the middle or on the right.
+- **Now Playing:** a new plugin that shows the song in full screen, with a large cover, the lyrics of Synced Lyrics, a
+  progress bar and the playback buttons. A button in the top bar opens it, and Escape closes it.
+- **Repeat a Part:** a new plugin. A button in the player bar marks the start and the end of a part of the song, which
+  then plays again and again.
+- **Playback Speed:** buttons in the song menu for Nightcore, Slowed and Normal, and a light or strong reverb.
+- **Playlist Tools:** a new plugin that adds a button to your own playlists. It finds duplicates, songs that can't be
+  played in YouTube Music and music videos that also exist as a song. It removes or replaces the ones you tick, after
+  asking you once more.
+- **Listening Stats:** a new plugin that counts what you listen to, only on this PC. It shows your hours, plays, top
+  songs, top artists and days in a row. You can export everything as CSV, or delete it.
+- **Pause When Headphones Are Unplugged:** a new plugin that pauses the song when the sound output in use disappears.
+- **Themes:** make your own theme with **Create theme…** under Options > Visual Tweaks > Theme. Choose the colors, how
+  round the corners are, a font and a background picture, and see every change at once in YouTube Music. You can edit it
+  again later, and BMP warns you when the text would be hard to read.
+- **Downloader:** songs can be sorted into folders per artist, per artist and album, or by a pattern of your own. File
+  names can follow a pattern too, such as the track number and the title.
+- **Downloader:** can save the lyrics in the file, with their times where the format allows it.
+- **Downloader:** can skip what you downloaded from a playlist before, even if you renamed or deleted the files.
+- **Start:** the last song goes on at the second where it stopped. You can switch this off in the Options menu.
+- **Start:** a new option opens the last song without playing it.
+- **Start:** the first start shows a welcome window with a few switches for plugins, the tray icon and the theme. You
+  can open it again with About > Welcome.
+- **Tray:** a new option hides the window in the tray when you minimise it.
+- **Find in page:** Ctrl+F opens a small bar that finds text on the page and counts the matches.
 
 ### Changed
 
@@ -28,11 +58,18 @@ What changed for people who use BaiserMusicPlayer, grouped as in
   once more.
 - **Amuse:** only this PC can reach it now, and you get a message when its port is already in use.
 - **Updates:** BMP also looks for a new version once a day while it stays open.
+- **Playback Speed:** speed, pitch and reverb are remembered for each song, and other songs start at normal speed. Switch
+  off "Remember for each song" in the plugin's options to keep one speed for everything, as before.
+- **Links:** links to other websites open in your normal browser instead of a BMP window.
 
 ### Fixed
 
 - **Synced Lyrics:** Escape and a click next to the language menu always close it, also while the lyrics move.
 - **Synced Lyrics:** the last line lights up again when you go back to a song.
+- **Synced Lyrics:** lines with times for each word no longer lose letters after an apostrophe or in other scripts.
+- **Synced Lyrics:** in Japanese songs, lines with only kanji are no longer romanized as Chinese.
+- **Playback Speed:** the mouse wheel changes the speed in steps of 0.01 without jumping, and the slider no longer shows
+  up in the menus of other songs.
 - **Song menu:** the Picture-in-picture entry no longer has a giant icon that covers the menu. In a low window there is
   no scrollbar at the bottom of the menu any more, and the first entry isn't hidden under the title bar.
 - **Song menu:** the Blocklist and Sleep Timer entries line up with the others.

@@ -183,6 +183,16 @@ test('is no translation if the lyrics are of something else', () => {
   expect(matchTranslation(inOrder, '', '').size).toBe(0);
 });
 
+test('finds the lines between those of another language', () => {
+  const lines = ['ichi', 'ni ni', 'san san'];
+  const found = matchTranslation(
+    lines.flatMap((line, at) => [line, `their own words ${at}`]),
+    lines.join('\n'),
+    'one\ntwo\nthree',
+  );
+  expect([...found.keys()]).toEqual(lines);
+});
+
 test('tells apart the halves of a line and a line', () => {
   const found = matchTranslation(
     [

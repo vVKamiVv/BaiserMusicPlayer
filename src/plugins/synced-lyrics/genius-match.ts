@@ -359,9 +359,12 @@ export const matchTranslation = (
 ): Map<string, string> => {
   const parts = toParts(original);
   const sung = lines.filter((line) => simplify(line));
-  const matches = matchLines(sung, linesOf(parts));
+  const wanted = linesOf(parts);
+  const matches = matchLines(sung, wanted);
   const matched = matches.filter((texts) => texts.length).length;
-  if (!matched || matched < sung.length * MIN_MATCHED_LINES) return new Map();
+  // Some lyrics already have a translation between the lines
+  const expected = Math.min(sung.length, wanted.length) * MIN_MATCHED_LINES;
+  if (!matched || matched < expected) return new Map();
 
   // A chorus that isn't certain the second time is the same as before
   const translated = new Map<string, string>();

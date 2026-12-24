@@ -36,13 +36,19 @@ Almost all of this comes from [plugins](#plugins). Switch on the ones you want i
 
 - **Shows the lyrics in time.** Lines light up as they are sung, also for many nightcore, sped up and slowed songs. See
   [Lyrics](#lyrics).
+- **Helps you read along.** Lyrics can show furigana and a translation, and light up word by word.
+- **Fills the screen.** Now Playing shows the cover, the controls and the lyrics in full screen.
 - **Stays out of the way.** The mini player is a small window on top of the others, with the controls and the lyrics.
 - **Evens out the sound.** Every song plays about equally loud, and there is an equalizer and a crossfade.
+- **Plays it your way.** One click for nightcore or slowed, and any part of a song can repeat.
 - **Skips what you don't want.** Ads, silences, parts without music, disliked songs, artists you block and artists known
   for AI-made music.
-- **Downloads songs and playlists,** as MP3 or in the original format.
+- **Carries on.** BMP starts the last song where it stopped.
+- **Tidies your playlists.** It finds duplicates and songs that can't be played, and you choose which ones go.
+- **Keeps your listening stats.** See which songs and artists you play most. They stay on your PC.
+- **Downloads songs and playlists,** as MP3 or in the original format, sorted into folders the way you like.
 - **Tells other apps what plays.** Discord, Last.fm, ListenBrainz, OBS and more.
-- **Changes its look.** Choose the dark theme Baiser Nocturne, or import your own. See [Themes](#themes).
+- **Changes its look.** Choose the dark theme Baiser Nocturne, make your own in the theme editor, or import one. See [Themes](#themes).
 - **Puts everything in one place.** The settings window has a switch for every plugin, and a search.
 
 ## Plugins
@@ -52,12 +58,12 @@ Desktop 3.12.1.
 
 | Page in the settings | Plugins |
 |---|---|
-| Playback | Ad Blocker, **Artist Blocklist**, Crossfade, Disable Autoplay, Playback Speed, **Prefer Song**, **Remember Shuffle and Repeat**, **Skip AI Music**, Skip Disliked Songs, Skip Silences, **Sleep Timer**, SponsorBlock |
+| Playback | Ad Blocker, **Artist Blocklist**, Crossfade, Disable Autoplay, **Pause When Headphones Are Unplugged**, Playback Speed, **Prefer Song**, **Remember Shuffle and Repeat**, **Repeat a Part**, **Skip AI Music**, Skip Disliked Songs, Skip Silences, **Sleep Timer**, SponsorBlock |
 | Sound | **Always Show Volume Slider**, Audio Compressor, Custom Output Device, Equalizer, Exponential Volume, **Normalize Volume**, Precise Volume |
 | Lyrics and video | Captions Selector, Synced Lyrics, Video Quality Changer, Video Toggle, Visualizer |
-| Look | Album Color Theme, Ambient Mode, Blur Navigation Bar, Clock, In-App Menu, Navigation, Transparent Player, Unobtrusive Player |
+| Look | Album Color Theme, Ambient Mode, Blur Navigation Bar, Clock, In-App Menu, Navigation, **Now Playing**, Transparent Player, Unobtrusive Player |
 | Windows and controls | **Mini Player**, Notifications, Picture-in-picture, Shortcuts, Taskbar Media Control, TouchBar (macOS) |
-| Downloads and playlists | Album Actions, Downloader |
+| Downloads and playlists | Album Actions, Downloader, **Listening Stats**, **Playlist Tools** |
 | Connections | Amuse, API Server, Auth Proxy Adapter, Discord Rich Presence, **Google Cast**, Lumia Stream, Music Together, Scrobbler (Last.fm and ListenBrainz), Tuna OBS |
 | Other | **Dismiss Multidevice Popup**, Performance improvement |
 
@@ -98,6 +104,8 @@ menu.
 
 ## Settings
 
+On the first start, a welcome window helps you choose the first plugins and a theme.
+
 **Ctrl+,** opens the settings window. It has a switch for every plugin, their options, and a search.
 
 The quick menu holds only the settings you pick: press the pin next to a setting to add it or take it out. Open the quick
@@ -117,12 +125,24 @@ can't tell the timing, it shows only the text. Two buttons above the lyrics help
 
 BMP remembers both for each video. Choosing another language for the lyrics clears them.
 
+The options of the plugin can also add:
+
+- **Furigana** above Japanese text.
+- **A translation** under each line. Translations made by people on [Genius](https://genius.com) come first, and Google
+  fills in the missing lines, or you can use only Genius. Genius gets the name of the song for this, and Google the
+  lyrics.
+- **Word by word:** single words light up as they are sung, where the lyrics have times for them.
+
 ## Themes
 
 Themes change the look of the app. Switch each one on or off under **Options > Visual Tweaks > Theme**. BMP comes with
-**Baiser Nocturne**, a dark one with gold and magenta. You can import your own CSS files there too: they change the main
-window, not the settings, the quick menu or the mini player. If two themes change the same thing, the one you switched on
-last wins.
+**Baiser Nocturne**, a dark one with gold and magenta.
+
+The **theme editor** makes a theme without CSS: choose **Create theme…** there, pick the colours, and save it. It then
+appears in the list with the others.
+
+You can also import your own CSS files: they change the main window, not the settings, the quick menu or the mini player.
+If two themes change the same thing, the one you switched on last wins.
 
 BMP keeps a copy of every imported theme. **Open the themes folder** shows them, to edit or delete them. An edited theme
 applies when you switch it off and on again.
@@ -135,6 +155,8 @@ Some themes to start with: [themes-for-ytmdesktop-player](https://github.com/ker
 
 **Where did the menu go?** The option **Hide Menu** hides it. Press <kbd>Alt</kbd> to show it, or <kbd>`</kbd> (backtick)
 with the In-App Menu plugin.
+
+**How do I search in a page?** Press **Ctrl+F**.
 
 **Can I keep Pear Desktop?** Yes. BMP has its own settings, and both can be installed at the same time.
 
