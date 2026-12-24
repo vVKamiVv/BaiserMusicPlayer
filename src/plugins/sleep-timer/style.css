@@ -21,9 +21,9 @@
   min-width: 0;
   margin-left: auto;
   padding: 4px;
-  border: 1px solid #aaa;
-  border-radius: 8px;
-  background: #212121;
+  border: 1px solid var(--bmp-line, #aaa);
+  border-radius: var(--bmp-radius, 8px);
+  background: var(--bmp-background, #212121);
   color: inherit;
   color-scheme: dark;
   font: inherit;

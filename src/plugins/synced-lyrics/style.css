@@ -279,11 +279,11 @@ div:has(> .lyrics-picker) {
   --mdui-typescale-label-large-weight: 400;
   --mdui-typescale-label-large-tracking: normal;
   --mdui-typescale-label-large-line-height: 20px;
-  --mdui-shape-corner-extra-small: 8px;
+  --mdui-shape-corner-extra-small: var(--bmp-radius, 8px);
 
   min-width: 160px;
   padding-block: 6px;
-  border: 1px solid hsla(0, 0%, 100%, 0.1);
+  border: 1px solid var(--bmp-line, hsla(0, 0%, 100%, 0.1));
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
   font-family: var(--ytmusic-font-family, Roboto, 'Noto Naskh Arabic UI', Arial, sans-serif);
 

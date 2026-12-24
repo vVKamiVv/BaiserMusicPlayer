@@ -76,8 +76,9 @@ The **Ad Blocker** plugin is off at first. Turn it on in the settings under Play
 ## Themes
 
 Themes change the look of the app. Switch each one on or off under Options > Visual Tweaks > Theme. BMP comes with
-**Baiser Nocturne**, a dark one with gold and magenta. You can import your own CSS files there too. If two themes change
-the same thing, the one you switched on last wins.
+**Baiser Nocturne**, a dark one with gold and magenta. You can import your own CSS files there too: they change the main
+window, not the settings, the quick menu or the mini player. If two themes change the same thing, the one you switched
+on last wins.
 
 BMP keeps a copy of every imported theme. "Open the themes folder" shows them, to edit or delete them. An edited theme
 applies when you switch it off and on again.

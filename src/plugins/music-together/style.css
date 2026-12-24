@@ -63,7 +63,7 @@
   z-index: 1000;
 }
 .music-together-popup-container {
-  border-radius: 10px !important;
+  border-radius: var(--bmp-radius, 10px) !important;
 }
 
 .music-together-item {

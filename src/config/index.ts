@@ -81,6 +81,6 @@ export const get = <Key extends Paths<typeof defaultConfig>>(key: Key) =>
 
 export const edit = () => store.openInEditor();
 
-export const watch = (cb: Parameters<IStore['onDidAnyChange']>[0]) => {
+/** Returns what stops it */
+export const watch = (cb: Parameters<IStore['onDidAnyChange']>[0]) =>
   store.onDidAnyChange(cb);
-};

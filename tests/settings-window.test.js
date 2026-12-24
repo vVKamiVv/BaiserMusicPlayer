@@ -37,7 +37,8 @@ test('The settings window and the menu change the same settings', async () => {
       )
       .toBe(true);
     const [settings] = await Promise.all([
-      app.waitForEvent('window'),
+      // The developer tools open as a window too
+      app.waitForEvent('window', (win) => win.url().startsWith('data:')),
       inMenu('settings', 'click'),
     ]);
     const card = (name) =>
@@ -91,7 +92,7 @@ test('The settings window and the menu change the same settings', async () => {
         'disable-autoplay',
       ]);
     const [quick] = await Promise.all([
-      app.waitForEvent('window'),
+      app.waitForEvent('window', (win) => win.url().startsWith('data:')),
       inMenu('quick-menu', 'click'),
     ]);
     await expect(quick.getByRole('switch')).toHaveCount(4);
@@ -104,6 +105,8 @@ test('The settings window and the menu change the same settings', async () => {
     // YouTube's page can't get into the window that is in front
     await app.evaluate(({ BrowserWindow }) =>
       BrowserWindow.getAllWindows()
+        // The quick menu can still be closing
+        .filter(({ webContents }) => !webContents.isDestroyed())
         .find((window) => window.webContents.getURL().startsWith('data:'))
         .focus(),
     );

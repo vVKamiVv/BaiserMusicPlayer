@@ -36,7 +36,7 @@ const panelStyle = cacheNoArgs(
 
     padding: 4px;
     box-sizing: border-box;
-    border-radius: 8px;
+    border-radius: var(--bmp-radius, 8px);
     overflow: auto;
 
     &::-webkit-scrollbar {
@@ -59,14 +59,17 @@ const panelStyle = cacheNoArgs(
       display: none;
     }
 
-    background-color: color-mix(
-      in srgb,
-      var(--titlebar-background-color, #030303) 50%,
-      rgba(0, 0, 0, 0.1)
+    background-color: var(
+      --bmp-panel,
+      color-mix(
+        in srgb,
+        var(--titlebar-background-color, #030303) 50%,
+        rgba(0, 0, 0, 0.1)
+      )
     );
     backdrop-filter: blur(8px);
     box-shadow:
-      0 0 0 1px rgba(0, 0, 0, 0.05),
+      0 0 0 1px var(--bmp-line, rgba(0, 0, 0, 0.05)),
       0 2px 8px rgba(0, 0, 0, 0.2);
 
     transform-origin: var(--origin-x, 50%) var(--origin-y, 50%);

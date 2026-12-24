@@ -8,6 +8,7 @@ import {
   SongInfoEvent,
   type SongInfo,
 } from '@/providers/song-info';
+import { setupThemes } from '@/themes';
 import { createBackend } from '@/utils';
 
 import type { MiniPlayerPluginConfig } from './index';
@@ -23,13 +24,14 @@ const pageHtml = `<!DOCTYPE html>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; user-select: none; }
-  html, body { margin: 0; height: 100%; color: #fff;
+  html, body { margin: 0; height: 100%; color: var(--bmp-text, #fff);
     font-family: 'Segoe UI', Roboto, sans-serif; overflow: hidden; }
   html { background: transparent; }
+  /* A theme can set the --bmp colours, and the background of the body */
   body { background: #0d0d0d; }
   /* 1% alpha: a fully transparent body loses hit-testing on
      Windows and clicks would fall through to the desktop */
-  body.transparent { background: rgba(13, 13, 13, 0.01); }
+  body.transparent { background: rgba(13, 13, 13, 0.01) !important; }
   body.transparent :is(.art, .title, .artist, .controls, .progress-wrap,
     .toolbar, .drag-handle) { opacity: 0; transition: opacity 0.2s ease; }
   body.transparent:hover :is(.art, .title, .artist, .controls, .progress-wrap,
@@ -48,27 +50,29 @@ const pageHtml = `<!DOCTYPE html>
   /* Not on top of the cover */
   body:not(.hide-meta) .drag-handle { display: none; }
   .toolbar a { display: flex; align-items: center; justify-content: center;
-    width: 24px; height: 22px; border-radius: 4px; color: #ccc;
+    width: 24px; height: 22px; border-radius: var(--bmp-radius, 4px); color: #ccc;
     font-size: 11px; text-decoration: none; }
   .toolbar a:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
   .row { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
-  img.art { width: 92px; height: 92px; border-radius: 6px; object-fit: cover;
-    background: #212121; flex-shrink: 0; }
+  img.art { width: 92px; height: 92px; border-radius: var(--bmp-radius, 6px);
+    object-fit: cover; background: var(--bmp-panel, #212121); flex-shrink: 0; }
+  /* Without a cover it would be an empty frame */
+  img.art:is(:not([src]), [src='']) { visibility: hidden; }
   /* The toolbar goes above the title */
   .meta { flex: 1; min-width: 0; display: flex; flex-direction: column;
     justify-content: center; gap: 2px; padding-top: 16px; }
   .title { font-size: 14px; font-weight: 600; white-space: nowrap;
     text-overflow: ellipsis; overflow: hidden; }
-  .artist { font-size: 12px; color: #aaa; white-space: nowrap;
+  .artist { font-size: 12px; color: var(--bmp-quiet, #aaa); white-space: nowrap;
     text-overflow: ellipsis; overflow: hidden; }
   .controls { display: flex; gap: 6px; margin-top: 4px;
     -webkit-app-region: no-drag; }
   .controls a { display: flex; align-items: center; justify-content: center;
-    width: 34px; height: 30px; border-radius: 4px; color: #fff;
-    font-size: 15px; text-decoration: none; }
-  .controls a:hover { background: rgba(255, 255, 255, 0.12); }
-  .controls a.play { width: 40px; background: rgba(255, 255, 255, 0.1);
-    font-size: 17px; }
+    width: 34px; height: 30px; border-radius: var(--bmp-radius, 4px);
+    color: var(--bmp-text, #fff); font-size: 15px; text-decoration: none; }
+  .controls a:hover { background: var(--bmp-hover, rgba(255, 255, 255, 0.12)); }
+  .controls a.play { width: 40px; font-size: 17px;
+    background: var(--bmp-hover, rgba(255, 255, 255, 0.1)); }
   .lyrics { display: none; flex-direction: column; flex: 1 1 auto;
     min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 6px 2px 2px;
     margin-top: 8px;
@@ -76,7 +80,7 @@ const pageHtml = `<!DOCTYPE html>
   .lyrics::-webkit-scrollbar { display: none; }
   .lyrics .state { margin: auto; color: #777; font-size: 12px;
     font-style: italic; }
-  .lyrics .line { padding: 3px 6px; border-radius: 4px; cursor: pointer;
+  .lyrics .line { padding: 3px 6px; border-radius: var(--bmp-radius, 4px); cursor: pointer;
     opacity: 0.4; transition: opacity 0.3s; }
   .lyrics .line:hover { background: rgba(255, 255, 255, 0.08); }
   .lyrics .line.active { opacity: 1; }
@@ -100,10 +104,11 @@ const pageHtml = `<!DOCTYPE html>
   .progress { height: 4px; border-radius: 2px; background: #3a3a3a;
     position: relative; }
   .progress .fill { position: absolute; inset: 0 auto 0 0; width: 0%;
-    border-radius: 2px; background: #ff0033; }
+    border-radius: 2px; background: var(--bmp-accent, #ff0033); }
   .time { display: flex; justify-content: space-between; align-items: center;
     gap: 8px; font-size: 10px;
-    color: #999; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    color: var(--bmp-quiet, #999); margin-top: 6px;
+    font-variant-numeric: tabular-nums; }
   .time .controls { margin-top: 0; }
   .time .controls a { width: 32px; height: 28px; font-size: 16px; }
   .time .duration { margin-left: auto; }
@@ -610,6 +615,7 @@ const createWindow = async (config: MiniPlayerPluginConfig) => {
     setConfigRef?.({ visible: false });
   });
 
+  setupThemes(win, false);
   try {
     await win.loadURL(
       `data:text/html;charset=utf-8,${encodeURIComponent(pageHtml)}`,

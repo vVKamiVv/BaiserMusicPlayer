@@ -7,6 +7,12 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 
 ## Unreleased
 
+### Changed
+
+- **Baiser Nocturne:** also colours the settings, the quick menu, the mini player, the menus in the title bar, the
+  downloads and the Sleep Timer.
+- **Settings:** thinner scrollbars.
+
 ### Fixed
 
 - **Song menu:** the Picture-in-picture entry no longer has a giant icon that covers the menu. In a low window there is
@@ -14,6 +20,9 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 - **Song menu:** the Blocklist and Sleep Timer entries line up with the others.
 - **Mini Player:** its button in the top bar has the right size, and the drag mark no longer sits on the cover.
 - **Clock:** no longer covers the search box. It is hidden where there is no room for it.
+- **Mini Player:** no empty frame when there is no cover.
+- **Baiser Nocturne:** the menu at the top right, messages, the link to share, some headings and the big play button in a
+  small window now fit the theme.
 - **Baiser Nocturne:** the song menu has square corners together with Album Color Theme too.
 
 ## v0.1.0 — 2026-12-24

@@ -3,11 +3,14 @@
  * corners and four-point stars.
  *
  * Only uses names that YouTube Music writes out. Its scrambled ones (--t285d…)
- * change with every update.
+ * change with every update. BMP's settings, quick menu and mini player get this
+ * file too.
  */
 
-/* @import does nothing in a theme, but fonts can be named like this */
+/* @import does nothing in a theme, but fonts can be named like this. BMP's own
+   windows load them anew each time, so the text doesn't wait for them */
 @font-face {
+  font-display: swap;
   font-family: 'Space Grotesk';
   font-weight: 300 700;
   src: url('https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C-s0.woff2')
@@ -17,6 +20,7 @@
     U+1E00-1E9F, U+1EF2-1EFF;
 }
 @font-face {
+  font-display: swap;
   font-family: 'Space Grotesk';
   font-weight: 300 700;
   src: url('https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2')
@@ -26,6 +30,7 @@
     U+2000-206F, U+20AC, U+2122, U+2212;
 }
 @font-face {
+  font-display: swap;
   font-family: 'JetBrains Mono';
   font-weight: 100 800;
   src: url('https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2')
@@ -35,6 +40,7 @@
     U+1E00-1E9F, U+1EF2-1EFF;
 }
 @font-face {
+  font-display: swap;
   font-family: 'JetBrains Mono';
   font-weight: 100 800;
   src: url('https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2')
@@ -73,6 +79,17 @@ html {
   );
   --bn-slant: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
   --bn-cut: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+
+  /* BMP's own windows, menus and panels */
+  --bmp-background: var(--bn-bg);
+  --bmp-panel: var(--bn-raised);
+  --bmp-hover: var(--bn-tint);
+  --bmp-line: var(--bn-line);
+  --bmp-text: var(--bn-ink);
+  --bmp-quiet: var(--bn-muted);
+  --bmp-accent: var(--bn-magenta);
+  --bmp-gold: var(--bn-gold);
+  --bmp-radius: 0px;
 
   /* YouTube Music's own names */
   --ytmusic-background: var(--bn-bg) !important;
@@ -149,7 +166,9 @@ yt-formatted-string.title.ytmusic-carousel-shelf-basic-header-renderer,
 yt-formatted-string.title.ytmusic-responsive-header-renderer,
 yt-formatted-string.title.ytmusic-immersive-header-renderer,
 yt-formatted-string.title.ytmusic-visual-header-renderer,
-yt-formatted-string.title.ytmusic-shelf-renderer {
+.title.ytmusic-shelf-renderer,
+ytmusic-header-renderer h1,
+yt-formatted-string.ytmusic-grid-header-renderer {
   font-weight: 700 !important;
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -159,8 +178,8 @@ ytmusic-guide-entry-renderer:not([is-collapsed]) .title,
 ytmusic-chip-cloud-chip-renderer .text,
 tp-yt-paper-tab .tab-content,
 .sign-in-link,
-yt-button-renderer button,
-yt-button-renderer button *,
+.ytSpecButtonShapeNextHost,
+.ytSpecButtonShapeNextHost *,
 .duration.ytmusic-player-queue-item,
 ytmusic-responsive-list-item-renderer .fixed-column,
 ytmusic-responsive-list-item-renderer .index,
@@ -212,9 +231,11 @@ ytmusic-app-layout::before {
 #guide-wrapper.ytmusic-app {
   border-right-color: var(--bn-line) !important;
 }
-/* Its scrollbar is white in a small window */
-.content.ytmusic-player-page {
-  color-scheme: dark;
+/* Only there in a small window. Not with scrollbar-color: that goes to
+   everything inside, and shows the scrollbar that YouTube Music hides there */
+.content.ytmusic-player-page::-webkit-scrollbar {
+  width: 8px;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
   background-color: rgba(229, 192, 123, 0.45) !important;
@@ -229,6 +250,7 @@ ytmusic-thumbnail-renderer img,
 ytmusic-player#player,
 .left-items,
 yt-img-shadow.thumbnail,
+.image.ytmusic-player-bar,
 .search-box,
 .search-container,
 tp-yt-paper-item,
@@ -236,8 +258,11 @@ tp-yt-paper-item::before,
 tp-yt-paper-listbox,
 tp-yt-paper-listbox#items, /* Album Color Theme rounds it by its id */
 ytmusic-menu-popup-renderer,
+ytmusic-multi-page-menu-renderer,
 tp-yt-paper-dialog,
-yt-notification-action-renderer tp-yt-paper-toast,
+tp-yt-paper-toast,
+#bar.yt-copy-link-renderer,
+yt-button-renderer,
 .ytSpecButtonShapeNextHost,
 .ytSpecTouchFeedbackShapeStroke,
 .ytSpecTouchFeedbackShapeFill,
@@ -245,6 +270,7 @@ yt-icon-button,
 yt-interaction .stroke,
 yt-interaction .fill,
 .content-wrapper.ytmusic-play-button-renderer,
+.play-pause-button-wrapper.ytmusic-player-controls,
 .card-container.ytmusic-card-shelf-renderer,
 .main-action-container.ytmusic-card-shelf-renderer,
 button.ytmusic-navigation-button-renderer,
@@ -368,7 +394,8 @@ ytmusic-app-layout:not(.pip) ytmusic-miniplayer {
     ) !important;
 }
 /* Not over the colour of Album Color Theme */
-body:not(.seekbar-theme) #progress-bar.ytmusic-player-bar #primaryProgress {
+body:not(.seekbar-theme) #progress-bar.ytmusic-player-bar #primaryProgress,
+body:not(.seekbar-theme) ytmusic-player-controls #primaryProgress {
   background: var(--bn-magenta) !important;
 }
 /* The knob of every slider is a star */
@@ -386,7 +413,8 @@ tp-yt-paper-slider .slider-knob-inner {
   background: var(--bn-gold) !important;
   clip-path: var(--bn-star);
 }
-.ytmusicPlayerControlsPlayPauseButton button {
+.ytmusicPlayerControlsPlayPauseButton button,
+.play-pause-button-wrapper.ytmusic-player-controls {
   background: var(--bn-gold) !important;
   color: var(--bn-bg) !important;
 }
@@ -409,6 +437,13 @@ ytmusic-player-queue-item {
 ytmusic-player-queue-item:hover {
   background: rgba(217, 43, 107, 0.09) !important;
 }
+/* The same song somewhere else in the queue */
+ytmusic-player-queue-item:is(
+  [play-button-state='playing'],
+  [play-button-state='paused']
+) {
+  background: rgba(217, 43, 107, 0.09) !important;
+}
 ytmusic-player-queue-item[selected] {
   background: var(--bn-tint) !important;
   border-inline-start-color: var(--bn-gold);
@@ -416,7 +451,20 @@ ytmusic-player-queue-item[selected] {
 
 /* ---------- Menus and dialogs ---------- */
 ytmusic-menu-popup-renderer,
-tp-yt-paper-dialog {
+ytmusic-multi-page-menu-renderer,
+tp-yt-paper-dialog,
+tp-yt-paper-toast {
   border: 1px solid var(--bn-line) !important;
   background: var(--bn-card) !important;
+}
+tp-yt-paper-toast {
+  color: var(--bn-ink) !important;
+}
+/* The link to share */
+#bar.yt-copy-link-renderer {
+  border-color: var(--bn-line) !important;
+  background: var(--bn-deep) !important;
+}
+.scroll-button.yt-third-party-share-target-section-renderer {
+  background: var(--bn-raised) !important;
 }

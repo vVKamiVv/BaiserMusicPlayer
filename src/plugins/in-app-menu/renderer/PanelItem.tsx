@@ -23,7 +23,7 @@ const itemStyle = cacheNoArgs(
     justify-content: flex-start;
     align-items: center;
 
-    border-radius: 4px;
+    border-radius: var(--bmp-radius, 4px);
     cursor: pointer;
     box-sizing: border-box;
     user-select: none;
@@ -32,7 +32,7 @@ const itemStyle = cacheNoArgs(
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
     &:hover {
-      background-color: rgba(255, 255, 255, 0.1);
+      background-color: var(--bmp-hover, rgba(255, 255, 255, 0.1));
     }
 
     &:active {
@@ -40,7 +40,7 @@ const itemStyle = cacheNoArgs(
     }
 
     &[data-selected='true'] {
-      background-color: rgba(255, 255, 255, 0.2);
+      background-color: var(--bmp-hover, rgba(255, 255, 255, 0.2));
     }
 
     & * {
@@ -75,7 +75,7 @@ const itemChipStyle = cacheNoArgs(
     padding: 0 4px;
     margin-left: 8px;
 
-    border-radius: 4px;
+    border-radius: var(--bmp-radius, 4px);
     background-color: rgba(255, 255, 255, 0.2);
     color: #f1f1f1;
     font-size: 10px;
@@ -95,8 +95,8 @@ const toolTipStyle = cacheNoArgs(
     max-width: calc(var(--max-width, 100%) - 8px);
     max-height: calc(var(--max-height, 100%) - 8px);
 
-    border-radius: 4px;
-    background-color: rgba(25, 25, 25, 0.8);
+    border-radius: var(--bmp-radius, 4px);
+    background-color: var(--bmp-panel, rgba(25, 25, 25, 0.8));
     color: #f1f1f1;
     font-size: 10px;
   `,

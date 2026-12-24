@@ -1,11 +1,15 @@
 :root {
   color-scheme: dark;
-  --line: #2c2c30;
-  --card: #1c1c1f;
-  --hover: #26262a;
-  --quiet: #a9a9b2;
-  --accent: #8f56f0;
-  --gold: #f2c04e;
+  /* A theme can set the --bmp ones */
+  --background: var(--bmp-background, #121212);
+  --line: var(--bmp-line, #2c2c30);
+  --card: var(--bmp-panel, #1c1c1f);
+  --hover: var(--bmp-hover, #26262a);
+  --text: var(--bmp-text, #f1f1f3);
+  --quiet: var(--bmp-quiet, #a9a9b2);
+  --accent: var(--bmp-accent, #8f56f0);
+  --gold: var(--bmp-gold, #f2c04e);
+  --radius: var(--bmp-radius, 10px);
 }
 
 * {
@@ -22,8 +26,8 @@ body {
   height: 100vh;
   margin: 0;
   overflow: hidden;
-  background: #121212;
-  color: #f1f1f3;
+  background: var(--background);
+  color: var(--text);
   font:
     14px/1.45 'Segoe UI',
     system-ui,
@@ -63,11 +67,18 @@ nav {
   overflow-y: auto;
 }
 
+nav,
+main,
+.popup {
+  scrollbar-color: var(--bmp-line, #4a4a52) transparent;
+  scrollbar-width: thin;
+}
+
 button,
 select,
 input[type='search'] {
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--bmp-radius, 8px);
   background: var(--card);
   color: inherit;
   font: inherit;
@@ -125,14 +136,14 @@ article,
 section > .rows {
   margin-bottom: 8px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--card);
 }
 
 .line {
   display: flex;
   align-items: center;
-  border-radius: 10px;
+  border-radius: var(--radius);
 }
 
 .line:hover {
@@ -147,7 +158,7 @@ section > .rows {
   gap: 16px;
   min-width: 0;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius);
 }
 
 button.row {
@@ -178,7 +189,7 @@ button.row::after {
 
 .pin:hover svg,
 .pin:focus-visible svg {
-  stroke: #f1f1f3;
+  stroke: var(--text);
 }
 
 .pin[aria-pressed='true'] svg {
@@ -205,8 +216,8 @@ small {
   display: inline-block;
   margin-inline-start: 8px;
   padding: 0 7px;
-  border: 1px solid #4a4a52;
-  border-radius: 99px;
+  border: 1px solid var(--bmp-line, #4a4a52);
+  border-radius: var(--bmp-radius, 99px);
   color: var(--quiet);
   font-size: 11px;
   font-weight: 400;
@@ -220,7 +231,7 @@ small {
 summary {
   padding: 6px 14px;
   border-top: 1px solid var(--line);
-  border-radius: 0 0 10px 10px;
+  border-radius: 0 0 var(--radius) var(--radius);
   color: var(--quiet);
   font-size: 13px;
 }
@@ -237,7 +248,7 @@ fieldset {
   margin: 8px 14px;
   padding: 0 0 4px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--bmp-radius, 8px);
 }
 
 legend {
@@ -250,8 +261,8 @@ legend {
 select {
   max-width: 60%;
   padding: 5px 8px;
-  border-color: #4a4a52;
-  background: #121212;
+  border-color: var(--bmp-line, #4a4a52);
+  background: var(--background);
 }
 
 /* Without a text of its own, it stands under the title of its group */
@@ -273,7 +284,7 @@ input[role='switch'] {
   border: 1px solid #7a7a85;
   border-radius: 99px;
   appearance: none;
-  background: #121212;
+  background: var(--background);
   transition: background 0.15s;
 }
 
@@ -320,13 +331,13 @@ footer {
 footer button {
   flex: none;
   padding: 7px 14px;
-  background: #7d40e6;
+  background: var(--bmp-accent, #7d40e6);
   color: #fff;
   font-weight: 600;
 }
 
 footer button:hover {
-  background: #8a4ff0;
+  background: color-mix(in srgb, var(--bmp-accent, #7d40e6), #fff 10%);
 }
 
 /* The quick menu */
@@ -334,7 +345,7 @@ footer button:hover {
   display: block;
   height: auto;
   overflow-y: auto;
-  border: 1px solid #3a3a40;
+  border: 1px solid var(--bmp-line, #3a3a40);
 }
 
 .popup header {

@@ -17,10 +17,10 @@
   max-width: calc(100vw - 32px);
 
   font-family: 'Roboto', 'YouTube Sans', sans-serif;
-  color: #fff;
-  background-color: rgba(33, 33, 33, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  color: var(--bmp-text, #fff);
+  background-color: var(--bmp-panel, rgba(33, 33, 33, 0.96));
+  border: 1px solid var(--bmp-line, rgba(255, 255, 255, 0.1));
+  border-radius: var(--bmp-radius, 8px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(8px);
   overflow: hidden;
@@ -97,7 +97,7 @@
 
   background: transparent;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--bmp-radius, 50%);
   cursor: pointer;
 }
 
@@ -109,7 +109,7 @@
 }
 
 .ytmd-downloader-icon-button:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: var(--bmp-hover, rgba(255, 255, 255, 0.1));
 }
 
 .ytmd-downloader-icon-button:hover svg {
@@ -174,7 +174,7 @@
 
 .ytmd-downloader-task__badge {
   padding: 1px 6px;
-  border-radius: 999px;
+  border-radius: var(--bmp-radius, 999px);
   background-color: rgba(255, 255, 255, 0.1);
   white-space: nowrap;
   overflow: hidden;
@@ -208,7 +208,7 @@
 .ytmd-downloader-progress__fill {
   height: 100%;
   border-radius: 2px;
-  background-color: #ff0000;
+  background-color: var(--bmp-accent, #ff0000);
   transition: width 0.2s linear;
 }
 

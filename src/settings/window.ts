@@ -9,6 +9,7 @@ import { allPlugins } from 'virtual:plugins';
 import * as config from '@/config';
 import { APPLICATION_NAME, t } from '@/i18n';
 import { restart } from '@/providers/app-controls';
+import { setupThemes } from '@/themes';
 
 import { groupIds, groupOf, type GroupId } from './groups';
 import {
@@ -72,7 +73,10 @@ let quickClosedAt = 0;
 let onAtStart: Record<string, boolean> = {};
 
 const openWindows = () =>
-  [settingsWindow, quickWindow].filter((win) => win !== undefined);
+  [settingsWindow, quickWindow]
+    .filter((win) => win !== undefined)
+    // One that is closing loses its page shortly before it is gone itself
+    .filter(({ webContents }) => !webContents.isDestroyed());
 
 const submenuOf = (id: string) =>
   Menu.getApplicationMenu()?.getMenuItemById(id)?.submenu?.items ?? [];
@@ -272,8 +276,10 @@ const createWindow = (
   win.webContents.on('will-navigate', (event) => event.preventDefault());
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
 
-  // The preload script fills the page. Nothing else may run in it.
-  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"></head><body></body></html>`;
+  setupThemes(win, false);
+
+  // The preload script fills the page. Nothing else may run in it. The fonts are for themes.
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src https://fonts.gstatic.com"></head><body></body></html>`;
   win.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
   return win;
 };
@@ -308,7 +314,8 @@ export const openSettings = (page: PageId = 'general') => {
       title: t('main.settings.title'),
       ...(!is.linux() && {
         titleBarStyle: 'hidden',
-        titleBarOverlay: { color: '#121212', symbolColor: '#fff', height: 40 },
+        // See-through, so a theme colours it too
+        titleBarOverlay: { color: '#0000', symbolColor: '#fff', height: 40 },
       }),
     },
     page,

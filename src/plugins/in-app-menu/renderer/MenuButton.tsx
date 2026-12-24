@@ -13,20 +13,20 @@ const menuStyle = cacheNoArgs(
     align-self: stretch;
 
     padding: 2px 8px;
-    border-radius: 4px;
+    border-radius: var(--bmp-radius, 4px);
 
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
     &:hover {
-      background-color: rgba(255, 255, 255, 0.1);
+      background-color: var(--bmp-hover, rgba(255, 255, 255, 0.1));
     }
     &:active {
       scale: 0.9;
     }
 
     &[data-selected='true'] {
-      background-color: rgba(255, 255, 255, 0.2);
+      background-color: var(--bmp-hover, rgba(255, 255, 255, 0.2));
     }
   `,
 );

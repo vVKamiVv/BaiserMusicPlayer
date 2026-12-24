@@ -93,8 +93,13 @@ export const openThemesFolder = async () => {
   await shell.openPath(themesFolder);
 };
 
-/** Keeps the page in step with the chosen themes, without a restart */
-export const setupThemes = ({ webContents }: BrowserWindow) => {
+/**
+ * Keeps a page in step with the chosen themes, without a restart. The other
+ * windows of BMP only follow the themes that come with it: the rest are made
+ * for YouTube Music's page, and can make another one unreadable.
+ */
+export const setupThemes = (win: BrowserWindow, isYouTube = true) => {
+  const { webContents } = win;
   const applied = new Map<string, Promise<string | undefined>>();
 
   const read = (file: string) => {
@@ -112,7 +117,7 @@ export const setupThemes = ({ webContents }: BrowserWindow) => {
   };
 
   const update = () => {
-    const active = getActive();
+    const active = getActive().filter((file) => isYouTube || builtIn.has(file));
     for (const [file, key] of applied) {
       if (active.includes(file)) continue;
       applied.delete(file);
@@ -132,11 +137,12 @@ export const setupThemes = ({ webContents }: BrowserWindow) => {
 
   // Right after the page has changed, so YouTube's own look doesn't show first
   webContents.on('did-navigate', () => {
-    webContents.insertCSS(musicPlayerCss).catch(() => {});
+    if (isYouTube) webContents.insertCSS(musicPlayerCss).catch(() => {});
     applied.clear();
     update();
   });
-  config.watch(() => {
+  const stop = config.watch(() => {
     if (!webContents.isDestroyed() && webContents.getURL()) update();
   });
+  win.on('closed', stop);
 };

@@ -62,12 +62,30 @@ test('Themes switch on and off without a restart', async () => {
       player.evaluate(() => getComputedStyle(document.body).backgroundColor);
     const plain = await background();
     expect(await themes()).toEqual([own]);
+    const [settings] = await Promise.all([
+      // The developer tools open as a window too
+      app.waitForEvent('window', (win) => win.url().startsWith('data:')),
+      app.evaluate(({ Menu }) =>
+        Menu.getApplicationMenu().getMenuItemById('settings').click(),
+      ),
+    ]);
+    /** The background of the settings window, and what our test theme sets */
+    const ownWindow = () =>
+      settings.evaluate(() => [
+        getComputedStyle(document.body).backgroundColor,
+        getComputedStyle(document.documentElement).getPropertyValue(
+          '--test-theme',
+        ),
+      ]);
+    await expect.poll(ownWindow).toEqual(['rgb(18, 18, 18)', '']);
     await themes('Baiser Nocturne');
     await expect.poll(background).toBe('rgb(8, 10, 18)');
+    await expect.poll(ownWindow).toEqual(['rgb(8, 10, 18)', '']);
     await player.reload();
     expect(await background()).toBe('rgb(8, 10, 18)');
     await themes('Baiser Nocturne');
     await expect.poll(background).toBe(plain);
+    await expect.poll(ownWindow).toEqual(['rgb(18, 18, 18)', '']);
 
     // An import is added, and applies at once. One that fails says so, and
     // doesn't stop the others
@@ -75,6 +93,8 @@ test('Themes switch on and off without a restart', async () => {
     await expect.poll(shown).toBe('blue');
     expect(await app.evaluate(() => globalThis.importError)).toBe('Gone.css');
     await expect.poll(() => themes()).toEqual([own, 'Blue: true']);
+    // It is made for YouTube Music's page, so our own windows leave it out
+    expect(await ownWindow()).toEqual(['rgb(18, 18, 18)', '']);
 
     // Another theme of the same name doesn't replace the first one
     fs.writeFileSync(source, 'html { --test-theme: navy; }');
