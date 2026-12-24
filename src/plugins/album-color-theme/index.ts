@@ -117,6 +117,7 @@ export default createPlugin({
             console.error(err);
             return null;
           });
+        if (signal.aborted) return;
 
         if (albumColor) {
           const target = Color(albumColor.hex);

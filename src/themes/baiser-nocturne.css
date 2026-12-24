@@ -80,9 +80,11 @@ html {
   --bn-slant: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
   --bn-cut: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
 
-  /* BMP's own windows, menus and panels */
+  /* BMP's own windows, menus and panels. Album Color Theme mixes the colour of
+     the cover into some of YouTube Music's names below, so what should change
+     with it takes its colour from one of those */
   --bmp-background: var(--bn-bg);
-  --bmp-panel: var(--bn-raised);
+  --bmp-panel: var(--yt-sys-color-baseline--raised-background);
   --bmp-hover: var(--bn-tint);
   --bmp-line: var(--bn-line);
   --bmp-text: var(--bn-ink);
@@ -93,12 +95,16 @@ html {
 
   /* YouTube Music's own names */
   --ytmusic-background: var(--bn-bg) !important;
-  --ytmusic-general-background-a: var(--bn-raised) !important;
+  --ytmusic-general-background-a: var(
+    --yt-sys-color-baseline--raised-background
+  ) !important;
   --ytmusic-general-background-c: var(--bn-bg) !important;
   --ytmusic-nav-bar: var(--bn-bg) !important;
-  --ytmusic-player-page-background: var(--bn-bg) !important;
+  --ytmusic-player-page-background: var(
+    --ytmusic-general-background-c
+  ) !important;
   --ytmusic-detail-header: var(--bn-bg) !important;
-  --ytmusic-tabs-stuck-background: var(--bn-bg) !important;
+  --ytmusic-tabs-stuck-background: var(--ytmusic-background) !important;
   --ytmusic-player-background: var(--bn-deep) !important;
   --ytmusic-color-black1: var(--bn-raised) !important;
   --ytmusic-color-black2: var(--bn-raised) !important;
@@ -109,7 +115,9 @@ html {
   --ytmusic-search-background: var(--bn-raised) !important;
   --ytmusic-player-bar-background: rgb(9, 11, 20) !important;
   --ytmusic-menu-popup-background: var(--bn-raised) !important;
-  --ytmusic-dropdown-background: var(--bn-raised) !important;
+  --ytmusic-dropdown-background: var(
+    --yt-sys-color-baseline--raised-background
+  ) !important;
   --ytmusic-dialog-background-color: var(--bn-raised) !important;
   --ytmusic-footer-background: var(--bn-raised) !important;
   --ytmusic-multiselect-form-footer-background: var(--bn-raised) !important;
@@ -151,6 +159,11 @@ html {
   --paper-slider-knob-color: var(--bn-gold) !important;
 }
 
+/* Bluish grey is hard to read on the colour of a cover */
+html[style*='--ytmusic-album-color'] {
+  --bn-muted: rgba(238, 241, 248, 0.75);
+}
+
 /* ---------- Text ---------- */
 /* :where, so that every other font rule wins against it */
 body,
@@ -168,7 +181,8 @@ yt-formatted-string.title.ytmusic-immersive-header-renderer,
 yt-formatted-string.title.ytmusic-visual-header-renderer,
 .title.ytmusic-shelf-renderer,
 ytmusic-header-renderer h1,
-yt-formatted-string.ytmusic-grid-header-renderer {
+yt-formatted-string.ytmusic-grid-header-renderer,
+.ytShelfHeaderLayoutTitle {
   font-weight: 700 !important;
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -177,6 +191,7 @@ yt-formatted-string.ytmusic-grid-header-renderer {
 ytmusic-guide-entry-renderer:not([is-collapsed]) .title,
 ytmusic-chip-cloud-chip-renderer .text,
 tp-yt-paper-tab .tab-content,
+.tab.ytmusic-tabs,
 .sign-in-link,
 .ytSpecButtonShapeNextHost,
 .ytSpecButtonShapeNextHost *,
@@ -191,7 +206,8 @@ ytmusic-queue-header-renderer .title {
   letter-spacing: 0.03em;
 }
 ytmusic-guide-entry-renderer:not([is-collapsed]) .title,
-tp-yt-paper-tab .tab-content {
+tp-yt-paper-tab .tab-content,
+.tab.ytmusic-tabs {
   font-size: 13px !important;
   text-transform: uppercase;
 }
@@ -237,6 +253,11 @@ ytmusic-app-layout::before {
   width: 8px;
   background: transparent;
 }
+/* Under a row and in the side menu, while the mouse is there */
+#items.ytmusic-carousel:hover,
+#items.ytmusic-guide-section-renderer:hover {
+  scrollbar-color: var(--bn-line) transparent !important;
+}
 ::-webkit-scrollbar-thumb {
   background-color: rgba(229, 192, 123, 0.45) !important;
 }
@@ -256,13 +277,17 @@ yt-img-shadow.thumbnail,
 tp-yt-paper-item,
 tp-yt-paper-item::before,
 tp-yt-paper-listbox,
-tp-yt-paper-listbox#items, /* Album Color Theme rounds it by its id */
+:root #items, /* Album Color Theme rounds every list with this id */
+yt-thumbnail-view-model,
 ytmusic-menu-popup-renderer,
 ytmusic-multi-page-menu-renderer,
 tp-yt-paper-dialog,
 tp-yt-paper-toast,
 #bar.yt-copy-link-renderer,
 yt-button-renderer,
+.ytmusic-sort-filter-button-renderer,
+.av-toggle.ytmusic-av-toggle,
+.av-toggle.ytmusic-av-toggle button,
 .ytSpecButtonShapeNextHost,
 .ytSpecTouchFeedbackShapeStroke,
 .ytSpecTouchFeedbackShapeFill,
@@ -304,7 +329,7 @@ ytmusic-search-box:focus-within .search-box {
 }
 ytmusic-chip-cloud-chip-renderer a {
   border-radius: 0 !important;
-  background: var(--bn-raised) !important;
+  background: var(--yt-sys-color-baseline--raised-background) !important;
   clip-path: var(--bn-slant);
 }
 ytmusic-chip-cloud-chip-renderer a:hover {
@@ -324,7 +349,8 @@ ytmusic-queue-header-renderer ytmusic-chip-cloud-chip-renderer a .text {
 .ytSpecButtonShapeNextOutline {
   border-color: var(--bn-line) !important;
 }
-.ytSpecButtonShapeNextTonal {
+.ytSpecButtonShapeNextTonal,
+button.ytmusic-sort-filter-button-renderer {
   border: 1px solid var(--bn-line) !important;
   background: transparent !important;
 }
@@ -393,6 +419,10 @@ ytmusic-app-layout:not(.pip) ytmusic-miniplayer {
       var(--ytmusic-player-bar-background) 4px
     ) !important;
 }
+/* The dark colour of a cover would vanish in the bar */
+.seekbar-theme #progress-bar.ytmusic-player-bar #primaryProgress {
+  filter: brightness(1.6);
+}
 /* Not over the colour of Album Color Theme */
 body:not(.seekbar-theme) #progress-bar.ytmusic-player-bar #primaryProgress,
 body:not(.seekbar-theme) ytmusic-player-controls #primaryProgress {
@@ -425,11 +455,25 @@ tp-yt-paper-slider .slider-knob-inner {
 }
 
 /* ---------- Player page ---------- */
-tp-yt-paper-tab.iron-selected .tab-content {
+tp-yt-paper-tab.iron-selected .tab-content,
+.tab.selected.ytmusic-tabs {
   color: var(--bn-gold) !important;
 }
 #selectionBar {
   border-bottom: 2px solid var(--bn-magenta) !important;
+}
+.tab.selected.ytmusic-tabs {
+  border-color: var(--bn-magenta) !important;
+}
+/* YouTube Music's own switch between song and video */
+.av-toggle.ytmusic-av-toggle {
+  background: var(--yt-sys-color-baseline--raised-background) !important;
+}
+.av-toggle.ytmusic-av-toggle button {
+  background: transparent !important;
+}
+.av-toggle.ytmusic-av-toggle button[aria-pressed='true'] {
+  background: var(--bn-magenta) !important;
 }
 ytmusic-player-queue-item {
   border-inline-start: 3px solid transparent;
@@ -459,6 +503,13 @@ tp-yt-paper-toast {
 }
 tp-yt-paper-toast {
   color: var(--bn-ink) !important;
+}
+/* The picture of the account is round everywhere else */
+ytmusic-settings-button img {
+  border-radius: 50% !important;
+}
+#manage-account a {
+  color: var(--bn-gold) !important;
 }
 /* The link to share */
 #bar.yt-copy-link-renderer {

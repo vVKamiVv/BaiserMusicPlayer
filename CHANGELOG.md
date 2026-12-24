@@ -28,7 +28,10 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 - **Mini Player:** no empty frame when there is no cover.
 - **Baiser Nocturne:** the menu at the top right, messages, the link to share, some headings and the big play button in a
   small window now fit the theme.
-- **Baiser Nocturne:** the song menu has square corners together with Album Color Theme too.
+- **Baiser Nocturne:** with Album Color Theme, the player page, the title bar menus and the downloads take the colour of
+  the cover too, small text is easier to read, and lists keep their square corners.
+- **Baiser Nocturne:** Speed dial, the tabs and sorting in the library, the account menu, YouTube Music's own switch
+  between song and video, and the scrollbars under a row now fit the theme.
 
 ## v0.1.0 — 2026-12-24
 
