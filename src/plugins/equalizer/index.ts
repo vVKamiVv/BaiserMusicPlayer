@@ -41,12 +41,10 @@ export default createPlugin({
         type: 'submenu',
         submenu: defaultPresets.map((preset) => ({
           label: t(`plugins.equalizer.menu.presets.list.${preset}`),
-          type: 'radio',
+          type: 'checkbox',
           checked: config.presets[preset],
-          click() {
-            setConfig({
-              presets: { ...config.presets, [preset]: !config.presets[preset] },
-            });
+          click(item) {
+            setConfig({ presets: { [preset]: item.checked } });
           },
         })),
       },

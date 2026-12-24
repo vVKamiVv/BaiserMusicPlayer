@@ -10,9 +10,10 @@ export const restart = () => restartInternal();
 export const setupAppControls = () => {
   ipcMain.on('peard:restart', restart);
   ipcMain.handle('peard:get-downloads-folder', () => app.getPath('downloads'));
-  ipcMain.on('peard:reload', () =>
-    BrowserWindow.getFocusedWindow()?.webContents.loadURL(config.get('url')),
-  );
+  // Only the window that asks: another one may be in front
+  ipcMain.on('peard:reload', ({ sender }) => {
+    sender.loadURL(config.get('url'));
+  });
   ipcMain.handle('peard:get-path', (_, ...args: string[]) =>
     path.join(...args),
   );
