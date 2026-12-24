@@ -5,7 +5,7 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 [Semantic Versioning](https://semver.org/). Older changes are in
 [Pear Desktop's changelog](https://github.com/pear-devs/pear-desktop/blob/master/changelog.md).
 
-## Unreleased
+## v0.2.0 — 2026-12-24
 
 ### Added
 
@@ -18,7 +18,7 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 - **Skip Silences:** you can choose to skip only the silence at the start of a song.
 - **Synced Lyrics:** can show a translation under each line, in a language you choose. Translations made by people on
   Genius come first, and Google fills in the missing lines, or you can use only Genius. It is off at first, because
-  Genius gets the name of the song and Google gets the lyrics.
+  Google gets the lines that Genius has no translation for.
 - **Synced Lyrics:** can show furigana, the small kana above the kanji in Japanese lyrics.
 - **Synced Lyrics:** the words of a line light up as they are sung, for songs whose lyrics have times for the words.
 - **Synced Lyrics:** four text sizes, and lyrics on the left, in the middle or on the right.
@@ -39,7 +39,8 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 - **Downloader:** songs can be sorted into folders per artist, per artist and album, or by a pattern of your own. File
   names can follow a pattern too, such as the track number and the title.
 - **Downloader:** can save the lyrics in the file, with their times where the format allows it.
-- **Downloader:** can skip what you downloaded from a playlist before, even if you renamed or deleted the files.
+- **Downloader:** can download only the new songs of a playlist. It remembers the songs you download while this is
+  switched on, even if you rename or delete the files.
 - **Start:** the last song goes on at the second where it stopped. You can switch this off in the Options menu.
 - **Start:** a new option opens the last song without playing it.
 - **Start:** the first start shows a welcome window with a few switches for plugins, the tray icon and the theme. You
@@ -91,7 +92,10 @@ What changed for people who use BaiserMusicPlayer, grouped as in
 - **Window:** when the player crashes, BMP offers to start again. A crash in a small window no longer does that.
 - **Links:** a BMP link also works when BMP isn't running yet.
 - **Play/Pause:** plays the last song again when the queue has ended.
-- **Tray:** a click on the icon does what you chose under Notifications, also right after a start.
+- **Tray:** a click on the icon does what you chose under Notifications, also right after a start. "Open/Close on tray
+  click" there is off at first now, so a click opens and closes the window unless you switch it on.
+- **Hide Menu:** the message at the start says how to show the menu again, and names the right key.
+- **Song titles:** the title of the next song no longer waits for the cover of a song you skipped.
 - **Plugins:** switching a plugin off and on again no longer starts it twice when it needs a restart.
 - **Equalizer:** several bands together no longer make the sound louder and muddy.
 - **Crossfade:** a length of 0 works.

@@ -9,7 +9,7 @@ export default createPlugin({
   name: () => t('plugins.listening-stats.name'),
   description: () => t('plugins.listening-stats.description'),
   restartNeeded: false,
-  addedVersion: '0.1.X',
+  addedVersion: '0.2.X',
   config: { enabled: false },
   menu: ({ window }) => [
     {

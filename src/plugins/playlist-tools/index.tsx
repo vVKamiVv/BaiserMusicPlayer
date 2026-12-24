@@ -64,7 +64,7 @@ export default createPlugin<
   name: () => t('plugins.playlist-tools.name'),
   description: () => t('plugins.playlist-tools.description'),
   restartNeeded: false,
-  addedVersion: '0.1.X',
+  addedVersion: '0.2.X',
   config: {
     enabled: false,
   },

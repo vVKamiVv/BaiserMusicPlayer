@@ -99,7 +99,7 @@ To check first that your file is the one from the release page, open a Command P
 type this, with the name of your file:
 
 ```
-certutil -hashfile BaiserMusicPlayer-Setup-0.1.0-x64.exe SHA256
+certutil -hashfile BaiserMusicPlayer-Setup-0.2.0-x64.exe SHA256
 ```
 
 Compare the result with the line for that file in `SHA256SUMS.txt`, which is under **Assets** too. If they differ, delete
@@ -107,9 +107,9 @@ the file and download it again.
 
 ### Updating
 
-BMP looks for a new version when it starts, and tells you when there is one. The installed version can then download and
-install it. The portable version opens the download page instead. To stop this, switch off **Auto Update** in the Options
-menu.
+BMP looks for a new version when it starts and once a day while it stays open, and tells you when there is one. The
+installed version can then download and install it. The portable version opens the download page instead. To stop this,
+switch off **Auto Update** in the Options menu.
 
 ## Settings
 
@@ -138,13 +138,14 @@ can't tell the timing, it shows only the text. Two buttons above the lyrics help
 
 BMP remembers both for each video. Choosing another language for the lyrics clears them.
 
-The options of the plugin can also add:
+Where the lyrics have times for single words, these light up as they are sung. Two more options are off at first:
 
-- **Furigana** above Japanese text.
+- **Furigana** above Japanese text. Lines with furigana light up as a whole.
 - **A translation** under each line. Translations made by people on [Genius](https://genius.com) come first, and Google
-  fills in the missing lines, or you can use only Genius. Genius gets the name of the song for this, and Google the
-  lyrics.
-- **Word by word:** single words light up as they are sung, where the lyrics have times for them.
+  fills in the missing lines, or you can use only Genius.
+
+The plugin sends the names of the song and the artist to the websites it gets lyrics from, Genius among them. Google only
+gets the lines that Genius has no translation for, and only if you switch the translation on.
 
 ## Themes
 
@@ -168,7 +169,8 @@ Some themes to start with: [themes-for-ytmdesktop-player](https://github.com/ker
 
 ## Questions
 
-**How do I block ads?** Turn on the **Ad Blocker** plugin in the settings under **Playback**. It is off at first.
+**How do I block ads?** The welcome window offers it on the first start. Later, turn on the **Ad Blocker** plugin in the
+settings under **Playback**.
 
 **Where did the menu go?** The option **Hide Menu** hides it. Press <kbd>Alt</kbd> to show it, or <kbd>`</kbd> (backtick)
 with the In-App Menu plugin.

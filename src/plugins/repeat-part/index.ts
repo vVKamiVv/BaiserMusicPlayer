@@ -8,7 +8,7 @@ export default createPlugin({
   name: () => t('plugins.repeat-part.name'),
   description: () => t('plugins.repeat-part.description'),
   restartNeeded: false,
-  addedVersion: '0.1.X',
+  addedVersion: '0.2.X',
   config: { enabled: false },
   stylesheets: [style],
   renderer: { onPlayerApiReady, stop: onUnload },

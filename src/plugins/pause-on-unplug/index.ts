@@ -18,7 +18,7 @@ export default createPlugin({
   name: () => t('plugins.pause-on-unplug.name'),
   description: () => t('plugins.pause-on-unplug.description'),
   restartNeeded: false,
-  addedVersion: '0.1.X',
+  addedVersion: '0.2.X',
   config: { enabled: false },
   renderer: {
     controller: undefined as AbortController | undefined,
