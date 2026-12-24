@@ -33,6 +33,8 @@ test('allows every command that our own page code uses', () => {
   );
   for (const file of globSync('src/**/*.{ts,tsx}', { posix: true })) {
     if (file.endsWith('/preload.ts')) continue;
+    // Pages of BMP itself, with messages that YouTube's page can't send
+    if (file.startsWith('src/settings/')) continue;
     // `ipc.send` in other files goes from the app to the page
     const sender = file.includes('renderer')
       ? /(?:ipc|ipcRenderer)\??\.(?:send|invoke)\(\s*'([^']+)'/g

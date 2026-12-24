@@ -11,6 +11,8 @@ test('Themes switch on and off without a restart', async () => {
   const folder = path.join(profile, 'themes');
   const source = path.join(profile, 'Blue.css');
   fs.writeFileSync(source, 'html { --test-theme: blue; }');
+  // With settings, so that the window of the first start stays away
+  fs.writeFileSync(path.join(profile, 'config.json'), '{}');
   const app = await electron.launch({
     cwd: appPath,
     args: [appPath, `--user-data-dir=${profile}`, '--mute-audio'],

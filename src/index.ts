@@ -53,15 +53,18 @@ import {
 } from '@/plugins/chromecast/auto-cast';
 import { restart, setupAppControls } from '@/providers/app-controls';
 import { downloadUpdate } from '@/providers/app-update';
+import { setupLastSong } from '@/providers/last-song';
 import {
   handleProtocol,
   setupProtocolHandler,
 } from '@/providers/protocol-handler';
 import { commandFromLink } from '@/providers/protocol-link';
 import { setupSongInfo } from '@/providers/song-info';
+import { setupFind } from '@/settings/find';
+import { openWelcome } from '@/settings/welcome';
 import { isSettingsFocused, setupSettings } from '@/settings/window';
 import { setupThemes } from '@/themes';
-import { setUpTray } from '@/tray';
+import { hasTray, setUpTray } from '@/tray';
 import { LoggerPrefix } from '@/utils';
 
 import packageJson from '../package.json';
@@ -807,11 +810,14 @@ app.whenReady().then(async () => {
     }
   });
 
+  setupLastSong();
   mainWindow = await createMainWindow();
   await setApplicationMenu(mainWindow);
   await refreshMenu(mainWindow);
   await setupSettings(mainWindow, () => refreshMenu(mainWindow!));
+  setupFind(mainWindow);
   setUpTray(app, mainWindow);
+  if (config.isFirstStart) openWelcome(mainWindow, true);
 
   setupProtocolHandler(mainWindow);
 
@@ -950,15 +956,13 @@ app.whenReady().then(async () => {
     forceQuit = true;
   });
 
-  if (is.macOS() || config.get('options.tray')) {
-    mainWindow.on('close', (event) => {
-      // Hide the window instead of quitting (quit is available in tray options)
-      if (!forceQuit) {
-        event.preventDefault();
-        mainWindow!.hide();
-      }
-    });
-  }
+  mainWindow.on('close', (event) => {
+    // Hide the window instead of quitting (quit is available in tray options)
+    if (!forceQuit && (is.macOS() || hasTray())) {
+      event.preventDefault();
+      mainWindow!.hide();
+    }
+  });
 });
 
 function showCrashDialog(

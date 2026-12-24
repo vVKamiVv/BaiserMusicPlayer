@@ -19,7 +19,10 @@ import * as config from './config';
 import { getAllMenuTemplate, loadAllMenuPlugins } from './loader/menu';
 import { restart } from './providers/app-controls';
 import { startingPages } from './providers/extracted-data';
+import { continuesSong } from './providers/last-song';
 import promptOptions from './providers/prompt-options';
+import { openFind } from './settings/find';
+import { openWelcome } from './settings/welcome';
 import {
   openQuickMenu,
   openSettings,
@@ -198,6 +201,25 @@ export const mainMenuTemplate = async (
           checked: config.get('options.resumeOnStart'),
           click(item: MenuItem) {
             config.setMenuOption('options.resumeOnStart', item.checked);
+            innerRefreshMenu();
+          },
+        },
+        {
+          label: t('main.menu.options.submenu.continue-song'),
+          type: 'checkbox',
+          checked: continuesSong(),
+          enabled: config.get('options.resumeOnStart'),
+          click(item: MenuItem) {
+            config.setMenuOption('options.continueSong', item.checked);
+          },
+        },
+        {
+          label: t('main.menu.options.submenu.start-paused'),
+          type: 'checkbox',
+          checked: config.get('options.startPaused'),
+          enabled: config.get('options.resumeOnStart'),
+          click(item: MenuItem) {
+            config.setMenuOption('options.startPaused', item.checked);
           },
         },
         {
@@ -449,6 +471,7 @@ export const mainMenuTemplate = async (
               click() {
                 config.setMenuOption('options.tray', false);
                 config.setMenuOption('options.appVisible', true);
+                innerRefreshMenu();
               },
             },
             {
@@ -461,6 +484,7 @@ export const mainMenuTemplate = async (
               click() {
                 config.setMenuOption('options.tray', true);
                 config.setMenuOption('options.appVisible', true);
+                innerRefreshMenu();
               },
             },
             {
@@ -473,6 +497,7 @@ export const mainMenuTemplate = async (
               click() {
                 config.setMenuOption('options.tray', true);
                 config.setMenuOption('options.appVisible', false);
+                innerRefreshMenu();
               },
             },
             { type: 'separator' },
@@ -487,6 +512,17 @@ export const mainMenuTemplate = async (
                   'options.trayClickPlayPause',
                   item.checked,
                 );
+              },
+            },
+            {
+              label: t(
+                'main.menu.options.submenu.tray.submenu.minimize-to-tray',
+              ),
+              type: 'checkbox',
+              checked: config.get('options.minimizeToTray'),
+              enabled: config.get('options.tray'),
+              click(item: MenuItem) {
+                config.setMenuOption('options.minimizeToTray', item.checked);
               },
             },
           ],
@@ -635,6 +671,14 @@ export const mainMenuTemplate = async (
         },
         { type: 'separator' },
         {
+          label: t('main.menu.view.submenu.find'),
+          accelerator: 'CmdOrCtrl+F',
+          // setupFind listens to the keys, so YouTube Music doesn't get them
+          registerAccelerator: false,
+          click: openFind,
+        },
+        { type: 'separator' },
+        {
           label: t('main.menu.view.submenu.zoom-in'),
           role: 'zoomIn',
           accelerator: 'CmdOrCtrl+=',
@@ -705,7 +749,10 @@ export const mainMenuTemplate = async (
     },
     {
       label: t('main.menu.about'),
-      submenu: [{ role: 'about' }],
+      submenu: [
+        { label: t('main.menu.welcome'), click: () => openWelcome(win) },
+        { role: 'about' },
+      ],
     },
   ];
 };

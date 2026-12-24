@@ -6,6 +6,7 @@ import { store, type IStore } from './store';
 import type { defaultConfig } from './defaults';
 
 export { defaultConfig } from './defaults';
+export { isFirstStart } from './store';
 export * as plugins from './plugins';
 
 export const set = (key: string, value: unknown) => {

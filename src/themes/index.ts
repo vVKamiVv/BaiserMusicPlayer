@@ -212,8 +212,10 @@ export const openThemesFolder = async () => {
  * theme editor that are easy to read: the rest are made for YouTube Music's
  * page, and can make another one unreadable.
  */
-export const setupThemes = (win: BrowserWindow, isYouTube = true) => {
-  const { webContents } = win;
+export const setupThemes = (
+  { webContents }: Pick<BrowserWindow, 'webContents'>,
+  isYouTube = true,
+) => {
   /** By file, or by the CSS itself for what the theme editor shows */
   const applied = new Map<string, Promise<string | undefined>>();
 
@@ -273,7 +275,7 @@ export const setupThemes = (win: BrowserWindow, isYouTube = true) => {
   });
   updates.add(update);
   const stop = config.watch(() => update());
-  win.on('closed', () => {
+  webContents.once('destroyed', () => {
     stop();
     updates.delete(update);
   });

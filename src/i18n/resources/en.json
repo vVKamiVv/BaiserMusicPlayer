@@ -93,6 +93,11 @@
         "title": "Update Ready"
       }
     },
+    "find": {
+      "close": "Close",
+      "next": "Next match",
+      "previous": "Previous match"
+    },
     "menu": {
       "about": "About",
       "navigation": {
@@ -129,6 +134,7 @@
           },
           "always-on-top": "Always on top",
           "auto-update": "Auto Update",
+          "continue-song": "Continue where the song stopped",
           "hide-menu": {
             "dialog": {
               "message": "Menu will be hidden on next launch, use [Alt] to show it (or backtick [`] if using in-app-menu)",
@@ -149,6 +155,7 @@
           "resume-on-start": "Resume last song when app starts",
           "single-instance-lock": "Single Instance Lock",
           "start-at-login": "Start at login",
+          "start-paused": "Start paused",
           "starting-page": {
             "label": "Starting page",
             "unset": "Unset"
@@ -159,6 +166,7 @@
               "disabled": "Disabled",
               "enabled-and-hide-app": "Enabled and hide app",
               "enabled-and-show-app": "Enabled and show app",
+              "minimize-to-tray": "Minimise to the tray",
               "play-pause-on-click": "Play/Pause on click"
             }
           },
@@ -203,6 +211,7 @@
       "view": {
         "label": "View",
         "submenu": {
+          "find": "Find in page",
           "force-reload": "Force Reload",
           "reload": "Reload",
           "reset-zoom": "Actual Size",
@@ -210,7 +219,8 @@
           "zoom-in": "Zoom In",
           "zoom-out": "Zoom Out"
         }
-      }
+      },
+      "welcome": "Welcome"
     },
     "tray": {
       "dislike": "Dislike",
@@ -285,6 +295,20 @@
       "text-unreadable": "The text is hard to read on the background or the surfaces.",
       "title-create": "Create theme",
       "title-edit": "Edit {{theme}}"
+    },
+    "welcome": {
+      "hints": {
+        "ad-blocker": "Plays your music without ads.",
+        "normalize-volume": "Plays every song about equally loud.",
+        "synced-lyrics": "Shows the lyrics line by line while the song plays. Needs a restart.",
+        "theme": "A dark blue look with gold lines and magenta marks.",
+        "tray": "BMP goes on playing in the tray when you close its window."
+      },
+      "later": "You can change all of this later in the settings.",
+      "start": "Start",
+      "text": "Choose what you want to use.",
+      "title": "Welcome to {{applicationName}}",
+      "tray": "Tray icon"
     }
   },
   "plugins": {
@@ -956,6 +980,10 @@
         "position": "Position in the song",
         "previous": "Previous song"
       }
+    },
+    "pause-on-unplug": {
+      "description": "Pauses the song when the headphones or speakers in use are unplugged or switched off",
+      "name": "Pause When Headphones Are Unplugged"
     },
     "performance-improvement": {
       "description": "Improve performance by enabling experimental scripts",

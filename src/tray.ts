@@ -17,6 +17,7 @@ import type { MenuTemplate } from './menu';
 
 // Prevent tray being garbage collected
 let tray: Electron.Tray | undefined;
+let stopFollowing: (() => void) | undefined;
 // What plugins want a click to do. They start before the tray is there.
 let onClick: (() => boolean) | undefined;
 let onDoubleClick: TrayEvent | undefined;
@@ -36,11 +37,26 @@ export const setTrayOnDoubleClick = (fn: TrayEvent) => {
   onDoubleClick = fn;
 };
 
+export const hasTray = () => !!tray;
+
+/** Shows the icon, or removes it after its option was switched off */
 export const setUpTray = (app: Electron.App, win: Electron.BrowserWindow) => {
-  if (!config.get('options.tray')) {
-    tray = undefined;
-    return;
-  }
+  stopFollowing?.();
+  stopFollowing = undefined;
+  tray?.destroy();
+  tray = undefined;
+  if (!config.get('options.tray')) return;
+
+  const showWindow = () => {
+    win.show();
+    if (win.isMinimized()) win.restore();
+    if (config.get('window-maximized')) win.maximize();
+    app.dock?.show();
+  };
+  const hideWindow = () => {
+    win.hide();
+    app.dock?.hide();
+  };
 
   const { playPause, next, previous, like, dislike } = getSongControls(win);
 
@@ -79,15 +95,9 @@ export const setUpTray = (app: Electron.App, win: Electron.BrowserWindow) => {
     } else if (onClick?.()) {
       // A plugin did something
     } else if (win.isVisible()) {
-      win.hide();
-      app.dock?.hide();
-    } else if (config.get('window-maximized')) {
-      win.show();
-      win.maximize();
-      app.dock?.show();
+      hideWindow();
     } else {
-      win.show();
-      app.dock?.show();
+      showWindow();
     }
   });
 
@@ -122,13 +132,7 @@ export const setUpTray = (app: Electron.App, win: Electron.BrowserWindow) => {
     { type: 'separator' },
     {
       label: t('main.tray.show'),
-      click() {
-        if (config.get('window-maximized')) {
-          win.show();
-          win.maximize();
-        } else win.show();
-        app.dock?.show();
-      },
+      click: showWindow,
     },
     {
       label: t('main.settings.quick-menu.title'),
@@ -154,7 +158,12 @@ export const setUpTray = (app: Electron.App, win: Electron.BrowserWindow) => {
   const trayMenu = Menu.buildFromTemplate(template);
   tray.setContextMenu(trayMenu);
 
-  registerCallback((songInfo, event) => {
+  const onMinimize = () => {
+    if (config.get('options.minimizeToTray')) hideWindow();
+  };
+  win.on('minimize', onMinimize);
+
+  const unregister = registerCallback((songInfo, event) => {
     if (event === SongInfoEvent.TimeChanged) return;
 
     if (tray) {
@@ -174,4 +183,8 @@ export const setUpTray = (app: Electron.App, win: Electron.BrowserWindow) => {
       tray.setImage(songInfo.isPaused ? pausedTrayIcon : defaultTrayIcon);
     }
   });
+  stopFollowing = () => {
+    win.off('minimize', onMinimize);
+    unregister();
+  };
 };

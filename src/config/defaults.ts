@@ -28,8 +28,11 @@ export interface DefaultConfig {
     removeUpgradeButton: boolean;
     restartOnConfigChanges: boolean;
     trayClickPlayPause: boolean;
+    minimizeToTray: boolean;
     autoResetAppCache: boolean;
     resumeOnStart: boolean;
+    continueSong: boolean;
+    startPaused: boolean;
     likeButtons: string;
     swapLikeButtonsOrder: boolean;
     proxy: string;
@@ -66,8 +69,11 @@ export const defaultConfig: DefaultConfig = {
     removeUpgradeButton: false,
     restartOnConfigChanges: false,
     trayClickPlayPause: false,
+    minimizeToTray: false,
     autoResetAppCache: false,
     resumeOnStart: true,
+    continueSong: true,
+    startPaused: false,
     likeButtons: '',
     swapLikeButtonsOrder: false,
     proxy: '',

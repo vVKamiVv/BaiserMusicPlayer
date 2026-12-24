@@ -3,36 +3,15 @@
 // to the app.
 import { ipcRenderer } from 'electron';
 
+import { el, switchBox } from './elements';
+import { showFind } from './find-page';
 import style from './style.css?inline';
+import { showWelcome } from './welcome-page';
 
 import type { Row } from './rows';
 import type { PageId, PluginState, SettingsState } from './window';
 
-type Props = Partial<
-  Pick<
-    HTMLButtonElement & HTMLInputElement,
-    'className' | 'disabled' | 'hidden' | 'onclick'
-  > & { type: string }
->;
-
-const el = <Tag extends keyof HTMLElementTagNameMap>(
-  tag: Tag,
-  props: Props = {},
-  ...children: (Node | string)[]
-): HTMLElementTagNameMap[Tag] => {
-  const element = document.createElement(tag);
-  Object.assign(element, props);
-  element.append(...children);
-  return element;
-};
-
 let texts: SettingsState['texts'];
-
-const switchBox = () => {
-  const input = el('input', { type: 'checkbox' });
-  input.role = 'switch';
-  return input;
-};
 
 const pinButton = (plugin: string | null, path: number[]) => {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -413,6 +392,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const page = process.argv
     .find((argument) => argument.startsWith('--page='))
     ?.slice('--page='.length);
+  if (page === 'welcome') return showWelcome();
+  if (page === 'find') return showFind();
   const render =
     page === 'popup' ? createQuickMenu() : createSettings(page as PageId);
 
