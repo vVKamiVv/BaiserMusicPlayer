@@ -1,0 +1,421 @@
+/* BaiserMusicPlayer: a night sky of plugins, and a title card for each constellation in it.
+   The shared Baiser look is in baiser.css. */
+html { scroll-padding-top: 4rem; }
+body { background: var(--deep); }
+.top { position: sticky; top: 0; z-index: 20; background: var(--deep); }
+#sky { z-index: 0; transition: translate 0.5s var(--out); }
+#sky.fall { z-index: 15; }
+
+/* The kanji down the side: one for each card. A star marks the ones with something lit. */
+.rail { position: fixed; z-index: 12; left: 0; top: 0; bottom: 0; width: 4.4rem; padding: 5.4rem 0 1rem; display: flex; flex-direction: column; background: var(--deep); border-right: 1px solid var(--line); view-transition-name: rail; }
+.rail a { position: relative; flex: 0 1 3.5rem; display: grid; place-items: center; color: #8590ab; text-decoration: none; font: 900 1.35rem/1 var(--serif); }
+.rail a:hover, .rail a:focus-visible { color: var(--ink); }
+.rail a:focus-visible { outline-offset: -4px; }
+.rail b { font-weight: inherit; }
+.rail span { position: absolute; left: calc(100% - 0.4rem); top: 50%; translate: 0 -50%; padding: 0.55rem 0.85rem; border: 1px solid var(--gold); background: var(--deep); color: var(--ink); font: 600 0.95rem/1.2 var(--sans); white-space: nowrap; opacity: 0; pointer-events: none; }
+.rail a:hover span, .rail a:focus-visible span { opacity: 1; }
+.fx .rail :is(a:hover, a:focus-visible) span { animation: label 0.22s var(--out); }
+.rail a.on { color: var(--mag); font-size: 2rem; }
+.rail a.lit::after { content: ""; position: absolute; right: 0.6rem; top: 0.5rem; width: 0.62rem; height: 0.62rem; background: var(--gold); clip-path: var(--star); }
+/* how many are lit, and where you are */
+#tally { position: absolute; right: 0.45rem; top: 0.35rem; color: var(--gold); font: 700 0.74rem/1 var(--mono); }
+.mark { position: absolute; left: 0; top: 0; width: 4px; background: var(--mag); }
+.fx .mark { transition: translate 0.45s var(--out), height 0.45s var(--out); }
+main, .foot { position: relative; margin-left: 4.4rem; }
+
+/* A card. --fg on its ground, --on and --on-fg for what is lit on it, --fx for the sparks over it */
+.scene { --fx: #e5c07b #ffffff #f2619a; --k: var(--mag); --fg: var(--ink); --on: #c0205d; --on-fg: #fff; position: relative; z-index: 1; overflow: clip; min-height: calc(100svh - 4rem); display: grid; align-content: center; align-items: center; gap: 2rem 4vw; padding: clamp(3rem, 6vh, 5rem) clamp(1.75rem, 5vw, 6rem) clamp(2rem, 4vh, 3.4rem); background: var(--bg); color: var(--fg); }
+.scene > .kan { position: absolute; color: var(--k); letter-spacing: -0.05em; pointer-events: none; user-select: none; }
+.scene .copy { position: relative; display: grid; gap: 1.2rem; justify-items: start; }
+.scene .copy > p { max-width: 54ch; font-size: 1.08rem; }
+.paper { --fx: #b81d57 #111114 #d92b6b; --fg: var(--black); --on: var(--black); --on-fg: var(--paper); background: var(--paper); }
+.mag { --fx: #ffffff #ffd3e1 #e5c07b; --fg: #fff; --on: #fff; --on-fg: #a5164c; background: #c0205d; }
+.gold { --fx: #080a12 #b81d57 #ffffff; --fg: var(--bg); --on: var(--bg); --on-fg: var(--gold); background: var(--gold); }
+.white { --fx: #b81d57 #080a12 #ffffff; --fg: var(--bg); --on: var(--bg); --on-fg: var(--white); background: var(--white); }
+.black { background: #000; }
+.navy { background: linear-gradient(155deg, #181d34, #0b0d17 60%, #080a12); }
+.night { background: radial-gradient(120% 90% at 82% 110%, rgba(217, 43, 107, 0.2), transparent 60%), radial-gradient(90% 80% at 45% -10%, rgba(40, 52, 104, 0.55), transparent 70%); }
+.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.wide-left { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.buttons, .sets, .keys { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.note { font-size: 0.92rem !important; opacity: 0.8; }
+
+/* 夜 · the sky */
+#night { display: block; height: calc(100svh - 4rem); min-height: 45rem; max-height: 76rem; padding: 0; border-bottom: 1px solid var(--line); }
+#night > .kan { left: 62%; top: 44%; translate: -50% -50%; font-size: min(92vh, 56vw); color: rgba(56, 70, 128, 0.17); transition: transform 0.5s var(--out); }
+#chart { position: absolute; inset: 0; width: 100%; height: 100%; }
+.edge { stroke: #55607f; stroke-width: 1; opacity: 0.6; }
+#chart .edge { transition: stroke 0.25s, opacity 0.25s; }
+#chart .con:hover .edge { stroke: #97a5d0; opacity: 0.9; }
+#chart .full .edge { stroke: var(--gold); opacity: 0.8; }
+/* the glint that runs along your line */
+#run { stroke: #fff; stroke-width: 3.4; stroke-dasharray: 0.14 2; stroke-dashoffset: 0.14; }
+.line { fill: none; stroke: var(--mag-text); stroke-width: 1.8; stroke-linejoin: round; }
+#chart .st { cursor: pointer; }
+#chart .hit { fill: transparent; }
+.halo { fill: url(#halo); opacity: 0; transition: opacity 0.2s; }
+#chart .pt { fill: #aab4cd; transition: transform 0.25s var(--cut); }
+#chart .new .pt { fill: var(--gold); }
+#chart .st:hover .pt { transform: scale(1.5); }
+#chart .on .pt { fill: #fff; transform: scale(1.95); }
+#chart .new.on .pt { fill: #ffe0a3; }
+.on .halo { opacity: 1; }
+#chart .sel .hit { stroke: var(--gold); stroke-width: 1.2; }
+#chart .to { cursor: pointer; }
+#chart .name { fill: #a9b3ca; font: 500 14px var(--sans); text-decoration: underline; text-decoration-color: rgba(229, 192, 123, 0.5); text-underline-offset: 5px; }
+#chart .under { stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round; text-decoration: none; }
+#chart .sign { fill: #4a5678; font: 900 34px var(--serif); transition: fill 0.2s; }
+#chart .con:has(.sel) .sign { fill: #8b99c4; }
+#chart .con:has(.sel) .name { fill: var(--ink); }
+#chart .full .sign { fill: var(--mag-text); }
+#chart .to:hover .sign, #chart .to:hover .name { fill: var(--gold); }
+#chart .tip { fill: var(--ink); font: 600 15px var(--sans); paint-order: stroke; stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #chart .tw .pt { animation: twinkle 4s ease-in-out infinite; animation-delay: calc(var(--i) * -0.7s); }
+  .still #chart .tw .pt { animation: none; }
+  @keyframes twinkle { 50% { opacity: 0.35; } }
+}
+.heaven { display: contents; }
+.pitch { position: absolute; z-index: 2; left: clamp(1.75rem, 3.2vw, 4.4rem); top: 0; bottom: 0; width: min(31vw, 35rem); display: grid; align-content: center; gap: 1.1rem; justify-items: start; pointer-events: none; }
+.pitch > * { pointer-events: auto; }
+.pitch .big { font-size: clamp(2.1rem, 3.5vw, 4rem); }
+.pitch p { max-width: 46ch; }
+/* the app itself, in a frame made of the constellation of its windows */
+.peek { position: relative; display: block; width: min(100%, 27rem); margin-top: 0.7rem; padding: 0 0.7rem 0.8rem; text-decoration: none; }
+.peek > b { display: flex; align-items: center; height: 3rem; padding-left: 0.4rem; color: var(--white); font-weight: 500; font-size: 0.95rem; text-decoration: underline; text-decoration-color: rgba(229, 192, 123, 0.5); text-underline-offset: 5px; }
+.peek:hover > b { color: var(--gold); }
+.peek img { width: 100%; }
+.peek svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.peek .edge { vector-effect: non-scaling-stroke; }
+.peek .star { position: absolute; translate: -50% -50%; width: 0.95rem; height: 0.95rem; background: #aab4cd; transition: scale 0.25s var(--cut); }
+.peek .star:nth-of-type(1) { background: var(--gold); }
+.peek .star.on { scale: 1.6; background: #fff; }
+.peek .star.on:nth-of-type(1) { background: #ffe0a3; }
+.bar { position: absolute; z-index: 2; left: 40%; right: clamp(1.75rem, 3.2vw, 4.4rem); top: 1.3rem; display: grid; gap: 0.8rem; }
+.how { color: var(--white); max-width: 88ch; }
+.sets button { min-height: 44px; padding: 0 0.8rem; border: 1px solid var(--line); background: rgba(8, 10, 18, 0.72); cursor: pointer; font-size: 0.93rem; font-weight: 500; }
+.sets button:hover { border-color: var(--gold); }
+.sets [aria-pressed="true"] { background: #c0205d; border-color: var(--mag); color: #fff; }
+
+/* the hub's narrator, telling you about the star you picked */
+.say { position: absolute; z-index: 3; left: 40%; right: clamp(1.75rem, 3.2vw, 4.4rem); bottom: 1.6rem; max-width: 74rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 1.6rem; align-items: center; padding: 1.4rem 1.4rem 1.1rem 1.5rem; background: rgba(9, 11, 20, 0.95); border: 1px solid var(--gold); border-left: 4px solid var(--mag); }
+.say .who { min-height: 0; position: absolute; left: 1rem; top: 0; translate: 0 -50%; padding: 0.35rem 0.8rem; border: 1px solid var(--gold); background: var(--deep); color: var(--gold); font: 700 0.86rem/1.2 var(--mono); max-width: calc(100% - 2rem); }
+.say p { min-height: 3.1em; display: grid; align-content: center; }
+.vow { font-weight: 600; color: var(--gold); }
+.does .vow { color: inherit; }
+.flip { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 46px; padding: 0 0.4rem; border: 0; background: none; cursor: pointer; font-weight: 600; white-space: nowrap; }
+
+/* The constellation of a card, with a switch for each of its stars */
+.back { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; min-height: 44px; font-weight: 600; font-size: 0.96rem; text-decoration: none; }
+.back span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.28em; }
+.back:hover span { text-decoration-thickness: 2px; }
+.back:hover .edge { opacity: 0.9; }
+.strip { grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 2.4rem; align-items: center; padding-top: 1.2rem; }
+.strip.bare { grid-template-columns: minmax(0, 1fr) auto; }
+.bare .back { order: 2; flex-direction: row; align-items: center; }
+.bare .back .star { background: currentColor; }
+.fig { width: 7.4rem; height: 7.4rem; overflow: visible; color: var(--fg); }
+.fig .edge { stroke: currentColor; opacity: 0.45; stroke-width: 1.1; }
+.fig .pt { fill: currentColor; opacity: 0.6; transform: scale(0.85); transition: transform 0.25s var(--cut); }
+.fig .on .pt { opacity: 1; transform: scale(1.9); }
+#words .fig .pt, #look .fig .pt, #connect .fig .pt { transform: scale(1.35); }
+#words .fig .on .pt, #look .fig .on .pt, #connect .fig .on .pt { transform: scale(2.7); }
+.black .fig .on .pt, .navy .fig .on .pt { fill: var(--mag-text); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; padding: 0 0.95rem; border: 1.5px solid color-mix(in srgb, var(--fg) 48%, transparent); background: none; color: var(--fg); cursor: pointer; font-weight: 600; font-size: 0.96rem; text-align: left; }
+.chip:hover { border-color: var(--fg); }
+.chip .star { background: currentColor; opacity: 0.5; width: 0.72em; height: 0.72em; transition: scale 0.2s var(--cut); }
+.chip small { font: 700 0.7rem/1 var(--mono); opacity: 0.85; }
+.chip[aria-checked="true"] { background: var(--on); border-color: var(--on); color: var(--on-fg); }
+.chip[aria-checked="true"] .star { opacity: 1; scale: 1.35; }
+/* it keeps room for its longest text, so that a card stands still while the pointer goes over its switches */
+#playback, #words, #look { --lines: 2; }
+.does { position: relative; min-height: calc(var(--lines, 1) * 1.55em); margin-top: 0.7rem; max-width: 86ch; }
+.scene :focus-visible { outline-color: var(--fg); }
+@media (prefers-reduced-motion: no-preference) {
+  .fx .strip .edge { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .fx .seen .strip .edge { animation: draw 0.7s ease-out both; animation-delay: calc(var(--i) * 0.05s); }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .fx .map .edge { opacity: 0; transition: opacity 0.5s; transition-delay: calc(var(--i) * 0.07s); }
+  .fx .seen .map .edge { opacity: 0.6; }
+}
+
+/* 窓 · windows */
+#windows > .kan { right: -3vw; top: -6vh; color: #a5164c; font-size: min(96vh, 58vw); }
+/* the two smaller windows keep clear of the lyrics on the right of the large one */
+.stack { position: relative; padding: 0 0 14% 5%; }
+.stack .shot { --edge: #fff; border-color: rgba(255, 255, 255, 0.7); }
+.stack .shot:nth-child(2) { position: absolute; left: 0; bottom: 0; width: 42%; }
+.stack .shot:nth-child(3) { position: absolute; left: 47%; bottom: 2%; width: 36%; }
+
+.stack .shot:nth-child(n + 2) { transition: translate 0.3s var(--out), scale 0.3s var(--out); }
+.stack .shot:nth-child(n + 2):hover { z-index: 1; translate: 0 -8px; scale: 1.05; }
+
+/* 詞 · lyrics */
+#words > .kan { left: -2vw; bottom: -8vh; font-size: min(88vh, 52vw); color: #e3dccd; }
+#words .sheet { grid-column: 2; grid-row: 1 / 3; }
+#words .strip, #look .strip { grid-column: 1; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; align-self: start; padding-top: 0; }
+#words .copy, #look .copy { align-self: end; }
+#words .back, #look .back, #connect .back { flex-direction: row; align-items: center; gap: 1.2rem; }
+#words .fig, #look .fig, #connect .fig { width: 3.4rem; height: 3.4rem; }
+#words .copy { gap: 1rem; }
+@media (max-height: 800px) { #words .fig, #look .fig { width: 2.75rem; height: 2.75rem; } }
+.sheet { position: relative; display: flex; flex-direction: row-reverse; justify-content: center; gap: clamp(1.2rem, 3vw, 3.4rem); }
+.sheet p { writing-mode: vertical-rl; display: flex; align-items: baseline; gap: 0.9rem; font: 700 min(2.9vw, 4vh, 3.2rem)/1.5 var(--serif); color: #857e71; }
+.sheet p > span { white-space: nowrap; }
+.sheet rt { font-size: 0.36em; font-weight: 600; letter-spacing: 0.08em; color: #5e594f; }
+.sheet .lit rt { color: inherit; }
+.sheet .no-ruby rt { visibility: hidden; }
+.sheet small { font: 500 0.95rem/1.35 var(--sans); color: #5e594f; max-height: 32vh; }
+.sheet i { font-style: normal; transition: color 0.2s; }
+.sheet .lit { color: #b81d57; }
+.voice { position: absolute; left: 0; top: 0; width: 0.9rem; height: 0.9rem; margin: -0.45rem 0 0 -0.45rem; background: #b81d57; }
+.keys button { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 46px; padding: 0 1rem; border: 1.5px solid currentColor; background: none; cursor: pointer; font-weight: 600; }
+.keys button[aria-pressed="true"]:not(.t) { background: var(--on); color: var(--on-fg); border-color: var(--on); }
+.keys .t { border: 0; padding: 0 0.8rem 0 0; }
+
+/* 再 · playback: what you strike out is what you light */
+#playback > .kan { right: 2vw; top: -3vh; font-size: min(88vh, 46vw); color: #17171f; }
+.ask { position: relative; font-size: clamp(1.15rem, 1.7vw, 1.5rem); color: var(--gold); }
+.skips { position: relative; display: grid; gap: 0.1rem; justify-items: start; }
+.skips button { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.4rem; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font-weight: 700; font-size: clamp(1.7rem, min(5vw, 7.2vh), 4.3rem); line-height: 1.16; letter-spacing: -0.035em; }
+.skips span { position: relative; transition: color 0.2s; }
+.skips span::after { content: ""; position: absolute; left: -0.12em; right: -0.12em; top: 53%; height: 0.09em; background: var(--gold); transform-origin: 0 50%; rotate: -1.2deg; transform: scaleX(0); transition: transform 0.34s var(--cut); }
+.skips .half { position: absolute; inset: 0; color: var(--ink); font-weight: inherit; pointer-events: none; }
+.skips button:hover span { color: var(--gold); }
+.skips [aria-checked="true"] span, .skips [aria-checked="true"]:hover span { color: #7d818d; }
+.skips [aria-checked="true"] span::after { transform: none; }
+.skips small { font: 500 0.95rem/1.4 var(--sans); letter-spacing: 0; color: #aeb4c2; }
+#playback .back { position: absolute; right: 2vw; bottom: calc(100% + 1rem); align-items: center; }
+#playback .fig { width: min(25vw, 36vh); height: min(25vw, 36vh); }
+#playback .strip { grid-template-columns: minmax(0, 1fr); }
+#playback .fig .pt { transform: scale(0.6); }
+#playback .fig .on .pt { transform: scale(1.35); }
+
+/* 音 · sound: a band, not a full card. Its constellation stands on the bars, and levels out with them. */
+#sound { min-height: 0; padding-block: clamp(2.4rem, 5vh, 3.6rem) clamp(1.8rem, 3.6vh, 2.6rem); }
+#sound > .kan { left: 0; top: -8vh; color: #d3ac62; font-size: min(96vh, 56vw); }
+.bars { position: relative; display: flex; align-items: flex-end; height: min(38vh, 23rem); border-bottom: 3px solid var(--bg); }
+.bars i { position: relative; flex: 1; height: calc(var(--h) * 1%); }
+.bars i::before { content: ""; position: absolute; inset: 0 6%; background: var(--bg); clip-path: polygon(0 0, 100% 7%, 100% 100%, 0 100%); }
+.bars i:nth-of-type(3n + 2)::before { background: #b81d57; }
+.bars svg { position: absolute; inset: 0; width: 100%; height: 100%; translate: 0 -1.4rem; overflow: visible; }
+.bars polyline { fill: none; stroke: var(--bg); stroke-width: 1.6; opacity: 0.75; vector-effect: non-scaling-stroke; }
+.bars .star { position: absolute; left: 50%; top: -1.4rem; width: 1.15rem; height: 1.15rem; translate: -50% -50%; background: #5d4a22; transition: scale 0.25s var(--cut); }
+.bars .star.on { scale: 1.75; background: var(--bg); }
+
+/* 彩 · look */
+#look > .kan { right: 1vw; top: -5vh; font-size: min(70vh, 40vw); color: #1d2548; }
+#look { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+#look .editor { position: relative; grid-column: 2; grid-row: 1 / 3; grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr); gap: 1.1rem; }
+#look .te label { min-height: 46px; }
+@media (max-width: 1250px) {
+  #look { grid-template-columns: minmax(0, 1fr); }
+  #look .editor, #look .strip { grid-column: 1; grid-row: auto; }
+}
+
+/* 蔵 · downloads */
+#keep > .kan { right: -2vw; bottom: -10vh; font-size: min(100vh, 58vw); color: #b3bdd8; }
+.own { display: grid; gap: 0.3rem; width: min(100%, 27rem); font-weight: 600; }
+.own input { min-height: 48px; padding: 0 0.9rem; border: 1.5px solid var(--bg); border-radius: 0; background: #e6eaf5; color: var(--bg); font: 500 1rem/1 var(--mono); }
+.tree { --edge: var(--gold); min-height: min(46vh, 24rem); padding: 1.6rem 2.4rem 1.6rem 1.8rem; background: var(--bg); color: var(--ink); font: 500 clamp(0.86rem, 1.05vw, 1.1rem)/1.75 var(--mono); overflow-wrap: anywhere; }
+.tree div { padding-left: calc(var(--d) * 1.6em); }
+.tree .dir { color: var(--gold); }
+.tree .dir::before { content: ""; display: inline-block; width: 0.62em; height: 0.62em; margin-right: 0.7em; background: currentColor; clip-path: var(--star); }
+
+/* 繋 · connections: here the constellation is the card */
+#connect > .kan { left: 50%; top: 50%; translate: -50% -50%; font-size: min(104vh, 62vw); color: #ab1851; }
+#connect .copy { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: end; gap: 1rem 4vw; }
+#connect .big { font-size: clamp(2.2rem, 4.1vw, 3.8rem); }
+#connect .strip { padding-top: 0; }
+.map { position: relative; height: clamp(18rem, 42vh, 30rem); margin: 0.5rem 5% 0; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.map .edge { stroke: #fff; opacity: 0.6; vector-effect: non-scaling-stroke; stroke-width: 1.4; }
+.node { position: absolute; translate: -50% -1.35rem; display: grid; justify-items: center; gap: 0.2rem; min-width: 44px; padding: 0.55rem 0.8rem 0.4rem; border: 0; background: none; color: #fff; cursor: pointer; font-weight: 600; white-space: nowrap; }
+.node .star { width: 1.5rem; height: 1.5rem; background: #f3a9c4; transition: scale 0.25s var(--cut), background 0.2s; }
+.node:hover .star { background: #fff; }
+.node[aria-checked="true"] .star { background: #fff; scale: 1.6; }
+.node[aria-checked="true"] .nm { background: #fff; color: #a5164c; }
+.node .nm { padding: 0.1rem 0.5rem; margin-top: 0.35rem; background: #c0205d; }
+.map + .does { text-align: center; justify-self: center; }
+.song { position: absolute; left: 0; top: 0; width: 0.95rem; height: 0.95rem; margin: -0.48rem 0 0 -0.48rem; background: #fff; opacity: calc(1 - var(--i) * 0.32); scale: calc(1 - var(--i) * 0.25); pointer-events: none; }
+
+/* 星 · what you lit */
+#yours { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+#y-kan { left: 26%; top: min(50%, 31rem); translate: -50% -50%; font-size: min(84vh, 48vw); color: rgba(56, 70, 128, 0.2); }
+#mine-big { position: sticky; top: 5.5rem; align-self: start; width: 100%; height: min(66vh, 40rem); overflow: visible; }
+#mine-big .pt { fill: #fff; }
+#mine-big .new .pt { fill: #ffe0a3; }
+#mine-big .halo { opacity: 1; }
+#mine-big .st { transition: opacity 0.2s; }
+#mine-big text { fill: var(--ink); font: 600 15px var(--sans); paint-order: stroke; stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round; }
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; width: 100%; }
+.picks div { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); align-content: start; gap: 0 0.6rem; padding: 0.5rem 0; border-top: 1px solid var(--soft); }
+.picks b { grid-row: 1 / 3; font: 900 1.8rem/1.3 var(--serif); color: var(--mag-text); }
+.picks dt { color: var(--gold); font-weight: 600; font-size: 0.95rem; }
+.picks dd { grid-column: 2; }
+#y-name b { font: 900 1.5rem/1.2 var(--serif); color: var(--gold); margin-right: 0.5rem; }
+
+/* 得 · get it */
+#get { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+#get > .kan { position: relative; color: #b81d57; justify-self: center; font-size: min(66vh, 27vw); }
+.files { width: 100%; display: grid; }
+.files a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 1.5rem; align-items: center; padding: 1.2rem 0; border-top: 2px solid var(--black); text-decoration: none; }
+.files a:last-child { border-bottom: 2px solid var(--black); }
+.files a:hover strong { color: #b81d57; }
+.files strong { font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.1; letter-spacing: -0.02em; }
+.files span { grid-column: 1; }
+.files b { grid-area: 1 / 2 / 3 / 3; display: grid; place-items: center; min-height: 50px; padding: 0 1.3rem; clip-path: var(--slant); background: var(--black); color: var(--paper); font-size: 0.95rem; }
+.files a:hover b { background: #b81d57; }
+details { width: 100%; border-bottom: 1px solid rgba(17, 17, 20, 0.3); }
+summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 600; }
+summary::after { content: "+"; font: 500 1.4rem/1 var(--sans); padding-right: 0.3rem; }
+[open] > summary::after { content: "−"; }
+details p { padding-bottom: 1rem; max-width: 64ch; }
+
+/* 終 · the ending, a band as well */
+#credits { min-height: 0; }
+#credits > .kan { left: 50%; top: 50%; translate: -50% -50%; font-size: min(104vh, 66vw); color: #101018; }
+.ending { position: relative; display: grid; gap: clamp(1.4rem, 3.4vh, 2.4rem); }
+.ending div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 0 3rem; align-items: baseline; }
+.ending dt { text-align: right; color: var(--gold); }
+.ending dd { max-width: 62ch; font-weight: 500; }
+.ending .lead { font-size: clamp(1.3rem, 2.2vw, 2rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.ending a { text-decoration-color: var(--mag); text-underline-offset: 0.22em; }
+.last { position: relative; justify-self: center; text-align: center; color: var(--muted); max-width: 60ch; }
+
+/* The big kanji swing in with the scroll, where the browser can tie the two together */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scene:not(#night, #yours) > .kan { animation: slam linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+    @keyframes slam { from { transform: translateY(26%) scale(1.25); } }
+  }
+}
+
+/* What stands over the page for a moment: the kanji of a constellation you completed, and the hub's phrase */
+.stamp, .fell { position: fixed; inset: 0; z-index: 16; pointer-events: none; overflow: clip; }
+.stamp { display: grid; place-content: center; justify-items: center; gap: 1rem; }
+.stamp::before { content: ""; position: absolute; inset: 14% -4%; background: rgba(5, 6, 11, 0.93); clip-path: polygon(0 9%, 100% 0, 100% 91%, 0 100%); animation: band 1.9s linear both; }
+.stamp b { position: relative; color: var(--gold); font: 900 min(48vh, 40vw)/1.05 var(--serif); letter-spacing: -0.05em; white-space: nowrap; animation: stamp 1.9s linear both; }
+.stamp span { position: relative; padding-inline: 1.5rem; text-align: center; color: var(--ink); font: 700 clamp(1rem, 1.7vw, 1.5rem)/1.3 var(--sans); animation: caption 1.9s linear both; }
+@keyframes band { 0% { transform: scaleY(0); animation-timing-function: var(--out); } 16%, 82% { transform: none; animation-timing-function: var(--cut); } 100% { transform: scaleY(0); } }
+@keyframes stamp { 0% { transform: scale(2.7); opacity: 0; animation-timing-function: var(--cut); } 14% { transform: scale(0.96); opacity: 1; animation-timing-function: ease-out; } 20%, 78% { transform: none; opacity: 1; } 90%, 100% { transform: scale(0.97); opacity: 0; } }
+@keyframes caption { 0%, 16% { transform: translateY(1.2rem); opacity: 0; animation-timing-function: var(--out); } 28%, 78% { transform: none; opacity: 1; } 88%, 100% { opacity: 0; } }
+.fell b { position: absolute; white-space: nowrap; font: 700 clamp(1.7rem, 5.6vw, 6rem)/1 var(--sans); letter-spacing: -0.035em; padding: 0.42em 1.1em 0.46em; animation: 3.7s linear both; }
+.fell b:nth-child(1) { left: -1rem; top: 20%; background: var(--deep); color: var(--ink); animation-name: vow-1; }
+.fell b:nth-child(2) { right: -1rem; top: 36%; background: #c0205d; color: #fff; animation-name: vow-2; }
+.fell b:nth-child(3) { left: 0; right: 0; top: 53%; padding: 0.12em 0 0.2em; text-align: center; background: var(--deep); color: var(--gold); font-size: clamp(5rem, 19vw, 20rem); animation-name: vow-3; }
+/* cut in along a slant, held, and cut out again */
+@keyframes vow-1 { 0% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); animation-timing-function: var(--out); } 9%, 84% { clip-path: polygon(0 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%); animation-timing-function: var(--cut); } 91%, 100% { clip-path: polygon(100% 0, 100% 0, calc(100% - 0.5em) 100%, calc(100% - 0.5em) 100%); } }
+@keyframes vow-2 { 0%, 17% { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); animation-timing-function: var(--out); } 27%, 86% { clip-path: polygon(0.5em 0, 100% 0, 100% 100%, 0 100%); animation-timing-function: var(--cut); } 93%, 100% { clip-path: polygon(0.5em 0, 0.5em 0, 0 100%, 0 100%); } }
+@keyframes vow-3 { 0%, 41% { clip-path: polygon(0 50%, 100% 50%, 100% 50%, 0 50%); animation-timing-function: var(--cut); } 47%, 88% { clip-path: polygon(0 6%, 100% 0, 100% 94%, 0 100%); animation-timing-function: var(--cut); } 95%, 100% { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); } }
+
+/* How a card comes in. .fx is there while things may move, .in once the card has arrived. */
+@keyframes label { from { translate: -10px -50%; opacity: 0; } }
+@keyframes rise { from { transform: translateY(1.6rem); opacity: 0; } }
+@keyframes wipe { from { clip-path: polygon(-2% -8%, -2% -8%, -14% 108%, -14% 108%); } to { clip-path: polygon(-2% -8%, 116% -8%, 104% 108%, -14% 108%); } }
+@keyframes pop { from { transform: scale(0) rotate(-120deg); opacity: 0; } }
+@keyframes bloom { from { transform: scale(0.2); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes window { 0% { clip-path: polygon(50% 49.7%, 50% 49.7%, 50% 49.7%, 50% 50.3%, 50% 50.3%); filter: brightness(4); } 38% { clip-path: polygon(0 49.7%, calc(100% - var(--c)) 49.7%, 100% 49.7%, 100% 50.3%, 0 50.3%); filter: brightness(4); } }
+@keyframes column { from { clip-path: inset(-4% -30% 104% -30%); } to { clip-path: inset(-4% -30% -4% -30%); } }
+@keyframes strike-in { from { transform: translateX(-3rem) skewX(14deg); opacity: 0; } }
+@keyframes row { from { transform: translateX(-1rem); opacity: 0; } }
+@keyframes ink { from { stroke-dasharray: 0 1; } to { stroke-dasharray: 1 0; } }
+.fx .scene:not(.in) :is(.copy > *, .ask, .skips li, .shot, .sheet p, .voice, .editor > *, .tree, .node, .ending > div, .last, #mine-big *) { opacity: 0; }
+.copy > :nth-child(2) { --n: 1; } .copy > :nth-child(3) { --n: 2; } .copy > :nth-child(4) { --n: 3; } .copy > :nth-child(5) { --n: 4; } .copy > :nth-child(n + 6) { --n: 5; }
+.fx .in .copy > * { animation: rise 0.6s var(--out) backwards; animation-delay: calc(var(--n, 0) * 70ms + 150ms); }
+.fx .in .copy > .big { animation: wipe 0.75s var(--out) backwards; animation-delay: 80ms; }
+.fx .in .shot { animation: window 0.62s var(--out) backwards; animation-delay: calc(var(--n, 0) * 190ms + 100ms); }
+.shot:nth-child(2) { --n: 1; } .shot:nth-child(3) { --n: 2; }
+.fx .in .sheet p { animation: column 0.9s var(--out) backwards; animation-delay: calc(var(--n, 0) * 200ms + 100ms); }
+.sheet p:nth-child(2) { --n: 1; } .sheet p:nth-child(3) { --n: 2; }
+.fx .in .voice { animation: fade 0.3s backwards; animation-delay: 0.45s; }
+.fx .in .ask { animation: rise 0.5s var(--out) backwards; }
+.fx .in .skips li { animation: strike-in 0.5s var(--out) backwards; animation-delay: calc(var(--n, 0) * 65ms + 80ms); }
+:is(.skips li, .ending div):nth-child(2) { --n: 1; } :is(.skips li, .ending div):nth-child(3) { --n: 2; } :is(.skips li, .ending div):nth-child(4) { --n: 3; } :is(.skips li, .ending div):nth-child(5) { --n: 4; } .skips li:nth-child(6) { --n: 5; }
+.fx .in .editor > * { animation: wipe 0.8s var(--out) backwards; animation-delay: 160ms; }
+.fx .in .editor > .mock { animation-delay: 320ms; }
+.fx .in .tree { animation: rise 0.5s var(--out) backwards; }
+.fx .in .tree:not(.typed) div { animation: row 0.35s var(--out) backwards; animation-delay: calc(var(--n) * 45ms + 60ms); }
+.fx .in .node { animation: bloom 0.55s var(--out) backwards; animation-delay: calc(var(--n) * 70ms + 200ms); }
+.fx .in .ending > div { animation: rise 0.7s var(--out) backwards; animation-delay: calc(var(--n, 0) * 180ms + 60ms); }
+.fx .in .last { animation: fade 1s backwards; animation-delay: 1.1s; }
+/* your constellation is drawn from its first star to its last */
+.fx .in #mine-big .line { animation: ink 1.3s cubic-bezier(0.5, 0, 0.3, 1) backwards; }
+.fx .in #mine-big :is(.pt, .halo) { transform-box: fill-box; transform-origin: center; }
+.fx .in #mine-big .st { animation: fade 0.25s backwards; animation-delay: calc(var(--at) * 1.1s); }
+.fx .in #mine-big .halo { animation: pop 0.6s var(--out) backwards; animation-delay: calc(var(--at) * 1.1s); }
+.fx .in #mine-big text { animation: rise 0.5s var(--out) backwards; animation-delay: calc(var(--at) * 1.1s + 0.15s); }
+.fx details[open] > p { animation: rise 0.4s var(--out); }
+
+/* The opening: the stars come out from left to right, then your line, while the words are cut in */
+.dawn .pitch > * { animation: rise 0.7s var(--out) backwards; animation-delay: calc(var(--n, 1) * 110ms + 150ms); }
+.dawn .pitch > .big { animation: wipe 0.9s var(--out) backwards; animation-delay: 80ms; }
+.pitch > :nth-child(3) { --n: 3; } .pitch > :nth-child(4) { --n: 5; }
+.dawn .bar > * { animation: fade 0.6s backwards; animation-delay: 0.7s; }
+.dawn .say { animation: rise 0.6s var(--out) backwards; animation-delay: 1.15s; }
+.dawn .rail a { animation: fade 0.5s backwards; animation-delay: calc(var(--n, 0) * 40ms + 200ms); }
+.dawn #chart .pt { animation: pop 0.6s var(--out) backwards; animation-delay: calc(var(--at) - var(--gone, 0ms) + 250ms); }
+.dawn #chart :is(.edge, .to, .halo, .tip, .hit) { animation: fade 0.8s backwards; animation-delay: calc(0.75s - var(--gone, 0ms)); }
+.dawn #mine { animation: ink 1s cubic-bezier(0.6, 0, 0.2, 1) backwards; animation-delay: calc(1.05s - var(--gone, 0ms)); }
+.dawn #run { animation: glint 1.1s cubic-bezier(0.5, 0, 0.4, 1) backwards; animation-delay: calc(1.6s - var(--gone, 0ms)); }
+@keyframes glint { from { stroke-dashoffset: 0.14; } to { stroke-dashoffset: -1; } }
+
+@media (max-width: 1250px) {
+  .scene { --lines: 2; }
+  #words { --lines: 3; }
+}
+@media (max-width: 1000px) {
+  .scene, .two, .wide-left, #look, #yours, #get { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  #night { height: auto; min-height: 0; max-height: none; display: grid; }
+  #night > .kan { top: 64%; left: 50%; font-size: 90vw; }
+  .pitch { position: relative; left: 0; top: 0; width: auto; padding: 2.2rem clamp(1.25rem, 5vw, 6rem) 0; }
+  .bar { position: relative; left: 0; right: 0; top: 0; padding: 1.6rem clamp(1.25rem, 5vw, 6rem) 0; }
+  .heaven { display: grid; }
+  #chart { position: relative; height: 54rem; }
+  .say { position: sticky; left: 0; right: 0; bottom: 0; margin: 1.4rem 0.8rem 0.8rem; }
+  #connect .copy { grid-template-columns: minmax(0, 1fr); }
+  #playback .fig { width: 28vw; height: 28vw; }
+  #mine-big { position: relative; top: 0; height: 24rem; }
+  #y-kan { left: 50%; top: 16rem; }
+  #words .sheet, #look .editor { grid-column: 1; grid-row: auto; }
+  #get > .kan { position: absolute; right: -4vw; top: -2vh; opacity: 0.16; }
+  .ending dt { text-align: left; }
+}
+@media (max-width: 760px) {
+  .rail { display: none; }
+  main, .foot { margin-left: 0; }
+  .scene { --lines: 3; }
+  #playback { --lines: 4; }
+  .scene:not(#night) { padding: 3.2rem 1.25rem 2.4rem; }
+  .strip { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .fig, #playback .fig { width: 3.4rem; height: 3.4rem; }
+  .fig .pt, #playback .fig .pt { transform: scale(1.2); }
+  .fig .on .pt, #playback .fig .on .pt { transform: scale(2.7); }
+  .strip.bare { grid-template-columns: minmax(0, 1fr); }
+  .back, #playback .back { position: static; flex-direction: row; align-items: center; justify-self: start; gap: 1.1rem; }
+  .bare .back { order: 0; }
+  .sheet { gap: 0.7rem; }
+  .sheet p { font-size: 1.62rem; gap: 0.5rem; }
+  .sheet small { font-size: 0.86rem; max-height: 17rem; }
+  .bars { height: 13rem; margin-top: 1.2rem; }
+  .files a { grid-template-columns: minmax(0, 1fr); }
+  .files b { grid-area: auto; justify-self: start; margin-top: 0.7rem; }
+  .picks, #look .editor { grid-template-columns: minmax(0, 1fr); }
+  .stack { padding: 0 0 25% 0; }
+  .stack .shot:nth-child(2) { width: 52%; }
+  .stack .shot:nth-child(3) { width: 44%; left: 56%; }
+  .tree { min-height: 0; padding: 1.4rem 1.2rem; }
+  .say { gap: 0 0.8rem; padding: 1.2rem 0.7rem 0.6rem 0.9rem; font-size: 0.93rem; line-height: 1.4; }
+  .say p { min-height: 4.2em; }
+  .flip { gap: 0.4rem; padding: 0; flex-direction: column; font-size: 0.85rem; }
+  /* the connections as a list: nine names do not fit around a phone-sized sky */
+  .map { height: auto; margin: 0; display: grid; }
+  .map svg { display: none; }
+  .node { position: static; translate: none; grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; gap: 0.8rem; padding: 0.35rem 0.2rem; min-height: 46px; white-space: normal; text-align: left; }
+  .node .nm { margin: 0; }
+  .node .star { width: 1.1rem; height: 1.1rem; }
+  .map + .does { text-align: left; justify-self: start; }
+  .ending div { grid-template-columns: minmax(0, 1fr); }
+}

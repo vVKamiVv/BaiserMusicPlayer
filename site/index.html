@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaiserMusicPlayer: a desktop player for YouTube Music</title>
+<meta name="claude:search" content="Website for BaiserMusicPlayer, a desktop player for YouTube Music on Windows. A night sky holds its 56 plugins as stars in eight constellations. Each constellation opens a full-screen title card that shows what it does, and the stars a visitor lights become a constellation of their own.">
+<meta name="theme-color" content="#05060b">
+<meta name="description" content="A desktop player for YouTube Music with lyrics, an equalizer, downloads, ad blocking and a mini player. For Windows 10 and 11.">
+<link rel="icon" href="./media/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!--fonts--><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700;900&text=%E3%80%81%E3%80%82%E3%81%84%E3%81%86%E3%81%8A%E3%81%8C%E3%81%8F%E3%81%93%E3%81%9D%E3%81%9F%E3%81%A1%E3%81%A4%E3%81%A6%E3%81%A8%E3%81%A9%E3%81%AB%E3%81%AE%E3%81%AF%E3%81%B0%E3%81%BE%E3%82%82%E3%82%83%E3%82%84%E3%82%88%E3%82%8B%E3%82%93%E4%BB%96%E5%85%A8%E5%86%8D%E5%A4%9C%E5%A4%A9%E5%BA%A7%E5%BD%A9%E5%BE%97%E6%98%9F%E6%AD%8C%E7%81%AF%E7%AA%93%E7%B5%82%E7%B9%8B%E8%91%89%E8%94%B5%E8%A8%80%E8%A9%9E%E9%80%9F%E9%81%85%E9%9F%B30123456789%E2%80%9C%E2%80%9D.%2C%20EKOTaefhimnortuw&display=swap" rel="stylesheet"><!--/fonts-->
+<link rel="stylesheet" href="./baiser.css">
+<link rel="stylesheet" href="./site.css">
+<script>
+  /* The opening, from the first frame on. site.js ends it. */
+  { let still = false; try { still = localStorage.getItem("bmp-still") === "1"; } catch { /* it moves then */ }
+    if (!still && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("dawn"); }
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header class="top">
+  <a class="brand" href="#night"><img src="./media/icon.svg" alt="" width="36" height="36"><span><i>Baiser</i>MusicPlayer</span></a>
+  <nav class="pills" aria-label="Main">
+    <button class="pill hold" id="hold" type="button"><i></i><span>Pause the sky</span></button>
+    <a class="pill" href="https://github.com/vVKamiVv/BaiserMusicPlayer/blob/master/CHANGELOG.md">Changelog ↗</a>
+    <a class="pill" href="https://github.com/vVKamiVv/BaiserMusicPlayer">GitHub ↗</a>
+    <a class="pill" href="https://vvkamivv.github.io/">TruEKami ↗</a>
+    <a class="pill go" href="#get">Download</a>
+  </nav>
+</header>
+<nav class="rail" id="rail" aria-label="Title cards">
+  <a href="#night"><b lang="ja" aria-hidden="true">夜</b><span>The sky</span></a>
+  <a href="#windows" data-c="4"><b lang="ja" aria-hidden="true">窓</b><span>Windows and controls</span></a>
+  <a href="#words" data-c="2"><b lang="ja" aria-hidden="true">詞</b><span>Lyrics and video</span></a>
+  <a href="#playback" data-c="0"><b lang="ja" aria-hidden="true">再</b><span>Playback</span></a>
+  <a href="#sound" data-c="1"><b lang="ja" aria-hidden="true">音</b><span>Sound</span></a>
+  <a href="#look" data-c="3"><b lang="ja" aria-hidden="true">彩</b><span>Look</span></a>
+  <a href="#keep" data-c="5"><b lang="ja" aria-hidden="true">蔵</b><span>Downloads and playlists</span></a>
+  <a href="#connect" data-c="6"><b lang="ja" aria-hidden="true">繋</b><span>Connections</span></a>
+  <a href="#yours"><b lang="ja" aria-hidden="true">星</b><span>Your constellation</span><small id="tally" aria-hidden="true"></small></a>
+  <a href="#get"><b lang="ja" aria-hidden="true">得</b><span>Download</span></a>
+  <a href="#credits"><b lang="ja" aria-hidden="true">終</b><span>Credits</span></a>
+  <i class="mark" id="mark" aria-hidden="true"></i>
+</nav>
+
+<main id="main" tabindex="-1">
+  <!-- 夜 · every plugin is a star, every constellation leads to its card -->
+  <section class="scene night" id="night">
+    <span class="kan" aria-hidden="true">夜</span>
+    <div class="pitch">
+      <h1 class="big">YouTube Music in a window of its <em>own.</em></h1>
+      <p>BaiserMusicPlayer (BMP) is a desktop player with lyrics, an equalizer, downloads, ad blocking and a mini player. It is based on Pear Desktop, for Windows 10 and 11.</p>
+      <div class="buttons"><a class="btn" href="#get"><span>Download BMP <span data-v></span></span></a><a class="btn quiet" href="https://github.com/vVKamiVv/BaiserMusicPlayer">Source on GitHub</a></div>
+      <a class="peek" id="peek" href="#windows"><b>The mini player</b><img src="./media/mini-player.webp" width="630" height="272" alt="A small window with the cover, the title, the buttons and the progress bar of a song."></a>
+    </div>
+    <div class="bar" id="bar">
+      <p class="how">Every star is one of its 56 plugins. The 15 gold ones are new in BMP. Light the ones you want, or pick a constellation's name to see what it does. <span class="sr">Every plugin is also a switch on the cards below.</span></p>
+      <div class="sets" id="sets" role="group" aria-label="Light a few at once"></div>
+    </div>
+    <div class="heaven">
+      <svg id="chart" aria-hidden="true"></svg>
+      <div class="say">
+        <p class="who" id="s-name"></p>
+        <p id="s-does" role="status"></p>
+        <button class="flip" id="s-flip" type="button" role="switch" aria-checked="false" aria-describedby="s-does"><span class="sw"></span><span id="s-word"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene mag wide-left" id="windows">
+    <span class="kan" aria-hidden="true">窓</span>
+    <div class="stack">
+      <figure class="cut shot"><img src="./media/player-lyrics.webp" width="1600" height="903" alt="The player page with the theme Baiser Nocturne: the cover, and next to it the lyrics. The line being sung is bright, with furigana above it and its reading in Latin letters below."></figure>
+      <figure class="cut shot"><img loading="lazy" src="./media/now-playing.webp" width="1600" height="900" alt="Now Playing in full screen: a large cover, the title, the progress bar and the playback buttons."></figure>
+      <figure class="cut shot" style="--c:16px"><img loading="lazy" src="./media/mini-player.webp" width="630" height="272" alt="The mini player: a small window with the cover, the title, the buttons and the progress bar."></figure>
+    </div>
+    <div class="copy">
+      <h2 class="big">All of the screen, or a corner of it</h2>
+      <p>Now Playing fills the screen with the cover, the controls and the lyrics. The mini player puts them in a small window that stays on top.</p>
+      <div class="chips"><button class="chip" type="button" role="switch" data-plugin="Now Playing"><i class="star"></i>Now Playing</button><button class="chip" type="button" role="switch" data-plugin="Mini Player"><i class="star"></i>Mini Player</button></div>
+      <p>When you start BMP again, your last song carries on from the same second.</p>
+    </div>
+    <div class="strip" data-c="4"></div>
+  </section>
+
+  <section class="scene paper two" id="words">
+    <span class="kan" aria-hidden="true">詞</span>
+    <div class="copy">
+      <h2 class="big">Lyrics that keep time</h2>
+      <p>Lines light up as they are sung. Nightcore and slowed songs work too: BMP looks up the original and estimates the new timing. Where the lyrics have times for single words, the words light up one by one.</p>
+      <div class="chips"><button class="chip" type="button" role="switch" data-plugin="Synced Lyrics"><i class="star"></i>Synced Lyrics</button><button class="chip" type="button" role="switch" data-plugin="Playback Speed"><i class="star"></i>Playback Speed</button></div>
+      <div class="keys" id="speeds" role="group" aria-label="Speed"><button type="button" data-speed="0.85" aria-pressed="false">Slowed</button><button type="button" data-speed="1" aria-pressed="true">Normal</button><button type="button" data-speed="1.25" aria-pressed="false">Nightcore</button></div>
+      <div class="keys"><button type="button" id="next" hidden>Next line</button><button class="t" type="button" id="ruby" aria-pressed="false"><span class="sw"></span>Furigana</button><button class="t" type="button" id="trans" aria-pressed="true"><span class="sw"></span>Translation</button></div>
+      <p class="note">These lines were written for this page. As in the app, lines with furigana light up as a whole.</p>
+    </div>
+    <div class="sheet" id="sheet" lang="ja">
+      <p class="no-ruby"><span><i><ruby>夜<rt>よる</rt></ruby>の</i><i><ruby>窓<rt>まど</rt></ruby>に、</i><i><ruby>歌<rt>うた</rt></ruby>が</i><i><ruby>灯<rt>とも</rt></ruby>る。</i></span><small lang="en">A song lights up in the night window.</small></p>
+      <p class="no-ruby"><span><i><ruby>速<rt>はや</rt></ruby>くても、</i><i><ruby>遅<rt>おそ</rt></ruby>くても、</i></span><small lang="en">Sped up or slowed down,</small></p>
+      <p class="no-ruby"><span><i><ruby>言葉<rt>ことば</rt></ruby>は</i><i>ちゃんと</i><i>ついてくる。</i></span><small lang="en">the words keep up with it.</small></p>
+    </div>
+    <div class="strip" data-c="2"></div>
+  </section>
+
+  <section class="scene black" id="playback">
+    <span class="kan" aria-hidden="true">再</span>
+    <h2 class="ask">Pick what you never want to hear again</h2>
+    <ul class="skips">
+      <li><button type="button" role="switch" data-plugin="Ad Blocker"><span>Ads</span><small>Ad Blocker</small></button></li>
+      <li><button type="button" role="switch" data-plugin="Skip Silences"><span>Silences</span><small>Skip Silences</small></button></li>
+      <li><button type="button" role="switch" data-plugin="SponsorBlock"><span>Parts without music</span><small>SponsorBlock</small></button></li>
+      <li><button type="button" role="switch" data-plugin="Skip Disliked Songs"><span>Songs you disliked</span><small>Skip Disliked Songs</small></button></li>
+      <li><button type="button" role="switch" data-plugin="Artist Blocklist"><span>Artists you block</span><small>Artist Blocklist</small></button></li>
+      <li><button type="button" role="switch" data-plugin="Skip AI Music"><span>AI-made music</span><small>Skip AI Music</small></button></li>
+    </ul>
+    <div class="strip" data-c="0"></div>
+  </section>
+
+  <section class="scene gold two" id="sound">
+    <span class="kan" aria-hidden="true">音</span>
+    <div class="copy">
+      <h2 class="big">No song shouts over the next</h2>
+      <p>Normalize Volume makes quiet songs louder and loud songs quieter. Try it on these seven, and their constellation levels out.</p>
+      <div class="chips"><button class="chip" type="button" role="switch" data-plugin="Normalize Volume"><i class="star"></i>Normalize Volume</button></div>
+    </div>
+    <div class="bars" id="bars" role="img"></div>
+    <div class="strip bare" data-c="1"></div>
+  </section>
+
+  <section class="scene navy" id="look">
+    <span class="kan" aria-hidden="true">彩</span>
+    <div class="copy">
+      <h2 class="big">Paint it yourself</h2>
+      <p>BMP comes with Baiser Nocturne, the theme this page wears. Make your own in the theme editor, no CSS needed. This one works, try it. You can also import your own CSS files.</p>
+    </div>
+    <div class="editor" id="editor"></div>
+    <div class="strip" data-c="3"></div>
+  </section>
+
+  <section class="scene white two" id="keep">
+    <span class="kan" aria-hidden="true">蔵</span>
+    <div class="copy">
+      <h2 class="big">Keep what you play</h2>
+      <p>Songs and playlists download as MP3 or in the original format, into folders named the way you like. Pick a pattern, or write your own.</p>
+      <div class="chips"><button class="chip" type="button" role="switch" data-plugin="Downloader"><i class="star"></i>Downloader</button></div>
+      <div class="keys" id="folders" role="group" aria-label="Folders"><button type="button" data-pattern="">All in one folder</button><button type="button" data-pattern="{artist}">Per artist</button><button type="button" data-pattern="{artist}/{album}">Per artist and album</button></div>
+      <label class="own" for="own">Folders <input id="own" type="text" value="{artist}/{album}" spellcheck="false" autocomplete="off" maxlength="60"></label>
+      <p class="note">You can use {artist}, {album}, {title}, {year}, {track} and {playlist}. These songs are made up.</p>
+    </div>
+    <div class="tree cut" id="tree"></div>
+    <div class="strip" data-c="5"></div>
+  </section>
+
+  <section class="scene mag" id="connect">
+    <span class="kan" aria-hidden="true">繋</span>
+    <div class="copy">
+      <h2 class="big">Discord, Last.fm and OBS can follow along</h2>
+      <p>Discord shows your friends what you listen to. Last.fm and ListenBrainz keep count. OBS puts the song on your stream.</p>
+    </div>
+    <div class="map" id="map" data-c="6"></div>
+    <div class="strip" data-c="7"></div>
+  </section>
+
+  <section class="scene night two" id="yours">
+    <span class="kan" id="y-kan" aria-hidden="true">星</span>
+    <svg id="mine-big" aria-hidden="true"></svg>
+    <div class="copy">
+      <h2 class="big" id="y-title">Your own <em>constellation</em></h2>
+      <p id="y-name"></p>
+      <dl class="picks" id="picks"></dl>
+      <div class="buttons"><a class="btn" id="y-go" href="#get"><span>Download BMP <span data-v></span></span></a><a class="btn quiet" id="y-back" href="#night">Back to the sky</a></div>
+    </div>
+  </section>
+
+  <section class="scene paper" id="get">
+    <span class="kan" aria-hidden="true">得</span>
+    <div class="copy">
+      <h2 class="big">Get BMP <span data-v></span></h2>
+      <p>For 64-bit Windows 10 and 11 on an x64 PC. <a href="https://github.com/vVKamiVv/BaiserMusicPlayer/releases/latest">The release page</a> has the notes and the checksums.</p>
+      <div class="files">
+        <a data-file="Setup" href="https://github.com/vVKamiVv/BaiserMusicPlayer/releases/latest"><strong>Installer</strong><span>Needs no admin rights and can update itself.<br><code></code></span><b>Download ↓</b></a>
+        <a data-file="Portable" href="https://github.com/vVKamiVv/BaiserMusicPlayer/releases/latest"><strong>Portable</strong><span>Runs without installing. It keeps its data, your sign-in included, in a folder next to it, so don't share that folder.<br><code></code></span><b>Download ↓</b></a>
+      </div>
+      <details><summary>If Windows shows a warning</summary><p>The files are not signed, so Windows may show a blue window on the first start. Click More info, then Run anyway. To check your file first, compare its SHA-256 with the line for it in <code>SHA256SUMS.txt</code> on the release page.</p></details>
+      <details><summary>macOS and Linux</summary><p>You can <a href="https://github.com/vVKamiVv/BaiserMusicPlayer/blob/master/docs/building.md">build it yourself</a>. BMP has not been tried there.</p></details>
+      <details><summary>Can I keep Pear Desktop?</summary><p>Yes. BMP has its own settings, and both can be installed at the same time.</p></details>
+    </div>
+  </section>
+
+  <section class="scene black" id="credits">
+    <span class="kan" aria-hidden="true">終</span>
+    <h2 class="sr">Credits</h2>
+    <dl class="ending">
+      <div><dt>The app itself, most plugins and all translations</dt><dd class="lead"><a href="https://github.com/pear-devs/pear-desktop">Pear Desktop</a> by th-ch and its contributors</dd></div>
+      <div><dt>Pull requests built in</dt><dd id="people"></dd></div>
+      <div><dt>Code for Google Cast</dt><dd><a href="https://github.com/Venipa/ytmdesktop2">Venipa/ytmdesktop2</a></dd></div>
+      <div><dt>The artist list of Skip AI Music</dt><dd><a href="https://zoundhub.com">Zoundhub</a></dd></div>
+      <div><dt>BaiserMusicPlayer</dt><dd class="lead">TruEKami</dd></div>
+    </dl>
+    <p class="last">BMP is mostly made for my own use, and most of the credit goes to the people above.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div><a href="https://github.com/vVKamiVv/BaiserMusicPlayer">GitHub</a><a href="https://github.com/vVKamiVv/BaiserMusicPlayer/blob/master/CHANGELOG.md">Changelog</a><a href="https://github.com/vVKamiVv/BaiserMusicPlayer/blob/master/docs/plugins.md">Write a plugin</a><a href="https://github.com/vVKamiVv/BaiserMusicPlayer/issues/new/choose">Report a problem</a><a href="https://vvkamivv.github.io/">TruEKami, the hub</a></div>
+  <p>MIT license. BMP is at an early stage. It is an independent, non-profit and unofficial project, not affiliated with Google or YouTube. “Google” and “YouTube Music” are trademarks of their owners.</p>
+</footer>
+<script src="./baiser.js"></script>
+<script src="./effects.js"></script>
+<script src="./site.js"></script>
+</body>
+</html>
